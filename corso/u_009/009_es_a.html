@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it" style='--es-a-bg: url("img/sfondo.webp")'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=1"></script>
+  <meta name="description" content="Unità 9 — Domande e risposte sul racconto Che disordine.">
+  <title>Unità 9 — Che disordine · Esercizio A</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/es-a.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .question-support { margin: 0 0 16px; padding: 13px 16px; border: 1px solid #d8e5d8; border-radius: 14px; background: rgba(255,254,250,.96); color: var(--text); line-height: 1.55; }
+    .question-support strong { color: var(--primary-dark); }
+    .question-support p { margin: 0; }
+    #exercise-progress.overall-progress { display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 2px 8px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+    #exercise-progress .progress-step { flex: 0 0 34px; min-height: 32px; scroll-snap-align: start; }
+    .challenge-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 12px; }
+    .challenge-controls button { min-height: 40px; padding: 8px 18px; border: 0; border-radius: 11px; background: var(--primary); color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(71,119,85,.2); }
+    .challenge-controls button:hover:not(:disabled) { background: var(--primary-dark); }
+    .challenge-controls button:disabled { background: #cbd5cb; color: #5f6863; cursor: not-allowed; opacity: .75; box-shadow: none; }
+    .challenge-status { margin: 0; color: var(--error); font-weight: 700; }
+    .challenge-result { width: 100%; padding: 9px 13px; border: 1px solid #b7dfc1; border-radius: 10px; background: var(--success-bg); color: #17623c; line-height: 1.55; }
+    .challenge-result[hidden] { display: none; }
+    .challenge-result p { margin: 5px 0; }
+    .challenge-result p:first-child { margin-top: 0; }
+    .challenge-result p:last-child { margin-bottom: 0; }
+    .challenge-result .explanation { color: var(--text); }
+    @media (max-width: 680px) { #exercise-progress.overall-progress { gap: 4px; } #exercise-progress .progress-step { flex-basis: 32px; min-height: 32px; } .question-support { padding: 11px 12px; } }
+  </style>
+</head>
+<body data-page-key="009_es_a" data-next-href="009_es_b.html" data-next-label="Vai all’esercizio B →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 9 · Esercizio A</span>
+      <h1>A) Domande e risposte / Вопросы и ответы</h1>
+      <p class="hero-subtitle">Che disordine</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni in russo">
+      <div class="instruction-title" lang="ru">Задание</div>
+      <div class="instruction-text" lang="ru">
+        <p>Работа в парах: задайте вопрос и выберите правильный ответ.</p>
+        <p>Прочитайте текст ещё раз. Студент А читает начало фразы и формулирует правильный вопрос на итальянском языке, используя Dove? Che cosa? Perché? или Quando? Студент Б слушает вопрос и выбирает правильный вариант ответа (a или b).</p>
+      </div>
+    </section>
+    <aside class="question-support" aria-label="Parole utili per fare le domande">
+      <p><strong>💡 Parole utili / <span lang="ru">Полезные вопросительные слова</span>:</strong> Dove? (Где? Куда?) · Che cosa? (Что?) · Perché? (Почему?) · Quando? (Когда?)</p>
+    </aside>
+    <section class="card" aria-label="Domande dell’esercizio"></section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script>
+    window.ES_A_DATA = [
+      { hint: "I vestiti sono", options: ["nella vasca da bagno", "nell’armadio"], correctOption: 0, inputType: "text", questionBase: "Dove sono i vestiti?", questionVariants: ["Dove sono i vestiti?", "I vestiti sono nella vasca da bagno o nell’armadio?"], explanationRu: "В тексте сказано: I vestiti sono nella vasca da bagno — одежда находится в ванне." },
+      { hint: "In soggiorno, i libri e i giornali sono", options: ["nella libreria", "sul pavimento"], correctOption: 1, inputType: "text", questionBase: "Dove sono i libri e i giornali in soggiorno?", questionVariants: ["Dove sono i libri e i giornali in soggiorno?", "Dove si trovano i libri e i giornali?"], explanationRu: "Книги и газеты лежат на полу: sul pavimento. Sul = su + il." },
+      { hint: "Nei cassetti della scrivania lo zio Gustavo mette", options: ["i fiori", "i documenti"], correctOption: 0, inputType: "text", questionBase: "Che cosa mette lo zio Gustavo nei cassetti della scrivania?", questionVariants: ["Che cosa mette lo zio Gustavo nei cassetti della scrivania?", "Cosa mette nei cassetti lo zio Gustavo?"], explanationRu: "В ящиках письменного стола лежат цветы: i fiori. Вопрос Che cosa? спрашивает о предмете или действии." },
+      { hint: "Lo zio Gustavo dorme", options: ["in frigorifero", "sul tappeto"], correctOption: 1, inputType: "text", questionBase: "Dove dorme lo zio Gustavo?", questionVariants: ["Dove dorme lo zio Gustavo?", "Dove dorme lo zio?"], explanationRu: "Дядя Густаво спит на ковре: sul tappeto. Sul = su + il." },
+      { hint: "Lo zucchero è", options: ["nella zuccheriera", "nelle tasche del cappotto"], correctOption: 1, inputType: "text", questionBase: "Dove si trova lo zucchero?", questionVariants: ["Dove si trova lo zucchero?", "Dove è lo zucchero?"], explanationRu: "Сахар находится в карманах пальто, а не в сахарнице: nelle tasche del cappotto." },
+      { hint: "Quando esce, lo zio dimentica sempre a casa", options: ["la borsa", "il cactus"], correctOption: 0, inputType: "text", questionBase: "Che cosa dimentica sempre a casa lo zio quando esce?", questionVariants: ["Che cosa dimentica sempre a casa lo zio quando esce?", "Quando esce, che cosa dimentica a casa lo zio?"], explanationRu: "Когда дядя выходит из дома, он всегда забывает сумку: la borsa." },
+      { hint: "Lo zio dimentica sempre la borsa a casa", options: ["perché di solito è sotto il letto", "perché è in frigorifero"], correctOption: 0, inputType: "text", questionBase: "Perché lo zio dimentica sempre la borsa a casa?", questionVariants: ["Perché lo zio dimentica sempre la borsa a casa?", "Perché dimentica la borsa a casa?"], explanationRu: "Сумка обычно находится под кроватью, вместе с пальто: sotto il letto, insieme al cappotto." },
+      { hint: "La casa dello zio Gustavo si trova", options: ["vicino al mare", "lontano dal mare"], correctOption: 1, inputType: "text", questionBase: "Dove si trova la casa dello zio Gustavo?", questionVariants: ["Dove si trova la casa dello zio Gustavo?", "Dove si trova la sua casa?"], explanationRu: "Дом находится в горах, далеко от моря: in montagna, molto lontano dal mare." },
+      { hint: "Lo zio Gustavo abita", options: ["in una casa con giardino", "in un appartamento"], correctOption: 0, inputType: "text", questionBase: "Dove abita lo zio Gustavo?", questionVariants: ["Dove abita lo zio Gustavo?", "Dove vive lo zio Gustavo?"], explanationRu: "У дяди Густаво есть дом с садом: ha un bel giardino. Abitare и vivere означают «жить»." },
+      { hint: "In giardino ci sono", options: ["molte piante", "molte buche"], correctOption: 1, inputType: "text", questionBase: "Che cosa c’è in giardino?", questionVariants: ["Che cosa c’è in giardino?", "Cosa c’è nel giardino?"], explanationRu: "В саду много ям: tante buche; растений и деревьев нет. Конструкция ci sono указывает на наличие предметов во множественном числе." },
+      { hint: "Lo zio scava in giardino", options: ["perché cerca un tesoro", "per fare un po’ di sport"], correctOption: 0, inputType: "text", questionBase: "Perché lo zio scava in giardino?", questionVariants: ["Perché lo zio scava in giardino?", "Perché scava in giardino lo zio?"], explanationRu: "Он копает, потому что ищет клад: cerca un tesoro. Perché вводит вопрос о причине." },
+      { hint: "La domenica lo zio Gustavo", options: ["riceve la visita dello zio Augusto", "mette in ordine la casa"], correctOption: 0, inputType: "text", questionBase: "Quando lo zio Augusto va a casa dello zio Gustavo?", questionVariants: ["Quando lo zio Augusto va a casa dello zio Gustavo?", "Quando riceve la visita dello zio Augusto lo zio Gustavo?"], explanationRu: "Дядя Аугусто приходит в гости по воскресеньям: la domenica." },
+      { hint: "Lo zio Gustavo e lo zio Augusto bevono", options: ["una tazza di vodka", "una tazza di olio"], correctOption: 1, inputType: "text", questionBase: "Che cosa bevono lo zio Gustavo e lo zio Augusto?", questionVariants: ["Che cosa bevono lo zio Gustavo e lo zio Augusto?", "Cosa bevono i due zii?"], explanationRu: "Два дяди пьют чашку масла: una tazza di olio. Это абсурдная деталь, создающая комический эффект." }
+    ];
+  </script>
+  <script src="../shared/es-a-engine.js?v=3"></script>
+  <script src="./009_unit-nav.js?v=1"></script>
+</body>
+</html>

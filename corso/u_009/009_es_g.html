@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=1"></script>
+  <meta name="description" content="Riordina le parole per comporre frasi con entrare, uscire e le preposizioni, Unità 9.">
+  <title>Unità 9 — Che disordine · Esercizio G</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=5">
+  <link rel="stylesheet" href="../shared/ordina-parole-frase.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+</head>
+<body data-page-key="009_es_g" data-next-href="009_es_h.html" data-next-label="Vai all’esercizio H →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 9 · Esercizio G</span>
+      <h1>G) Составьте предложения из слов</h1>
+      <p class="hero-subtitle">Che disordine · Entrare, uscire e le preposizioni</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <div class="instruction-title">Задание</div>
+      <div class="instruction-text">
+        <p><strong>Дядя Густаво и дядя Аугусто ищут ключи от машины.</strong> Расставьте слова так, чтобы получились правильные предложения.</p>
+        <p>Обратите внимание на глаголы <em>entrare</em> (входить) и <em>uscire</em> (выходить), а также на предлоги после них. Слова в каждом задании автоматически перемешаны.</p>
+        <p>Нажимайте на слова в правильном порядке, чтобы составить фразу. Когда она будет завершена, нажмите «Отправить и зафиксировать фразу»: после отправки её уже нельзя изменить.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Riordina le parole">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="009_es_h.html" hidden>Vai all’esercizio H →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="009_unit-nav.js?v=1"></script>
+  <script src="../shared/ordina-parole-frase.js?v=1"></script>
+  <script>
+    ParloWordOrderExercise.init({
+      unitNumber: 9,
+      exercisePath: "009_es_g",
+      shuffleWords: true,
+      lockAfterVerify: true,
+      submitLabel: "📨 Invia e fissa la frase",
+      sentences: [
+        {
+          id: "frase_1", title: "La domenica mattina",
+          words: ["nove.", "esco", "La", "io", "alle", "casa", "mattina", "di", "domenica"],
+          correctOrder: ["La", "domenica", "mattina", "io", "esco", "di", "casa", "alle", "nove."]
+        },
+        {
+          id: "frase_2", title: "Le chiavi della macchina",
+          words: ["macchina", "zio", "chiamo", "le", "non trovo", "e", "lo", "Augusto.", "chiavi", "Ma", "della"],
+          correctOrder: ["Ma", "non trovo", "le", "chiavi", "della", "macchina", "e", "chiamo", "lo", "zio", "Augusto."]
+        },
+        {
+          id: "frase_3", title: "Lo zio Augusto arriva",
+          words: ["in", "subito", "Augusto", "entra", "zio", "arriva", "cucina.", "ed", "Lo"],
+          correctOrder: ["Lo", "zio", "Augusto", "arriva", "subito", "ed", "entra", "in", "cucina."]
+        },
+        {
+          id: "frase_4", title: "Nel frigorifero",
+          words: ["ci sono", "i", "ma", "frigorifero", "solo", "Noi", "libri.", "guardiamo", "nel"],
+          correctOrder: ["Noi", "guardiamo", "nel", "frigorifero", "ma", "ci sono", "solo", "i", "libri."]
+        },
+        {
+          id: "frase_5", title: "Dalla cucina al bagno",
+          words: ["dalla", "nel", "usciamo", "Allora", "entriamo", "bagno.", "cucina", "ed"],
+          correctOrder: ["Allora", "usciamo", "dalla", "cucina", "ed", "entriamo", "nel", "bagno."]
+        },
+        {
+          id: "frase_6", title: "In camera da letto",
+          words: ["camera", "dal", "dopo", "zio", "in", "da letto.", "esce", "bagno", "Subito", "lo", "e corre"],
+          correctOrder: ["Subito", "dopo", "lo", "zio", "esce", "dal", "bagno", "e corre", "in", "camera", "da letto."]
+        },
+        {
+          id: "frase_7", title: "Dentro l’armadio",
+          words: ["anche", "dentro", "entra", "nella", "guarda", "l’armadio!", "Quando", "camera"],
+          correctOrder: ["Quando", "entra", "nella", "camera", "guarda", "anche", "dentro", "l’armadio!"]
+        },
+        {
+          id: "frase_8", title: "Il cane nell’armadio",
+          words: ["mio", "cane", "entra", "nell’armadio", "zio", "dorme.", "il", "ma", "Lo", "che", "c’è"],
+          correctOrder: ["Lo", "zio", "entra", "nell’armadio", "ma", "c’è", "il", "mio", "cane", "che", "dorme."]
+        },
+        {
+          id: "frase_9", title: "Nel salotto",
+          words: ["dalla", "Alla fine", "nel", "usciamo", "camera", "noi", "ed entriamo", "salotto."],
+          correctOrder: ["Alla fine", "noi", "usciamo", "dalla", "camera", "ed entriamo", "nel", "salotto."]
+        },
+        {
+          id: "frase_10", title: "Le chiavi dei pirati",
+          words: ["le", "e", "in", "giardino", "escono", "chiavi!", "I pirati", "dalla", "buca", "ci danno"],
+          correctOrder: ["I pirati", "escono", "dalla", "buca", "in", "giardino", "e", "ci danno", "le", "chiavi!"]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

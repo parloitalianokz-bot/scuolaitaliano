@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=1"></script>
+  <meta name="description" content="Scheda grammaticale bilingue sui verbi entrare e uscire, le preposizioni e il presente di uscire.">
+  <title>Unità 9 — Entrare e Uscire</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/reading.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    .grammar-sheet { display: block; }
+    .phase-nav { display: flex; gap: 8px; margin: 0 0 14px; padding: 6px; overflow-x: auto; border: 1px solid #d8e5d8; border-radius: 14px; background: #edf3ea; }
+    .phase-nav button { flex: 1 0 auto; padding: 10px 14px; border: 0; border-radius: 9px; background: transparent; color: #425746; font: inherit; font-weight: 700; cursor: pointer; }
+    .phase-nav button:hover { background: #fff; }
+    .phase-nav button[aria-selected="true"] { background: var(--primary-dark); color: #fff; box-shadow: 0 2px 7px rgba(38, 67, 40, .18); }
+    .phase-nav button:focus-visible, .phase-stepper button:focus-visible { outline: 3px solid rgba(75,119,78,.3); outline-offset: 2px; }
+    .grammar-phase { padding: 20px; border: 1px solid #d8e5d8; border-radius: 16px; background: rgba(255,254,250,.96); }
+    .grammar-phase[hidden] { display: none; }
+    .phase-stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    .phase-stepper button { padding: 9px 14px; border: 1px solid #b4c8b2; border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .phase-stepper button:disabled { opacity: .45; cursor: not-allowed; }
+    .phase-position { color: #59645c; font-size: .92rem; font-weight: 700; }
+    .grammar-phase h2 { margin: 0 0 10px; color: var(--primary-dark); font-size: 1.25rem; }
+    .grammar-phase h3 { margin: 18px 0 7px; font-size: 1.05rem; }
+    .grammar-phase p { line-height: 1.6; }
+    .phase-label { display: inline-block; margin-bottom: 8px; color: var(--primary-dark); font-size: .82rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .examples, .conjugation { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .examples li, .conjugation li { padding: 12px 14px; border-radius: 10px; background: #f2f6ef; line-height: 1.65; }
+    .translation { display: block; margin-top: 4px; color: #59645c; }
+    .answer-input, .answer-select { box-sizing: border-box; max-width: 100%; padding: 6px 8px; border: 1px solid #9bb39b; border-radius: 7px; background: #fff; font: inherit; }
+    .answer-input { width: 100px; text-align: center; }
+    .answer-select { min-width: 150px; }
+    .conjugation-table { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 0 9px; }
+    .conjugation-table thead, .conjugation-table tbody { display: block; width: 100%; }
+    .conjugation-table tr { display: grid; grid-template-columns: minmax(105px, .7fr) minmax(0, 1.3fr); align-items: center; gap: 12px; }
+    .conjugation-table thead th { padding: 7px 14px; border: 0; background: transparent; color: #59645c; font-size: .82rem; letter-spacing: .03em; text-transform: uppercase; }
+    .conjugation-table tbody tr { overflow: hidden; border: 1px solid #d8e5d8; border-radius: 12px; background: #fff; box-shadow: 0 3px 10px rgba(38, 67, 40, .07); }
+    .conjugation-table tbody th, .conjugation-table tbody td { padding: 11px 13px; border: 0; }
+    .conjugation-table tbody th { background: #f2f6ef; color: var(--primary-dark); font-size: 1.02rem; }
+    .conjugation-table select { width: 100%; min-width: 0; min-height: 46px; padding: 9px 40px 9px 12px; border: 1px solid #b4c8b2; border-radius: 9px; background-color: #fbfdf9; color: #263d29; font-weight: 700; cursor: pointer; }
+    .conjugation-table select:hover { border-color: #739674; background-color: #f3f8f1; }
+    .conjugation-table select:focus-visible { outline: 3px solid rgba(75,119,78,.25); outline-offset: 1px; }
+    .answer-input:focus, .answer-select:focus { outline: 3px solid rgba(75,119,78,.25); border-color: var(--primary-dark); }
+    .answer-input[data-state="correct"], .answer-select[data-state="correct"] { border-color: #34834a; background: #eff8f0; }
+    .answer-input[data-state="incorrect"], .answer-select[data-state="incorrect"] { border-color: #bf554b; background: #fff4f2; }
+    .check-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+    .answer-check { padding: 9px 16px; border: 0; border-radius: 7px; background: var(--primary-dark); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .answer-check:hover { filter: brightness(1.12); }
+    .result { min-height: 1.4em; font-weight: 700; }
+    .note { padding: 12px 14px; border-left: 4px solid #d99b38; border-radius: 8px; background: #fff7e8; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    .summary-table { width: 100%; min-width: 620px; border-collapse: collapse; }
+    .summary-table th, .summary-table td { padding: 11px 12px; border: 1px solid #d8e5d8; text-align: left; vertical-align: top; }
+    .summary-table thead th { background: #eaf1e8; }
+    .summary-table tbody th { background: #f2f6ef; }
+    @media (max-width: 600px) {
+      .grammar-phase { padding: 16px; }
+      .phase-nav button { padding: 9px 11px; font-size: .9rem; }
+      .phase-stepper button { padding: 8px 10px; font-size: .9rem; }
+      .conjugation-table tr { grid-template-columns: minmax(72px, .65fr) minmax(0, 1.35fr); gap: 7px; }
+      .conjugation-table thead th { padding: 6px 8px; font-size: .72rem; }
+      .conjugation-table tbody th, .conjugation-table tbody td { padding: 9px 8px; }
+      .conjugation-table select { padding-left: 9px; padding-right: 33px; font-size: .92rem; }
+    }
+  </style>
+</head>
+<body data-page-key="009_uscire">
+  <main>
+    <div id="unit-navigation"></div>
+    <header class="page-heading">
+      <span class="eyebrow">Unità 9 · Grammatica</span>
+      <h1>Entrare e Uscire</h1>
+      <p class="subtitle">Osserva gli esempi dell’esercizio G e scopri come parlare di entrata e uscita.</p>
+    </header>
+
+    <nav class="phase-nav" role="tablist" aria-label="Navigazione delle fasi">
+      <button id="phase-tab-1" type="button" role="tab" aria-selected="true" aria-controls="phase-panel-1">1 · Osserva</button>
+      <button id="phase-tab-2" type="button" role="tab" aria-selected="false" aria-controls="phase-panel-2" tabindex="-1">2 · USCIRE</button>
+      <button id="phase-tab-3" type="button" role="tab" aria-selected="false" aria-controls="phase-panel-3" tabindex="-1">3 · IN o DA</button>
+      <button id="phase-tab-4" type="button" role="tab" aria-selected="false" aria-controls="phase-panel-4" tabindex="-1">4 · Pronuncia</button>
+      <button id="phase-tab-5" type="button" role="tab" aria-selected="false" aria-controls="phase-panel-5" tabindex="-1">5 · Riepilogo</button>
+    </nav>
+    <article class="grammar-sheet" aria-label="Scheda grammaticale: entrare e uscire">
+      <section class="grammar-phase" id="phase-panel-1" role="tabpanel" aria-labelledby="phase-tab-1" tabindex="0" aria-labelledby="phase-one">
+        <span class="phase-label">Fase 1 · Наблюдаем</span>
+        <h2 id="phase-one">Osserviamo le frasi dell’esercizio G</h2>
+        <p lang="ru">Посмотри на предложения из истории о дяде Густаво и дяде Аугусто. Обрати внимание на глаголы и предлоги.</p>
+        <ul class="examples">
+          <li><strong>1.</strong> <span lang="it"><em>La domenica mattina io esco di casa alle nove.</em></span><span class="translation" lang="ru">В воскресенье утром я выхожу из дома в девять.</span></li>
+          <li><strong>3.</strong> <span lang="it"><em>Lo zio Augusto entra in cucina.</em></span><span class="translation" lang="ru">Дядя Аугусто входит на кухню.</span></li>
+          <li><strong>5.</strong> <span lang="it"><em>Allora usciamo dalla cucina ed entriamo nel bagno.</em></span><span class="translation" lang="ru">Тогда мы выходим из кухни и входим в ванную.</span></li>
+          <li><strong>6.</strong> <span lang="it"><em>Subito dopo lo zio esce dal bagno.</em></span><span class="translation" lang="ru">Сразу после этого дядя выходит из ванной.</span></li>
+          <li><strong>7.</strong> <span lang="it"><em>Quando entri nella camera, guarda anche dentro l’armadio!</em></span><span class="translation" lang="ru">Когда войдёшь в комнату, загляни и внутрь шкафа!</span></li>
+          <li><strong>8.</strong> <span lang="it"><em>Lo zio entra nell’armadio.</em></span><span class="translation" lang="ru">Дядя входит в шкаф.</span></li>
+          <li><strong>9.</strong> <span lang="it"><em>Alla fine noi usciamo dalla camera ed entriamo nel salotto.</em></span><span class="translation" lang="ru">В конце мы выходим из комнаты и входим в гостиную.</span></li>
+          <li><strong>10.</strong> <span lang="it"><em>I pirati escono dalla buca in giardino!</em></span><span class="translation" lang="ru">Пираты выходят из ямы в саду!</span></li>
+        </ul>
+      </section>
+
+      <section class="grammar-phase" id="phase-panel-2" role="tabpanel" aria-labelledby="phase-tab-2" tabindex="0" aria-labelledby="phase-two" hidden>
+        <span class="phase-label">Fase 2 · Открой правило сам(а) · Scopri la regola</span>
+        <h2 id="phase-two">А. Спряжение глагола <em>USCIRE</em> (выходить)</h2>
+        <p lang="ru">Посмотри на примеры в Фазе 1 и выбери правильную форму глагола <em>uscire</em> из списка для каждого местоимения. Затем нажми кнопку проверки.</p>
+        <div class="table-wrap">
+          <table class="summary-table conjugation-table">
+            <thead><tr><th scope="col">Лицо (pronome)</th><th scope="col">Форма глагола <em>uscire</em></th></tr></thead>
+            <tbody lang="it">
+              <tr><th scope="row">io</th><td><select class="answer-select" data-answer="esco" aria-label="Forma di uscire per io"><option value="">Выбери форму…</option><option>uscite</option><option>esce</option><option>esco</option><option>escono</option><option>usciamo</option><option>esci</option></select></td></tr>
+              <tr><th scope="row">tu</th><td><select class="answer-select" data-answer="esci" aria-label="Forma di uscire per tu"><option value="">Выбери форму…</option><option>uscite</option><option>esce</option><option>esco</option><option>escono</option><option>usciamo</option><option>esci</option></select></td></tr>
+              <tr><th scope="row">lui / lei</th><td><select class="answer-select" data-answer="esce" aria-label="Forma di uscire per lui o lei"><option value="">Выбери форму…</option><option>uscite</option><option>esce</option><option>esco</option><option>escono</option><option>usciamo</option><option>esci</option></select></td></tr>
+              <tr><th scope="row">noi</th><td><select class="answer-select" data-answer="usciamo" aria-label="Forma di uscire per noi"><option value="">Выбери форму…</option><option>uscite</option><option>esce</option><option>esco</option><option>escono</option><option>usciamo</option><option>esci</option></select></td></tr>
+              <tr><th scope="row">voi</th><td><select class="answer-select" data-answer="uscite" aria-label="Forma di uscire per voi"><option value="">Выбери форму…</option><option>uscite</option><option>esce</option><option>esco</option><option>escono</option><option>usciamo</option><option>esci</option></select></td></tr>
+              <tr><th scope="row">loro</th><td><select class="answer-select" data-answer="escono" aria-label="Forma di uscire per loro"><option value="">Выбери форму…</option><option>uscite</option><option>esce</option><option>esco</option><option>escono</option><option>usciamo</option><option>esci</option></select></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="check-row">
+          <button class="answer-check" id="answers-check" type="button">Проверить ответы</button>
+          <span class="result" id="answers-result" aria-live="polite"></span>
+        </div>
+        <p class="note" lang="ru"><strong>Заметил(а) закономерность?</strong> Только в формах <em lang="it">noi</em> и <em lang="it">voi</em> сохраняется основа <em lang="it">usc-</em> (<em lang="it">usciamo, uscite</em>), а в остальных формах первая буква <em>u</em> меняется на <em>e</em> (<em lang="it">esco, esci, esce, escono</em>).<br><strong>Произношение SC:</strong> перед <em>E, I</em> читается как [ш] (<em lang="it">esci, esce, usciamo, uscite</em>), а перед <em>O</em> — как [ск] (<em lang="it">esco, escono</em>).</p>
+      </section>
+
+      <section class="grammar-phase" id="phase-panel-3" role="tabpanel" aria-labelledby="phase-tab-3" tabindex="0" aria-labelledby="phase-three" hidden>
+        <span class="phase-label">Fase 3 · IN o DA?</span>
+        <h2 id="phase-three">Какой предлог выбрать: <em>IN</em> или <em>DA</em>?</h2>
+        <p lang="ru">Сравни пары действий: входить — куда? выходить — откуда?</p>
+        <ul class="conjugation" lang="it">
+          <li><em>entra in cucina / entra nella cucina</em> <span lang="ru">(без артикля / с артиклем)</span></li>
+          <li><em>usciamo dalla cucina</em> <span lang="ru">(da + la)</span></li>
+          <li><em>entriamo in bagno / entriamo nel bagno</em> <span lang="ru">(без артикля / с артиклем)</span></li>
+          <li><em>esce dal bagno</em> <span lang="ru">(da + il)</span></li>
+          <li><em>entri in camera / entri nella camera</em> <span lang="ru">(без артикля / с артиклем)</span></li>
+          <li><em>usciamo dalla camera</em> <span lang="ru">(da + la)</span></li>
+          <li><em>entriamo in salotto / entriamo nel salotto</em> <span lang="ru">(без артикля / с артиклем)</span></li>
+          <li><em>entra nell’armadio / esce dall’armadio</em> <span lang="ru">(обычно с артиклем: in + l’ / da + l’)</span></li>
+        </ul>
+        <p class="note" lang="ru">С названиями комнат часто возможны оба варианта: <em lang="it">in cucina / nella cucina</em>. Форма без артикля обычно обозначает помещение вообще, а форма с артиклем — конкретное помещение; выбор зависит от контекста. Слово <em lang="it">armadio</em> обычно употребляется с артиклем: <em lang="it">nell’armadio</em>.</p>
+        <p class="note" lang="ru"><strong>Ловушка для русскоговорящих!</strong> По-русски мы говорим «выйти из…», но после <em>uscire</em> обычно используется <em>DA</em>, которое соединяется с артиклем: <em>dal, dallo, dalla, dall’, dai, dagli, dalle</em>.</p>
+        <p class="note" lang="ru"><strong>Важное исключение:</strong> слово <em>casa</em> употребляется без артикля: <em lang="it">entrare in casa</em> — войти домой; <em lang="it">uscire di casa</em> — выйти из дома. Здесь используется простой предлог <em>di</em>.</p>
+      </section>
+
+      <section class="grammar-phase" id="phase-panel-4" role="tabpanel" aria-labelledby="phase-tab-4" tabindex="0" aria-labelledby="phase-four" hidden>
+        <span class="phase-label">Fase 4 · Маленькая проверка произношения</span>
+        <h2 id="phase-four">Come si legge <em>SC</em>?</h2>
+        <p lang="ru">В сочетании <em>SC</em> произношение зависит от следующей гласной:</p>
+        <ul class="examples">
+          <li lang="ru">Перед <strong>E, I</strong> читается как [ш]: <span lang="it"><em>esci</em> [э́ши], <em>esce</em> [э́ше], <em>usciamo</em> [уша́мо], <em>uscite</em> [уши́те].</span></li>
+          <li lang="ru">Перед <strong>O</strong> читается как [ск]: <span lang="it"><em>esco</em> [э́ско], <em>escono</em> [э́сконо].</span></li>
+        </ul>
+      </section>
+
+      <section class="grammar-phase" id="phase-panel-5" role="tabpanel" aria-labelledby="phase-tab-5" tabindex="0" aria-labelledby="summary-title" hidden>
+        <span class="phase-label">Fase 5 · Итоговая таблица · riepilogo</span>
+        <h2 id="summary-title">ENTRARE e USCIRE</h2>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead><tr><th scope="col">Действие</th><th scope="col">Глагол + предлог</th><th scope="col">Примеры</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Входить (куда?)</th><td lang="it"><em>entrare + in / nel / nello / nella / nell’</em></td><td lang="it"><em>Entra in cucina. Entra nell’armadio.</em></td></tr>
+              <tr><th scope="row">Выходить (откуда?)</th><td lang="it"><em>uscire + da / dal / dallo / dalla / dall’</em></td><td lang="it"><em>Esce dal bagno. Esce dall’armadio.</em></td></tr>
+              <tr><th scope="row">Выходить из дома</th><td lang="it"><em>uscire di casa</em></td><td lang="it"><em>Io esco di casa alle nove.</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+    <div class="phase-stepper" aria-label="Passaggio tra le fasi">
+      <button type="button" id="phase-previous">← Fase precedente</button>
+      <span class="phase-position" id="phase-position" aria-live="polite">Fase 1 di 5</span>
+      <button type="button" id="phase-next">Fase successiva →</button>
+    </div>
+  </main>
+  <script src="./009_unit-nav.js?v=1"></script>
+  <script>
+    const phaseTabs = [...document.querySelectorAll('[role="tab"]')];
+    const phasePanels = [...document.querySelectorAll('[role="tabpanel"]')];
+    const previousPhase = document.querySelector("#phase-previous");
+    const nextPhase = document.querySelector("#phase-next");
+    const phasePosition = document.querySelector("#phase-position");
+    let activePhase = 0;
+
+    function showPhase(index, moveFocus = false) {
+      activePhase = Math.max(0, Math.min(index, phaseTabs.length - 1));
+      phaseTabs.forEach((tab, tabIndex) => {
+        const isActive = tabIndex === activePhase;
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        phasePanels[tabIndex].hidden = !isActive;
+      });
+      phasePosition.textContent = `Fase ${activePhase + 1} di ${phaseTabs.length}`;
+      previousPhase.disabled = activePhase === 0;
+      nextPhase.disabled = activePhase === phaseTabs.length - 1;
+      if (moveFocus) phaseTabs[activePhase].focus();
+    }
+
+    phaseTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => showPhase(index));
+      tab.addEventListener("keydown", event => {
+        let target = null;
+        if (event.key === "ArrowRight") target = (index + 1) % phaseTabs.length;
+        if (event.key === "ArrowLeft") target = (index - 1 + phaseTabs.length) % phaseTabs.length;
+        if (event.key === "Home") target = 0;
+        if (event.key === "End") target = phaseTabs.length - 1;
+        if (target !== null) {
+          event.preventDefault();
+          showPhase(target, true);
+        }
+      });
+    });
+    previousPhase.addEventListener("click", () => showPhase(activePhase - 1));
+    nextPhase.addEventListener("click", () => showPhase(activePhase + 1));
+
+    const answerInputs = [...document.querySelectorAll(".answer-input, .answer-select")];
+    const normalize = value => value.trim().toLowerCase().replace(/[’‘]/g, "'");
+    const result = document.querySelector("#answers-result");
+
+    document.querySelector("#answers-check").addEventListener("click", () => {
+      let correctCount = 0;
+      answerInputs.forEach(input => {
+        const isCorrect = normalize(input.value) === normalize(input.dataset.answer);
+        input.dataset.state = isCorrect ? "correct" : "incorrect";
+        if (isCorrect) correctCount += 1;
+      });
+      result.textContent = `Правильных ответов: ${correctCount} из ${answerInputs.length}.`;
+    });
+
+    answerInputs.forEach(input => input.addEventListener("input", () => {
+      delete input.dataset.state;
+      result.textContent = "";
+    }));
+  </script>
+</body>
+</html>

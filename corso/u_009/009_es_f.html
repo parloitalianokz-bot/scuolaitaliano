@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=1"></script>
+  <meta name="description" content="Descrivi il disordine nelle stanze dello zio Gustavo con c’è/ci sono e le espressioni di luogo, Unità 9.">
+  <title>Unità 9 — Che disordine · Esercizio F</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=5">
+  <link rel="stylesheet" href="fondo.css?v=2">
+</head>
+<body data-page-key="009_es_f" data-next-href="009_es_g.html" data-next-label="Vai all’esercizio G →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 9 · Esercizio F</span>
+      <h1>F) Какой беспорядок!</h1>
+      <p class="hero-subtitle">Che disordine · Le stanze dello zio Gustavo</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <div class="instruction-title">Задание</div>
+      <div class="instruction-text">
+        <p><strong>Какой беспорядок! Опишите комнаты по очереди.</strong></p>
+        <p>В доме дяди Густаво (и его друзей!) вещи лежат в самых неожиданных местах. Вам будут показаны 6 разных комнат.</p>
+        <p>Посмотрите на картинку текущей комнаты и найдите 2 странных предмета, которые лежат не на своём месте. В свой ход напишите по-итальянски, где находятся эти предметы, используя конструкции <em>c’è / ci sono</em> и правильные предлоги места. Старайтесь не повторять то, что уже написали другие студенты!</p>
+        <p>Учитель назначает очередь. Ответы сохраняются и видны группе в реальном времени.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Descrivi le stanze">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una stanza:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle stanze"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle stanze">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="009_es_g.html" hidden>Vai all’esercizio G →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+       <script src="../shared/inbox-exercise.js?v=5"></script>
+  <script src="009_unit-nav.js?v=1"></script>
+  <script>
+    const luogoHints = [
+      "accanto a — рядом с",
+      "davanti a — перед",
+      "dentro — внутри",
+      "dietro — за / позади",
+      "sopra — на / сверху",
+      "sotto — под",
+      "tra — между",
+      "vicino a — около / близко к"
+    ];
+
+    ParloInboxExercise.init({
+      unitNumber: 9,
+      exercisePath: "009_es_f",
+      hintsLang: "ru",
+      placeholder: "Scrivi due frasi complete in italiano...",
+      submitLabel: "Invia risposta",
+      questions: [
+        {
+          key: "bagno", title: "Il bagno", image: "img/bagno.webp", imageAlt: "Il bagno con oggetti collocati in posti insoliti",
+          compactMaterials: true,
+          vocabularyGroups: [
+            { title: "Ванная комната · Il bagno", words: ["l’angolo — угол", "il calorifero — батарея", "il davanzale — подоконник", "la mensola — полка", "la porta — дверь", "lo specchio — зеркало", "la vaschetta del water — сливной бачок", "il water — унитаз"] },
+            { title: "Предметы · Oggetti", words: ["il cesto — корзина", "la racchetta da padel — ракетка для падела", "lo sgabello — табурет", "lo straccio — тряпка"] }
+          ],
+          hints: luogoHints
+        },
+        {
+          key: "cucina", title: "La cucina", image: "img/cucina.webp", imageAlt: "La cucina con oggetti collocati in posti insoliti",
+          compactMaterials: true,
+          vocabularyGroups: [
+            { title: "Кухня · La cucina", words: ["i fornelli — конфорки / плита", "il frigorifero — холодильник", "il lavello — кухонная мойка", "il pensile — навесной шкафчик", "il piano di lavoro — столешница"] },
+            { title: "Предметы · Oggetti", words: ["il computer portatile — ноутбук", "il gatto — кошка", "il pallone da basket — баскетбольный мяч", "le patate — картошка", "la pentola — кастрюля", "gli stivali — сапоги", "lo zaino — рюкзак"] }
+          ],
+          hints: luogoHints
+        },
+        {
+          key: "camera", title: "La camera da letto", image: "img/camera.webp", imageAlt: "La camera da letto con oggetti collocati in posti insoliti",
+          compactMaterials: true,
+          vocabularyGroups: [
+            { title: "Спальня · La camera da letto", words: ["l’armadio — шкаф", "il comodino — тумбочка", "la finestra — окно", "la sedia — стул", "il tappeto — ковёр"] },
+            { title: "Предметы · Oggetti", words: ["l’anguria — арбуз", "la carriola — садовая тачка", "i fiori / il mazzo di fiori — цветы / букет", "la lavatrice — стиральная машина", "la padella — сковорода", "i piatti — тарелки", "la racchetta da tennis — теннисная ракетка", "gli scarponi da sci — лыжные ботинки", "il tostapane — тостер"] }
+          ],
+          hints: luogoHints
+        },
+        {
+          key: "soggiorno", title: "Il soggiorno", image: "img/soggiorno.webp", imageAlt: "Il soggiorno con oggetti collocati in posti insoliti",
+          compactMaterials: true,
+          vocabularyGroups: [
+            { title: "Гостиная · Il soggiorno", words: ["la libreria — книжный шкаф", "il tavolino — журнальный столик"] },
+            { title: "Предметы · Oggetti", words: ["gli asciugamani — полотенца", "la caffettiera / la moka — кофеварка", "i calzini — носки", "la carta igienica — туалетная бумага", "il coltello — нож", "il phon / l’asciugacapelli — фен", "i guanti da forno — кухонные рукавицы", "l’orologio — настенные часы", "il pane — хлеб", "lo spazzolino da denti — зубная щётка", "la zuppiera — супница"] }
+          ],
+          hints: luogoHints
+        },
+        {
+          key: "studio", title: "Lo studio", image: "img/studio.webp", imageAlt: "Lo studio con oggetti collocati in posti insoliti",
+          compactMaterials: true,
+          vocabularyGroups: [
+            { title: "Кабинет · Lo studio", words: ["il cassetto — ящик стола", "il davanzale — подоконник", "il pavimento — пол", "la poltrona da ufficio — офисное кресло", "la scrivania — письменный стол"] },
+            { title: "Предметы · Oggetti", words: ["le banane — бананы", "la carta stagnola — фольга", "la cesta della biancheria — корзина для белья", "il cuscino — подушка", "il detersivo per i piatti — средство для мытья посуды", "le pantofole — тапочки", "la scopa — метла", "lo scolapasta — дуршлаг", "la teiera — заварочный чайник", "il tostapane — тостер"] }
+          ],
+          hints: luogoHints
+        },
+        {
+          key: "ingresso", title: "L’ingresso / il corridoio", image: "img/ingresso.webp", imageAlt: "L’ingresso con oggetti collocati in posti insoliti",
+          compactMaterials: true,
+          vocabularyGroups: [
+            {
+                                           title: "В прихожей · Mobili e arredo dell’ingresso",
+              words: [
+                "l’appendiabiti — вешалка",
+                "il mobiletto / il tavolino — тумбочка / консольный столик",
+                "la panchina / la panca — скамейка",
+                "il pavimento — пол",
+                "la porta d’ingresso — входная дверь"
+              ]
+            },
+            {
+                                           title: "Предметы · Oggetti comuni fuori posto",
+              words: [
+                "la caffettiera — кофейник",
+                 "il cuscino — подушка",
+                 "la frutta — фрукты / миска с фруктами",
+                 "i jeans — джинсы",
+                 "la lampada da tavolo — настольная лампа",
+                 "il mestolo — половник",
+                 "la padella — сковорода",
+                 "i piatti — тарелки",
+                 "il sapone — мыло / мыльница",
+                 "la sveglia — будильник"
+              ]
+            }
+          ],
+          hints: luogoHints
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=1"></script>
+  <meta name="description" content="Completa il racconto dello zio Gustavo con le preposizioni semplici e articolate, Unità 9.">
+  <title>Unità 9 — Che disordine · Esercizio D</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .grammar-reminder {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 18px 0;
+      padding: 18px 22px;
+      border: 1px solid #d9e5d8;
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      background: linear-gradient(110deg, #fffefa, #f1f6ef);
+    }
+    .grammar-reminder-copy { margin: 0; line-height: 1.6; }
+    .grammar-reminder-link {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border: 1px solid var(--primary-dark);
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 8px rgba(47, 87, 57, .2);
+      transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    .grammar-reminder-link::after { content: "↗"; font-size: 1.05em; }
+    .grammar-reminder-link:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 5px 12px rgba(47, 87, 57, .25);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 600px) {
+      .grammar-reminder { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body data-page-key="009_es_d" data-next-href="009_es_e.html" data-next-label="Vai all’esercizio E →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 9 · Esercizio D</span>
+      <h1>D) Вставьте подходящие предлоги</h1>
+      <p class="hero-subtitle">Che disordine · Il racconto dello zio Gustavo</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <div class="instruction-title">Задание</div>
+      <div class="instruction-text">
+        <p><strong>Вставьте подходящие предлоги (простые или сочленённые).</strong></p>
+        <p>По очереди прочитайте предложения и заполните пропуски нужными предлогами (in, su, a, di, da, per). Если в скобках указан артикль — например, (+la) — объедините предлог с этим артиклем (in + la = nella). Если скобок нет, используйте простой предлог без артикля.</p>
+        <p><strong>Пример:</strong> I libri sono ___ (+il) pavimento e la bicicletta è ___ sala ___ pranzo. → I libri sono <em>sul</em> pavimento e la bicicletta è <em>in sala da pranzo</em>.</p>
+        <p>Каждый абзац — отдельная карточка. Заполняйте её по очереди; в конце карточки отправьте ответы для автопроверки.</p>
+      </div>
+    </section>
+
+    <aside class="instruction-box grammar-reminder" aria-label="Scheda grammaticale">
+      <p class="grammar-reminder-copy">
+        <span lang="it">Prima di iniziare, consulta la scheda grammaticale.</span><br>
+        <span lang="ru">Перед началом задания загляни в грамматическую карточку.</span>
+      </p>
+      <a class="grammar-reminder-link" href="perparticolate.html">
+        <span lang="it">Le preposizioni articolate</span>
+        <span class="visually-hidden" lang="ru">Слитые предлоги</span>
+      </a>
+    </aside>
+
+    <section class="card" aria-label="Completa i paragrafi con le preposizioni">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona un paragrafo:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento dei paragrafi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei paragrafi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successivo →</button>
+        <a id="next-exercise" href="009_es_e.html" hidden>Vai all’esercizio E →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script src="009_unit-nav.js?v=1"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 9,
+      exercisePath: "009_es_d",
+      itemsLabel: "Paragrafo",
+      sentences: [
+        {
+          id: "d1",
+          parts: [
+            "",
+            { id: "v1", input: true, placeholder: "+ la", correct: "nella" },
+            " mia casa c’è un grande ordine, tutte le cose si trovano ",
+            { id: "v2", input: true, placeholder: "+ i", correct: "nei" },
+            " posti più normali."
+          ]
+        },
+        {
+          id: "d2",
+          parts: [
+            "I miei vestiti per esempio sono ",
+            { id: "v1", input: true, placeholder: "+ la", correct: "nella" },
+            " vasca ", { id: "v2", input: true, placeholder: "semplice", correct: "da" },
+            " bagno, le scarpe sono ", { id: "v3", input: true, placeholder: "+ i", correct: "sui" },
+            " tavoli, i libri e i giornali sono ", { id: "v4", input: true, placeholder: "+ il", correct: "sul" },
+            " pavimento."
+          ]
+        },
+        {
+          id: "d3",
+          parts: [
+            "Accanto ", { id: "v1", input: true, placeholder: "+ il", correct: "al" },
+            " letto, ", { id: "v2", input: true, placeholder: "+ il", correct: "sul" },
+            " comodino, c’è un bellissimo cactus, e naturalmente ",
+            { id: "v3", input: true, placeholder: "semplice", correct: "in" },
+            " sala ", { id: "v4", input: true, placeholder: "semplice", correct: "da" },
+            " pranzo, ", { id: "v5", input: true, placeholder: "+ la", correct: "sulla" },
+            " tavola, c’è una bicicletta."
+          ]
+        },
+        {
+          id: "d4",
+          parts: [
+            "I fiori non sono ", { id: "v1", input: true, placeholder: "+ i", correct: "nei" },
+            " vasi, è chiaro, ma sono ", { id: "v2", input: true, placeholder: "+ i", correct: "nei" },
+            " cassetti ", { id: "v3", input: true, placeholder: "+ la", correct: "della" },
+            " scrivania, perché lì stanno molto meglio."
+          ]
+        },
+        {
+          id: "d5",
+          parts: [
+            "I soldi non sono ", { id: "v1", input: true, placeholder: "+ il", correct: "nel" },
+            " portafoglio, ma ", { id: "v2", input: true, placeholder: "+ il", correct: "nel" },
+            " frigorifero, così sono più freschi."
+          ]
+        },
+        {
+          id: "d6",
+          parts: [
+            "L’ombrello non è ", { id: "v1", input: true, placeholder: "+ il", correct: "nel" },
+            " portaombrelli, ma è ", { id: "v2", input: true, placeholder: "+ il", correct: "nel" },
+            " caminetto, che è il posto ideale ",
+            { id: "v3", input: true, placeholder: "semplice", correct: "per" },
+            " l’ombrello."
+          ]
+        },
+        {
+          id: "d7",
+          parts: [
+            "I libri sono ", { id: "v1", input: true, placeholder: "+ il", correct: "sul" },
+            " pavimento, e ", { id: "v2", input: true, placeholder: "+ la", correct: "nella" },
+            " libreria ci sono le bottiglie vuote."
+          ]
+        },
+        {
+          id: "d8",
+          parts: [
+            "Il telefono è ", { id: "v1", input: true, placeholder: "+ il", correct: "nel" },
+            " secchio ", { id: "v2", input: true, placeholder: "+ la", correct: "della" },
+            " spazzatura, e ", { id: "v3", input: true, placeholder: "+ la", correct: "sulla" },
+            " scrivania ci sono le mie scarpe sporche."
+          ]
+        },
+        {
+          id: "d9",
+          parts: [
+            "Io dormo ", { id: "v1", input: true, placeholder: "+ il", correct: "sul" },
+            " tappeto, perché ", { id: "v2", input: true, placeholder: "+ il", correct: "sul" },
+            " letto c’è un grande cactus."
+          ]
+        },
+        {
+          id: "d10",
+          parts: [
+            "Il mio cane dorme ", { id: "v1", input: true, placeholder: "+ l’", correct: ["nell'", "nell’"] },
+            " armadio e lo zio Augusto, quando resta da me ",
+            { id: "v2", input: true, placeholder: "semplice", correct: ["per", "durante"] },
+            " la notte, dorme ", { id: "v3", input: true, placeholder: "+ il", correct: "sul" },
+            " pianoforte."
+          ]
+        },
+        {
+          id: "d11",
+          parts: [
+            "Anche ", { id: "v1", input: true, placeholder: "semplice", correct: "in" },
+            " cucina tutto è in ordine. Lì ci sono solo cose nuove e utili."
+          ]
+        },
+        {
+          id: "d12",
+          parts: [
+            "Lo zucchero invece è ", { id: "v1", input: true, placeholder: "+ le", correct: "nelle" },
+            " tasche ", { id: "v2", input: true, placeholder: "+ il", correct: "del" },
+            " cappotto, il sale è ", { id: "v3", input: true, placeholder: "+ la", correct: "nella" },
+            " borsa, le patate sono ", { id: "v4", input: true, placeholder: "semplice", correct: "in" },
+            " corridoio e l’olio è ", { id: "v5", input: true, placeholder: "semplice", correct: "in" },
+            " salotto."
+          ]
+        },
+        {
+          id: "d13",
+          parts: [
+            "", { id: "v1", input: true, placeholder: "+ la", correct: "nella" },
+            " borsa, a parte il sale, ci sono anche tre palle ",
+            { id: "v2", input: true, placeholder: "semplice", correct: "di" },
+            " tennis, il sapone e la mia collezione ",
+            { id: "v3", input: true, placeholder: "semplice", correct: "di" },
+            " francobolli."
+          ]
+        },
+        {
+          id: "d14",
+          parts: [
+            "La borsa ", { id: "v1", input: true, placeholder: "semplice", correct: "di" },
+            " solito sta sotto il letto, insieme ",
+            { id: "v2", input: true, placeholder: "+ il", correct: "al" },
+            " cappotto."
+          ]
+        },
+        {
+          id: "d15",
+          parts: [
+            "La domenica io e lo zio Augusto andiamo ",
+            { id: "v1", input: true, placeholder: "semplice", correct: "in" },
+            " giardino ", { id: "v2", input: true, placeholder: "semplice", correct: "a" },
+            " cercare il tesoro ", { id: "v3", input: true, placeholder: "+ i", correct: "dei" },
+            " pirati."
+          ]
+        },
+        {
+          id: "d16",
+          parts: [
+            "Scaviamo una bella buca profonda due metri, e poi, quando siamo stanchi, rientriamo ",
+            { id: "v1", input: true, placeholder: "semplice", correct: "in" },
+            " casa e ci sediamo ", { id: "v2", input: true, placeholder: "+ il", correct: "sul" },
+            " pavimento."
+          ]
+        },
+        {
+          id: "d17",
+          parts: [
+            "Guardiamo un po’ la radio, fumiamo un giornale e beviamo una bella tazza ",
+            { id: "v1", input: true, placeholder: "+ l’", correct: ["d'", "d’"] },
+            " olio; e la sera, ", { id: "v2", input: true, placeholder: "semplice", correct: "a" },
+            " cena, polpette ", { id: "v3", input: true, placeholder: "semplice", correct: "di" },
+            " cactus ", { id: "v4", input: true, placeholder: "semplice", correct: "per" },
+            " tutti!"
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
