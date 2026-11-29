@@ -232,7 +232,11 @@
         const li = document.createElement("li");
         const strong = document.createElement("strong");
         strong.textContent = tip.textContent.trim();
-        const explanation = tip.getAttribute("data-glossary") || tip.getAttribute("data-tip") || "";
+        let explanation = tip.getAttribute("data-glossary") || tip.getAttribute("data-tip") || "";
+        if (document.body.dataset.pageKey === "009_lettura") {
+          const l1Start = explanation.indexOf(" — ");
+          if (l1Start !== -1) explanation = explanation.slice(l1Start + 3).trim();
+        }
         li.append(strong, ` — ${explanation}`);
         glossaryList.appendChild(li);
       });

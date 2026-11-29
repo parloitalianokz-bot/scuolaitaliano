@@ -6,6 +6,18 @@
     return String(value ?? "").trim().toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
+  function seededRandom(text) {
+    let seed = 2166136261;
+    for (const char of String(text)) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+    return () => {
+      seed += 0x6D2B79F5;
+      let value = seed;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
   function formatAssigneeLabel(person, onlineSet) {
     if (!person) return "Nessuno";
     if (person.role === "teacher") return `👩‍🏫 ${person.name}`;
@@ -13,16 +25,25 @@
   }
 
   function initWordOrderExercise(config = {}) {
-    const sentences = Array.isArray(config.sentences) ? config.sentences : [];
+    const exercisePath = String(config.exercisePath || location.pathname.split("/").pop().replace(/\.html$/i, "").replace(/[.#$\/\[\]]/g, "_") || "ordina_parole_frase");
+    const sentences = Array.isArray(config.sentences) ? config.sentences.map((sentence, index) => {
+      const prepared = { ...sentence, words: [...(sentence.words || [])] };
+      if (config.shuffleWords) {
+        const random = seededRandom(`${exercisePath}:${sentence.id || sentence.title || index}`);
+        for (let i = prepared.words.length - 1; i > 0; i--) {
+          const j = Math.floor(random() * (i + 1));
+          [prepared.words[i], prepared.words[j]] = [prepared.words[j], prepared.words[i]];
+        }
+      }
+      return prepared;
+    }) : [];
     if (!sentences.length) throw new Error("initWordOrderExercise richiede almeno una frase in `sentences`.");
 
     const unitNumber = Number(config.unitNumber || 1);
-    const exercisePath = String(config.exercisePath || location.pathname.split("/").pop().replace(/\.html$/i, "").replace(/[.#$\/\[\]]/g, "_") || "ordina_parole_frase");
     const session = window.ParloSession || {};
     const isTeacherView = Boolean(session.isTeacher);
     const isPersonalPractice = !isTeacherView && ["distance", "individual"].includes(session.activityMode);
     const safeGroup = session.safeGroup || "sconosciuto";
-
     const connectionBanner = document.getElementById("connection-banner");
     const exerciseProgress = document.getElementById("exercise-progress");
     const questionsContainer = document.getElementById("questions-container");
@@ -70,9 +91,8 @@
     }
 
     function correctTokenOrder(sentence) {
-      const words = sentence.words;
       const available = new Map();
-      words.forEach((word, index) => {
+      sentence.words.forEach((word, index) => {
         const key = normalizeWord(word);
         if (!available.has(key)) available.set(key, []);
         available.get(key).push(index);
@@ -133,7 +153,7 @@
 
       const subject = document.createElement("p");
       subject.className = "word-order-subject";
-      subject.textContent = sentence.subject;
+      subject.textContent = sentence.subject || "";
       const answerLabel = document.createElement("strong");
       answerLabel.className = "word-order-label";
       answerLabel.textContent = "La tua frase";
@@ -159,7 +179,7 @@
       const verifyButton = document.createElement("button");
       verifyButton.type = "button";
       verifyButton.className = "btn-verify";
-      verifyButton.textContent = "✅ Verifica la frase";
+      verifyButton.textContent = config.submitLabel || "✅ Verifica la frase";
       const summary = document.createElement("p");
       summary.className = "automatic-score";
       summary.hidden = true;
@@ -241,24 +261,28 @@
       const sentence = sentences[index];
       const slotId = slots[index].id;
       const assignee = sync ? sync.assignmentFor(slotId) : null;
-      const canEdit = Boolean(sync && sync.canWrite(slotId));
+      const canWrite = Boolean(sync && sync.canWrite(slotId));
       const state = stateOverride || getState(index);
       const correctOrder = correctTokenOrder(sentence);
       const isVerified = state.verified;
+      const locked = Boolean(config.lockAfterVerify && isVerified);
+      const canEdit = canWrite && !locked;
       const selected = new Set(state.order);
       let correctCount = 0;
 
       ui.turnPill.textContent = `✍️ Turno: ${formatAssigneeLabel(assignee, onlineSet)}`;
-      ui.turnPill.classList.toggle("is-me", canEdit);
+      ui.turnPill.classList.toggle("is-me", canWrite);
       ui.worksheet.classList.toggle("active-turn", canEdit);
-      ui.turnHint.textContent = canEdit
-        ? (isPersonalPractice ? "Puoi comporre la frase" : "È il tuo turno")
-        : assignee ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}` : "In attesa di assegnazione";
+      ui.turnHint.textContent = locked
+        ? "Frase inviata e fissata"
+        : canEdit
+          ? (isPersonalPractice ? "Puoi comporre la frase" : "È il tuo turno")
+          : assignee ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}` : "In attesa di assegnazione";
 
       ui.answerBox.replaceChildren();
       const fixedSubject = document.createElement("span");
       fixedSubject.className = "word-order-fixed";
-      fixedSubject.textContent = sentence.subject;
+      fixedSubject.textContent = sentence.subject || "";
       ui.answerBox.appendChild(fixedSubject);
       state.order.forEach((tokenIndex, position) => {
         const word = sentence.words[tokenIndex];
@@ -277,12 +301,14 @@
         }, `Inserisci «${word}» nella frase`));
       });
       const complete = state.order.length === sentence.words.length;
+      ui.verifyButton.textContent = locked ? "🔒 Frase inviata e fissata" : (config.submitLabel || "✅ Verifica la frase");
       ui.verifyButton.disabled = !canEdit || !complete;
       ui.verifyButton.onclick = async () => {
         if (!sync || !sync.canWrite(slotId) || !complete) return;
         try {
           await sync.write("state", { order: state.order, verified: true }, slotId);
-          setCardFeedback(index, "saved", "✓ Frase verificata", 2500);
+          renderCard(index);
+          setCardFeedback(index, "saved", config.lockAfterVerify ? "✓ Frase inviata e fissata" : "✓ Frase verificata", 2500);
         } catch (error) {
           setCardFeedback(index, "error", `⚠️ Errore durante la verifica: ${error?.message || "riprova"}`);
         }

@@ -6,7 +6,8 @@
     document.head.appendChild(script);
   };
 
-  // L’Unità 8 resta pubblica finché non è completa.
+  load("../shared/access-guard.js?v=3");
+
   window.PARLO_UNIT_NAV = {
     unitNumber: 8,
     exercises: [

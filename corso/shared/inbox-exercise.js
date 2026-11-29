@@ -62,8 +62,13 @@
 
     if (!questions.length) throw new Error("initInboxExercise richiede almeno una domanda in `questions`.");
 
-    const session = window.ParloSession || {};
+        const session = window.ParloSession || {};
     const previewMode = window.ParloTeacherPreview === true;
+    const distanceSubmitButton = document.getElementById(config.distanceSubmitButtonId || "");
+    const distanceSubmitStatus = document.getElementById(config.distanceSubmitStatusId || "");
+    const distanceSubmitSection = document.getElementById(config.distanceSubmitSectionId || "");
+
+
     const isTeacherView = !previewMode && Boolean(session.isTeacher);
     const isDistanceMode = !previewMode && session.activityMode === "distance";
     const isPersonalPractice = previewMode || (!isTeacherView && ["distance", "individual"].includes(session.activityMode));
@@ -86,6 +91,26 @@
     const questionTitle = (question, index) => question.title || question.prompt || `${config.itemsLabel || "Scheda"} ${index + 1}`;
     const plainQuestionTitle = (question, index) => String(questionTitle(question, index)).replace(/⟦([^⟧]+)⟧/g, "$1");
     const renderQuestionTitle = (element, question, index) => {
+      if (Array.isArray(question.titleBlocks) && question.titleBlocks.length) {
+        const blocks = document.createElement("span");
+        blocks.className = "inbox-prompt-blocks";
+        let direction = null;
+        if (question.titleDirection) {
+          direction = document.createElement("span");
+          direction.className = "inbox-prompt-direction";
+          direction.textContent = String(question.titleDirection);
+          direction.setAttribute("aria-hidden", "true");
+        }
+        question.titleBlocks.forEach((part, partIndex) => {
+          const block = document.createElement("span");
+          block.className = "inbox-prompt-block";
+          block.textContent = String(part);
+          blocks.appendChild(block);
+          if (partIndex === 0 && direction) blocks.appendChild(direction);
+        });
+        element.appendChild(blocks);
+        return;
+      }
       const text = String(questionTitle(question, index));
       const marker = /⟦([^⟧]+)⟧/g;
       let lastIndex = 0;
@@ -197,6 +222,63 @@
       assignSelect.id = `assign-turn-${index}`;
       if (isTeacherView) assignmentBar.append(assignLabel, assignSelect);
 
+      const vocabulary = Array.isArray(question.vocabulary) ? question.vocabulary : [];
+      const vocabularyGroups = Array.isArray(question.vocabularyGroups) ? question.vocabularyGroups : [];
+      let vocabularyBlock = null;
+      if (vocabulary.length || vocabularyGroups.length) {
+        const groupedVocabulary = vocabularyGroups.length > 0;
+        vocabularyBlock = groupedVocabulary || question.vocabularyCollapsible
+          ? document.createElement("details")
+          : document.createElement("section");
+        vocabularyBlock.className = `inbox-vocabulary${question.compactMaterials ? " compact-vocabulary" : ""}`;
+        vocabularyBlock.lang = hintsLang;
+
+        if (groupedVocabulary || question.vocabularyCollapsible) {
+          const summary = document.createElement("summary");
+          summary.textContent = "📚 Полезные слова (Parole utili)";
+          vocabularyBlock.appendChild(summary);
+          const body = document.createElement("div");
+          body.className = "inbox-vocabulary-body";
+          if (groupedVocabulary) {
+            body.classList.add("inbox-vocabulary-groups");
+            vocabularyGroups.forEach(group => {
+              const category = document.createElement("section");
+              category.className = "inbox-vocabulary-group";
+              const heading = document.createElement("h4");
+              heading.textContent = String(group.title || "");
+              const list = document.createElement("ul");
+              (Array.isArray(group.words) ? group.words : []).forEach(word => {
+                const item = document.createElement("li");
+                item.textContent = String(word);
+                list.appendChild(item);
+              });
+              category.append(heading, list);
+              body.appendChild(category);
+            });
+          } else {
+            const list = document.createElement("ul");
+            vocabulary.forEach(word => {
+              const item = document.createElement("li");
+              item.textContent = String(word);
+              list.appendChild(item);
+            });
+            body.appendChild(list);
+          }
+          vocabularyBlock.appendChild(body);
+        } else {
+          const vocabularyTitle = document.createElement("h3");
+          vocabularyTitle.textContent = "📚 Полезные слова (Parole utili)";
+          const vocabularyList = document.createElement("ul");
+          vocabulary.forEach(word => {
+            const item = document.createElement("li");
+            item.textContent = String(word);
+            vocabularyList.appendChild(item);
+          });
+          vocabularyBlock.append(vocabularyTitle, vocabularyList);
+        }
+      }
+      if (question.compactMaterials && vocabularyBlock) vocabularyBlock.classList.add("compact-material-box");
+
       const hints = Array.isArray(question.hints) ? question.hints : [];
       let hintsDetails = null;
       if (hints.length) {
@@ -221,6 +303,7 @@
         body.appendChild(list);
         hintsDetails.append(summary, body);
       }
+      if (question.compactMaterials && hintsDetails) hintsDetails.classList.add("compact-material-box");
 
       const answerCard = document.createElement("div");
       answerCard.className = "answer-form-card";
@@ -269,7 +352,9 @@
         modelAnswerToggle = document.createElement("button");
         modelAnswerToggle.type = "button";
         modelAnswerToggle.className = "model-answer-toggle";
-        modelAnswerToggle.textContent = "💡 Mostra una risposta modello";
+        const modelAnswerButtonLabel = config.modelAnswerButtonLabel || "💡 Mostra una risposta modello";
+        const modelAnswerHideLabel = config.modelAnswerHideLabel || "Nascondi la risposta modello";
+        modelAnswerToggle.textContent = modelAnswerButtonLabel;
         modelAnswerToggle.setAttribute("aria-expanded", "false");
         modelAnswerPanel = document.createElement("section");
         modelAnswerPanel.className = "model-answer-panel";
@@ -311,7 +396,7 @@
           const expanded = modelAnswerToggle.getAttribute("aria-expanded") === "true";
           modelAnswerToggle.setAttribute("aria-expanded", String(!expanded));
           modelAnswerPanel.hidden = expanded;
-          modelAnswerToggle.textContent = expanded ? "💡 Mostra una risposta modello" : "Nascondi la risposta modello";
+          modelAnswerToggle.textContent = expanded ? modelAnswerButtonLabel : modelAnswerHideLabel;
         });
       }
 
@@ -367,6 +452,10 @@
         }
       });
       submitBtn.hidden = previewMode || isDistanceMode || Boolean(config.liveDraftOnly);
+      if (distanceSubmitButton) {
+        distanceSubmitButton.addEventListener("click", submitAllDistanceAnswers, { once: true });
+        answerInput.addEventListener("input", updateDistanceSubmitAvailability);
+      }
       submitRow.append(syncFeedback, submitBtn);
       answerCard.append(answerHeader, accentToolbar, answerInput);
       if (modelAnswerToggle && modelAnswerPanel) answerCard.append(modelAnswerToggle, modelAnswerPanel);
@@ -389,9 +478,26 @@
       contributionsWrapper.hidden = isDistanceMode || Boolean(config.liveDraftOnly);
 
       box.append(header);
-      if (isTeacherView) box.append(assignmentBar);
-      if (hintsDetails) box.append(hintsDetails);
-      box.append(answerCard, contributionsWrapper);
+      if (question.image) {
+        const image = document.createElement("img");
+        image.className = "inbox-question-image";
+        image.src = String(question.image);
+        image.alt = String(question.imageAlt || plainQuestionTitle(question, index));
+        image.loading = "lazy";
+        box.appendChild(image);
+      }
+             if (isTeacherView) box.append(assignmentBar);
+       if (question.compactMaterials && (vocabularyBlock || hintsDetails)) {
+         const materials = document.createElement("div");
+         materials.className = "inbox-learning-materials";
+         if (vocabularyBlock) materials.appendChild(vocabularyBlock);
+         if (hintsDetails) materials.appendChild(hintsDetails);
+         box.appendChild(materials);
+       } else {
+         if (vocabularyBlock) box.append(vocabularyBlock);
+         if (hintsDetails) box.append(hintsDetails);
+       }
+       box.append(answerCard, contributionsWrapper);
       questionsContainer.appendChild(box);
       cardUI.push({
         box, assignSelect, turnPill, answerCard, turnHintTag, accentToolbar, answerInput,
@@ -410,6 +516,43 @@
       button.addEventListener("click", () => showQuestion(index));
       exerciseProgress.appendChild(button);
     });
+
+    function updateDistanceSubmitAvailability() {
+      if (!distanceSubmitButton) return;
+      const complete = cardUI.length === questions.length && cardUI.every(ui => ui.answerInput.value.trim());
+      distanceSubmitButton.disabled = !complete || !sync || !cardUI.every((_, index) => sync.canWrite(slots[index].id));
+      if (distanceSubmitStatus && !complete) {
+        distanceSubmitStatus.textContent = "Completa tutte le risposte prima dell’invio.";
+      }
+    }
+
+    async function submitAllDistanceAnswers() {
+      if (!distanceSubmitButton || !isDistanceMode || isTeacherView || previewMode) return;
+      const missingIndex = cardUI.findIndex(ui => !ui.answerInput.value.trim());
+      if (missingIndex !== -1) {
+        if (distanceSubmitStatus) distanceSubmitStatus.textContent = `Completa la risposta ${missingIndex + 1} prima dell’invio.`;
+        showQuestion(missingIndex);
+        cardUI[missingIndex].answerInput.focus();
+        return;
+      }
+      if (!sync) {
+        if (distanceSubmitStatus) distanceSubmitStatus.textContent = "Connessione non disponibile: le risposte non possono essere inviate.";
+        return;
+      }
+      distanceSubmitButton.disabled = true;
+      if (distanceSubmitStatus) distanceSubmitStatus.textContent = "Invio delle risposte in corso…";
+      try {
+        await Promise.all(cardUI.map((ui, index) => {
+          clearTimeout(draftTimers.get(index));
+          draftTimers.delete(index);
+          return sync.write("draft", ui.answerInput.value.trim(), slots[index].id);
+        }));
+        if (distanceSubmitStatus) distanceSubmitStatus.textContent = "✓ Tutte le risposte sono state inviate all’insegnante.";
+      } catch (error) {
+        if (distanceSubmitStatus) distanceSubmitStatus.textContent = `Errore durante l’invio: ${error?.message || "riprova"}`;
+        updateDistanceSubmitAvailability();
+      }
+    }
 
     function updateNavigation() {
       const last = activeQuestion === questions.length - 1;
@@ -537,8 +680,15 @@
       }
     }
 
+    if (distanceSubmitSection) distanceSubmitSection.hidden = !isDistanceMode || isTeacherView || previewMode;
+    if (distanceSubmitButton && distanceSubmitButton.dataset.bound !== "true") {
+      distanceSubmitButton.dataset.bound = "true";
+      distanceSubmitButton.addEventListener("click", submitAllDistanceAnswers);
+      cardUI.forEach(ui => ui.answerInput.addEventListener("input", updateDistanceSubmitAvailability));
+    }
     renderAllCards();
     showQuestion(0);
+    updateDistanceSubmitAvailability();
     if (window.ParloExercise) {
       ParloExercise.initBackgroundParallax?.();
       ParloExercise.decorateSessionLinks?.();
