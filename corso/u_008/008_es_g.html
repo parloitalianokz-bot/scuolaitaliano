@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it" style='--inbox-bg: url("img/sfondo.webp")'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Completa sei chat con i verbi riflessivi al presente. Unità 8.">
+  <title>Unità 8 — Incastro: chat con i verbi riflessivi · Esercizio G</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .instruction-text { line-height: 1.6; }
+    .instruction-text p { margin: 0 0 8px; }
+    .instruction-text p:last-child { margin-bottom: 0; }
+    .card[aria-label="Chat da completare"] {
+      width: min(100%, 520px);
+      margin: 0 auto 32px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #c8d0cc;
+      border-radius: 18px;
+      background: #efeae2;
+      box-shadow: 0 12px 32px rgb(30 50 45 / 18%);
+    }
+    .whatsapp-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 66px;
+      padding: 10px 16px;
+      background: #008069;
+      color: #fff;
+      font: 500 16px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .whatsapp-avatar {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      color: #008069;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .whatsapp-contact { display: grid; gap: 3px; }
+    .whatsapp-contact small { color: rgb(255 255 255 / 85%); font-size: 12px; }
+    .progress-label {
+      margin: 0;
+      padding: 12px 16px 4px;
+      color: #52615e;
+      font: 700 .82rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #exercise-progress { margin: 0; padding: 4px 16px 10px; }
+    #questions-container {
+      padding: 8px 14px;
+      background-color: #efeae2;
+      background-image: radial-gradient(#d4cfc6 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .whatsapp-composer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f0f2f5;
+      color: #667781;
+      font: 400 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .composer-field {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 22px;
+      background: #fff;
+    }
+    .composer-send {
+      display: grid;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: #008069;
+      color: #fff;
+      font-size: 17px;
+    }
+    #connection-banner { margin: 12px; }
+    .slide-navigation {
+      margin: 0;
+      padding: 10px 12px;
+      border-top: 0;
+      background: #f0f2f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .slide-navigation button,
+    .slide-navigation a { min-height: 38px; padding: 7px 10px; font-size: .82rem; }
+    .slide-progress { font-size: .82rem; }
+    .worksheet-header { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .worksheet-label { color: #52615e; }
+    .sentence-content { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .card[aria-label="Chat da completare"] .sentence-content .chat-message { font-size: .96rem; }
+    @media (max-width: 520px) {
+      .card[aria-label="Chat da completare"] { border-radius: 14px; }
+      #questions-container { padding: 6px 9px; }
+      .sentence-content { padding: 6px 0; }
+      .card[aria-label="Chat da completare"] .sentence-content .chat-message { max-width: 100%; padding: 7px 9px; }
+      .slide-navigation { flex-wrap: wrap; }
+    }
+    .worksheet-card,
+    .worksheet-card.active-turn {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+    }
+    .sentence-content {
+      padding: 8px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .card[aria-label="Chat da completare"] .sentence-content .chat-message {
+      position: relative;
+      display: block;
+      box-sizing: border-box;
+      width: fit-content;
+      max-width: 96%;
+      margin: 10px 0;
+      padding: 8px 12px;
+      border: 1px solid #e2e8e2;
+      border-radius: 12px 12px 12px 3px;
+      background: #fff8d9;
+      box-shadow: 0 1px 1px rgb(0 0 0 / 8%);
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+    .card[aria-label="Chat da completare"] .sentence-content .chat-message.luca {
+      border-color: #e2e8e2;
+      border-radius: 12px 12px 12px 3px;
+      background: #fff8d9;
+    }
+    .card[aria-label="Chat da completare"] .sentence-content .chat-message.marco {
+      margin-left: auto;
+      border-color: #d1e8c9;
+      border-radius: 12px 12px 3px 12px;
+      background: #d9fdd3;
+    }
+    .card[aria-label="Chat da completare"] .sentence-content .chat-message strong { color: #075e54; }
+    @media (max-width: 520px) {
+      .sentence-content { padding: 6px 0; }
+      .card[aria-label="Chat da completare"] .sentence-content .chat-message { max-width: 100%; padding: 7px 9px; }
+    }
+  </style>
+</head>
+<body data-page-key="008_es_g" data-next-href="008_es_h.html" data-next-label="Vai all’esercizio H →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 8 · Esercizio G</span>
+      <h1>G) Incastro: ricostruisci la chat</h1>
+      <p class="hero-subtitle">Verbi riflessivi al presente · Chi parla? Io, tu, noi o loro?</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni">
+      <div class="instruction-title">Istruzioni</div>
+      <div class="instruction-text">
+        <p>Completa le sei chat con la forma corretta del verbo riflessivo tra parentesi. Guarda chi parla e a chi si rivolge: il pronome riflessivo cambia con il soggetto. Scrivi la forma intera, per esempio <strong>mi sveglio</strong>.</p>
+        <p lang="ru">Заполни шесть чатов правильной формой возвратного глагола в скобках. Обращай внимание на говорящего и на то, к кому он обращается. Пиши форму целиком, например <strong>mi sveglio</strong>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Chat da completare">
+      <div class="whatsapp-header" aria-label="Chat WhatsApp tra Luca e Marco">
+        <div class="whatsapp-avatar" aria-hidden="true">LM</div>
+        <div class="whatsapp-contact"><strong>Luca e Marco</strong><small>chat privata · online</small></div>
+      </div>
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una chat:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle chat"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle chat">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="008_es_h.html" hidden>Vai all’esercizio H →</a>
+      </nav>
+      <div class="whatsapp-composer" aria-hidden="true">
+        <span class="composer-field">Scrivi un messaggio…</span>
+        <span class="composer-send">➤</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="./008_unit-nav.js?v=2"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 8,
+      exercisePath: "008_es_g",
+      itemsLabel: "Chat",
+      sentences: [
+        {
+          id: "chat-risveglio",
+          hints: ["Marco parla di sé: io → mi. Poi Luca si rivolge a Marco: tu → ti. Marco e Giulia parlano di loro due: noi → ci."],
+          parts: [
+            { message: "luca" }, "<strong>Luca:</strong> Ciao Marco! Sei già in piedi? Io (<strong>SVEGLIARSI</strong>) ", { id: "g1-svegliarsi", input: true, correct: "mi sveglio" }, " alle sette, ma tu a che ora (<strong>ALZARSI</strong>) ", { id: "g1-alzarsi", input: true, correct: "ti alzi" }, " di solito?</span>",
+            { message: "marco" }, "<strong>Marco:</strong> Io (<strong>SVEGLIARSI</strong>) ", { id: "g1-sveglia-marco", input: true, correct: "mi sveglio" }, " alle sei e mezza! Poi Giulia e io (<strong>PREPARARSI</strong>) ", { id: "g1-prepararci", input: true, correct: "ci prepariamo" }, " in fretta e usciamo insieme.</span>"
+          ]
+        },
+        {
+          id: "chat-bagno",
+          hints: ["Luca si rivolge a Marco: tu → ti. Marco racconta quello che fa lui: io → mi. Sara è lei: si."],
+          parts: [
+            { message: "luca" }, "<strong>Luca:</strong> La mattina (<strong>LAVARSI</strong>) ", { id: "g2-lavarsi", input: true, correct: "ti lavi" }, " subito o fai colazione prima?</span>",
+            { message: "marco" }, "<strong>Marco:</strong> Prima (<strong>FARSI</strong>) ", { id: "g2-farsi", input: true, correct: "mi faccio" }, " una doccia. Mia sorella Sara invece (<strong>VESTIRSI</strong>) ", { id: "g2-vestirsi", input: true, correct: "si veste" }, " in cinque minuti: è velocissima!</span>"
+          ]
+        },
+        {
+          id: "chat-pausa",
+          hints: ["Luca parla di sé e degli altri colleghi: noi → ci. I colleghi sono loro: si. A Marco, Luca dà del tu: ti."],
+          parts: [
+            { message: "luca" }, "<strong>Luca:</strong> Alle undici noi colleghi (<strong>FERMARSI</strong>) ", { id: "g3-fermarsi", input: true, correct: "ci fermiamo" }, " al bar per un caffè. Anche tu vieni?</span>",
+            { message: "marco" }, "<strong>Marco:</strong> Oggi no, ho troppo lavoro. Voi (<strong>RILASSARSI</strong>) ", { id: "g3-rilassarsi", input: true, correct: "vi rilassate" }, " un po' e io resto in ufficio. Almeno tu (<strong>PRENDERSI</strong>) ", { id: "g3-prenderti", input: true, correct: "ti prendi" }, " una pausa anche per me!</span>"
+          ]
+        },
+        {
+          id: "chat-pranzo",
+          hints: ["Marco parla di sé: io → mi. I suoi colleghi sono loro: si. Marco e Luca insieme sono noi: ci."],
+          parts: [
+            { message: "luca" }, "<strong>Luca:</strong> Noi oggi (<strong>SEDERSI</strong>) ", { id: "g4-sederci", input: true, correct: "ci sediamo" }, " fuori, in giardino: vieni con noi?</span>",
+            { message: "marco" }, "<strong>Marco:</strong> Volentieri! Di solito i miei colleghi (<strong>RILASSARSI</strong>) ", { id: "g4-rilassarsi", input: true, correct: "si rilassano" }, " dopo pranzo, mentre io (<strong>PREPARARSI</strong>) ", { id: "g4-prepararmi", input: true, correct: "mi preparo" }, " per la riunione.</span>"
+          ]
+        },
+        {
+          id: "chat-riunione",
+          hints: ["Il direttore è lui: si congratula. Marco si rivolge a Luca: tu → ti."],
+          parts: [
+            { message: "marco" }, "<strong>Marco:</strong> La presentazione è andata bene! Il direttore (<strong>CONGRATULARSI</strong>) ", { id: "g5-congratularsi", input: true, correct: "si congratula" }, " con me davanti a tutti.</span>",
+            { message: "luca" }, "<strong>Luca:</strong> Te lo meriti! E adesso (<strong>RILASSARSI</strong>) ", { id: "g5-rilassarti", input: true, correct: "ti rilassi" }, " un po', oppure hai ancora da fare?</span>"
+          ]
+        },
+        {
+          id: "chat-sera",
+          hints: ["Marco parla di sé: io → mi. Marco e Giulia insieme sono noi: ci."],
+          parts: [
+            { message: "marco" }, "<strong>Marco:</strong> Finalmente sono a casa! Dopo una giornata così (<strong>ADDORMENTARSI</strong>) ", { id: "g6-addormentarsi", input: true, correct: "mi addormento" }, " appena tocco il divano.</span>",
+            { message: "luca" }, "<strong>Luca:</strong> Ahah! Domani tu e Giulia (<strong>SVEGLIARSI</strong>) ", { id: "g6-svegliarci", input: true, correct: "vi svegliate" }, " presto di nuovo?</span>"
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

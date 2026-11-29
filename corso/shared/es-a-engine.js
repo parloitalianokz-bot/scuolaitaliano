@@ -106,7 +106,7 @@
     const activityMode = ["online", "distance", "individual"].includes(session.activityMode)
       ? session.activityMode
       : "online";
-    const independentPractice = activityMode !== "online" && !isTeacherView;
+    const independentPractice = activityMode === "individual" && !isTeacherView;
     const gruppo = session.safeGroup || "sconosciuto";
     const rawPageKey = document.body?.dataset?.pageKey
       || location.pathname.split("/").pop()?.replace(/\.html?$/i, "")
@@ -141,11 +141,9 @@
     let reviewStudentId = isTeacherView && activityMode === "distance"
       ? sanitizeId(window.ParloReviewStudentId || "").replace(/^student_/, "")
       : "";
-        let presenceGroupRef = null;
+    let presenceGroupRef = null;
     let cardsState = {};
     let rosterState = {};
-    let groupStudentRoster = [];
-    let presenceState = {};
     let activeQuestion = 0;
     const cardUI = [];
         const draftSyncTimers = new Map();
@@ -257,22 +255,6 @@
         return `${entry.online ? "🟢" : "⚪"} ${entry.name}`;
       }
       return assigneeId.replace(/^student_/, "").replace(/_/g, " ");
-    }
-
-        function refreshTurnRoster() {
-      const nextRoster = {};
-      groupStudentRoster.forEach(student => {
-        const name = String(student?.nome || "").trim();
-        if (!name) return;
-        const id = `student_${sanitizeId(name)}`;
-        nextRoster[id] = {
-          ...(presenceState[id] || {}),
-          name,
-          online: Boolean(presenceState[id]?.online)
-        };
-      });
-      rosterState = nextRoster;
-      renderAllCards();
     }
 
     function buildTurnOptions(selectEl, selectedValue) {
@@ -458,10 +440,11 @@
       questionTurnHint.className = "turn-hint-tag";
       questionHeader.append(questionLabel, questionTurnHint);
 
-      const questionInput = document.createElement("textarea");
+            const questionInput = document.createElement(question.inputType === "text" ? "input" : "textarea");
       questionInput.id = `question-input-${index}`;
       questionInput.className = "question-input";
-      questionInput.rows = 2;
+      if (question.inputType === "text") questionInput.type = "text";
+      else questionInput.rows = 2;
       questionInput.placeholder = "Scrivi qui la domanda...";
       questionInput.disabled = true;
 
@@ -526,11 +509,16 @@
         studentFeedbackPanel.append(feedbackTitle, studentFeedbackText);
       }
 
-            questionInput.addEventListener("input", () => {
+                  questionInput.addEventListener("input", () => {
         const cardData = cardsState[index] || {};
-        if (reviewStudentId || !currentUserId || (!independentPractice && cardData.questionAssignee !== currentUserId)) return;
+        if (reviewStudentId || !currentUserId || (!independentPractice && activityMode !== "distance" && cardData.questionAssignee !== currentUserId)) return;
 
-        syncDraftToFirebase(index, questionInput.value);
+        if (activityMode === "distance" && question.questionBase) {
+          cardsState[index] = { ...cardData, draftQuestion: questionInput.value };
+          updateNavigation();
+        } else {
+          syncDraftToFirebase(index, questionInput.value);
+        }
       });
 
       const submitRow = document.createElement("div");
@@ -619,7 +607,7 @@
         mainSpan.className = "option-main";
         const letterSpan = document.createElement("span");
         letterSpan.className = "option-letter";
-        letterSpan.textContent = String.fromCharCode(65 + optionIndex);
+        letterSpan.textContent = question.optionLabels?.[optionIndex] || String.fromCharCode(65 + optionIndex);
         const textSpan = document.createElement("span");
         textSpan.textContent = optionText;
         mainSpan.append(letterSpan, textSpan);
@@ -630,7 +618,16 @@
 
                                         button.addEventListener("click", () => {
           const cardData = cardsState[index] || {};
-          if (reviewStudentId || (!exerciseRef && !independentPractice) || !currentUserId || (!independentPractice && cardData.answerAssignee !== currentUserId)) return;
+          const challengeItem = Boolean(question.questionBase);
+          if (reviewStudentId || (!exerciseRef && !independentPractice) || !currentUserId || (!independentPractice && activityMode !== "distance" && cardData.answerAssignee !== currentUserId)) return;
+
+          if (challengeItem && (activityMode === "distance" || activityMode === "individual")) {
+            cardsState[index] = { ...cardData, selectedOption: optionIndex };
+            if (activityMode === "individual") saveIndividualPractice();
+            renderCard(index);
+            updateNavigation();
+            return;
+          }
 
           const answerUpdate = {
             selectedOption: optionIndex,
@@ -652,16 +649,78 @@
           }
         });
 
-        optionsGrid.appendChild(button);
+                optionsGrid.appendChild(button);
         return { button, badgeSpan };
       });
+      optionsSection.append(hint, optionsGrid);
 
-      const answerOutcome = document.createElement("p");
+            const answerOutcome = document.createElement("p");
       answerOutcome.className = "answer-outcome";
       answerOutcome.hidden = true;
       answerOutcome.setAttribute("aria-live", "polite");
 
-      optionsSection.append(hint, optionsGrid, answerOutcome);
+      let challengeButton = null;
+      let challengeStatus = null;
+      const challengeResult = document.createElement("section");
+      challengeResult.className = "challenge-result";
+      challengeResult.hidden = true;
+      challengeResult.setAttribute("aria-live", "polite");
+      if (question.questionBase && !isTeacherView && ["distance", "individual"].includes(activityMode)) {
+        const challengeControls = document.createElement("div");
+        challengeControls.className = "challenge-controls";
+        challengeButton = document.createElement("button");
+        challengeButton.type = "button";
+        challengeButton.textContent = activityMode === "distance"
+          ? "Invia all'insegnante e confronta / Отправить и сравнить"
+          : "Verifica e vedi spiegazione / Проверить и посмотреть объяснение";
+        challengeStatus = document.createElement("p");
+        challengeStatus.className = "challenge-status";
+        challengeStatus.setAttribute("role", "status");
+        challengeButton.addEventListener("click", async () => {
+          const cardData = cardsState[index] || {};
+          const writtenQuestion = questionInput.value.trim();
+          if (!writtenQuestion) {
+            challengeStatus.textContent = "Scrivi prima la domanda / Сначала напиши вопрос.";
+            questionInput.focus();
+            return;
+          }
+          if (cardData.selectedOption === undefined || cardData.selectedOption === null) {
+            challengeStatus.textContent = "Scegli prima la risposta a o b / Сначала выбери ответ a или b.";
+            return;
+          }
+          challengeStatus.textContent = "";
+          if (activityMode === "distance") {
+            if (!exerciseRef) {
+              challengeStatus.textContent = "Invio non disponibile. Ricarica la pagina e riprova / Отправка недоступна. Обнови страницу и попробуй ещё раз.";
+              return;
+            }
+            const update = {
+              draftQuestion: writtenQuestion,
+              selectedOption: Number(cardData.selectedOption),
+              submitted: true,
+              submittedAt: firebase.database.ServerValue.TIMESTAMP,
+              answeredBy: currentUserName,
+              answeredAt: firebase.database.ServerValue.TIMESTAMP
+            };
+            try {
+              await exerciseRef.child("cards").child(String(index)).update(update);
+              cardsState[index] = { ...cardData, ...update, submittedAt: Date.now(), answeredAt: Date.now() };
+              renderCard(index);
+              updateNavigation();
+            } catch (_) {
+              challengeStatus.textContent = "Errore durante l'invio. Riprova / Ошибка отправки. Попробуй ещё раз.";
+            }
+          } else {
+            cardsState[index] = { ...cardData, draftQuestion: writtenQuestion, checked: true };
+            saveIndividualPractice();
+            renderCard(index);
+            updateNavigation();
+          }
+        });
+        challengeControls.append(challengeButton, challengeStatus);
+        optionsSection.append(challengeControls);
+      }
+      optionsSection.append(answerOutcome, challengeResult);
 
             box.append(header);
       if (isTeacherView) box.append(assignmentBar);
@@ -692,9 +751,12 @@
         submitBtn,
         contributionsEmpty,
         contributionsList,
-        optionsSection,
+                optionsSection,
         optionButtons,
-        answerOutcome
+        answerOutcome,
+        challengeButton,
+        challengeStatus,
+        challengeResult
       });
     });
 
@@ -718,13 +780,20 @@
 
       exerciseProgress.querySelectorAll(".progress-step").forEach((button, index) => {
         const cardData = cardsState[index] || {};
-                const hasContribution = activityMode === "distance"
+                const challengeItem = Boolean(sectionsData[index].questionBase);
+        const hasContribution = activityMode === "distance"
           ? Boolean(String(cardData.draftQuestion || "").trim())
-          : Boolean(cardData.contributions && Object.keys(cardData.contributions).length > 0);
+          : challengeItem && activityMode === "individual"
+            ? Boolean(String(cardData.draftQuestion || "").trim())
+            : Boolean(cardData.contributions && Object.keys(cardData.contributions).length > 0);
         const hasAnswer = cardData.selectedOption !== undefined && cardData.selectedOption !== null;
         const isAnswerCorrect = hasAnswer && Number(cardData.selectedOption) === sectionsData[index].correctOption;
 
-        const isDone = hasContribution && isAnswerCorrect;
+        const isDone = challengeItem && activityMode === "distance"
+          ? Boolean(cardData.submitted)
+          : challengeItem && activityMode === "individual"
+            ? Boolean(cardData.checked && hasContribution && isAnswerCorrect)
+            : hasContribution && isAnswerCorrect;
         const isPartial = !isDone && (hasContribution || hasAnswer);
 
         button.classList.toggle("done", isDone);
@@ -761,10 +830,10 @@
 
             const questionAssignee = cardData.questionAssignee || "";
       const answerAssignee = cardData.answerAssignee || "";
-                  const canEditQuestion = !reviewStudentId && (independentPractice
+                  const canEditQuestion = !reviewStudentId && (independentPractice || activityMode === "distance"
         ? Boolean(currentUserId)
         : Boolean(currentUserId && questionAssignee === currentUserId));
-      const canChooseAnswer = !reviewStudentId && (independentPractice
+      const canChooseAnswer = !reviewStudentId && (independentPractice || activityMode === "distance"
         ? Boolean(currentUserId)
         : Boolean(currentUserId && answerAssignee === currentUserId));
 
@@ -854,26 +923,61 @@
         ui.contributionsList.appendChild(contributionCard);
       });
 
-      const selectedOption = cardData.selectedOption;
+            const selectedOption = cardData.selectedOption;
       const hasSelection = selectedOption !== undefined && selectedOption !== null;
+      const challengeItem = Boolean(question.questionBase);
+      const challengeRevealed = challengeItem && (activityMode === "distance"
+        ? Boolean(cardData.submitted)
+        : activityMode === "individual" && Boolean(cardData.checked));
 
       ui.optionButtons.forEach(({ button, badgeSpan }, optIndex) => {
         const isSelected = hasSelection && Number(selectedOption) === optIndex;
         const isCorrect = optIndex === question.correctOption;
+        const showOptionFeedback = !challengeItem || challengeRevealed;
 
-        button.disabled = !canChooseAnswer;
+        button.disabled = !canChooseAnswer || (challengeItem && challengeRevealed);
         button.classList.toggle("selected", isSelected);
-        button.classList.toggle("correct", isSelected && isCorrect);
-        button.classList.toggle("incorrect", isSelected && !isCorrect);
+        button.classList.toggle("correct", isSelected && isCorrect && showOptionFeedback);
+        button.classList.toggle("incorrect", isSelected && !isCorrect && showOptionFeedback);
 
-        if (isSelected) {
+        if (isSelected && showOptionFeedback) {
           badgeSpan.textContent = isCorrect ? "✓ Corretta" : "✕ Errata";
+        } else if (isSelected && challengeItem) {
+          badgeSpan.textContent = "Selezionata";
         } else {
           badgeSpan.textContent = "";
         }
       });
 
-            if (hasSelection) {
+      if (challengeItem) {
+        ui.answerOutcome.hidden = true;
+        ui.challengeResult.hidden = !challengeRevealed;
+        if (challengeRevealed) {
+          ui.challengeResult.replaceChildren();
+          const correctLetter = question.optionLabels?.[question.correctOption] || String.fromCharCode(97 + question.correctOption);
+          const answerLine = document.createElement("p");
+          answerLine.textContent = `Risposta corretta: ${correctLetter}. ${question.options[question.correctOption]}`;
+          ui.challengeResult.append(answerLine);
+          if (activityMode === "distance") {
+            const baseLine = document.createElement("p");
+            baseLine.textContent = `Domanda base proposta: ${question.questionBase}`;
+            ui.challengeResult.append(baseLine);
+          } else {
+            const variantsLine = document.createElement("p");
+            variantsLine.textContent = `Tutte le varianti: ${(question.questionVariants || [question.questionBase]).join(" / ")}`;
+            const explanationLine = document.createElement("p");
+            explanationLine.className = "explanation";
+            explanationLine.lang = "ru";
+            explanationLine.textContent = `Объяснение: ${question.explanationRu || ""}`;
+            ui.challengeResult.append(variantsLine, explanationLine);
+          }
+        }
+        if (ui.challengeButton) {
+          ui.challengeButton.disabled = challengeRevealed;
+          ui.challengeButton.hidden = challengeRevealed;
+        }
+        if (ui.challengeStatus && challengeRevealed) ui.challengeStatus.textContent = "";
+      } else if (hasSelection) {
         const isCorrect = Number(selectedOption) === question.correctOption;
         const who = cardData.answeredBy ? ` (${cardData.answeredBy})` : "";
         ui.answerOutcome.hidden = false;
@@ -881,8 +985,10 @@
         ui.answerOutcome.textContent = isCorrect
           ? `✅ Risposta corretta${who}!`
           : `❌ Risposta non corretta${who}.`;
+        ui.challengeResult.hidden = true;
       } else {
         ui.answerOutcome.hidden = true;
+        ui.challengeResult.hidden = true;
       }
 
       const savedFeedback = cardData.teacherFeedback || {};
@@ -924,9 +1030,11 @@
       const sharedExercisePath = `esercizi/gruppi/${gruppo}/${exerciseKey}`;
       const studentExercisePath = isTeacherView && activityMode === "distance" && reviewStudentId
         ? `${sharedExercisePath}/distance/students/student_${reviewStudentId}`
-        : independentPractice
-          ? `${sharedExercisePath}/${activityMode}/students/${currentUserId}`
-          : sharedExercisePath;
+        : activityMode === "distance" && !isTeacherView
+          ? `${sharedExercisePath}/distance/students/${currentUserId}`
+          : independentPractice
+            ? `${sharedExercisePath}/${activityMode}/students/${currentUserId}`
+            : sharedExercisePath;
             const loadToken = ++exerciseLoadToken;
       exerciseRef = databaseRef.ref(studentExercisePath);
       const targetRef = exerciseRef;
@@ -982,7 +1090,7 @@
       });
     }
 
-        if (window.firebase && activityMode !== "individual") {
+        if (window.firebase && activityMode !== "individual" && !window.ParloTeacherPreview) {
       try {
         if (window.ParloModes && typeof window.ParloModes.initFirebase === "function") {
           window.ParloModes.initFirebase();
@@ -994,20 +1102,9 @@
         if (activityMode === "online") {
           presenceGroupRef = databaseRef.ref(`esercizi/gruppi/${gruppo}/presenze`);
           presenceGroupRef.on("value", snapshot => {
-            presenceState = snapshot.val() || {};
-            refreshTurnRoster();
+            rosterState = snapshot.val() || {};
+            renderAllCards();
           });
-
-          if (gruppo !== "sconosciuto") {
-            databaseRef.ref(`configurazioneScuola/gruppi/${gruppo}`).on("value", snapshot => {
-              const groupData = snapshot.val() || {};
-              const students = groupData.studenti;
-              groupStudentRoster = Array.isArray(students)
-                ? students
-                : Object.values(students || {});
-              refreshTurnRoster();
-            });
-          }
         }
 
         connectExerciseData();

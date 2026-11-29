@@ -13,7 +13,8 @@
   const MODES = new Set(["single-turn", "multi-turn", "individual"]);
   const SAFE_KEY = value => String(value ?? "").trim().replace(/[.#$\/\[\]]/g, "_");
 
-  function initFirebase(config = DEFAULT_FIREBASE_CONFIG) {
+    function initFirebase(config = DEFAULT_FIREBASE_CONFIG) {
+    if (window.ParloTeacherPreview) return null;
     if (!window.firebase) return null;
     if (!firebase.apps.length) {
       firebase.initializeApp(config);

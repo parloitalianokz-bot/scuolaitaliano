@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it" style='--es-a-bg: url("img/sfondo.webp")'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprensione del racconto Un bravo impiegato: Vero, Falso o Non detto? Unità 8.">
+  <title>Unità 8 — Vero, Falso o Non detto?</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/es-a.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <link rel="stylesheet" href="../shared/vero-falso-nondetto.css?v=1">
+</head>
+<body data-page-key="008_es_e" data-next-href="008_es_f.html" data-next-label="Vai all’esercizio F →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 8 · Esercizio E</span>
+      <h1>Comprensione e analisi: Vero, Falso o Non detto?</h1>
+      <p class="hero-subtitle" lang="ru">Правда, ложь или в тексте не говорится?</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">Istruzioni / Инструкция</div>
+      <div class="instruction-text">
+        <p>Leggi le frasi qui sotto e decidi se sono Vere (V), False (F) o se l’informazione è Non detta nel testo (ND).</p>
+        <ul>
+          <li>Se è VERA (V): scrivi una parola chiave o conferma chi fa l’azione!</li>
+          <li>Se è FALSA (F): riscrivila in modo corretto!</li>
+          <li>Se è NON DETTA (ND): inventa tu una frase logica per completare la storia di Marco!</li>
+        </ul>
+        <p lang="ru">Прочитай предложения ниже и определи, являются ли они правдой (V), ложью (F) или об этом не говорится в тексте (ND).</p>
+        <ul lang="ru">
+          <li>Если ПРАВДА (V): напиши ключевое слово из текста или подтверди, кто выполняет действие!</li>
+          <li>Если ЛОЖЬ (F): перепиши предложение правильно!</li>
+          <li>Если НЕ ГОВОРИТСЯ (ND): придумай своё логичное предложение, чтобы дополнить историю Марко!</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Frasi da classificare">
+      <nav id="exercise-progress" class="overall-progress" aria-label="Vai direttamente alla frase"></nav>
+      <div id="connection-banner" class="connection-banner" hidden></div>
+      <div id="vf-items"></div>
+      <nav class="slide-navigation student-navigation" aria-label="Navigazione schede">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="008_es_f.html" hidden>Vai all’esercizio F →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="./008_unit-nav.js?v=2"></script>
+  <script src="../shared/vero-falso-nondetto.js?v=1"></script>
+  <script>
+    ParloVeroFalsoND.init({
+      exercise: "008_es_e",
+      unitNumber: 8,
+      items: [
+        {
+          text: "Ogni mattina Marco si sveglia alle 6:30.", answer: "ND",
+          model: "Non si dice nel testo. Spunto creativo: «Secondo me, Marco si sveglia alle sei e mezza (oppure alle sette) perché prende l'autobus.»",
+          explanation: "В тексте сказано только, что он просыпается рано («si sveglia presto la mattina»), но точное время не указано."
+        },
+        {
+          text: "Marco fa una colazione abbondante con cornetto e succo d'arancia.", answer: "F",
+          model: "Correzione: Marco non fa una colazione abbondante: per colazione beve solo un caffè.",
+          explanation: "Ложь: на завтрак Марко пьёт только кофе («beve solo un caffè»)."
+        },
+        {
+          text: "Marco arriva in ufficio alle otto e inizia subito a lavorare.", answer: "V",
+          model: "Conferma: Esatto! Nel testo c'è scritto: «Alle 8 arriva in ufficio e inizia subito a lavorare».",
+          explanation: "Правда: это прямо указано в тексте."
+        },
+        {
+          text: "I colleghi di Marco vanno al lavoro in metropolitana.", answer: "ND",
+          model: "Non si dice nel testo. Spunto creativo: «Forse i colleghi vanno in ufficio in macchina o a piedi.»",
+          explanation: "Мы знаем, что Марко едет на автобусе, но в тексте не говорится, на чём добираются его коллеги."
+        },
+        {
+          text: "Alle undici Marco non va al bar perché ha molto da fare.", answer: "V",
+          model: "Conferma: Esatto! Mentre i colleghi vanno al bar, Marco resta in ufficio a lavorare.",
+          explanation: "Правда: в 11 часов коллеги идут в бар, а Марко остаётся в офисе, так как у него много дел («ha molto da fare»)."
+        },
+        {
+          text: "A mezzogiorno Marco pranza in una trattoria e mangia le lasagne.", answer: "F",
+          model: "Correzione: Marco non va in trattoria: va alla mensa aziendale e mangia una minestrina. (In trattoria vanno i suoi colleghi).",
+          explanation: "Ложь: в тратторию идут коллеги Марко, а сам он обедает в заводской столовой («alla mensa aziendale») и ест лёгкий супчик («una minestrina»)."
+        },
+        {
+          text: "Dopo pranzo i colleghi lavorano molto duramente.", answer: "F",
+          model: "Correzione: Dopo pranzo i colleghi fanno una passeggiata in giardino e poi tornano in ufficio, ma fanno finta di lavorare.",
+          explanation: "Ложь: после обеда коллеги гуляют в саду, а вернувшись в офис, только притворяются, что работают («fanno finta di lavorare»)."
+        },
+        {
+          text: "La presentazione di Marco ha molto successo con i clienti.", answer: "V",
+          model: "Conferma: Esatto! Marco convince i clienti a comprare tutti i prodotti e i clienti sono molto soddisfatti.",
+          explanation: "Правда: Марко убеждает клиентов купить все товары, и они очень довольны («molto soddisfatti»)."
+        },
+        {
+          text: "I colleghi di Marco hanno una famiglia numerosa.", answer: "ND",
+          model: "Non si dice nel testo. Spunto creativo: «Probabilmente alcuni colleghi sono sposati e hanno figli.»",
+          explanation: "В тексте рассказывается только о рабочем дне коллег, об их семьях ничего не сказано."
+        },
+        {
+          text: "Alla fine della giornata il direttore decide di aumentare lo stipendio a Marco.", answer: "F",
+          model: "Correzione: Il direttore si congratula con lui, ma gli promette un aumento di lavoro, non di stipendio!",
+          explanation: "Ложь (игра слов): директор обещает Марко «повышение» («un aumento»), но не зарплаты («stipendio»), а объёма работы («di lavoro»)!"
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -369,7 +369,7 @@
 
       ui.worksheetCard.classList.toggle("active-turn", canEdit);
             ui.turnHintTag.textContent = canEdit
-        ? (isPersonalPractice ? "Puoi riordinare le battute della tua risposta" : "È il tuo turno")
+                  ? (isPersonalPractice ? "Puoi riordinare le battute della tua risposta" : "È il tuo turno")
         : assignee
           ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}`
           : "In attesa di assegnazione";
@@ -457,7 +457,9 @@
 
     const db = window.ParloModes ? ParloModes.initFirebase() : null;
     if (!db) {
-      setConnectionMessage("⚠️ Connessione al database non disponibile: verifica la rete o ricarica la pagina.");
+      setConnectionMessage(window.ParloTeacherPreview
+        ? "👀 Anteprima docente: nessuna risposta verrà salvata."
+        : "⚠️ Connessione al database non disponibile: verifica la rete o ricarica la pagina.");
     } else {
       db.ref(".info/connected").on("value", snap => {
         if (snap.val() === false) {

@@ -786,13 +786,6 @@
           <option value="">— Seleziona un gruppo —</option>
         </select>
       </div>
-      <div class="form-group">
-        <label for="teacher-activity-mode">Accesso insegnante</label>
-        <select id="teacher-activity-mode">
-          <option value="online">Lezione online · pagine condivise (predefinita)</option>
-          <option value="distance">Controllo lavoro a distanza · revisione per studente</option>
-        </select>
-      </div>
       <button type="button" id="btn-teacher-login" class="btn-primary google-button" disabled>Accedi con Google</button>
       <p id="teacher-message" class="message" hidden></p>
       <div class="mode-switch">
@@ -821,10 +814,12 @@
         <select id="teacher-group-switch" aria-label="Cambia gruppo insegnante"></select>
       </label>
       <label id="teacher-activity-switch-wrap" class="teacher-group-switch" hidden>
-        Modalità
-        <select id="teacher-activity-switch" aria-label="Cambia modalità insegnante">
-          <option value="online">Lezione online</option>
-          <option value="distance">Controllo a distanza</option>
+        Modalità docente
+        <select id="teacher-activity-switch" aria-label="Scegli la modalità docente">
+          <option value="online">Lezione online · partecipazione in tempo reale</option>
+          <option value="distance">Correzione a distanza · scegli studente e unità</option>
+          <option value="preview-distance">Anteprima a distanza · solo visualizzazione</option>
+          <option value="preview-individual">Anteprima autoapprendimento · solo visualizzazione</option>
         </select>
       </label>
       <label id="teacher-review-student-wrap" class="teacher-group-switch" hidden>
@@ -1106,13 +1101,13 @@
     const loginMessage = document.getElementById("login-message");
 
     const teacherNameSelect = document.getElementById("teacher-name-select");
-    const teacherGroupSelect = document.getElementById("teacher-group-select");
-    const teacherActivityModeSelect = document.getElementById("teacher-activity-mode");
-    const teacherGroupSwitchWrap = document.getElementById("teacher-group-switch-wrap");
-    const teacherGroupSwitch = document.getElementById("teacher-group-switch");
-    const teacherActivitySwitchWrap = document.getElementById("teacher-activity-switch-wrap");
-    const teacherActivitySwitch = document.getElementById("teacher-activity-switch");
-    const teacherReviewStudentWrap = document.getElementById("teacher-review-student-wrap");
+         const teacherGroupSelect = document.getElementById("teacher-group-select");
+     const teacherGroupSwitchWrap = document.getElementById("teacher-group-switch-wrap");
+     const teacherGroupSwitch = document.getElementById("teacher-group-switch");
+     const teacherActivitySwitchWrap = document.getElementById("teacher-activity-switch-wrap");
+     const teacherActivitySwitch = document.getElementById("teacher-activity-switch");
+     const teacherReviewStudentWrap = document.getElementById("teacher-review-student-wrap");
+
     const teacherReviewStudentSelect = document.getElementById("teacher-review-student");
     const btnTeacherLogin = document.getElementById("btn-teacher-login");
     const teacherMessage = document.getElementById("teacher-message");
@@ -1347,9 +1342,9 @@
           currentTeacher = data.teacher;
           currentGroup = storedGroup;
           currentName = currentTeacher;
-          currentActivityMode = ["online", "distance"].includes(data.activityMode) ? data.activityMode : "online";
-          teacherActivityModeSelect.value = currentActivityMode;
-          showTeacherUI();
+                     currentActivityMode = ["online", "distance"].includes(data.activityMode) ? data.activityMode : "online";
+           showTeacherUI();
+
           renderUnits(null);
           buildTeacherEditor();
           saveSession();
@@ -1384,12 +1379,13 @@
       homeworkEntry.classList.remove("hidden");
       videoEntry.classList.remove("hidden");
       loginPanel.classList.add("hidden");
-      teacherPanel.classList.add("hidden");
-      teacherGroupSwitchWrap.hidden = true;
-      teacherActivitySwitchWrap.hidden = true;
-      teacherReviewStudentWrap.hidden = true;
-      teacherEditor.classList.add("hidden");
-      userInfoDiv.classList.remove("hidden");
+             teacherPanel.classList.add("hidden");
+               teacherGroupSwitchWrap.hidden = true;
+        teacherActivitySwitchWrap.hidden = true;
+        teacherReviewStudentWrap.hidden = true;
+
+       teacherEditor.classList.add("hidden");
+       userInfoDiv.classList.remove("hidden");
       const maxUnit = getStudentMaxUnit(currentGroup, currentName);
       studentModeSwitchWrap.hidden = false;
       studentModeSwitch.value = currentActivityMode;
@@ -1433,12 +1429,20 @@
       teacherPanel.classList.add("hidden");
       userInfoDiv.classList.remove("hidden");
       studentModeSwitchWrap.hidden = true;
-      teacherGroupSwitchWrap.hidden = false;
-      teacherGroupSwitch.value = currentGroup || "";
-      teacherActivitySwitchWrap.hidden = false;
-      teacherActivitySwitch.value = currentActivityMode;
-      teacherReviewStudentWrap.hidden = currentActivityMode !== "distance";
-      syncTeacherReviewStudentSelector();
+             teacherGroupSwitchWrap.hidden = false;
+       teacherGroupSwitch.value = currentGroup || "";
+       teacherActivitySwitchWrap.hidden = false;
+       const previewKey = `parlo_teacher_preview_${String(currentGroup || "").replace(/[.#$\/\[\]]/g, "_")}`;
+       let savedPreview = "";
+       try { savedPreview = sessionStorage.getItem(previewKey) || ""; } catch (_) {}
+       teacherActivitySwitch.value = savedPreview === "distance"
+         ? "preview-distance"
+         : savedPreview === "individual"
+           ? "preview-individual"
+           : currentActivityMode === "distance" ? "distance" : "online";
+       teacherReviewStudentWrap.hidden = teacherActivitySwitch.value !== "distance";
+       syncTeacherReviewStudentSelector();
+
       teacherEditor.classList.remove("hidden");
       userInfoText.textContent = `${currentTeacher} - Gruppo ${GROUPS[currentGroup]?.nome || currentGroup}`;
     }
@@ -1452,10 +1456,11 @@
       unitsSection.classList.add("hidden");
       featuredContainer.replaceChildren();
       featuredContainer.classList.add("hidden");
-      userInfoDiv.classList.add("hidden");
-      teacherGroupSwitchWrap.hidden = true;
-      teacherActivitySwitchWrap.hidden = true;
-      teacherReviewStudentWrap.hidden = true;
+             userInfoDiv.classList.add("hidden");
+               teacherGroupSwitchWrap.hidden = true;
+        teacherActivitySwitchWrap.hidden = true;
+        teacherReviewStudentWrap.hidden = true;
+
       teacherEditor.classList.add("hidden");
       teacherPanel.classList.add("hidden");
       loginPanel.classList.remove("hidden");
@@ -1473,9 +1478,10 @@
       currentName = null;
       currentStudentPinVerified = false;
       studentPinInput.value = "";
-      currentActivityMode = "online";
-      studentModeSwitch.value = "online";
-      teacherActivityModeSelect.value = "online";
+             currentActivityMode = "online";
+       studentModeSwitch.value = "online";
+       teacherActivitySwitch.value = "online";
+
     }
 
     // Ricava la radice del progetto prima della prima cartella u_XXX nel percorso.
@@ -1913,19 +1919,23 @@
         : "online";
       saveSession();
     });
-    teacherActivityModeSelect.addEventListener("change", () => {
-      currentActivityMode = teacherActivityModeSelect.value === "distance" ? "distance" : "online";
-      if (isTeacher) {
-        saveSession();
-        showTeacherUI();
-      }
-    });
-    teacherActivitySwitch.addEventListener("change", () => {
-      currentActivityMode = teacherActivitySwitch.value === "distance" ? "distance" : "online";
-      teacherActivityModeSelect.value = currentActivityMode;
-      saveSession();
-      showTeacherUI();
-    });
+         teacherActivitySwitch.addEventListener("change", () => {
+       if (!isTeacher || !currentGroup) return;
+       const previewKey = `parlo_teacher_preview_${String(currentGroup).replace(/[.#$\/\[\]]/g, "_")}`;
+       const selectedMode = teacherActivitySwitch.value;
+       const previewMode = selectedMode === "preview-distance"
+         ? "distance"
+         : selectedMode === "preview-individual" ? "individual" : "";
+       currentActivityMode = selectedMode === "distance" ? "distance" : "online";
+       try {
+         if (previewMode) sessionStorage.setItem(previewKey, previewMode);
+         else sessionStorage.removeItem(previewKey);
+       } catch (_) {}
+       saveSession();
+       showTeacherUI();
+     });
+
+
 
     btnStudentGoogleLogin.addEventListener("click", async () => {
       hideMessage(loginMessage);
@@ -1994,7 +2004,8 @@
         currentTeacher = teacher;
         currentGroup = group;
         currentName = teacher;
-        currentActivityMode = teacherActivityModeSelect.value === "distance" ? "distance" : "online";
+                 currentActivityMode = "online";
+
         saveSession();
         showTeacherUI();
         renderUnits(null);
@@ -2021,9 +2032,13 @@
       renderUnits(null);
       buildTeacherEditor();
     });
-    btnLogout.addEventListener("click", async () => {
-      const signingOutTeacher = isTeacher;
-      clearSession();
+              btnLogout.addEventListener("click", async () => {
+       const signingOutTeacher = isTeacher;
+       if (isTeacher && currentGroup) {
+         const previewKey = `parlo_teacher_preview_${String(currentGroup).replace(/[.#$\/\[\]]/g, "_")}`;
+         try { sessionStorage.removeItem(previewKey); } catch (_) {}
+       }
+       clearSession();
       resetToLogin();
       if (window.firebase?.apps?.length) {
         try { await firebase.auth().signOut(); } catch (_) { /* ignore */ }

@@ -15,7 +15,7 @@
       btn.setAttribute("aria-label", `Inserisci ${char}`);
       btn.addEventListener("mousedown", event => event.preventDefault());
       btn.addEventListener("click", () => {
-        if (textarea.disabled) return;
+        if (textarea.disabled || textarea.readOnly) return;
         const start = textarea.selectionStart ?? textarea.value.length;
         const end = textarea.selectionEnd ?? textarea.value.length;
         textarea.value = textarea.value.slice(0, start) + char + textarea.value.slice(end);
@@ -33,11 +33,7 @@
     if (!ts) return "";
     try {
       return new Date(ts).toLocaleString("it-IT", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
+        day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
       });
     } catch (_) {
       return "";
@@ -47,8 +43,7 @@
   function formatAssigneeLabel(person, onlineSet) {
     if (!person) return "Nessuno";
     if (person.role === "teacher") return `👩‍🏫 ${person.name}`;
-    const isOnline = onlineSet instanceof Set && onlineSet.has(person.name);
-    return `${isOnline ? "🟢" : "⚪"} ${person.name}`;
+    return `${onlineSet instanceof Set && onlineSet.has(person.name) ? "🟢" : "⚪"} ${person.name}`;
   }
 
   function initInboxExercise(config = {}) {
@@ -60,21 +55,18 @@
     );
     const questions = Array.isArray(config.questions) ? config.questions : [];
     const specialChars = Array.isArray(config.specialChars) && config.specialChars.length
-      ? config.specialChars
-      : DEFAULT_SPECIAL_CHARS;
+      ? config.specialChars : DEFAULT_SPECIAL_CHARS;
     const hintsLang = String(config.hintsLang || "ru");
     const placeholder = config.placeholder == null
-      ? "Scrivi qui la risposta completa in italiano..."
-      : String(config.placeholder);
+      ? "Scrivi qui la risposta completa in italiano..." : String(config.placeholder);
 
-    if (!questions.length) {
-      throw new Error("initInboxExercise richiede almeno una domanda in `questions`.");
-    }
+    if (!questions.length) throw new Error("initInboxExercise richiede almeno una domanda in `questions`.");
 
-        const session = window.ParloSession || {};
-    const isTeacherView = Boolean(session.isTeacher);
-    const isDistanceMode = session.activityMode === "distance";
-    const isPersonalPractice = !isTeacherView && ["distance", "individual"].includes(session.activityMode);
+    const session = window.ParloSession || {};
+    const previewMode = window.ParloTeacherPreview === true;
+    const isTeacherView = !previewMode && Boolean(session.isTeacher);
+    const isDistanceMode = !previewMode && session.activityMode === "distance";
+    const isPersonalPractice = previewMode || (!isTeacherView && ["distance", "individual"].includes(session.activityMode));
     const safeGroup = session.safeGroup || "sconosciuto";
     const currentAuthorName = isTeacherView
       ? String(session.teacherName || session.name || "Insegnante").trim()
@@ -87,11 +79,12 @@
     const progressText = document.getElementById("question-progress");
     const exerciseProgress = document.getElementById("exercise-progress");
     const nextExerciseLink = document.getElementById("next-exercise");
+    if (!questionsContainer || !exerciseProgress || !previousButton || !nextButton || !progressText) {
+      throw new Error("Mancano i punti di montaggio richiesti per l’esercizio inbox.");
+    }
 
-        const questionTitle = (question, index) =>
-      question.title || question.prompt || `${config.itemsLabel || "Scheda"} ${index + 1}`;
-    const plainQuestionTitle = (question, index) =>
-      String(questionTitle(question, index)).replace(/⟦([^⟧]+)⟧/g, "$1");
+    const questionTitle = (question, index) => question.title || question.prompt || `${config.itemsLabel || "Scheda"} ${index + 1}`;
+    const plainQuestionTitle = (question, index) => String(questionTitle(question, index)).replace(/⟦([^⟧]+)⟧/g, "$1");
     const renderQuestionTitle = (element, question, index) => {
       const text = String(questionTitle(question, index));
       const marker = /⟦([^⟧]+)⟧/g;
@@ -119,13 +112,8 @@
 
     function setConnectionMessage(message) {
       if (!connectionBanner) return;
-      if (!message) {
-        connectionBanner.hidden = true;
-        connectionBanner.textContent = "";
-      } else {
-        connectionBanner.textContent = message;
-        connectionBanner.hidden = false;
-      }
+      connectionBanner.hidden = !message;
+      connectionBanner.textContent = message || "";
     }
 
     function notifyClassroomNotesScope(index) {
@@ -134,14 +122,11 @@
       window.ParloNotesScope = {
         group: safeGroup,
         exercise: exercisePath,
-                card: scopeKey,
+        card: scopeKey,
         reviewCard: slots[index].id,
         cardLabel: question ? plainQuestionTitle(question, index) : `Scheda ${index + 1}`
-
       };
-      window.dispatchEvent(new CustomEvent("parlo:notes-scope-changed", {
-        detail: window.ParloNotesScope
-      }));
+      window.dispatchEvent(new CustomEvent("parlo:notes-scope-changed", { detail: window.ParloNotesScope }));
     }
 
     function setCardFeedback(index, type, message, autoClearMs = 0) {
@@ -149,10 +134,8 @@
       if (!ui) return;
       clearTimeout(feedbackTimers.get(index));
       feedbackTimers.delete(index);
-
       ui.syncFeedback.className = `sync-feedback ${type || ""}`.trim();
       ui.syncFeedback.textContent = message || "";
-
       if (autoClearMs > 0 && message) {
         feedbackTimers.set(index, setTimeout(() => {
           feedbackTimers.delete(index);
@@ -169,22 +152,18 @@
       }
       const slotId = slots[index].id;
       if (!sync.canWrite(slotId)) return;
-
       setCardFeedback(index, "saving", "⏳ Salvataggio in corso...");
       clearTimeout(draftTimers.get(index));
       draftTimers.set(index, setTimeout(() => {
         draftTimers.delete(index);
         if (!sync.canWrite(slotId)) return;
         sync.write("draft", text, slotId)
-          .then(() => {
-            setCardFeedback(index, "saved", "✓ Salvato", 2500);
-          })
-          .catch(error => {
-            setCardFeedback(index, "error", `⚠️ Errore di salvataggio: ${error?.message || "riprova"}`);
-          });
+          .then(() => setCardFeedback(index, "saved", "✓ Salvato", 2500))
+          .catch(error => setCardFeedback(index, "error", `⚠️ Errore di salvataggio: ${error?.message || "riprova"}`));
       }, 250));
     }
 
+    questionsContainer.replaceChildren();
     questions.forEach((question, index) => {
       const slotId = slots[index].id;
       const box = document.createElement("div");
@@ -193,81 +172,69 @@
 
       const header = document.createElement("div");
       header.className = "section-header";
-
       const title = document.createElement("div");
       title.className = "section-title";
       const numSpan = document.createElement("span");
       numSpan.className = "number";
       numSpan.textContent = String(index + 1);
-            const textSpan = document.createElement("span");
+      const textSpan = document.createElement("span");
       renderQuestionTitle(textSpan, question, index);
       title.append(numSpan, textSpan);
 
-            const turnPill = document.createElement("span");
+      const turnPill = document.createElement("span");
       turnPill.className = "turn-pill";
       turnPill.textContent = "✍️ Turno: Nessuno";
       turnPill.hidden = isPersonalPractice || isDistanceMode;
-
       header.append(title, turnPill);
 
-      // Assegnazione turno (solo insegnante)
       const assignmentBar = document.createElement("div");
-            assignmentBar.className = "turn-assignment-bar";
-            assignmentBar.hidden = !isTeacherView || isPersonalPractice || isDistanceMode;
-
-
+      assignmentBar.className = "turn-assignment-bar";
+      assignmentBar.hidden = !isTeacherView || isPersonalPractice || isDistanceMode;
       const assignLabel = document.createElement("label");
       assignLabel.htmlFor = `assign-turn-${index}`;
       assignLabel.textContent = "✍️ Assegna turno di scrittura:";
-
       const assignSelect = document.createElement("select");
       assignSelect.id = `assign-turn-${index}`;
-      if (isTeacherView) {
-        assignmentBar.append(assignLabel, assignSelect);
-      }
+      if (isTeacherView) assignmentBar.append(assignLabel, assignSelect);
 
-      // Suggerimenti didattici espandibili (facoltativi per singola scheda)
       const hints = Array.isArray(question.hints) ? question.hints : [];
       let hintsDetails = null;
       if (hints.length) {
         hintsDetails = document.createElement("details");
         hintsDetails.className = "didactic-hints";
-        const hintsSummary = document.createElement("summary");
-        hintsSummary.textContent = "💡 Suggerimenti";
-        const hintsBody = document.createElement("div");
-        hintsBody.className = "didactic-hints-body";
-        if (hintsLang) hintsBody.lang = hintsLang;
-        const hintsList = document.createElement("ul");
-                hints.forEach(hint => {
-          const li = document.createElement("li");
+        const summary = document.createElement("summary");
+        summary.textContent = "💡 Suggerimenti";
+        const body = document.createElement("div");
+        body.className = "didactic-hints-body";
+        if (hintsLang) body.lang = hintsLang;
+        const list = document.createElement("ul");
+        hints.forEach(hint => {
+          const item = document.createElement("li");
           if (hint && typeof hint === "object") {
-            li.textContent = String(hint.text || "");
-            if (hint.lang) li.lang = String(hint.lang);
+            item.textContent = String(hint.text || "");
+            if (hint.lang) item.lang = String(hint.lang);
           } else {
-            li.textContent = String(hint);
+            item.textContent = String(hint);
           }
-          hintsList.appendChild(li);
+          list.appendChild(item);
         });
-        hintsBody.appendChild(hintsList);
-        hintsDetails.append(hintsSummary, hintsBody);
+        body.appendChild(list);
+        hintsDetails.append(summary, body);
       }
 
-      // Box condiviso
       const answerCard = document.createElement("div");
       answerCard.className = "answer-form-card";
-
       const answerHeader = document.createElement("div");
       answerHeader.className = "answer-form-header";
       const answerLabel = document.createElement("label");
-            answerLabel.htmlFor = `answer-input-${index}`;
+      answerLabel.htmlFor = `answer-input-${index}`;
       answerLabel.textContent = isDistanceMode
         ? (isTeacherView ? "✍️ Risposta dello studente:" : "✍️ La tua risposta:")
         : isPersonalPractice ? "✍️ La tua risposta:" : "✍️ Risposta condivisa:";
       const turnHintTag = document.createElement("span");
       turnHintTag.className = "turn-hint-tag";
       turnHintTag.textContent = "In attesa di assegnazione";
-            turnHintTag.hidden = isPersonalPractice || isDistanceMode;
-
+      turnHintTag.hidden = isPersonalPractice || isDistanceMode;
       answerHeader.append(answerLabel, turnHintTag);
 
       const answerInput = document.createElement("textarea");
@@ -276,15 +243,17 @@
       answerInput.rows = 3;
       answerInput.placeholder = question.placeholder == null ? placeholder : question.placeholder;
       answerInput.disabled = true;
-
       const accentToolbar = createItalianCharToolbar(answerInput, specialChars);
-            const answerNote = document.createElement("p");
-            answerNote.className = "answer-form-note";
-            answerNote.textContent = isDistanceMode
-        ? isTeacherView
+
+      const answerNote = document.createElement("p");
+      answerNote.className = "answer-form-note";
+      answerNote.textContent = previewMode
+        ? "Anteprima dell’autoapprendimento: le risposte non vengono salvate."
+        : isDistanceMode
+          ? isTeacherView
           ? "Risposta dello studente salvata per la revisione."
           : "La risposta viene salvata per la revisione dell’insegnante, senza aggiornamenti in tempo reale."
-                : config.liveDraftOnly
+        : config.liveDraftOnly
           ? (isPersonalPractice
             ? "La risposta viene salvata senza aggiornamenti in tempo reale."
             : "La risposta viene salvata e condivisa in tempo reale con l’insegnante.")
@@ -294,31 +263,77 @@
               : "La risposta viene salvata nel tuo spazio personale per la revisione dell’insegnante."
             : "Dopo l’invio, la risposta comparirà nei contributi visibili al gruppo.";
 
+      let modelAnswerToggle = null;
+      let modelAnswerPanel = null;
+      if (isPersonalPractice && !isTeacherView && question.modelAnswer) {
+        modelAnswerToggle = document.createElement("button");
+        modelAnswerToggle.type = "button";
+        modelAnswerToggle.className = "model-answer-toggle";
+        modelAnswerToggle.textContent = "💡 Mostra una risposta modello";
+        modelAnswerToggle.setAttribute("aria-expanded", "false");
+        modelAnswerPanel = document.createElement("section");
+        modelAnswerPanel.className = "model-answer-panel";
+        modelAnswerPanel.hidden = true;
 
-      answerInput.addEventListener("input", () => {
-        scheduleDraftSync(index, answerInput.value);
-      });
+        const modelTitle = document.createElement("h3");
+        modelTitle.textContent = "Una possibile risposta";
+        const modelText = document.createElement("p");
+        modelText.textContent = String(question.modelAnswer);
+        const note = document.createElement("p");
+        note.className = "model-note";
+        note.lang = "ru";
+        note.textContent = "Это один из возможных вариантов ответа. Если ответ соответствует тексту, можно сформулировать его по-другому.";
+        modelAnswerPanel.append(modelTitle, modelText, note);
+
+        const variants = Array.isArray(question.modelVariants) ? question.modelVariants.filter(Boolean) : [];
+        if (variants.length) {
+          const variantsTitle = document.createElement("h3");
+          variantsTitle.textContent = "Altre formulazioni possibili";
+          const variantsList = document.createElement("ul");
+          variantsList.className = "model-answer-variants";
+          variants.forEach(variant => {
+            const item = document.createElement("li");
+            item.textContent = String(variant);
+            variantsList.appendChild(item);
+          });
+          modelAnswerPanel.append(variantsTitle, variantsList);
+        }
+
+        if (question.grammarNoteRu) {
+          const grammarNote = document.createElement("p");
+          grammarNote.className = "model-note";
+          grammarNote.lang = "ru";
+          grammarNote.textContent = `Грамматика: ${question.grammarNoteRu}`;
+          modelAnswerPanel.appendChild(grammarNote);
+        }
+
+        modelAnswerToggle.addEventListener("click", () => {
+          const expanded = modelAnswerToggle.getAttribute("aria-expanded") === "true";
+          modelAnswerToggle.setAttribute("aria-expanded", String(!expanded));
+          modelAnswerPanel.hidden = expanded;
+          modelAnswerToggle.textContent = expanded ? "💡 Mostra una risposta modello" : "Nascondi la risposta modello";
+        });
+      }
+
+      answerInput.addEventListener("input", () => scheduleDraftSync(index, answerInput.value));
 
       const submitRow = document.createElement("div");
       submitRow.className = "answer-submit-row";
-
       const syncFeedback = document.createElement("span");
       syncFeedback.className = "sync-feedback";
       syncFeedback.setAttribute("role", "status");
       syncFeedback.setAttribute("aria-live", "polite");
-
-            const submitBtn = document.createElement("button");
+      const submitBtn = document.createElement("button");
       submitBtn.type = "button";
       submitBtn.className = "btn-submit-contribution";
       submitBtn.textContent = isPersonalPractice ? "Invia risposta" : (config.submitLabel || "Condividi risposta");
       submitBtn.disabled = true;
-
       submitBtn.addEventListener("click", async () => {
         if (!sync) {
           setCardFeedback(index, "error", "⚠️ Connessione al database non disponibile: impossibile inviare.");
           return;
         }
-                if (!sync.canWrite(slotId)) {
+        if (!sync.canWrite(slotId)) {
           setCardFeedback(index, "error", isPersonalPractice
             ? "⚠️ Non puoi salvare la risposta in questo momento."
             : "⚠️ Non hai il turno di scrittura per questa scheda.");
@@ -331,7 +346,6 @@
         }
         clearTimeout(draftTimers.get(index));
         draftTimers.delete(index);
-
         submitBtn.disabled = true;
         setCardFeedback(index, "saving", "⏳ Salvataggio e invio in corso...");
         try {
@@ -344,64 +358,48 @@
           await sync.write("draft", "", slotId);
           answerInput.value = "";
           setCardFeedback(index, "saved", isPersonalPractice
-            ? "✓ Risposta salvata"
-            : "✓ Contributo salvato e inviato", 3500);
+            ? "✓ Risposta salvata" : "✓ Contributo salvato e inviato", 3500);
           answerInput.focus();
         } catch (error) {
           setCardFeedback(index, "error", `⚠️ Errore durante l’invio: ${error?.message || "riprova"}`);
         } finally {
-          submitBtn.disabled = !sync.canWrite(slotId);
+          submitBtn.disabled = !sync?.canWrite(slotId);
         }
       });
-
-            submitBtn.hidden = isDistanceMode || Boolean(config.liveDraftOnly);
+      submitBtn.hidden = previewMode || isDistanceMode || Boolean(config.liveDraftOnly);
       submitRow.append(syncFeedback, submitBtn);
       answerCard.append(answerHeader, accentToolbar, answerInput);
+      if (modelAnswerToggle && modelAnswerPanel) answerCard.append(modelAnswerToggle, modelAnswerPanel);
       if (!config.liveDraftOnly) answerCard.append(answerNote);
       answerCard.append(submitRow);
 
-
-      // Contributi della scheda corrente
       const contributionsWrapper = document.createElement("div");
       contributionsWrapper.className = "contributions-wrapper";
       const contributionsTitle = document.createElement("div");
-            contributionsTitle.className = "contributions-title";
+      contributionsTitle.className = "contributions-title";
       contributionsTitle.textContent = isPersonalPractice
-        ? "💬 Le tue risposte inviate"
-        : "💬 Contributi inviati per questa scheda";
+        ? "💬 Le tue risposte inviate" : "💬 Contributi inviati per questa scheda";
       const contributionsEmpty = document.createElement("p");
       contributionsEmpty.className = "contributions-empty";
       contributionsEmpty.textContent = isPersonalPractice
-        ? "Non hai ancora inviato risposte per questa scheda."
-        : "Nessun contributo inviato per questa scheda.";
+        ? "Non hai ancora inviato risposte per questa scheda." : "Nessun contributo inviato per questa scheda.";
       const contributionsList = document.createElement("div");
       contributionsList.className = "contributions-list";
-            contributionsWrapper.append(contributionsTitle, contributionsEmpty, contributionsList);
+      contributionsWrapper.append(contributionsTitle, contributionsEmpty, contributionsList);
       contributionsWrapper.hidden = isDistanceMode || Boolean(config.liveDraftOnly);
-
 
       box.append(header);
       if (isTeacherView) box.append(assignmentBar);
       if (hintsDetails) box.append(hintsDetails);
       box.append(answerCard, contributionsWrapper);
       questionsContainer.appendChild(box);
-
       cardUI.push({
-        box,
-        assignSelect,
-        turnPill,
-        answerCard,
-        turnHintTag,
-        accentToolbar,
-        answerInput,
-        syncFeedback,
-        submitBtn,
-        contributionsEmpty,
-        contributionsList
+        box, assignSelect, turnPill, answerCard, turnHintTag, accentToolbar, answerInput,
+        syncFeedback, submitBtn, contributionsEmpty, contributionsList
       });
     });
 
-    // Barra di avanzamento navigabile
+    exerciseProgress.replaceChildren();
     questions.forEach((question, index) => {
       const button = document.createElement("button");
       button.type = "button";
@@ -417,36 +415,28 @@
       const last = activeQuestion === questions.length - 1;
       previousButton.disabled = activeQuestion === 0;
       nextButton.hidden = last;
-      if (nextExerciseLink) {
-        nextExerciseLink.hidden = !last;
-      }
-
+      if (nextExerciseLink) nextExerciseLink.hidden = !last;
       exerciseProgress.querySelectorAll(".progress-step").forEach((button, index) => {
-                const rawContributions = sync ? sync.read("contributions", slots[index].id) : null;
+        const rawContributions = sync ? sync.read("contributions", slots[index].id) : null;
         const savedDraft = sync ? sync.read("draft", slots[index].id) : "";
         const hasContribution = isDistanceMode
           ? Boolean(String(savedDraft || "").trim())
           : Boolean(rawContributions && Object.keys(rawContributions).length > 0);
         button.classList.toggle("done", hasContribution);
-
         button.setAttribute("aria-current", index === activeQuestion ? "step" : "false");
       });
-
       progressText.textContent = `Scheda ${activeQuestion + 1} di ${questions.length}`;
     }
 
     function showQuestion(index) {
       activeQuestion = Math.max(0, Math.min(index, questions.length - 1));
-      cardUI.forEach((ui, idx) => {
-        ui.box.hidden = idx !== activeQuestion;
-      });
+      cardUI.forEach((ui, idx) => { ui.box.hidden = idx !== activeQuestion; });
       updateNavigation();
       notifyClassroomNotesScope(activeQuestion);
     }
 
     previousButton.addEventListener("click", () => showQuestion(activeQuestion - 1));
     nextButton.addEventListener("click", () => showQuestion(activeQuestion + 1));
-
     document.addEventListener("keydown", event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.target.closest("input, textarea, select, button, a, [tabindex]")) return;
@@ -454,55 +444,42 @@
       if (event.key === "ArrowRight" && activeQuestion < questions.length - 1) showQuestion(activeQuestion + 1);
     });
 
-    function renderCard(index, onlineSet) {
+    function renderCard(index, onlineSet = new Set()) {
       const ui = cardUI[index];
       const slotId = slots[index].id;
       const assignee = sync ? sync.assignmentFor(slotId) : null;
-      const canEdit = Boolean(sync && sync.canWrite(slotId));
-
+      const canEdit = previewMode || Boolean(sync && sync.canWrite(slotId));
       ui.turnPill.textContent = `✍️ Turno: ${formatAssigneeLabel(assignee, onlineSet)}`;
       ui.turnPill.classList.toggle("is-me", canEdit);
-
       ui.answerCard.classList.toggle("active-turn", canEdit);
       ui.turnHintTag.textContent = canEdit
         ? "È il tuo turno di scrivere"
-        : assignee
-          ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}`
-          : "In attesa di assegnazione";
-
+        : assignee ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}` : "In attesa di assegnazione";
       const remoteDraft = (sync && sync.read("draft", slotId)) || "";
       if (!canEdit || document.activeElement !== ui.answerInput) {
-        if (ui.answerInput.value !== remoteDraft) {
-          ui.answerInput.value = remoteDraft;
-        }
+        if (ui.answerInput.value !== remoteDraft) ui.answerInput.value = remoteDraft;
       }
-            ui.answerInput.readOnly = isDistanceMode && isTeacherView;
+      ui.answerInput.readOnly = isDistanceMode && isTeacherView;
       ui.answerInput.disabled = isDistanceMode ? false : !canEdit;
       ui.accentToolbar.querySelectorAll("button").forEach(btn => {
         btn.disabled = !canEdit || (isDistanceMode && isTeacherView);
       });
-
-      ui.submitBtn.disabled = !canEdit;
+      ui.submitBtn.disabled = previewMode || !canEdit;
 
       const rawContributions = (sync && sync.read("contributions", slotId)) || {};
       const contributions = Object.entries(rawContributions)
         .map(([id, item]) => ({ id, ...(item || {}) }))
         .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-
       ui.contributionsList.replaceChildren();
       ui.contributionsEmpty.hidden = contributions.length > 0;
-
       contributions.forEach(item => {
         const card = document.createElement("article");
         card.className = "contribution-item";
-
         const body = document.createElement("div");
         body.className = "contribution-body";
-
         const textEl = document.createElement("p");
         textEl.className = "contribution-text";
         textEl.textContent = item.text || "";
-
         const metaEl = document.createElement("div");
         metaEl.className = "contribution-meta";
         const authorSpan = document.createElement("span");
@@ -510,7 +487,6 @@
         const timeSpan = document.createElement("span");
         timeSpan.textContent = `🕒 ${formatTimestamp(item.timestamp)}`;
         metaEl.append(authorSpan, timeSpan);
-
         body.append(textEl, metaEl);
         card.appendChild(body);
         ui.contributionsList.appendChild(card);
@@ -522,25 +498,24 @@
       updateNavigation();
     }
 
-        const activityMode = ["distance", "individual"].includes(session.activityMode)
-      ? session.activityMode
-      : "online";
+    const activityMode = ["distance", "individual"].includes(session.activityMode) ? session.activityMode : "online";
     const isOnlineMode = activityMode === "online";
-    const db = window.ParloModes ? ParloModes.initFirebase() : null;
-    if (!db) {
+    const db = previewMode ? null : (window.ParloModes ? ParloModes.initFirebase() : null);
+    if (previewMode) {
+      if (connectionBanner) {
+        connectionBanner.classList.add("preview-mode");
+        setConnectionMessage(`👀 Anteprima docente: nessuna risposta verrà salvata. Modalità ${session.activityMode === "distance" ? "a distanza" : "autoapprendimento"}.`);
+      }
+    } else if (!db) {
       setConnectionMessage("⚠️ Connessione al database non disponibile: verifica la rete o ricarica la pagina.");
     } else {
       if (isOnlineMode) {
-        const connectedRef = db.ref(".info/connected");
-        connectedRef.on("value", snap => {
-          if (snap.val() === false) {
-            setConnectionMessage("⚠️ Connessione a Firebase interrotta: i salvataggi potrebbero non riuscire finché non torna la rete.");
-          } else {
-            setConnectionMessage("");
-          }
+        db.ref(".info/connected").on("value", snap => {
+          setConnectionMessage(snap.val() === false
+            ? "⚠️ Connessione a Firebase interrotta: i salvataggi potrebbero non riuscire finché non torna la rete."
+            : "");
         });
       }
-
       const exerciseRef = db.ref(`esercizi/gruppi/${safeGroup}/${exercisePath}`);
       sync = ParloModes.createSync({
         mode: "multi-turn",
@@ -550,48 +525,33 @@
         slots,
         realtime: isOnlineMode,
         trackPresence: isOnlineMode,
-        onChange(snapshotState) {
-          renderAllCards(snapshotState.onlineStudents);
-        },
+        onChange(snapshotState) { renderAllCards(snapshotState.onlineStudents); },
         onError(error) {
           setConnectionMessage(`⚠️ Errore di sincronizzazione: ${error?.message || "controlla la connessione"}`);
           setCardFeedback(activeQuestion, "error", `⚠️ Errore: ${error?.message || "operazione non riuscita"}`);
         }
       });
-
       if (isTeacherView && isOnlineMode) {
-        cardUI.forEach((ui, index) => {
-          sync.bindAssignmentSelect(ui.assignSelect, slots[index].id);
-        });
-        ParloModes.loadGroupRoster(db, safeGroup, unitNumber, roster => {
-          sync.setRoster(roster);
-        });
+        cardUI.forEach((ui, index) => sync.bindAssignmentSelect(ui.assignSelect, slots[index].id));
+        ParloModes.loadGroupRoster(db, safeGroup, unitNumber, roster => sync.setRoster(roster));
       }
     }
 
     renderAllCards();
     showQuestion(0);
-
     if (window.ParloExercise) {
       ParloExercise.initBackgroundParallax?.();
       ParloExercise.decorateSessionLinks?.();
       ParloExercise.bindNavigationSelect?.(document.getElementById("exercise-menu"));
       ParloExercise.bindNavigationSelect?.(document.getElementById("grammar-menu"));
     }
-
     if (!document.querySelector('script[src*="classroom-notes.js"]')) {
       const notesScript = document.createElement("script");
       notesScript.src = "../classroom-notes.js";
       document.body.appendChild(notesScript);
     }
-
-    return {
-      showQuestion,
-      getSync: () => sync
-    };
+    return { showQuestion, getSync: () => sync };
   }
 
-  window.ParloInboxExercise = Object.freeze({
-    init: initInboxExercise
-  });
+  window.ParloInboxExercise = Object.freeze({ init: initInboxExercise });
 })();

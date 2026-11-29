@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="it" style='--inbox-bg: url("img/sfondo.webp")'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unità 8 — Rispondi alle domande sul racconto Un bravo impiegato.">
+  <title>Unità 8 — Un bravo impiegato · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .model-answer-toggle {
+      align-self: flex-start; min-height: 38px; padding: 7px 13px; border: 1px solid #cbdccb;
+      border-radius: 10px; background: #f3f8f3; color: var(--primary-dark); font: inherit;
+      font-size: .88rem; font-weight: 700; cursor: pointer;
+    }
+    .model-answer-toggle:hover { border-color: var(--primary); background: var(--primary-light); }
+    .model-answer-panel {
+      padding: 13px 15px; border: 1px solid #d5e2d5; border-left: 4px solid var(--accent);
+      border-radius: 12px; background: #f8faf6; line-height: 1.5;
+    }
+    .model-answer-panel[hidden] { display: none; }
+    .model-answer-panel h3 { margin: 0 0 5px; color: var(--primary-dark); font-size: .92rem; }
+    .model-answer-panel p { margin: 0 0 9px; }
+    .model-answer-panel p:last-child { margin-bottom: 0; }
+    .model-answer-panel .model-note { color: var(--text-muted); font-size: .88rem; }
+    .model-answer-variants { margin: 0 0 9px; padding-left: 22px; }
+         .model-answer-variants li { margin: 3px 0; }
+     #connection-banner.preview-mode {
+       margin-bottom: 16px; padding: 11px 14px; border: 1px solid #b9d6ef; border-radius: 10px;
+       background: #eef7ff; color: #214d70;
+     }
+
+  </style>
+</head>
+<body data-page-key="008_es_b" data-next-href="008_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 8 · Esercizio B</span>
+      <h1>B) Rispondi alle domande / Б) Ответьте на вопросы</h1>
+      <p class="hero-subtitle">Scrivi risposte complete in italiano. / Пишите полные ответы по-итальянски.</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">Istruzioni / Инструкция</div>
+      <div class="instruction-text">
+        <p>Rispondi alle domande con frasi complete, in base al testo «Un bravo impiegato».</p>
+        <p lang="ru">Ответьте на вопросы полными предложениями по тексту «Un bravo impiegato».</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Domande dell’esercizio">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Vai direttamente alla domanda"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation student-navigation" aria-label="Navigazione delle domande">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="008_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inbox-exercise.js?v=2"></script>
+  <script>
+    ParloInboxExercise.init({
+             unitNumber: 8,
+               exercisePath: "008_es_b",
+ 
+
+
+      questions: [
+        {
+          key: "q1",
+          title: "Dove lavora Marco?",
+          placeholder: "Marco lavora...",
+          modelAnswer: "Marco lavora in una ditta commerciale.",
+          modelVariants: ["Marco lavora come impiegato in una ditta commerciale."],
+          grammarNoteRu: "Dove? спрашивает о месте. Перед названием организации здесь используется предлог in: in una ditta commerciale."
+        },
+        {
+          key: "q2",
+          title: "Che lavoro fa Marco?",
+          placeholder: "Marco lavora come...",
+          modelAnswer: "Marco lavora come impiegato.",
+          modelVariants: ["Marco è impiegato in una ditta commerciale."],
+          grammarNoteRu: "После lavorare для обозначения профессии часто используется come: lavorare come impiegato."
+        },
+        {
+          key: "q3",
+          title: "Dove fa colazione Marco la mattina?",
+          placeholder: "La mattina Marco fa colazione...",
+          modelAnswer: "La mattina Marco fa colazione a casa e beve solo un caffè.",
+          modelVariants: ["Marco fa colazione a casa la mattina.", "Prima di uscire di casa, Marco beve un caffè."],
+          grammarNoteRu: "Fare colazione — устойчивое выражение «завтракать». Место выражается сочетанием a casa; из текста следует, что Марко пьёт кофе до выхода из дома."
+        },
+        {
+          key: "q4",
+          title: "A che ora arriva in ufficio Marco?",
+          placeholder: "Marco arriva in ufficio...",
+          modelAnswer: "Marco arriva in ufficio alle otto.",
+          modelVariants: ["Alle 8 Marco arriva in ufficio."],
+          grammarNoteRu: "Точное время обычно указывается с предлогом a: alle otto (a + le)."
+        },
+        {
+          key: "q5",
+          title: "Che cosa fanno alle undici i colleghi di Marco?",
+          placeholder: "Alle undici i colleghi di Marco...",
+          modelAnswer: "Alle undici i colleghi di Marco fanno una pausa.",
+          modelVariants: ["I colleghi di Marco fanno una pausa alle 11."],
+          grammarNoteRu: "I colleghi — подлежащее во множественном числе, поэтому глагол fare принимает форму fanno."
+        },
+        {
+          key: "q6",
+          title: "Che cosa fanno i colleghi durante la pausa caffè?",
+          placeholder: "Durante la pausa caffè i colleghi...",
+          modelAnswer: "Durante la pausa caffè i colleghi vanno al bar a bere un caffè.",
+          modelVariants: ["I colleghi vanno al bar e bevono un caffè durante la pausa."],
+          grammarNoteRu: "Идти в бар — andare al bar (a + il). После andare можно использовать a + инфинитив: vanno a bere."
+        },
+        {
+          key: "q7",
+          title: "Che cosa fa Marco quando i colleghi vanno in pausa?",
+          placeholder: "Quando i colleghi vanno in pausa, Marco...",
+          modelAnswer: "Quando i colleghi vanno in pausa, Marco resta in ufficio perché ha molto da fare.",
+          modelVariants: ["Marco non va al bar con i colleghi: resta in ufficio a lavorare."],
+          grammarNoteRu: "Marco — единственное число: resta и ha. Perché вводит причину и обычно стоит перед глаголом в придаточной части."
+        },
+        {
+          key: "q8",
+          title: "A che ora è la pausa pranzo?",
+          placeholder: "La pausa pranzo è...",
+          modelAnswer: "La pausa pranzo è a mezzogiorno.",
+          modelVariants: ["La pausa pranzo è alle dodici."],
+          grammarNoteRu: "A mezzogiorno означает «в полдень»; то же время можно выразить как alle dodici."
+        },
+        {
+          key: "q9",
+          title: "Dove pranzano i colleghi di Marco?",
+          placeholder: "I colleghi di Marco pranzano...",
+          modelAnswer: "I colleghi di Marco pranzano in una trattoria vicino all’ufficio.",
+          modelVariants: ["I colleghi di Marco vanno a pranzo in una trattoria vicino all’ufficio."],
+          grammarNoteRu: "I colleghi — множественное число, поэтому pranzare → pranzano. Говорим in una trattoria, но alla mensa (a + la)."
+        },
+        {
+          key: "q10",
+          title: "Cosa mangiano per pranzo i colleghi di Marco?",
+          placeholder: "Per pranzo i colleghi di Marco...",
+          modelAnswer: "Per pranzo i colleghi di Marco mangiano un piatto di lasagne e bevono un po’ di vino.",
+          modelVariants: ["I colleghi mangiano le lasagne e bevono un po’ di vino a pranzo."],
+          grammarNoteRu: "I colleghi — множественное число: mangiano и bevono. Un piatto di lasagne означает «порция лазаньи»."
+        },
+        {
+          key: "q11",
+          title: "Dove pranza Marco?",
+          placeholder: "Marco pranza...",
+          modelAnswer: "Marco pranza alla mensa aziendale.",
+          modelVariants: ["Marco va alla mensa aziendale per pranzare."],
+          grammarNoteRu: "Alla — это a + la: alla mensa. Прилагательное aziendale согласуется с существительным mensa в женском роде."
+        },
+        {
+          key: "q12",
+          title: "Che cosa mangia Marco per pranzo?",
+          placeholder: "Per pranzo Marco mangia...",
+          modelAnswer: "Per pranzo Marco mangia una minestrina.",
+          modelVariants: ["Marco mangia una minestrina a pranzo."],
+          grammarNoteRu: "Marco — единственное число, поэтому mangiare → mangia. Una minestrina — существительное женского рода."
+        },
+        {
+          key: "q13",
+          title: "Che cosa fanno dopo pranzo i colleghi?",
+          placeholder: "Dopo pranzo i colleghi...",
+          modelAnswer: "Dopo pranzo i colleghi fanno una passeggiata nel giardino davanti alla ditta.",
+          modelVariants: ["I colleghi passeggiano nel giardino davanti alla ditta dopo pranzo."],
+          grammarNoteRu: "Fare una passeggiata — устойчивое выражение «гулять». Nel — это in + il: nel giardino."
+        },
+        {
+          key: "q14",
+          title: "Con chi ha una riunione Marco nel pomeriggio?",
+          placeholder: "Nel pomeriggio Marco ha una riunione...",
+          modelAnswer: "Nel pomeriggio Marco ha una riunione con i clienti.",
+          modelVariants: ["Marco partecipa a una riunione con i clienti nel pomeriggio."],
+          grammarNoteRu: "Con означает «с»: una riunione con i clienti. Для выражения «участвовать в собрании» можно сказать partecipare a una riunione."
+        },
+        {
+          key: "q15",
+          title: "Che reazione hanno i clienti alla presentazione di Marco?",
+          placeholder: "I clienti...",
+          modelAnswer: "I clienti sono molto soddisfatti della presentazione di Marco e comprano tutti i prodotti.",
+          modelVariants: ["La presentazione di Marco piace ai clienti: sono molto soddisfatti.", "Marco convince i clienti a comprare tutti i prodotti."],
+          grammarNoteRu: "I clienti — множественное число мужского рода: soddisfatti. В выражении piacere: la presentazione piace ai clienti."
+        },
+        {
+          key: "q16",
+          title: "Che aumento riceve alla fine Marco dal direttore?",
+          placeholder: "Alla fine Marco riceve...",
+          modelAnswer: "Alla fine Marco riceve un aumento di lavoro, non di stipendio.",
+          modelVariants: ["Il direttore promette a Marco un aumento... di lavoro!"],
+          grammarNoteRu: "Aumento di lavoro означает увеличение объёма работы. Это шутка: речь не о повышении зарплаты (aumento di stipendio)."
+        }
+      ]
+    });
+  </script>
+  <script src="./008_unit-nav.js?v=2"></script>
+</body>
+</html>

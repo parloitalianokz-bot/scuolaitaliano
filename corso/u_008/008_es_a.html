@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it" style='--es-a-bg: url("img/sfondo.webp")'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unità 8 — Domande e risposte sul racconto Un bravo impiegato.">
+  <title>Unità 8 — Domande e risposte</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/es-a.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .question-support { margin: 0 0 16px; padding: 13px 16px; border: 1px solid #d8e5d8; border-radius: 14px; background: rgba(255,254,250,.96); color: var(--text); line-height: 1.55; }
+    .question-support strong { color: var(--primary-dark); }
+    .question-support p { margin: 0; }
+    #exercise-progress.overall-progress { display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 2px 8px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+    #exercise-progress .progress-step { flex: 0 0 34px; min-height: 32px; scroll-snap-align: start; }
+    .challenge-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 12px; }
+    .challenge-controls button { min-height: 40px; padding: 8px 18px; border: 0; border-radius: 11px; background: var(--primary); color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(71,119,85,.2); }
+    .challenge-controls button:hover:not(:disabled) { background: var(--primary-dark); }
+    .challenge-controls button:disabled { background: #cbd5cb; color: #5f6863; cursor: not-allowed; opacity: .75; box-shadow: none; }
+    .challenge-status { margin: 0; color: var(--error); font-weight: 700; }
+    .challenge-result { width: 100%; padding: 9px 13px; border: 1px solid #b7dfc1; border-radius: 10px; background: var(--success-bg); color: #17623c; line-height: 1.55; }
+    .challenge-result[hidden] { display: none; }
+    .challenge-result p { margin: 5px 0; }
+    .challenge-result p:first-child { margin-top: 0; }
+    .challenge-result p:last-child { margin-bottom: 0; }
+    .challenge-result .explanation { color: var(--text); }
+    @media (max-width: 680px) { #exercise-progress.overall-progress { gap: 4px; } #exercise-progress .progress-step { flex-basis: 32px; min-height: 32px; } .question-support { padding: 11px 12px; } }
+  </style>
+</head>
+<body data-page-key="008_es_a" data-next-href="008_es_b.html" data-next-label="Vai all’esercizio B →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 8 · Esercizio A</span>
+      <h1>A) Domande e risposte / Вопросы и ответы</h1>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">Istruzioni / Инструкция</div>
+      <div class="instruction-text">
+        <p>Leggi lo spunto, formula una domanda corretta e scegli l’opzione giusta (a o b).</p>
+        <p lang="ru">Прочитай подсказку, сформулируй правильный вопрос и выбери правильный вариант ответа (a или b).</p>
+      </div>
+    </section>
+    <aside class="question-support" aria-label="Parole utili per fare le domande">
+      <p><strong>💡 Parole utili per fare le domande / <span lang="ru">Полезные вопросительные слова</span>:</strong> Dove? (Где? Куда?) · Che lavoro fa? (Кем работает?) · A che ora? (В котором часу?) · Quando? (Когда?) · Che cosa? / Cosa? (Что?) · Perché? (Почему?)</p>
+    </aside>
+    <section class="card" aria-label="Domande dell’esercizio"></section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script>
+    window.ES_A_DATA = [
+      { hint: "Marco lavora", options: ["in un ristorante", "in una ditta commerciale"], correctOption: 1, inputType: "text", questionBase: "Dove lavora Marco?", questionVariants: ["Dove lavora Marco?", "Per chi lavora Marco?"], explanationRu: "Спрашиваем о месте работы, поэтому используем Dove? («Где?»). Глагол lavorare ставится перед подлежащим." },
+      { hint: "Marco lavora come", options: ["impiegato della ditta", "direttore generale della ditta"], correctOption: 0, inputType: "text", questionBase: "Che lavoro fa Marco?", questionVariants: ["Che lavoro fa Marco?", "Qual è la professione di Marco?", "Qual è il ruolo di Marco?"], explanationRu: "Для вопроса о профессии или должности («Кем работает?») используется устойчивая фраза Che lavoro fa...?." },
+      { hint: "La mattina Marco fa colazione", options: ["a casa", "al bar"], correctOption: 0, inputType: "text", questionBase: "Dove fa colazione Marco la mattina?", questionVariants: ["Dove fa colazione Marco la mattina?", "Marco fa colazione a casa o al bar?"], explanationRu: "В тексте сказано, что он пьёт кофе и только потом выходит из дома (esce di casa), значит завтракает дома." },
+      { hint: "Marco va in ufficio", options: ["in macchina", "in autobus"], correctOption: 1, inputType: "text", questionBase: "Come va in ufficio Marco?", questionVariants: ["Come va in ufficio Marco?", "Con quale mezzo va in ufficio Marco?"], explanationRu: "Для вопроса о транспорте («Как / на чём добирается?») используем Come? и предлог in перед видом транспорта (in autobus)." },
+      { hint: "Marco arriva in ufficio", options: ["alle dieci", "alle otto"], correctOption: 1, inputType: "text", questionBase: "A che ora arriva Marco in ufficio?", questionVariants: ["A che ora arriva Marco in ufficio?", "Quando arriva in ufficio Marco?"], explanationRu: "Для вопроса о точном времени («В котором часу?») всегда используем A che ora? (предлог a обязателен)." },
+      { hint: "Appena arriva in ufficio, Marco", options: ["scrive email e prepara documenti", "fa una pausa caffè"], correctOption: 0, inputType: "text", questionBase: "Che cosa fa Marco appena arriva in ufficio?", questionVariants: ["Che cosa fa Marco appena arriva in ufficio?", "Cosa fa Marco la mattina in ufficio?"], explanationRu: "Спрашиваем о действиях Марко в начале рабочего дня: scrive le email («пишет письма») и prepara documenti («готовит документы»)." },
+      { hint: "Alle undici i colleghi di Marco", options: ["fanno una pausa", "vanno a pranzo"], correctOption: 0, inputType: "text", questionBase: "Che cosa fanno i colleghi di Marco alle undici?", questionVariants: ["Che cosa fanno i colleghi di Marco alle undici?", "Cosa fanno i colleghi alle 11?"], explanationRu: "Che cosa и Cosa («Что?») взаимозаменяемы в вопросах о действии." },
+      { hint: "Durante la pausa i colleghi di Marco", options: ["parlano di lavoro", "bevono un caffè"], correctOption: 1, inputType: "text", questionBase: "Che cosa bevono i colleghi durante la pausa?", questionVariants: ["Che cosa bevono i colleghi durante la pausa?", "Che cosa fanno i colleghi al bar?"], explanationRu: "Множественное число: i colleghi (они) → bevono (от неправильного глагола bere — пить)." },
+      { hint: "Quando i colleghi vanno in pausa", options: ["Marco resta in ufficio a lavorare", "Marco va con loro al bar"], correctOption: 0, inputType: "text", questionBase: "Che cosa fa Marco quando i colleghi vanno in pausa?", questionVariants: ["Che cosa fa Marco quando i colleghi vanno in pausa?", "Dove resta Marco durante la pausa?"], explanationRu: "Здесь спрашиваем о действии Марко (Che cosa fa?) в тот момент, когда коллеги уходят на перерыв." },
+      { hint: "La pausa pranzo", options: ["è alle 12", "è alle 15"], correctOption: 0, inputType: "text", questionBase: "A che ora è la pausa pranzo?", questionVariants: ["A che ora è la pausa pranzo?", "Quando è la pausa pranzo?"], explanationRu: "В тексте сказано A mezzogiorno («В полдень»), что соответствует 12 часам (alle 12)." },
+      { hint: "I colleghi di Marco", options: ["pranzano alla mensa aziendale", "pranzano in trattoria"], correctOption: 1, inputType: "text", questionBase: "Dove pranzano i colleghi di Marco?", questionVariants: ["Dove pranzano i colleghi di Marco?", "Dove vanno a pranzo i colleghi?"], explanationRu: "Вопросительное слово Dove? («Где? Куда?») + глагол pranzare во множественном числе (pranzano)." },
+      { hint: "Marco pranza", options: ["in trattoria con i colleghi", "alla mensa aziendale"], correctOption: 1, inputType: "text", questionBase: "Dove pranza Marco?", questionVariants: ["Dove pranza Marco?", "Marco pranza in trattoria o alla mensa aziendale?"], explanationRu: "В тексте используется слово invece («наоборот / а вот»), чтобы противопоставить Марко коллегам: он обедает в корпоративной столовой (alla mensa aziendale)." },
+      { hint: "A pranzo i colleghi", options: ["mangiano un panino", "mangiano la pasta e bevono il vino"], correctOption: 1, inputType: "text", questionBase: "Che cosa mangiano e bevono i colleghi a pranzo?", questionVariants: ["Che cosa mangiano e bevono i colleghi a pranzo?", "Cosa mangiano i colleghi in trattoria?"], explanationRu: "В тексте упоминаются лазанья (lasagne) — это вид итальянской пасты (la pasta)." },
+      { hint: "Marco", options: ["mangia le lasagne", "mangia una minestrina"], correctOption: 1, inputType: "text", questionBase: "Che cosa mangia Marco a pranzo?", questionVariants: ["Che cosa mangia Marco a pranzo?", "Cosa mangia Marco alla mensa?"], explanationRu: "Слово minestrina (лёгкий супчик) противопоставляется сытной лазанье коллег." },
+      { hint: "Dopo pranzo i colleghi", options: ["vanno a casa", "fanno una passeggiata in giardino"], correctOption: 1, inputType: "text", questionBase: "Che cosa fanno i colleghi dopo pranzo?", questionVariants: ["Che cosa fanno i colleghi dopo pranzo?", "Dove vanno i colleghi dopo pranzo?"], explanationRu: "Устойчивое выражение fare una passeggiata — «прогуляться / совершить прогулку»." },
+      { hint: "Marco va alla riunione", options: ["dopo pranzo", "prima di pranzo"], correctOption: 0, inputType: "text", questionBase: "Quando va alla riunione Marco?", questionVariants: ["Quando va alla riunione Marco?", "Marco va alla riunione prima o dopo pranzo?"], explanationRu: "Используем Quando? («Когда?»), чтобы уточнить время события: dopo pranzo («после обеда»)." },
+      { hint: "Ai clienti e al direttore", options: ["piace la presentazione di Marco", "non piace la presentazione di Marco"], correctOption: 0, inputType: "text", questionBase: "Piace la presentazione di Marco ai clienti e al direttore?", questionVariants: ["Piace la presentazione di Marco ai clienti e al direttore?", "Come trova il direttore la presentazione di Marco?"], explanationRu: "Глагол piacere согласуется с тем, что нравится (la presentazione — ед. ч. → piace)." },
+      { hint: "Alla fine Marco riceve", options: ["un aumento di stipendio", "un aumento di lavoro"], correctOption: 1, inputType: "text", questionBase: "Che cosa riceve Marco alla fine?", questionVariants: ["Che cosa riceve Marco alla fine?", "Che cosa dice il direttore a Marco alla fine?"], explanationRu: "Ирония текста: директор обещает «повышение» (aumento), но не зарплаты (stipendio), а объёма работы (lavoro)!" }
+    ];
+  </script>
+  <script src="../shared/es-a-engine.js?v=3"></script>
+  <script src="./008_unit-nav.js?v=2"></script>
+</body>
+</html>

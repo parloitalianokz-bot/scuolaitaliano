@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Autovalutazione bilingue finale dell'Unità 8: routine quotidiana, verbi riflessivi e racconto della giornata.">
+  <title>Unità 8 — Il tuo bilancio</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <link rel="stylesheet" href="../shared/self-assessment.css?v=1">
+</head>
+<body data-page-key="008_autovalutazione">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <script src="./008_unit-nav.js?v=2"></script>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 8 · Autovalutazione</span>
+      <h1>✅ Il tuo bilancio dell'Unità 8 <span class="title-translation" lang="ru">/ Твой результат</span></h1>
+      <p class="hero-subtitle assessment-subtitle">
+        <span>Come ti senti dopo questa unità? Scegli una faccina per ogni obiettivo.</span>
+        <span lang="ru">Как ты себя чувствуешь после этого урока? Выбери смайлик для каждой цели.</span>
+      </p>
+    </header>
+
+    <section class="card self-assessment" aria-label="Autovalutazione finale">
+      <p class="assessment-intro">
+        Non è un test e non ci sono risposte giuste o sbagliate: questa scheda serve a capire che cosa sai già fare e che cosa vuoi ripassare.
+        <span class="goal-translation" lang="ru">Это не контрольная, здесь нет правильных и неправильных ответов: эта анкета поможет понять, что ты уже умеешь и что хочешь повторить.</span>
+      </p>
+      <div id="assessment-form">
+        <div id="goal-list" class="goal-list"></div>
+        <button id="submit-assessment" class="assessment-submit" type="button" disabled>
+          <span class="submit-label">Invia il mio bilancio <span lang="ru">Отправить результат</span></span>
+        </button>
+      </div>
+      <div id="assessment-status" class="assessment-status" role="status" aria-live="polite" hidden></div>
+      <section id="assessment-results" class="assessment-feedback" aria-live="polite" hidden>
+        <h2>Il tuo prossimo passo / Твой следующий шаг</h2>
+        <p id="feedback-it"></p>
+        <p id="feedback-ru" lang="ru"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_SELF_ASSESSMENT = {
+      voteKey: "parlo_autovalutazione_unita_08_v1",
+      localStatsKey: "parlo_autovalutazione_unita_08_test_stats_v1",
+      statsPath: "statistiche/unita_08",
+      objectives: [
+        {
+          it: "So coniugare i verbi riflessivi al presente usando i pronomi giusti (mi, ti, si, ci, vi, si) prima del verbo.",
+          ru: "Я умею спрягать возвратные глаголы в настоящем времени, используя правильные частицы (mi, ti, si, ci, vi, si) перед глаголом."
+        },
+        {
+          it: "Conosco e uso le espressioni della routine quotidiana (farsi la doccia, lavarsi i denti, prepararsi, rilassarsi...).",
+          ru: "Я знаю и использую выражения повседневной рутины (farsi la doccia, lavarsi i denti, prepararsi, rilassarsi...)."
+        },
+        {
+          it: "So collegare le frasi per raccontare una giornata usando i connettivi (prima, poi, dopo, invece, alla fine).",
+          ru: "Я умею связывать предложения, чтобы рассказать о дне, используя слова-связки (prima, poi, dopo, invece, alla fine)."
+        },
+        {
+          it: "So parlare del mio lavoro o dei miei studi, delle pause e delle mie abitudini giornaliere.",
+          ru: "Я могу рассказать о своей работе или учёбе, о перерывах и о своих ежедневных привычках."
+        }
+      ],
+      choices: [
+        { key: "happy", emoji: "😊", it: "Sì, senza problemi!", ru: "Да, легко!" },
+        { key: "neutral", emoji: "😐", it: "Così così, devo ripassare", ru: "Более-менее, нужно повторить" },
+        { key: "thinking", emoji: "🤔", it: "Non ancora", ru: "Пока нет" }
+      ]
+    };
+  </script>
+  <script src="../shared/self-assessment.js?v=1"></script>
+</body>
+</html>

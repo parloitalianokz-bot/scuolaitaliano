@@ -450,7 +450,9 @@
 
     const db = window.ParloModes ? ParloModes.initFirebase() : null;
     if (!db) {
-      setConnectionMessage("⚠️ Connessione al database non disponibile: verifica la rete o ricarica la pagina.");
+      setConnectionMessage(window.ParloTeacherPreview
+        ? "👀 Anteprima docente: nessuna risposta verrà salvata."
+        : "⚠️ Connessione al database non disponibile: verifica la rete o ricarica la pagina.");
     } else {
       db.ref(".info/connected").on("value", snap => {
         if (snap.val() === false) {

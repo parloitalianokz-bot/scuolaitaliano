@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it" style='--es-a-bg: url("img/sfondo.webp")'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Grammatica visiva: abbina i contesti della giornata alle azioni riflessive. Unità 8.">
+  <title>Unità 8 — Abbinamento Contesto → Azione · Esercizio F</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/es-a.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <link rel="stylesheet" href="../shared/abbinamento.css?v=1">
+</head>
+<body data-page-key="008_es_f" data-next-href="008_es_g.html" data-next-label="Vai all’esercizio G →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 8 · Esercizio F</span>
+      <h1>Abbinamento «Contesto → Azione» / Контекст → Действие</h1>
+      <p class="hero-subtitle">Grammatica visiva · Verbi riflessivi · Утро, работа и вечер Марко</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">Istruzioni / Инструкция</div>
+      <div class="instruction-text">
+        <p>Associa ogni azione al contesto giusto della giornata. Osserva le espressioni intere, non serve tradurre parola per parola!</p>
+        <p lang="ru">Соотнеси каждое действие с подходящим контекстом дня. Запоминай выражения целиком, не переводя дословно!</p>
+      </div>
+    </section>
+
+    <section class="card matching-card" aria-label="Abbina i contesti alle azioni">
+      <div id="connection-banner" class="connection-banner" role="status" aria-live="polite" hidden></div>
+      <div id="turn-panel" class="matching-turn-panel" hidden>
+        <label for="assign-turn">👩‍🏫 Assegna il turno di lavoro:</label>
+        <select id="assign-turn" aria-label="Seleziona chi può abbinare i tasselli"></select>
+      </div>
+      <p id="turn-badge" class="turn-pill matching-turn-badge" aria-live="polite">⏳ Turno in attesa</p>
+      <div id="tile-bank" class="tile-bank" aria-label="Banca dei tasselli mescolati"></div>
+      <p id="matching-help" class="matching-help" aria-live="polite">Seleziona un tassello e poi uno slot, oppure trascinalo.</p>
+      <div id="matching-contexts" class="matching-contexts"></div>
+      <div class="matching-actions">
+        <button id="check-matches" type="button" hidden>Verifica e vedi la spiegazione / Проверить и посмотреть объяснение</button>
+        <p id="matching-feedback" class="matching-feedback" aria-live="polite"></p>
+      </div>
+      <p class="matching-note" lang="ru">В онлайн-уроке работай только в свой ход. Все участники видят изменения сразу.</p>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="./008_unit-nav.js?v=2"></script>
+  <script src="../shared/motore_abbinamento.js?v=1"></script>
+  <script>
+    ParloAbbinamento.init({
+      exercise: "008_es_f",
+      unitNumber: 8,
+      contexts: [
+        {
+          id: "sveglia",
+          text: "⏰ Alle 6:30 nel letto (quando suona la sveglia)…",
+          actions: ["svegliarsi", "alzarsi subito"],
+          explanation: "svegliarsi — просыпаться, alzarsi subito — сразу вставать. Обрати внимание: оба глагола возвратные, частица -si стоит в конце инфинитива."
+        },
+        {
+          id: "bagno",
+          text: "🚿 In bagno la mattina…",
+          actions: ["farsi la doccia", "lavarsi i denti"],
+          explanation: "farsi la doccia — принимать душ, lavarsi i denti — чистить зубы (в итальянском языке не нужно говорить «свои зубы» / i suoi denti, возвратная форма уже показывает, что действие направлено на себя)."
+        },
+        {
+          id: "specchio",
+          text: "🪞 Davanti allo specchio prima di uscire…",
+          actions: ["pettinarsi", "controllarsi"],
+          explanation: "pettinarsi — причёсываться, controllarsi — проверять свой внешний вид (всё ли в порядке)."
+        },
+        {
+          id: "camera",
+          text: "👔 In camera da letto prima di andare in ufficio…",
+          actions: ["vestirsi velocemente", "prepararsi per il lavoro"],
+          explanation: "vestirsi velocemente — быстро одеваться, prepararsi per il lavoro — собираться / готовиться на работу."
+        },
+        {
+          id: "bar",
+          text: "☕ Al bar alle 11 con i colleghi…",
+          actions: ["fermarsi a prendere un caffè", "prendersi una pausa"],
+          explanation: "fermarsi a prendere un caffè — остановиться выпить кофе, prendersi una pausa — сделать перерыв (для себя)."
+        },
+        {
+          id: "riunione",
+          text: "💼 Alla riunione con i clienti importanti…",
+          actions: ["impegnarsi molto"],
+          explanation: "impegnarsi molto — очень стараться, выкладываться на работе."
+        },
+        {
+          id: "ritardo",
+          text: "😠 Quando qualcosa va male o siamo in ritardo…",
+          actions: ["arrabbiarsi"],
+          explanation: "arrabbiarsi — злиться, сердиться."
+        },
+        {
+          id: "sera",
+          text: "🛋️ La sera sul divano dopo una giornata lunga…",
+          actions: ["rilassarsi", "addormentarsi"],
+          explanation: "rilassarsi — расслабляться, addormentarsi — засыпать (внимание: в русском языке глагол «засыпать» невозвратный, а в итальянском — возвратный!)."
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

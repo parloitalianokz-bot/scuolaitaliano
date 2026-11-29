@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rispondi alle domande sulla tua giornata di studio o di lavoro. Unità 8, esercizio I.">
+  <title>Unità 8 — Un bravo impiegato · Esercizio I</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .word-bank { margin: 0 0 20px; border: 1px solid #d8e5d8; border-radius: 14px; background: rgba(255,254,250,.96); }
+    .word-bank summary { padding: 12px 17px; color: var(--primary-dark); font-weight: 800; cursor: pointer; }
+    .word-bank p { margin: 0; padding: 0 17px 14px; line-height: 1.6; }
+    .mode-note { margin: 0 0 14px; color: var(--text-muted); font-size: .92rem; line-height: 1.5; }
+    .distance-submit { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .distance-submit .btn-submit-contribution { min-height: 44px; }
+    .distance-submit-status { margin: 9px 0 0; color: var(--text-muted); font-size: .9rem; }
+  </style>
+</head>
+<body data-page-key="008_es_i" data-next-href="008_es_j.html" data-next-label="Vai all’esercizio J →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 8 · Esercizio I</span>
+      <h1>I) Rispondi alle domande / Ответь на вопросы</h1>
+      <p class="hero-subtitle">Parla della tua giornata di studio o di lavoro. / Расскажи о своём учебном или рабочем дне.</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">Istruzioni / Инструкция</div>
+      <div class="instruction-text">
+        <p>Rispondi per iscritto con frasi complete (usa soggetto e verbo!). In lezione online, rispondi alla domanda assegnata dall'insegnante.</p>
+        <p lang="ru">Ответь письменно полными предложениями (используй подлежащее и глагол!). На онлайн-уроке ответь на вопрос, который назначил преподаватель.</p>
+      </div>
+    </section>
+
+    <details class="word-bank">
+      <summary>🔗 Parole utili / Полезные слова</summary>
+      <p>di solito <span lang="ru">(обычно)</span> · prima / poi <span lang="ru">(сначала / потом)</span> · durante la pausa <span lang="ru">(во время перерыва)</span> · invece <span lang="ru">(а вот / наоборот)</span> · perché <span lang="ru">(потому что)</span></p>
+    </details>
+
+    <p id="mode-note" class="mode-note" role="status" aria-live="polite"></p>
+    <section class="card" aria-label="Domande sulla giornata di studio o di lavoro">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Domande · Seleziona una domanda:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Vai direttamente alla domanda"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation student-navigation" aria-label="Navigazione delle domande">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="008_es_j.html" hidden>Vai all’esercizio J →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inbox-exercise.js?v=3"></script>
+  <script src="./008_unit-nav.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    const modeDescriptions = {
+      online: "💬 Modalità online: rispondi alla domanda assegnata dall’insegnante durante il tuo turno.",
+      distance: "✍️ Modalità a distanza: funzioni specifiche in fase di completamento.",
+      individual: "🏋️ Autoapprendimento: funzioni specifiche in fase di completamento."
+    };
+    document.getElementById("mode-note").textContent = modeDescriptions[session.activityMode] || modeDescriptions.online;
+
+    ParloInboxExercise.init({
+      unitNumber: 8,
+      exercisePath: "008_es_i",
+      itemsLabel: "Domanda",
+      placeholder: "Scrivi una frase completa in italiano.",
+      questions: [
+        {
+          key: "q1",
+          title: "Tu lavori o studi?",
+        },
+        {
+          key: "q2",
+          title: "Che lavoro fai? / Che cosa studi?",
+        },
+        {
+          key: "q3",
+          title: "A che ora ti svegli e come ti prepari la mattina?",
+        },
+        {
+          key: "q4",
+          title: "A che ora cominci a lavorare / studiare?",
+        },
+        {
+          key: "q5",
+          title: "Come sono i tuoi colleghi / i tuoi compagni di corso?",
+        },
+        {
+          key: "q6",
+          title: "Cosa ti piace di più del tuo lavoro / dei tuoi studi?",
+        },
+        {
+          key: "q7",
+          title: "Quante pause fai durante la giornata e cosa fai quando sei in pausa?",
+        },
+        {
+          key: "q8",
+          title: "Dove e cosa mangi durante la pausa pranzo?",
+        },
+        {
+          key: "q9",
+          title: "A che ora finisci di lavorare / studiare e come ti rilassi la sera?",
+        },
+        {
+          key: "q10",
+          title: "Secondo te, qual è un lavoro interessante? Perché?",
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

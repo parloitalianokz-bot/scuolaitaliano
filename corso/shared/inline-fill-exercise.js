@@ -396,12 +396,23 @@
       const sentenceBox = document.createElement("p");
       sentenceBox.className = "sentence-content";
 
-      let blankCounter = 0;
+            let blankCounter = 0;
+      let currentMessage = null;
       sentence.parts.forEach(part => {
         if (typeof part === "string") {
           const span = document.createElement("span");
           span.innerHTML = part;
-          sentenceBox.appendChild(span);
+          if (currentMessage) {
+            while (span.firstChild) currentMessage.appendChild(span.firstChild);
+          } else {
+            sentenceBox.appendChild(span);
+          }
+          return;
+        }
+        if (part && typeof part.message === "string") {
+          currentMessage = document.createElement("span");
+          currentMessage.className = `chat-message ${part.message}`;
+          sentenceBox.appendChild(currentMessage);
           return;
         }
                 if (isFieldPart(part)) {
@@ -449,7 +460,7 @@
           });
 
           wrap.append(input, mark);
-          sentenceBox.appendChild(wrap);
+          (currentMessage || sentenceBox).appendChild(wrap);
           inputsById[part.id] = { input, wrap, mark, correct: part.correct };
         }
       });
@@ -743,7 +754,9 @@
 
     db = window.ParloModes ? ParloModes.initFirebase() : null;
     if (!db) {
-      setConnectionMessage("⚠️ Connessione al database non disponibile: verifica la rete o ricarica la pagina.");
+      setConnectionMessage(window.ParloTeacherPreview
+        ? "👀 Anteprima docente: nessuna risposta verrà salvata."
+        : "⚠️ Connessione al database non disponibile: verifica la rete o ricarica la pagina.");
     } else {
             if (activityMode === "online") {
         db.ref(".info/connected").on("value", snap => {
