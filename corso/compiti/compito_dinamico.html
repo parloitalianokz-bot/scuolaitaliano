@@ -366,7 +366,7 @@
    <script src="u_001/unit_001_exercises.js"></script>
    <script src="u_002/unit_002_exercises.js?v=2"></script>
        <script src="u_011/unit_011_exercises.js"></script>
-    <script src="u_014/unit_014_exercises.js?v=2"></script>
+    <script src="u_014/unit_014_exercises.js?v=3"></script>
     <script src="u_053/unit_053_exercises.js"></script>
   <script>
     const firebaseConfig = {
@@ -392,7 +392,20 @@
      let answerSaveQueue = Promise.resolve();
         let resolvedExercises = [];
     let teacherReviewData = {};
+    let isTeacherMode = false;
+    let unit14InlineMode = false;
+    let teacherFinalCommentInput = null;
     const activePickByEx = {};
+
+    function safeReviewKey(value) {
+      return String(value).replace(/[.#$\/\[\]]/g, "_");
+    }
+
+    function canEditExercise(ex) {
+      if (isTeacherMode) return false;
+      if (!unit14InlineMode || submissionStatus !== "reviewed") return true;
+      return teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
+    }
 
     function findExercisesByIds(ids) {
       const catalog = window.HOMEWORK_EXERCISES_CATALOG || {};
@@ -422,7 +435,8 @@
     }
 
     function persistAnswer(exId, payload) {
-      if (submissionStatus === "reviewed") return;
+      const exercise = resolvedExercises.find(item => String(item.id) === String(exId));
+      if (isTeacherMode || (submissionStatus === "reviewed" && (!unit14InlineMode || !exercise || !canEditExercise(exercise)))) return;
       if (submissionStatus === "pending") {
         submissionStatus = "in-progress";
         setSubmittedVisualState(false);
@@ -444,7 +458,8 @@
     }
 
     async function finalizeExerciseItem(exId, itemId, payload) {
-      if (!submissionRef || submissionStatus === "reviewed") return false;
+      const exercise = resolvedExercises.find(item => String(item.id) === String(exId));
+      if (!submissionRef || isTeacherMode || (submissionStatus === "reviewed" && (!unit14InlineMode || !exercise || !canEditExercise(exercise)))) return false;
       const exerciseAnswers = { ...(answers[exId] || {}) };
       const existing = exerciseAnswers[itemId];
       if (existing && !Array.isArray(existing) && existing.locked === true) return true;
@@ -558,6 +573,62 @@
     }
 
     function appendExerciseReview(card, ex) {
+      if (unit14InlineMode) {
+        const key = safeReviewKey(ex.id);
+        const review = teacherReviewData.exercises?.[key] || {};
+        const panel = document.createElement("section");
+        panel.className = "exercise-review";
+        const heading = document.createElement("h3");
+        heading.textContent = isTeacherMode ? "Revisione di questo esercizio" : "Esito e commento dell’insegnante";
+        panel.appendChild(heading);
+
+        if (isTeacherMode) {
+          const comment = document.createElement("textarea");
+          comment.className = "open-input";
+          comment.maxLength = 1000;
+          comment.placeholder = "Commento per questo esercizio (facoltativo)";
+          comment.value = review.comment || "";
+          comment.setAttribute("aria-label", `Commento per ${ex.title || ex.id}`);
+          const actions = document.createElement("div");
+          actions.className = "word-order-actions";
+          [["approved", "✓ Approva"], ["rejected", "✕ Non approva"]].forEach(([grade, label]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "primary";
+            button.textContent = review.grade === grade ? `${label} · salvato` : label;
+            button.addEventListener("click", async () => {
+              button.disabled = true;
+              saveStatus.textContent = "Salvataggio della revisione…";
+              try {
+                const record = { grade, comment: comment.value.trim(), reviewedBy: teacherName, updatedAt: Date.now() };
+                await submissionRef.child(`teacherReview/exercises/${key}`).set(record);
+                teacherReviewData.exercises = { ...(teacherReviewData.exercises || {}), [key]: record };
+                actions.querySelectorAll("button").forEach(item => { item.disabled = false; item.textContent = item === button ? `${label} · salvato` : item.textContent.replace(" · salvato", ""); });
+                saveStatus.textContent = "Esito e commento dell’esercizio salvati. ✓";
+              } catch (_) {
+                button.disabled = false;
+                saveStatus.textContent = "Errore nel salvare la revisione dell’esercizio.";
+              }
+            });
+            actions.appendChild(button);
+          });
+          panel.append(comment, actions);
+        } else {
+          const outcome = document.createElement("p");
+          outcome.className = `review-item ${review.grade === "approved" ? "correct" : review.grade === "rejected" ? "incorrect" : "ungraded"}`;
+          outcome.textContent = review.grade === "approved" ? "✓ Esercizio approvato" : review.grade === "rejected" ? "✕ Da rifare: modifica le risposte e invia di nuovo il compito" : "In attesa della revisione dell’insegnante";
+          panel.appendChild(outcome);
+          if (review.comment) {
+            const comment = document.createElement("p");
+            comment.className = "teacher-comment-text";
+            comment.textContent = `Commento dell’insegnante: ${review.comment}`;
+            panel.appendChild(comment);
+          }
+        }
+        card.appendChild(panel);
+        return;
+      }
+
       const savedAnswers = answers[ex.id] || {};
       const rows = reviewRowsForExercise(ex, { answers });
       const teacherRows = teacherReviewData.answers?.[ex.id] || {};
@@ -637,7 +708,7 @@
     function renderExercises() {
       container.replaceChildren();
       const disabled = submissionStatus === "reviewed";
-      if (disabled) renderReviewSummary();
+      if (disabled && !unit14InlineMode) renderReviewSummary();
 
 
       resolvedExercises.forEach((ex, exIdx) => {
@@ -669,7 +740,7 @@
         const bodyEl = window.renderExerciseBody({
           ex,
           savedAnswers: answers[ex.id] || {},
-          disabled,
+          disabled: !canEditExercise(ex),
           activePick: activePickByEx[ex.id] || null,
           onPickChange(nextPick) {
             activePickByEx[ex.id] = nextPick;
@@ -694,9 +765,30 @@
         });
 
                 card.appendChild(bodyEl);
-        if (disabled) appendExerciseReview(card, ex);
+        if (isTeacherMode || (unit14InlineMode && (submissionStatus === "reviewed" || teacherReviewData.exercises?.[safeReviewKey(ex.id)]))) appendExerciseReview(card, ex);
         container.appendChild(card);
       });
+      if (isTeacherMode && unit14InlineMode) renderUnit14TeacherFooter();
+    }
+
+    function renderUnit14TeacherFooter() {
+      let footer = container.querySelector(".unit14-teacher-footer");
+      if (footer) return;
+      footer = document.createElement("section");
+      footer.className = "final-review-comment unit14-teacher-footer";
+      const label = document.createElement("label");
+      label.textContent = "Commento generale per lo studente (facoltativo)";
+      teacherFinalCommentInput = document.createElement("textarea");
+      teacherFinalCommentInput.className = "open-input";
+      teacherFinalCommentInput.maxLength = 3000;
+      teacherFinalCommentInput.value = teacherReviewData.finalComment || "";
+      teacherFinalCommentInput.setAttribute("aria-label", "Commento generale per lo studente");
+      label.appendChild(teacherFinalCommentInput);
+      footer.appendChild(label);
+      container.appendChild(footer);
+      submitDesc.innerHTML = "<strong>Revisione dell’insegnante</strong><br><span class=\"note\">Approva o non approvare ogni scheda, aggiungi i commenti e invia la revisione allo studente.</span>";
+      submitBtn.textContent = "Invia la revisione allo studente";
+      submitBox.hidden = false;
     }
 
     function countUnfixedRequiredAnswers() {
@@ -711,7 +803,24 @@
     }
 
     submitBtn.addEventListener("click", async () => {
-      if (!submissionRef || submissionStatus === "reviewed") return;
+      if (!submissionRef) return;
+      if (isTeacherMode && unit14InlineMode) {
+        submitBtn.disabled = true;
+        saveStatus.textContent = "Invio della revisione…";
+        try {
+          const now = Date.now();
+          const finalComment = teacherFinalCommentInput?.value.trim() || "";
+          await submissionRef.update({ status: "reviewed", reviewedAt: now, reviewedBy: teacherName, "teacherReview/finalComment": finalComment, "teacherReview/finalCommentBy": teacherName, "teacherReview/finalCommentUpdatedAt": now });
+          teacherReviewData.finalComment = finalComment;
+          submissionStatus = "reviewed";
+          saveStatus.textContent = "Revisione inviata allo studente. ✓";
+          submitBtn.textContent = "Revisione inviata";
+        } catch (_) {
+          saveStatus.textContent = "Errore durante l’invio della revisione.";
+        } finally { submitBtn.disabled = false; }
+        return;
+      }
+      if (submissionStatus === "reviewed") return;
       const unfixedCount = countUnfixedRequiredAnswers();
       if (unfixedCount > 0 && !window.confirm(
         `Ci sono ${unfixedCount} ${unfixedCount === 1 ? "risposta" : "risposte"} da riordino non ancora inviata/e e fissata/e. Se consegni ora, resteranno modificabili e non saranno salvate come definitive.\n\nVuoi consegnare comunque il compito?\n\nPremi Annulla per tornare agli esercizi e fissare le risposte mancanti.`
@@ -787,6 +896,8 @@
       try { session = JSON.parse(localStorage.getItem("parlo_session") || "null"); } catch (_) {}
 
       const teacherReview = params.get("teacherReview") === "1";
+      isTeacherMode = teacherReview;
+      teacherName = session?.teacher || "";
       const groupId = teacherReview ? params.get("group") : session?.group;
       if (teacherReview && (!groupId || !params.get("student"))) {
         pageMessage.textContent = "Parametri di revisione incompleti. Riapri il compito dalla gestione compiti.";
@@ -810,6 +921,7 @@
 
         document.getElementById("task-title").textContent = assignment.title || "Compito personalizzato";
         resolvedExercises = findExercisesByIds(assignment.selectedExerciseIds || []);
+        unit14InlineMode = Number(assignment.unitNumber) === 14 || resolvedExercises.some(ex => Number(ex.unitNumber) === 14);
         if (!resolvedExercises.length) {
           throw new Error("Nessun esercizio del catalogo corrisponde agli ID selezionati. Verifica che i file unit_XXX_exercises.js siano caricati.");
         }
@@ -821,7 +933,7 @@
           studentName = review.submission.studentName || params.get("student");
           answers = review.submission.answers || {};
           teacherReviewData = review.submission.teacherReview || {};
-          if (review.assignment?.source !== "automatic-composer") {
+          if (!unit14InlineMode && review.assignment?.source !== "automatic-composer") {
             await window.openHomeworkTeacherReview({
               taskData: { title: assignment.title || "Compito personalizzato" },
               buildRows: submission => resolvedExercises.map(ex => ({
@@ -834,12 +946,15 @@
             });
             return;
           }
-          submissionStatus = "reviewed";
+          submissionStatus = review.submission.status || "pending";
           pageMessage.textContent = "";
           workspace.hidden = false;
-          submitBox.hidden = true;
+          if (!unit14InlineMode) {
+            submissionStatus = "reviewed";
+            submitBox.hidden = true;
+          }
           renderExercises();
-          window.addHomeworkTeacherControls({
+          if (!unit14InlineMode) window.addHomeworkTeacherControls({
             submission: review.submission,
             submissionRef,
             session: review.session,
@@ -861,11 +976,16 @@
         workspace.hidden = false;
         if (submissionStatus === "pending") setSubmittedVisualState(true);
         if (submissionStatus === "reviewed") {
-          submitBox.hidden = true;
-          saveStatus.textContent = "Compito già revisionato dall’insegnante.";
           teacherReviewData = sub.teacherReview || {};
+          if (!unit14InlineMode) submitBox.hidden = true;
+          saveStatus.textContent = "Compito già revisionato dall’insegnante.";
         }
         renderExercises();
+        if (unit14InlineMode && submissionStatus === "reviewed") {
+          submitBox.hidden = false;
+          submitDesc.innerHTML = '<strong>Puoi rifare gli esercizi non approvati.</strong><br><span class="note">Le schede approvate restano bloccate; invia di nuovo il compito dopo le correzioni.</span>';
+          submitBtn.textContent = "Invia di nuovo il compito";
+        }
                  if (submissionStatus === "reviewed" && teacherReviewData.finalComment) {
            const feedback = document.createElement("section");
            feedback.className = "final-review-comment";
@@ -883,16 +1003,20 @@
         // Se il docente revisiona mentre il compito è ancora aperto, blocca subito un nuovo invio.
         submissionRef.on("value", snapshot => {
           const latest = snapshot.val();
-          if (!latest || latest.status !== "reviewed" || submissionStatus === "reviewed") return;
+          if (!latest || isTeacherMode || latest.status !== "reviewed" || submissionStatus === "reviewed") return;
           submissionStatus = "reviewed";
           answers = latest.answers || answers;
           teacherReviewData = latest.teacherReview || {};
           saveTimers.forEach(timer => clearTimeout(timer));
           saveTimers.clear();
-          submitBox.hidden = true;
-          submitBtn.disabled = true;
+          submitBox.hidden = !unit14InlineMode;
+          submitBtn.disabled = false;
           saveStatus.textContent = "Compito già revisionato dall’insegnante.";
           renderExercises();
+          if (unit14InlineMode) {
+            submitDesc.innerHTML = '<strong>Puoi rifare gli esercizi non approvati.</strong><br><span class="note">Le schede approvate restano bloccate; invia di nuovo il compito dopo le correzioni.</span>';
+            submitBtn.textContent = "Invia di nuovo il compito";
+          }
         });
       } catch (err) {
         const message = err.message || "Errore durante il caricamento del compito.";

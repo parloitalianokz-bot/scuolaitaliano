@@ -7,13 +7,13 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
   level: "A1",
   description: "Sette sessioni: cinque progressive e due di consolidamento. Le attività chiuse sono autocorreggibili; le produzioni aperte richiedono la revisione dell’insegnante.",
   sessions: [
-    { number: 1, title: "Sessione 1 · Il racconto e i personaggi" },
-    { number: 2, title: "Sessione 2 · Il presente e la durata" },
-    { number: 3, title: "Sessione 3 · Articoli e preposizioni" },
-    { number: 4, title: "Sessione 4 · Sapere o potere?" },
-    { number: 5, title: "Sessione 5 · Volere, dovere e fare una professione" },
-    { number: 6, title: "Consolidamento 1 · Comprensione e grammatica" },
-    { number: 7, title: "Consolidamento 2 · Produzione e ripasso finale" }
+         { number: 1, title: "Tema 1 · Il racconto e la ricerca di lavoro" },
+     { number: 2, title: "Tema 2 · La telefonata e le azioni al presente" },
+     { number: 3, title: "Tema 3 · L’appuntamento e il colloquio" },
+     { number: 4, title: "Tema 4 · Capacità e possibilità: sapere o potere?" },
+     { number: 5, title: "Tema 5 · Progetti professionali: volere e dovere" },
+     { number: 6, title: "Consolidamento 1 · Sintesi e interferenze" },
+     { number: 7, title: "Consolidamento 2 · Simulazione comunicativa" }
   ],
   defaultExerciseIds: ["u014_s1_comprensione", "u014_s1_lessico", "u014_s1_produzione"],
   exercises: [
@@ -431,15 +431,22 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     }
   };
 
+  const nextExerciseNumber = new Map(catalog.sessions.map(({ number }) => [
+    number,
+    catalog.exercises.filter(ex => ex.sessionNumber === number).length + 1
+  ]));
+
   function exerciseBase(session, suffix, title, tierLabel, type, instructions, items) {
+    const number = nextExerciseNumber.get(session) || 1;
+    nextExerciseNumber.set(session, number + 1);
     return {
       id: `u014_s${session}_${suffix}`,
       unitNumber: 14,
       sessionNumber: session,
-      tier: tierLabel.includes("Produzione") ? "Produzione" : "Base",
+      tier: tierLabel.includes("Produzione") || tierLabel.includes("Personalizzazione") ? "Produzione" : "Base",
       tierLabel: `Sessione ${session} · ${tierLabel}`,
       type,
-      title: `${session}.${catalog.exercises.filter(ex => ex.sessionNumber === session).length + 1} ${title}`,
+      title: `${session}.${number} ${title}`,
       instructions,
       items
     };
@@ -454,9 +461,9 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     return exercise;
   }
 
-  function buildGap(session, suffix, title, tuples, tierLabel = "Completamento") {
-    return exerciseBase(session, suffix, title, tierLabel, "gap_fill", "Completa ogni messaggio o frase contestualizzata.", tuples.map(([before, after, answer, cue]) => ({
-      id: `g${tuples.indexOf(arguments[0]) + 1}`, before, after, answers: [answer], cue,
+  function buildGap(session, suffix, title, tuples, tierLabel = "Consolidamento") {
+    return exerciseBase(session, suffix, title, tierLabel, "gap_fill", "Completa ogni messaggio o frase contestualizzata.", tuples.map(([before, after, answer, cue], index) => ({
+      id: `g${index + 1}`, before, after, answers: [answer], cue,
       explanation: `La forma corretta è «${answer}»: ${cue.toLowerCase()}.`
     })));
   }
@@ -509,12 +516,145 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
 
   Object.entries(additions).forEach(([sessionText, data]) => {
     const session = Number(sessionText);
+    [
+      buildMatching(session, "abbinamento", "Manipolazione · Lessico e significati", data.vocabulary, "Manipolazione"),
+      buildGapItems(session, "cloze", "Consolidamento · Completa nel contesto", data.cloze),
+      buildOrder(session, "riordino", "Manipolazione · Ricostruisci le frasi", data.order),
+      buildMultipleChoice(session, "comprensione", "Comprensione · Testo e grammatica", data.comprehension),
+      buildMatching(session, "funzioni", "Comprensione · Funzioni e situazioni", data.functions, "Comprensione")
+    ].forEach(exercise => catalog.exercises.push(exercise));
+  });
+
+  const finalTasks = {
+    1: {
+      guided: [
+        ["Il finto messaggio", "Marcello è lavoratore da due anni.", "disoccupato", "Per indicare che una persona non ha lavoro si dice disoccupato."],
+        ["La durata", "Marcello non lavora per due anni.", "da", "Da indica una situazione iniziata nel passato e ancora attuale."],
+        ["La spesa", "Marcello deve pagare il affitto.", "l’", "Affitto è maschile e comincia per vocale: l’affitto."],
+        ["L’incontro", "Marcello prende un appuntamento con il capo del personale per un colloquio di lavoro.", "colloquio", "Il colloquio è l’incontro per parlare di un possibile lavoro."],
+        ["L’orario", "Il giorno dopo Marcello arriva puntuale, cioè dopo l’ora stabilita.", "in ritardo", "Arrivare dopo l’ora stabilita significa essere in ritardo."]
+      ],
+      personal: [
+        ["Il mio lavoro", "Scrivi una frase sul lavoro che fai o che vorresti fare. Usa: lavoro."],
+        ["Una ricerca", "Scrivi una frase su una persona che cerca lavoro. Usa: cercare."],
+        ["Una spesa", "Scrivi una frase su una spesa importante. Usa: pagare."],
+        ["Un appuntamento", "Scrivi una frase su un appuntamento di lavoro. Usa: appuntamento."],
+        ["La puntualità", "Scrivi una frase su una situazione in cui sei arrivato/a in ritardo. Usa: in ritardo."]
+      ]
+    },
+    2: {
+      guided: [
+        ["Il soggetto", "Gli amici chiama Marcello.", "chiamano", "Gli amici è un soggetto plurale: il verbo deve essere alla terza persona plurale."],
+        ["La telefonata", "Io telefona alla ditta.", "telefono", "Con io si usa la prima persona singolare."],
+        ["La notizia", "Gli amici gli dice che la ditta cerca impiegati.", "dicono", "Il soggetto gli amici richiede il plurale."],
+        ["La ditta", "La ditta cercano degli impiegati.", "cerca", "La ditta è un soggetto singolare."],
+        ["La forma di cortesia", "Lei sai usare il computer?", "sa", "Lei di cortesia concorda con la terza persona singolare."]
+      ],
+      personal: [
+        ["La mia giornata", "Scrivi una frase su ciò che fai ogni mattina. Usa un verbo al presente."],
+        ["Una telefonata", "Scrivi una frase su una telefonata che fai spesso. Usa: telefonare."],
+        ["Le persone vicine", "Scrivi una frase su ciò che fanno i tuoi amici o familiari."],
+        ["Una domanda cortese", "Formula una domanda a una persona usando Lei."],
+        ["La durata", "Scrivi da quanto tempo studi italiano usando da + periodo."]
+      ]
+    },
+    3: {
+      guided: [
+        ["L’articolo", "Marcello paga la affitto.", "l’", "Affitto è maschile e inizia per vocale: l’affitto."],
+        ["La preposizione", "Marcello telefona alla ditta e prende appuntamento da il capo.", "con", "Si prende un appuntamento con una persona."],
+        ["La destinazione", "Marcello va in festeggiare al bar.", "a", "Andare a è seguito dall’infinito."],
+        ["Il luogo", "Il capo riceve Marcello alla suo ufficio.", "nel", "In + il si contrae in nel: nel suo ufficio."],
+        ["La compagnia", "Marcello festeggia di gli amici.", "con", "Con indica la persona o le persone in compagnia."]
+      ],
+      personal: [
+        ["Un appuntamento", "Scrivi una frase su un appuntamento che hai. Usa: con."],
+        ["Un luogo di lavoro", "Descrivi in una frase dove lavori o studi. Usa una preposizione di luogo."],
+        ["Una telefonata", "Scrivi a chi telefoni e per quale motivo."],
+        ["In compagnia", "Scrivi una frase su un’attività che fai con altre persone."],
+        ["Un incontro", "Scrivi una frase su un colloquio o un incontro importante."]
+      ]
+    },
+    4: {
+      guided: [
+        ["Al colloquio", "Completa la risposta: «Che cosa ___ fare?» (abilità: parlare due lingue)", "So parlare due lingue.", "Usa sapere + infinito per esprimere un’abilità."],
+        ["Una possibilità", "Completa: «Oggi non ___ uscire: la porta è chiusa».", "posso", "Potere indica una possibilità legata alla situazione."],
+        ["La domanda cortese", "Completa la domanda: «___ aiutarmi, per favore?»", "Può", "Potere si usa nelle richieste cortesi; con Lei: può."],
+        ["Una capacità", "Completa: «Luca ___ usare il computer» (abilità).", "sa", "Sapere + infinito esprime un’abilità appresa."],
+        ["Un permesso", "Completa: «Ragazzi, ___ entrare» (permesso).", "potete", "Potere può esprimere permesso; con voi: potete."]
+      ],
+      personal: [
+        ["Una mia abilità", "Scrivi che cosa sai fare usando sapere + infinito."],
+        ["Una cosa che non so fare", "Scrivi una cosa che non sai fare e perché."],
+        ["Una possibilità", "Scrivi che cosa puoi fare oggi usando potere."],
+        ["Un’impossibilità", "Scrivi una cosa che oggi non puoi fare e spiega perché."],
+        ["Una richiesta", "Formula una richiesta cortese usando potere."]
+      ]
+    },
+    5: {
+      guided: [
+        ["Un desiderio", "Completa: «Io ___ fare l’interprete» (volere).", "voglio", "Volere esprime desiderio o progetto."],
+        ["Una necessità", "Completa: «Per il colloquio noi ___ prepararci» (dovere).", "dobbiamo", "Dovere esprime necessità o obbligo."],
+        ["Un permesso", "Completa: «___ entrare, signora?» (potere, Lei).", "Può", "Potere con la forma di cortesia Lei è può."],
+        ["Un’abilità professionale", "Completa: «Un interprete ___ parlare più lingue» (sapere).", "sa", "Sapere + infinito indica un’abilità."],
+        ["La professione", "Completa: «Voglio ___ il cuoco».", "fare", "La struttura è fare il + nome della professione."]
+      ],
+      personal: [
+        ["Il mio progetto", "Scrivi quale professione vuoi fare e perché."],
+        ["Le mie abilità", "Descrivi un’abilità utile per il lavoro che vuoi fare."],
+        ["Che cosa devo fare", "Scrivi una cosa che devi fare per raggiungere un tuo obiettivo."],
+        ["Che cosa posso fare", "Scrivi una possibilità che hai questa settimana."],
+        ["Il mio piano", "Scrivi due frasi sul tuo progetto usando volere e dovere."]
+      ]
+    },
+    6: {
+      guided: [
+        ["La durata", "Completa: «Marcello non lavora ___ due anni».", "da", "Da + periodo indica una situazione che continua nel presente."],
+        ["Il bisogno", "Completa: «Ha bisogno ___ un lavoro».", "di", "La costruzione è avere bisogno di qualcosa."],
+        ["L’abilità", "Completa: «Marcello non ___ usare il computer».", "sa", "Non sapere + infinito indica un’abilità che manca."],
+        ["L’obbligo", "Completa: «Prima del colloquio Marcello ___ comprare un vestito».", "deve", "Dovere esprime necessità o obbligo."],
+        ["La telefonata", "Completa: «Gli amici ___ a Marcello che la ditta cerca impiegati».", "dicono", "Gli amici è un soggetto plurale: dicono."]
+      ],
+      personal: [
+        ["Un obiettivo", "Descrivi un obiettivo personale usando volere."],
+        ["Un impegno", "Scrivi una cosa che devi fare questa settimana."],
+        ["Una capacità", "Scrivi una cosa che sai fare e che ti è utile."],
+        ["Una possibilità", "Scrivi una cosa che puoi fare nel tuo tempo libero."],
+        ["Una storia", "Scrivi una frase su una persona che cerca lavoro da un certo periodo."]
+      ]
+    },
+    7: {
+      guided: [
+        ["Il lavoro", "Completa: «Cerco un lavoro ___ due mesi».", "da", "Da + periodo indica la durata che continua nel presente."],
+        ["La capacità", "Completa: «Non ___ guidare: non ho imparato».", "so", "La mancanza di un’abilità si esprime con sapere."],
+        ["La necessità", "Completa: «Per il colloquio ___ prepararmi» (dovere, io).", "devo", "Dovere con io è devo."],
+        ["Il progetto", "Completa: «___ fare una professione creativa» (volere, io).", "Voglio", "Volere con io è voglio."],
+        ["La cortesia", "Completa la richiesta: «___ aiutarmi, per favore?» (potere, Lei).", "Può", "La richiesta cortese con Lei usa può."]
+      ],
+      personal: [
+        ["La mia professione", "Descrivi il lavoro che fai o che vorresti fare."],
+        ["Un colloquio", "Scrivi una domanda cortese e una possibile risposta sulle tue capacità."],
+        ["Il mio piano", "Scrivi due frasi usando volere e dovere."],
+        ["Le mie competenze", "Descrivi che cosa sai fare e che cosa vuoi imparare."],
+        ["Una scelta", "Esprimi una preferenza professionale e spiegane il motivo."]
+      ]
+    }
+  };
+
+  Object.entries(finalTasks).forEach(([sessionText, tasks]) => {
+    const session = Number(sessionText);
+    const guidedItems = tasks.guided.map(([title, prompt, answer, explanation], index) => ({
+      id: `g${index + 1}`,
+      title,
+      prompt: `${prompt} Risposta attesa: ${answer}. ${explanation}`
+    }));
+    const personalItems = tasks.personal.map(([title, prompt], index) => ({
+      id: `p${index + 1}`,
+      title,
+      prompt
+    }));
     catalog.exercises.push(
-      buildMatching(session, "abbinamento", `${session}.4 Lessico e significati`, data.vocabulary),
-      buildGapItems(session, "cloze", `${session}.5 Completa nel contesto`, data.cloze),
-      buildOrder(session, "riordino", `${session}.6 Ricostruisci le frasi`, data.order),
-      buildMultipleChoice(session, "comprensione", `${session}.7 Comprensione e grammatica`, data.comprehension),
-      buildMatching(session, "funzioni", `${session}.8 Funzioni e situazioni`, data.functions, "Funzioni comunicative")
+      exerciseBase(session, "produzione_guidata", "Produzione guidata · Rivedi e completa", "Produzione guidata", "open_response", "Correggi o completa ogni situazione. Nella revisione l’insegnante valuterà le risposte.", guidedItems),
+      exerciseBase(session, "personalizzazione", "Personalizzazione · Italiano nella mia vita", "Personalizzazione", "open_response", "Rispondi con frasi complete e collega il tema alla tua esperienza.", personalItems)
     );
   });
 })();
