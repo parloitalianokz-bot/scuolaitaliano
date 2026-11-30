@@ -276,8 +276,8 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
         ["Quale forma completa: «Lei ___ usare il computer?»", "sa", ["sai", "sanno"], "Con Lei di cortesia si usa la terza persona singolare."]
       ],
              gapItems: [
-         ["Gli amici ", " insieme a Marcello al bar.", "festeggiano", "festeggiare"],
-         ["Il capo del personale ", " a fare domande.", "comincia", "cominciare"]
+         ["Gli amici ", " (festeggiare) insieme a Marcello al bar.", "festeggiano", "La forma di festeggiare con gli amici è festeggiano."],
+         ["Il capo del personale ", " (cominciare) a fare domande.", "comincia", "La forma di cominciare con il capo del personale è comincia."]
        ],
       openItems: [
         ["I soggetti del racconto", "Scrivi una frase con Marcello e una con gli amici, usando il presente."],

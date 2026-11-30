@@ -257,9 +257,10 @@
             <textarea id="assignment-description" maxlength="2000" placeholder="Scrivi qui cosa devono fare… / Напишите здесь, что нужно сделать…"></textarea>
           </div>
           <div class="toolbar" style="justify-content:flex-end;margin-top:12px">
-            <button id="assignment-preview-button" type="button" class="secondary">Anteprima</button>
+            <button id="assignment-preview-button" type="button" class="secondary">👁 Anteprima del compito</button>
             <button type="submit">Assegna al gruppo</button>
           </div>
+          <p class="task-meta" style="margin:8px 0 0;text-align:right">Controlla consegne ed esercizi prima di assegnare.</p>
         </form>
       </div>
       <div class="card">
@@ -298,7 +299,7 @@
    <script src="compiti/u_001/unit_001_exercises.js"></script>
        <script src="compiti/u_002/unit_002_exercises.js?v=2"></script>
      <script src="compiti/u_011/unit_011_exercises.js"></script>
-   <script src="compiti/u_014/unit_014_exercises.js?v=4"></script>
+   <script src="compiti/u_014/unit_014_exercises.js?v=5"></script>
    <script src="compiti/u_053/unit_053_exercises.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
@@ -546,28 +547,29 @@
       if (Array.isArray(value)) return value.map(item => typeof item === "object" ? item.label || item.text || "" : item).filter(Boolean).join(" · ");
       return value == null ? "" : String(value);
     }
-    function addPreviewExercise(title, instructions, items, showOptions = true) {
-      const section = makeElement("section", "preview-exercise");
-      section.appendChild(makeElement("h3", "", title));
-      if (instructions) section.appendChild(makeElement("p", "", instructions));
-      const list = document.createElement("ol");
-      (items || []).forEach(item => {
-        const li = document.createElement("li");
-        const prompt = item.prompt || item.title || item.word ||
-          [item.before, "___", item.after].filter(Boolean).join(" ") || "Esercizio";
-        li.appendChild(document.createTextNode(previewText(prompt)));
-        if (item.options?.length && showOptions) {
-          const options = makeElement("div", "composer-item-meta", `Opzioni: ${previewText(item.options)}`);
-          li.appendChild(options);
-        }
-        if (Array.isArray(item.words) && item.words.length) {
-          li.appendChild(makeElement("div", "composer-item-meta", `Parole: ${item.words.join(" · ")}`));
-        }
-        list.appendChild(li);
-      });
-      if (list.children.length) section.appendChild(list);
-      assignmentPreviewContent.appendChild(section);
-    }
+         function addPreviewExercise(title, instructions, items, showOptions = true) {
+       const section = makeElement("section", "preview-exercise");
+       section.appendChild(makeElement("h3", "", title));
+       if (instructions) section.appendChild(makeElement("p", "", instructions));
+       const list = document.createElement("ol");
+       (items || []).forEach(item => {
+         const li = document.createElement("li");
+         const prompt = item.prompt || item.title || item.word || item.errorSentence ||
+           [item.before, "___", item.after].filter(Boolean).join(" ") || "Esercizio";
+         li.appendChild(document.createTextNode(previewText(prompt)));
+         if (item.cue) li.appendChild(makeElement("span", "composer-item-meta", ` (${item.cue})`));
+         if (item.options?.length && showOptions) {
+           const optionLabels = item.options.map(option => typeof option === "object" ? option.label || option.text || "" : option).filter(Boolean);
+           li.appendChild(makeElement("div", "composer-item-meta", `Opzioni: ${optionLabels.join(" · ")}`));
+         }
+         if (Array.isArray(item.words) && item.words.length) {
+           li.appendChild(makeElement("div", "composer-item-meta", `Parole da riordinare: ${item.words.join(" · ")}`));
+         }
+         list.appendChild(li);
+       });
+       if (list.children.length) section.appendChild(list);
+       assignmentPreviewContent.appendChild(section);
+     }
     async function showAssignmentPreview() {
       hideMessage();
       assignmentPreviewButton.disabled = true;
