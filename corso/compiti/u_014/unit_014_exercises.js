@@ -243,3 +243,278 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     }
   ]
 };
+
+// Estensione del catalogo: conserva gli ID e gli item già assegnati, aggiungendo
+// attività compatibili con i motori di esercizio e con la revisione esistente.
+(() => {
+  const catalog = window.HOMEWORK_EXERCISES_CATALOG["14"];
+  const byId = new Map(catalog.exercises.map(ex => [ex.id, ex]));
+
+  const legacyAdditions = {
+    1: {
+      mc: "u014_s1_comprensione", gap: "u014_s1_lessico", open: "u014_s1_produzione",
+      mcItems: [
+        ["Che cosa fa Marcello la sera prima del colloquio?", "Va a festeggiare al bar", ["Compra un appartamento", "Incontra il direttore generale"], "Festeggia con gli amici al bar."],
+        ["Che cosa succede ai suoi ultimi soldi?", "Li spende al bar", ["Li usa per il vestito", "Li dà al capo del personale"], "Nel racconto Marcello spende al bar gli ultimi soldi."]
+      ],
+      gapItems: [
+        ["Gli amici chiamano Marcello e gli dicono che una ", ".", "ditta"],
+        ["Marcello prende un appuntamento con il capo del "., "", "personale"]
+      ],
+      openItems: [
+        ["La telefonata degli amici", "Spiega quale notizia danno gli amici a Marcello."],
+        ["L’appuntamento", "Indica con chi prende appuntamento Marcello e per quale motivo."],
+        ["La sera al bar", "Racconta che cosa fa Marcello la sera prima del colloquio."],
+        ["Il giorno dopo", "Descrivi come arriva Marcello all’appuntamento."],
+        ["Una causa e una conseguenza", "Spiega perché Marcello cerca lavoro e che cosa fa dopo aver ricevuto la notizia."]
+      ]
+    },
+    2: {
+      mc: "u014_s2_presente", gap: "u014_s2_durata", open: "u014_s2_produzione",
+      mcItems: [
+        ["Quale frase ha il soggetto plurale?", "Gli amici chiamano Marcello", ["Marcello cerca un lavoro", "Io telefono alla ditta"], "Gli amici è un soggetto plurale: il verbo è chiamano."],
+        ["Quale forma completa: «Lei ___ usare il computer?»", "sa", ["sai", "sanno"], "Con Lei di cortesia si usa la terza persona singolare."]
+      ],
+      gapItems: [
+        ["Gli amici ", " Marcello e gli ", "telefonano", "chiamano"],
+        ["La ditta ", " impiegati e Marcello ", "cerca", "telefona" ]
+      ],
+      openItems: [
+        ["I soggetti del racconto", "Scrivi una frase con Marcello e una con gli amici, usando il presente."],
+        ["La ditta", "Descrivi al presente che cosa cerca la ditta e che cosa fa Marcello."],
+        ["La telefonata", "Racconta la telefonata usando almeno tre verbi al presente."],
+        ["Una giornata di Marcello", "Descrivi in 3 frasi che cosa fa Marcello prima e dopo la telefonata."],
+        ["Domande e risposte", "Formula una domanda con Lei e rispondi usando una forma verbale al presente."]
+      ]
+    },
+    3: {
+      mc: "u014_s3_articoli", gap: "u014_s3_preposizioni", open: "u014_s3_produzione",
+      mcItems: [
+        ["Completa: «Marcello telefona ___ ditta». ", "alla", ["nel", "con la"], "A + la si contrae in alla."],
+        ["Completa: «Il capo riceve Marcello ___ suo ufficio». ", "nel", ["alla", "con"], "In + il diventa nel."]
+      ],
+      gapItems: [
+        ["Marcello ha bisogno ", " un lavoro.", "di"],
+        ["Prende un appuntamento ", " il capo ", "con", "del personale"]
+      ],
+      openItems: [
+        ["La telefonata alla ditta", "Racconta la telefonata usando almeno due preposizioni."],
+        ["Il colloquio", "Descrivi dove va Marcello e con chi parla."],
+        ["Al bar", "Scrivi due frasi usando le espressioni al bar e con gli amici."],
+        ["Nel suo ufficio", "Descrivi dove riceve il capo del personale Marcello e che cosa fa."],
+        ["Articoli e preposizioni", "Scrivi un breve resoconto con almeno due articoli e due preposizioni dell’unità."]
+      ]
+    },
+    4: {
+      mc: "u014_s4_sapere_potere", gap: "u014_s4_coniugazione", open: "u014_s4_produzione",
+      mcItems: [
+        ["Una persona ha imparato a cucinare: quale frase è adatta?", "Sa cucinare", ["Può cucinare perché la porta è aperta", "Deve cucinare"], "Sapere + infinito esprime un’abilità acquisita."],
+        ["Il museo è chiuso: che cosa diciamo?", "Oggi non possiamo entrare", ["Oggi non sappiamo entrare", "Oggi vogliamo entrare"], "Potere esprime possibilità o impossibilità legata alla situazione."]
+      ],
+      gapItems: [
+        ["Marta ", " parlare tre lingue. (abilità)", "sa"],
+        ["La porta è chiusa: noi non ", " entrare. (possibilità)", "possiamo"]
+      ],
+      openItems: [
+        ["Le tue abilità", "Descrivi due cose che sai fare usando sapere + infinito."],
+        ["Una possibilità", "Descrivi una cosa che oggi puoi o non puoi fare e spiega perché."],
+        ["Un permesso", "Formula una richiesta cortese usando potere."],
+        ["Sapere o potere?", "Scrivi una frase con sapere e una con potere, chiarendo la differenza di significato."],
+        ["Colloquio di lavoro", "Immagina una domanda sulle tue abilità e rispondi con una frase completa."]
+      ]
+    },
+    5: {
+      mc: "u014_s5_modali", gap: "u014_s5_coniugazione", open: "u014_s5_produzione",
+      mcItems: [
+        ["Per esprimere un desiderio usiamo quale verbo?", "volere", ["dovere", "sapere"], "Volere esprime volontà o desiderio."],
+        ["«Sono in ritardo: ___ uscire subito». Qual è la forma corretta?", "devo", ["voglio", "so"], "Dovere esprime necessità o obbligo; con io è devo."]
+      ],
+      gapItems: [
+        ["Anna ", " fare l’interprete: parla quattro lingue. (volere)", "vuole"],
+        ["Noi ", " studiare per il colloquio. (dovere)", "dobbiamo"]
+      ],
+      openItems: [
+        ["Una professione", "Indica quale professione vuoi fare e perché."],
+        ["Le abilità necessarie", "Descrivi due cose che sai fare e che servono per un lavoro."],
+        ["Un progetto", "Scrivi che cosa vuoi imparare e che cosa devi fare per riuscirci."],
+        ["Un consiglio", "Dai a Marcello due consigli usando dovere."],
+        ["La tua settimana", "Descrivi una cosa che vuoi fare, una che devi fare e una che puoi fare."]
+      ]
+    },
+    6: {
+      mc: "u014_s6_ripasso", gap: "u014_s6_completamento", open: "u014_s6_produzione",
+      mcItems: [
+        ["Marcello non ___ usare il computer: non ha questa abilità.", "sa", ["può", "deve"], "L’assenza di un’abilità si esprime con sapere."],
+        ["Per il colloquio Marcello ___ comprare un vestito: è necessario.", "deve", ["sa", "vuole"], "Dovere esprime necessità." ]
+      ],
+      gapItems: [
+        ["Marcello non lavora ", " due anni e ha bisogno ", "da", "di un lavoro."],
+        ["Gli amici ", " a Marcello che una ditta cerca impiegati.", "dicono"]
+      ],
+      openItems: [
+        ["Riassunto", "Riassumi il racconto usando almeno tre verbi al presente."],
+        ["Il colloquio", "Descrivi l’appuntamento con due preposizioni e una forma di sapere o potere."],
+        ["Il finale", "Spiega perché il finale del racconto è ironico."],
+        ["Le abilità di Marcello", "Indica che cosa Marcello non sa fare e quale conseguenza ha nel colloquio."],
+        ["Il tuo giudizio", "Esprimi un’opinione sul finale e motivala con una frase introdotta da perché."]
+      ]
+    },
+    7: {
+      mc: "u014_s7_ripasso", gap: "u014_s7_completamento", open: "u014_s7_produzione",
+      mcItems: [
+        ["Quale frase esprime una possibilità o un permesso?", "Posso entrare?", ["So cucinare", "Devo studiare"], "Potere si usa per possibilità o permesso."],
+        ["Quale frase esprime una necessità?", "Dobbiamo partire presto", ["Vogliamo partire presto", "Sappiamo partire presto"], "Dovere esprime necessità o obbligo."]
+      ],
+      gapItems: [
+        ["Io ", " parlare italiano e ", "so", "voglio"],
+        ["Loro ", " arrivare puntuali, ma oggi non ", "devono", "possono" ]
+      ],
+      openItems: [
+        ["Il racconto in breve", "Riassumi la storia di Marcello in 4–5 frasi."],
+        ["Un colloquio", "Immagina un colloquio di lavoro: scrivi una domanda cortese e una risposta sulle tue abilità."],
+        ["Il lavoro ideale", "Descrivi una professione che vuoi fare e le abilità necessarie."],
+        ["Piani e obblighi", "Scrivi un breve testo usando volere, dovere e potere al presente."],
+        ["Comprendere il finale", "Spiega il finale del racconto e aggiungi una tua interpretazione personale."]
+      ]
+    }
+  };
+
+  const additions = {
+    1: {
+      vocabulary: [["disoccupato", "non ha un lavoro"], ["affitto", "denaro pagato per abitare in casa"], ["colloquio", "incontro per parlare di un possibile lavoro"], ["in ritardo", "dopo l’ora stabilita"], ["bar", "luogo dove Marcello festeggia con gli amici"]],
+      cloze: [["Marcello è ", " e cerca un lavoro.", "disoccupato", "Situazione lavorativa"], ["Non lavora da due ", ".", "anni", "Durata nel racconto"], ["Deve pagare l’", " dell’appartamento.", "affitto", "Spesa per la casa"], ["Prende un appuntamento per un ", ".", "colloquio", "Incontro di lavoro"], ["La sera festeggia al ", " con gli amici.", "bar", "Luogo della festa"], ["Il giorno dopo arriva in ", ".", "ritardo", "Orario dell’appuntamento"]],
+      order: ["Marcello è disoccupato e cerca un lavoro.", "Deve pagare l’affitto dell’appartamento.", "Gli amici chiamano Marcello.", "La ditta cerca degli impiegati.", "Marcello prende un appuntamento.", "Il giorno dopo arriva in ritardo."],
+      comprehension: [["Perché Marcello cerca un lavoro?", "Deve pagare l’affitto", ["Vuole comprare una macchina", "Vuole diventare interprete"], "Il testo dice che deve pagare l’affitto e comprare un vestito."], ["Chi telefona a Marcello?", "I suoi amici", ["Il direttore generale", "La segretaria"], "Sono gli amici a dargli la notizia."], ["Che cosa cerca la ditta?", "Impiegati", ["Appartamenti", "Autisti soltanto"], "La ditta sta cercando degli impiegati."], ["Con chi prende appuntamento?", "Con il capo del personale", ["Con gli amici", "Con il direttore generale"], "L’appuntamento è con il capo del personale."], ["Che cosa spende al bar?", "Gli ultimi soldi", ["Il denaro dell’affitto", "I soldi della ditta"], "La sera spende gli ultimi soldi."], ["Come arriva al colloquio?", "In ritardo e trasandato", ["In anticipo ed elegante", "Puntuale e riposato"], "Arriva in ritardo, con il vestito vecchio e la barba lunga."]],
+      functions: [["Ha bisogno di un lavoro", "deve pagare l’affitto"], ["Riceve una notizia", "la ditta cerca impiegati"], ["Organizza un incontro", "prende un appuntamento"], ["Va a parlare per un lavoro", "fa un colloquio"], ["Arriva dopo l’ora", "è in ritardo"], ["Festeggia con gli amici", "va al bar"]]
+    },
+    2: {
+      vocabulary: [["io", "telefono"], ["Marcello", "cerca"], ["gli amici", "chiamano"], ["la ditta", "cerca"], ["Lei", "sa"], ["Marcello e gli amici", "vanno"]],
+      cloze: [["Marcello ", " un lavoro.", "cerca", "Presente di cercare, lui"], ["Gli amici ", " a Marcello.", "telefonano", "Presente di telefonare, loro"], ["Gli amici gli ", " che una ditta cerca impiegati.", "dicono", "Presente di dire, loro"], ["Io ", " alla ditta.", "telefono", "Presente di telefonare, io"], ["La ditta ", " degli impiegati.", "cerca", "Presente di cercare, lei"], ["Lei ", " usare il computer?", "sa", "Forma di cortesia"]],
+      order: ["Io telefono subito alla ditta.", "Gli amici dicono una cosa importante.", "La ditta cerca degli impiegati.", "Marcello prende un appuntamento.", "Il capo riceve Marcello nel suo ufficio.", "Gli amici vanno a festeggiare al bar."],
+      comprehension: [["Qual è la forma corretta con io?", "Io cerco un lavoro", ["Io cerca un lavoro", "Io cercano un lavoro"], "Io richiede la prima persona singolare: cerco."], ["Quale verbo concorda con gli amici?", "chiamano", ["chiama", "chiamate"], "Gli amici corrisponde a loro."], ["Completa: «Lei ___ parlare italiano?»", "sa", ["sai", "sanno"], "Lei di cortesia concorda con la terza persona singolare."], ["Quale soggetto è plurale?", "Marcello e gli amici", ["Marcello", "la ditta"], "Il soggetto composto richiede il plurale."], ["Completa: «Io ___ alla ditta».", "telefono", ["telefona", "telefonano"], "La forma di io è telefono."], ["Quale frase è corretta?", "La ditta cerca impiegati", ["La ditta cercano impiegati", "La ditta cerco impiegati"], "La ditta è singolare: cerca."]],
+      functions: [["io", "cerco"], ["tu", "cerchi"], ["Marcello", "cerca"], ["noi", "cerchiamo"], ["gli amici", "cercano"], ["Lei", "cerca"]]
+    },
+    3: {
+      vocabulary: [["a + la ditta", "alla ditta"], ["a + il bar", "al bar"], ["in + il suo ufficio", "nel suo ufficio"], ["di + il personale", "del personale"], ["con + gli amici", "con gli amici"], ["a + infinito", "a festeggiare"]],
+      cloze: [["Marcello telefona ", " ditta.", "alla", "a + la"], ["Prende un appuntamento ", " il capo del personale.", "con", "compagnia"], ["Va ", " festeggiare al bar.", "a", "andare + infinito"], ["Il capo riceve Marcello ", " suo ufficio.", "nel", "in + il"], ["La sera Marcello va ", " bar.", "al", "a + il"], ["Marcello arriva ", " ritardo.", "in", "espressione fissa"]],
+      order: ["Marcello telefona alla ditta.", "Prende un appuntamento con il capo.", "Il capo del personale riceve Marcello.", "Marcello va a festeggiare al bar.", "Arriva in ritardo all’appuntamento.", "Ha un grande mal di testa."],
+      comprehension: [["Scegli la forma corretta: «telefona ___ ditta»", "alla", ["al", "nel"], "A + la ditta diventa alla ditta."], ["Completa: «festeggiare ___ bar»", "al", ["alla", "nel"], "A + il bar diventa al bar."], ["Dove riceve il capo Marcello?", "Nel suo ufficio", ["Alla ditta degli amici", "Al bar"], "Il racconto dice nel suo ufficio."], ["Quale espressione indica compagnia?", "con gli amici", ["in ritardo", "da due anni"], "Con indica compagnia."], ["Completa: «appuntamento ___ il capo»", "con", ["di", "a"], "Si prende un appuntamento con una persona."], ["Quale forma unisce in + il?", "nel", ["alla", "del"], "In + il si contrae in nel."]],
+      functions: [["telefonare", "alla ditta"], ["festeggiare", "al bar"], ["parlare", "con il capo"], ["ricevere qualcuno", "nel proprio ufficio"], ["arrivare", "in ritardo"], ["avere", "mal di testa"]]
+    },
+    4: {
+      vocabulary: [["abilità imparata", "sapere + infinito"], ["permesso", "potere + infinito"], ["possibilità", "potere + infinito"], ["non conoscere un’abilità", "non sapere + infinito"], ["sa usare", "è capace di usare"], ["non può entrare", "è impossibile entrare"]],
+      cloze: [["Marcello non ", " usare il computer.", "sa", "abilità che non possiede"], ["La porta è chiusa: non ", " entrare.", "possiamo", "impossibilità"], ["Io ", " cucinare bene.", "so", "abilità"], ["Lei ", " guidare la macchina?", "sa", "domanda cortese sull’abilità"], ["Oggi la piscina è chiusa: non ", " nuotare.", "posso", "impossibilità"], ["Gli studenti non ", " usare il telefono in classe.", "possono", "divieto o permesso"]],
+      order: ["So usare il computer.", "Marcello non sa guidare la macchina.", "Oggi non possiamo entrare.", "Lei sa parlare le lingue straniere?", "Gli studenti possono usare il telefono?", "La porta è chiusa e non posso entrare."],
+      comprehension: [["«So nuotare» esprime…", "un’abilità", ["un obbligo", "un divieto"], "Sapere + infinito indica un’abilità appresa."], ["«La porta è chiusa, non posso entrare» esprime…", "impossibilità", ["abilità", "desiderio"], "Potere riguarda una possibilità determinata dalla situazione."], ["Quale verbo completa una domanda sulle capacità?", "sa", ["deve", "vuole"], "Si chiede se la persona possiede l’abilità."], ["Quale frase esprime un permesso?", "Potete entrare", ["Sapete entrare", "Dovete entrare"], "Potere può esprimere permesso."], ["Quale frase parla di un’abilità?", "Sanno cucinare", ["Possono uscire adesso", "Devono uscire adesso"], "Sapere + infinito indica capacità."], ["Il museo è chiuso. Oggi noi…", "non possiamo entrare", ["non sappiamo entrare", "non vogliamo entrare"], "La chiusura crea un’impossibilità, non una mancanza di abilità."]],
+      functions: [["So cucinare", "abilità"], ["Posso entrare?", "richiesta di permesso"], ["Non può partire: il treno è cancellato", "impossibilità"], ["Sai guidare?", "domanda su un’abilità"], ["Potete sedervi", "permesso"], ["Non sa usare il computer", "mancanza di abilità"]]
+    },
+    5: {
+      vocabulary: [["volere", "desiderio o volontà"], ["dovere", "necessità o obbligo"], ["potere", "possibilità o permesso"], ["sapere", "abilità appresa"], ["voglio fare il cuoco", "progetto professionale"], ["devo studiare", "necessità"]],
+      cloze: [["Io ", " imparare l’italiano. (volere)", "voglio", "desiderio"], ["Tu ", " studiare per il colloquio. (dovere)", "devi", "necessità"], ["Noi ", " uscire presto. (potere)", "possiamo", "possibilità"], ["Marcello ", " usare il computer. (sapere)", "sa", "abilità"], ["Gli amici ", " andare al bar. (volere)", "vogliono", "desiderio"], ["Lei ", " fare una domanda? (potere)", "può", "richiesta cortese"]],
+      order: ["Voglio fare una professione interessante.", "Devi studiare per il colloquio.", "So parlare due lingue straniere.", "Possiamo lavorare insieme.", "Marcello deve comprare un vestito nuovo.", "Gli amici vogliono festeggiare al bar."],
+      comprehension: [["Per esprimere un desiderio scegli…", "volere", ["dovere", "sapere"], "Volere esprime volontà."], ["Per esprimere un obbligo scegli…", "dovere", ["potere", "sapere"], "Dovere esprime necessità o obbligo."], ["Una persona ha imparato a parlare russo: …", "sa parlare russo", ["deve parlare russo", "può parlare russo per abilità"], "L’abilità appresa si esprime con sapere."], ["Vuoi chiedere con cortesia: «___ aiutarmi?»", "Può", ["Deve", "Sa"], "Potere è adatto alla richiesta cortese."], ["«Sono stanco: ___ riposare» indica…", "necessità", ["abilità", "desiderio"], "Dovere può esprimere ciò che è necessario fare."], ["Completa: «Vogliamo ___ una professione»", "fare", ["facciamo", "fatti"], "Volere è seguito dall’infinito senza preposizione."]],
+      functions: [["Voglio imparare", "esprimo un desiderio"], ["Devo lavorare", "esprimo un obbligo"], ["Posso uscire?", "chiedo un permesso"], ["So guidare", "descrivo un’abilità"], ["Vuoi fare l’interprete?", "chiedo un progetto"], ["Dobbiamo partire", "indichiamo una necessità"]]
+    },
+    6: {
+      vocabulary: [["da due anni", "durata che continua nel presente"], ["affitto", "spesa per l’appartamento"], ["colloquio", "incontro per un possibile lavoro"], ["sapere + infinito", "abilità"], ["potere + infinito", "possibilità o permesso"], ["dovere + infinito", "obbligo o necessità"]],
+      cloze: [["Marcello non lavora ", " due anni.", "da", "durata"], ["Ha bisogno ", " un lavoro.", "di", "avere bisogno di"], ["Gli amici ", " a Marcello una notizia.", "dicono", "dire, loro"], ["Prende appuntamento ", " il capo del personale.", "con", "preposizione"], ["Marcello non ", " usare il computer.", "sa", "abilità"], ["Prima del colloquio ", " comprare un vestito.", "deve", "necessità"]],
+      order: ["Marcello cerca un lavoro da due anni.", "Gli amici gli dicono che una ditta cerca impiegati.", "Telefona alla ditta e prende un appuntamento.", "Il capo riceve Marcello nel suo ufficio.", "Marcello non sa usare il computer.", "Alla fine diventa direttore generale."],
+      comprehension: [["Perché il finale è ironico?", "Marcello diventa direttore pur non sapendo fare i lavori proposti", ["Perché rifiuta il colloquio", "Perché compra un vestito elegante"], "Il direttore gli propone diversi lavori che Marcello non sa fare e poi lo nomina direttore."], ["Quale forma esprime una capacità?", "sa usare", ["deve usare", "vuole usare"], "Sapere + infinito indica un’abilità."], ["Quale forma indica necessità?", "deve comprare", ["può comprare", "sa comprare"], "Dovere esprime necessità."], ["Quale preposizione completa: «appuntamento ___ il capo»?", "con", ["da", "per"], "L’espressione è prendere un appuntamento con qualcuno."], ["«Non può fare l’autista perché non sa guidare»: la seconda parte esprime…", "la mancanza di un’abilità", ["un desiderio", "un obbligo"], "Non sa guidare indica che non possiede l’abilità."], ["Che cosa cerca la ditta?", "Impiegati", ["Un appartamento", "Un nuovo bar"], "La ditta cerca degli impiegati."]],
+      functions: [["Non lavora da due anni", "indica una durata"], ["Ha bisogno di un lavoro", "indica una necessità"], ["Prende appuntamento con il capo", "indica la persona incontrata"], ["Sa parlare le lingue", "indica un’abilità"], ["Non può entrare", "indica un’impossibilità"], ["Deve comprare un vestito", "indica un obbligo"]]
+    },
+    7: {
+      vocabulary: [["cercare un lavoro", "fare una ricerca di occupazione"], ["prendere un appuntamento", "fissare un incontro"], ["essere in ritardo", "arrivare dopo l’ora"], ["sapere fare", "avere un’abilità"], ["volere fare", "avere un progetto o desiderio"], ["dovere fare", "avere un obbligo"]],
+      cloze: [["Marcello cerca un lavoro ", " due anni.", "da", "durata"], ["Gli amici lo chiamano e gli ", " una notizia.", "dicono", "dire, loro"], ["Telefona ", " ditta e prende appuntamento.", "alla", "a + la"], ["Marcello non ", " usare il computer.", "sa", "abilità"], ["Per il colloquio ", " comprare un vestito.", "deve", "necessità"], ["Io ", " fare una professione creativa.", "voglio", "desiderio"]],
+      order: ["Marcello cerca un lavoro da due anni.", "Gli amici gli dicono che una ditta cerca impiegati.", "Prende un appuntamento con il capo del personale.", "Il giorno dopo arriva in ritardo al colloquio.", "Non sa usare il computer e non può fare il segretario.", "Alla fine Marcello diventa direttore generale."],
+      comprehension: [["Quale espressione indica durata?", "da due anni", ["per due anni domani", "con due anni"], "Da + periodo indica da quanto tempo continua una situazione."], ["Quale frase è corretta?", "Gli amici dicono a Marcello che la ditta cerca impiegati", ["Gli amici dice a Marcello che la ditta cercano impiegati", "Gli amici dicono a Marcello che la ditta cerco impiegati"], "I soggetti plurale e singolare richiedono rispettivamente dicono e cerca."], ["Che cosa si usa per parlare di un’abilità?", "sapere + infinito", ["dovere + infinito", "volere + infinito"], "Sapere + infinito esprime un’abilità appresa."], ["Quale frase esprime un obbligo?", "Devo prepararmi per il colloquio", ["So prepararmi per il colloquio", "Posso prepararmi per il colloquio"], "Dovere esprime obbligo o necessità."], ["Quale frase esprime un desiderio?", "Voglio fare l’interprete", ["Devo fare l’interprete", "So fare l’interprete"], "Volere esprime desiderio o volontà."], ["Quale frase indica un’impossibilità?", "Non posso entrare: la porta è chiusa", ["Non so entrare: la porta è chiusa", "Voglio entrare: la porta è chiusa"], "Potere indica possibilità condizionata dalla situazione."]],
+      functions: [["Mi serve un incontro", "prendo un appuntamento"], ["Arrivo dopo l’ora", "sono in ritardo"], ["Ho imparato a nuotare", "so nuotare"], ["È necessario partire", "dobbiamo partire"], ["Desidero fare il cuoco", "voglio fare il cuoco"], ["Chiedo il permesso", "posso entrare?"]]
+    }
+  };
+
+  function exerciseBase(session, suffix, title, tierLabel, type, instructions, items) {
+    return {
+      id: `u014_s${session}_${suffix}`,
+      unitNumber: 14,
+      sessionNumber: session,
+      tier: tierLabel.includes("Produzione") ? "Produzione" : "Base",
+      tierLabel: `Sessione ${session} · ${tierLabel}`,
+      type,
+      title: `${session}.${catalog.exercises.filter(ex => ex.sessionNumber === session).length + 1} ${title}`,
+      instructions,
+      items
+    };
+  }
+
+  function buildMatching(session, suffix, title, pairs, tierLabel = "Lessico e funzioni") {
+    const options = pairs.map(([, label], index) => ({ value: `m${index + 1}`, label }));
+    const exercise = exerciseBase(session, suffix, title, tierLabel, "matching", "Abbina ogni elemento alla definizione o continuazione corretta.", pairs.map(([prompt], index) => ({
+      id: `m${index + 1}`, prompt, answers: [`m${index + 1}`], explanation: "Rileggi il contesto e osserva la relazione di significato tra i due elementi."
+    })));
+    exercise.options = options;
+    return exercise;
+  }
+
+  function buildGap(session, suffix, title, tuples, tierLabel = "Completamento") {
+    return exerciseBase(session, suffix, title, tierLabel, "gap_fill", "Completa ogni messaggio o frase contestualizzata.", tuples.map(([before, after, answer, cue]) => ({
+      id: `g${tuples.indexOf(arguments[0]) + 1}`, before, after, answers: [answer], cue,
+      explanation: `La forma corretta è «${answer}»: ${cue.toLowerCase()}.`
+    })));
+  }
+
+  function buildGapItems(session, suffix, title, tuples, tierLabel = "Completamento") {
+    return exerciseBase(session, suffix, title, tierLabel, "gap_fill", "Completa ogni messaggio o frase contestualizzata.", tuples.map(([before, after, answer, cue], index) => ({
+      id: `g${index + 1}`, before, after, answers: [answer], cue,
+      explanation: `La forma corretta è «${answer}»: ${cue.toLowerCase()}.`
+    })));
+  }
+
+  function buildOrder(session, suffix, title, sentences) {
+    return exerciseBase(session, suffix, title, "Sintassi e incastro", "word_order", "Riordina le parole per ricostruire frasi corrette.", sentences.map((sentence, index) => {
+      const words = sentence.split(" ").reverse();
+      return { id: `o${index + 1}`, prompt: "Ricostruisci la frase.", words, answers: words.map((_, i) => words.length - 1 - i), explanation: `La frase corretta è: «${sentence}»` };
+    }));
+  }
+
+  function buildMultipleChoice(session, suffix, title, tuples, tierLabel = "Comprensione e grammatica") {
+    return exerciseBase(session, suffix, title, tierLabel, "multiple_choice", "Scegli la risposta corretta e considera la spiegazione nella revisione.", tuples.map(([prompt, correct, distractors, explanation], index) => {
+      const values = ["a", "b", "c"];
+      const options = [...distractors];
+      const correctIndex = index % 3;
+      options.splice(correctIndex, 0, correct);
+      options.length = 3;
+      return { id: `q${index + 1}`, prompt, options: options.map((label, optionIndex) => ({ value: values[optionIndex], label })), answers: [values[correctIndex]], explanation };
+    }));
+  }
+
+  Object.entries(legacyAdditions).forEach(([sessionText, data]) => {
+    const session = Number(sessionText);
+    const mc = byId.get(data.mc);
+    const gap = byId.get(data.gap);
+    const open = byId.get(data.open);
+    if (mc) data.mcItems.forEach(([prompt, correct, distractors, explanation], index) => {
+      const options = [{ value: "a", label: correct }, ...distractors.map((label, i) => ({ value: String.fromCharCode(98 + i), label }))];
+      mc.items.push({ id: `q${mc.items.length + 1}`, prompt, options, answers: ["a"], explanation });
+    });
+    if (gap) data.gapItems.forEach((item, index) => {
+      if (Array.isArray(item) && item.length === 3) {
+        const [before, after, answer] = item;
+        gap.items.push({ id: `g${gap.items.length + 1}`, before, after, answers: [answer], explanation: `La parola corretta è «${answer}».` });
+      } else {
+        const [before, after, answer, explanation] = item;
+        gap.items.push({ id: `g${gap.items.length + 1}`, before, after, answers: [answer], explanation: explanation || `La parola corretta è «${answer}».` });
+      }
+    });
+    if (open) data.openItems.forEach(([title, prompt], index) => open.items.push({ id: `p${index + 2}`, title, prompt }));
+  });
+
+  Object.entries(additions).forEach(([sessionText, data]) => {
+    const session = Number(sessionText);
+    catalog.exercises.push(
+      buildMatching(session, "abbinamento", `${session}.4 Lessico e significati`, data.vocabulary),
+      buildGapItems(session, "cloze", `${session}.5 Completa nel contesto`, data.cloze),
+      buildOrder(session, "riordino", `${session}.6 Ricostruisci le frasi`, data.order),
+      buildMultipleChoice(session, "comprensione", `${session}.7 Comprensione e grammatica`, data.comprehension),
+      buildMatching(session, "funzioni", `${session}.8 Funzioni e situazioni`, data.functions, "Funzioni comunicative")
+    );
+  });
+})();
