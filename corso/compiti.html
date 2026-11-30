@@ -101,6 +101,13 @@
     .task-description-dialog h2 { margin: 0 0 12px; color: var(--green); font-size: 1.2rem; }
     .task-description-text { margin: 0; color: var(--muted); line-height: 1.6; white-space: pre-wrap; }
     .task-description-dialog button { margin-top: 20px; }
+    .assignment-preview-dialog { width: min(94vw, 760px); max-height: 86vh; overflow-y: auto; }
+    .assignment-preview-content { display: grid; gap: 12px; }
+    .preview-exercise { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcf8; }
+    .preview-exercise h3 { margin: 0 0 6px; color: var(--green); font-size: 1rem; }
+    .preview-exercise p { margin: 6px 0; line-height: 1.5; }
+    .preview-exercise ol, .preview-exercise ul { margin: 8px 0 0; padding-left: 24px; }
+    .preview-exercise li { margin: 5px 0; } 
     .composer-box {
       margin-top: 14px;
       padding: 14px;
@@ -249,7 +256,10 @@
             <label for="assignment-description">Indicazioni per gli studenti / Инструкция для учеников (facoltative / необязательно)</label>
             <textarea id="assignment-description" maxlength="2000" placeholder="Scrivi qui cosa devono fare… / Напишите здесь, что нужно сделать…"></textarea>
           </div>
-          <button type="submit" style="margin-top:12px">Assegna al gruppo</button>
+          <div class="toolbar" style="justify-content:flex-end;margin-top:12px">
+            <button id="assignment-preview-button" type="button" class="secondary">Anteprima</button>
+            <button type="submit">Assegna al gruppo</button>
+          </div>
         </form>
       </div>
       <div class="card">
@@ -275,6 +285,11 @@
       <h2 id="task-description-title">Descrizione del compito</h2>
       <p id="task-description-text" class="task-description-text"></p>
       <button id="close-task-description" type="button">Chiudi</button>
+    </dialog>
+    <dialog id="assignment-preview-dialog" class="task-description-dialog assignment-preview-dialog" aria-labelledby="assignment-preview-title">
+      <h2 id="assignment-preview-title">Anteprima del compito</h2>
+      <div id="assignment-preview-content" class="assignment-preview-content"></div>
+      <button id="close-assignment-preview" type="button">Chiudi anteprima</button>
     </dialog>
   </main>
 
@@ -343,6 +358,9 @@
     const taskInfoButton = document.getElementById("task-info-button");
     const taskDescriptionDialog = document.getElementById("task-description-dialog");
     const taskDescriptionText = document.getElementById("task-description-text");
+    const assignmentPreviewButton = document.getElementById("assignment-preview-button");
+    const assignmentPreviewDialog = document.getElementById("assignment-preview-dialog");
+    const assignmentPreviewContent = document.getElementById("assignment-preview-content");
     const assignmentTitle = document.getElementById("assignment-title");
     const assignmentDescription = document.getElementById("assignment-description");
     const reviewGroup = document.getElementById("review-group");
@@ -523,6 +541,76 @@
       return (task.sections || []).flatMap(section => (section.questions || []).map(question => ({
         ...question, sectionTitle: section.title, sectionInstructions: section.instructions
       })));
+    }
+    function previewText(value) {
+      if (Array.isArray(value)) return value.map(item => typeof item === "object" ? item.label || item.text || "" : item).filter(Boolean).join(" · ");
+      return value == null ? "" : String(value);
+    }
+    function addPreviewExercise(title, instructions, items, showOptions = true) {
+      const section = makeElement("section", "preview-exercise");
+      section.appendChild(makeElement("h3", "", title));
+      if (instructions) section.appendChild(makeElement("p", "", instructions));
+      const list = document.createElement("ol");
+      (items || []).forEach(item => {
+        const li = document.createElement("li");
+        const prompt = item.prompt || item.title || item.word ||
+          [item.before, "___", item.after].filter(Boolean).join(" ") || "Esercizio";
+        li.appendChild(document.createTextNode(previewText(prompt)));
+        if (item.options?.length && showOptions) {
+          const options = makeElement("div", "composer-item-meta", `Opzioni: ${previewText(item.options)}`);
+          li.appendChild(options);
+        }
+        if (Array.isArray(item.words) && item.words.length) {
+          li.appendChild(makeElement("div", "composer-item-meta", `Parole: ${item.words.join(" · ")}`));
+        }
+        list.appendChild(li);
+      });
+      if (list.children.length) section.appendChild(list);
+      assignmentPreviewContent.appendChild(section);
+    }
+    async function showAssignmentPreview() {
+      hideMessage();
+      assignmentPreviewButton.disabled = true;
+      assignmentPreviewContent.replaceChildren();
+      try {
+        const selectedPath = assignmentTask.value;
+        if (!selectedPath) throw new Error("Seleziona prima un compito da assegnare.");
+        const title = assignmentTitle.value.trim() || assignmentTask.options[assignmentTask.selectedIndex]?.text || "Compito";
+        assignmentPreviewContent.appendChild(makeElement("p", "task-meta", `${title} · ${unitOptionLabel(Number(assignmentUnit.value))}`));
+        if (assignmentDescription.value.trim()) {
+          assignmentPreviewContent.appendChild(makeElement("p", "task-description", assignmentDescription.value.trim()));
+        }
+
+        if (selectedPath === CUSTOM_TASK_PATH) {
+          const selected = new Set(selectedCustomExerciseIds.map(String));
+          const chosen = unitCatalogExercises(assignmentUnit.value).filter(ex => selected.has(String(ex.id)));
+          if (!chosen.length) throw new Error("Seleziona almeno un esercizio per visualizzare l’anteprima.");
+          chosen.forEach(ex => addPreviewExercise(ex.title || ex.id, ex.instructions, ex.items));
+        } else {
+          const task = await loadTaskDefinition(selectedPath);
+          (task.sections || []).forEach(section => addPreviewExercise(
+            section.title || task.title || "Esercizio",
+            section.instructions,
+            section.questions || []
+          ));
+          if (!assignmentPreviewContent.querySelector(".preview-exercise")) {
+            taskQuestions(task).forEach((question, index) => addPreviewExercise(
+              question.sectionTitle || `Domanda ${index + 1}`,
+              question.sectionInstructions,
+              [question]
+            ));
+          }
+        }
+        if (!assignmentPreviewContent.querySelector(".preview-exercise")) {
+          assignmentPreviewContent.appendChild(makeElement("p", "empty", "Il compito non contiene esercizi visualizzabili in anteprima."));
+        }
+        assignmentPreviewDialog.showModal();
+      } catch (error) {
+        assignmentPreviewContent.replaceChildren();
+        showMessage(error.message || "Impossibile caricare l’anteprima del compito.");
+      } finally {
+        assignmentPreviewButton.disabled = false;
+      }
     }
     function addQuestionPrompt(card, question, index) {
       if (question.sectionTitle) card.appendChild(makeElement("h4", "", question.sectionTitle));
@@ -991,6 +1079,11 @@
       document.getElementById("close-task-description").addEventListener("click", () => taskDescriptionDialog.close());
       taskDescriptionDialog.addEventListener("click", event => {
         if (event.target === taskDescriptionDialog) taskDescriptionDialog.close();
+      });
+      assignmentPreviewButton.addEventListener("click", showAssignmentPreview);
+      document.getElementById("close-assignment-preview").addEventListener("click", () => assignmentPreviewDialog.close());
+      assignmentPreviewDialog.addEventListener("click", event => {
+        if (event.target === assignmentPreviewDialog) assignmentPreviewDialog.close();
       });
       const initialGroup = groupData[session.group] && groupData[session.group].attivo !== false ? session.group : activeGroups[0][0];
       assignmentGroup.value = initialGroup;
