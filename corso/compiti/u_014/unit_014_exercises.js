@@ -259,7 +259,7 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
       ],
       gapItems: [
         ["Gli amici chiamano Marcello e gli dicono che una ", ".", "ditta"],
-        ["Marcello prende un appuntamento con il capo del "., "", "personale"]
+        ["Marcello prende un appuntamento con il capo del ", ".", "personale"]
       ],
       openItems: [
         ["La telefonata degli amici", "Spiega quale notizia danno gli amici a Marcello."],
