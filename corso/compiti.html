@@ -282,8 +282,9 @@
      <script src="compiti/u_000/unit_000_exercises.js"></script>
    <script src="compiti/u_001/unit_001_exercises.js"></script>
        <script src="compiti/u_002/unit_002_exercises.js?v=2"></script>
-  <script src="compiti/u_011/unit_011_exercises.js"></script>
-  <script src="compiti/u_053/unit_053_exercises.js"></script>
+     <script src="compiti/u_011/unit_011_exercises.js"></script>
+   <script src="compiti/u_014/unit_014_exercises.js?v=1"></script>
+   <script src="compiti/u_053/unit_053_exercises.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const firebaseConfig = {
@@ -303,9 +304,11 @@
       8: "Un bravo impiegato",
       9: "Che disordine",
       10: "La borsa rossa",
-      11: "La casalinga",
-      13: "Il grande scrittore",
-      43: "Unità 43",
+             11: "La casalinga",
+       13: "Il grande scrittore",
+       14: "Il nuovo direttore",
+       15: "Il topo di campagna e il topo di città",
+       43: "Unità 43",
       46: "Il funerale dello zio Augusto",
              47: "I mostri",
        48: "Gli animali del signor Rossi",
@@ -908,8 +911,8 @@
            const desc = unitObj?.description || "Compito personalizzato composto dagli esercizi selezionati.";
            taskDescriptionText.textContent = desc;
            taskInfoButton.disabled = false;
-           assignmentTitle.value = `Compito personalizzato · Unità ${assignmentUnit.value}`;
-           assignmentDescription.value = "";
+                       assignmentTitle.value = `Compito personalizzato · ${unitOptionLabel(Number(assignmentUnit.value))}`;
+            assignmentDescription.value = "";
            updateComposerSessionOptions(unitObj);
            const exercises = unitCatalogExercises(assignmentUnit.value);
            const visibleExercises = composerExercisesForCurrentSession();
@@ -921,7 +924,7 @@
                ? preferred.filter(id => validIds.has(id))
                : exercises.map(ex => ex.id));
            const activeSession = unitObj?.sessions?.find(item => String(item.number) === selectedComposerSession);
-           if (activeSession) assignmentTitle.value = `Unità ${assignmentUnit.value} · ${activeSession.title}`;
+                       if (activeSession) assignmentTitle.value = `${unitOptionLabel(Number(assignmentUnit.value))} · ${activeSession.title}`;
            renderComposerExercises();
            return;
         }
@@ -954,9 +957,9 @@
          selectedCustomExerciseIds = exercises.map(ex => ex.id);
          const unitObj = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(assignmentUnit.value)];
          const activeSession = unitObj?.sessions?.find(item => String(item.number) === selectedComposerSession);
-         assignmentTitle.value = activeSession
-           ? `Unità ${assignmentUnit.value} · ${activeSession.title}`
-           : `Compito personalizzato · Unità ${assignmentUnit.value}`;
+                   assignmentTitle.value = activeSession
+            ? `${unitOptionLabel(Number(assignmentUnit.value))} · ${activeSession.title}`
+            : `Compito personalizzato · ${unitOptionLabel(Number(assignmentUnit.value))}`;
          renderComposerExercises();
        });
        document.getElementById("composer-select-all").addEventListener("click", () => {

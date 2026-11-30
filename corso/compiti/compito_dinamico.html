@@ -206,7 +206,15 @@
     .word-order-token[aria-pressed="true"] { border-color: var(--green); background: var(--green-light); box-shadow: inset 0 0 0 1px var(--green); }
     .word-order-token:disabled { opacity: .55; cursor: not-allowed; }
     .word-order-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
-    .word-order-action { min-height: 36px; padding: 6px 11px; background: #f5f8f2; font-size: .88rem; }
+         .word-order-action { min-height: 36px; padding: 6px 11px; background: #f5f8f2; font-size: .88rem; }
+     .word-order-action.word-order-submit {
+       min-height: 48px; padding: 10px 16px; border: 2px solid var(--green-dark);
+       background: var(--green); color: #fff; font-size: 1rem; font-weight: 800;
+       box-shadow: 0 3px 8px rgba(30,61,39,.2);
+     }
+     .word-order-action.word-order-submit:hover:not(:disabled) { border-color: var(--green-dark); background: var(--green-dark); }
+     .word-order-action.word-order-submit.is-locked { border-color: var(--success); background: var(--success-bg); color: var(--green-dark); box-shadow: none; }
+
     @media (max-width: 640px) {
       .open-response-card, .word-order-card { padding: 13px; }
       .word-order-actions { flex-direction: column; }
@@ -352,12 +360,14 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="homework-review.js"></script>
-  <script src="exercise-renderers.js?v=2"></script>
+     <script src="exercise-renderers.js?v=3"></script>
+
      <script src="u_000/unit_000_exercises.js"></script>
    <script src="u_001/unit_001_exercises.js"></script>
    <script src="u_002/unit_002_exercises.js?v=2"></script>
-   <script src="u_011/unit_011_exercises.js"></script>
-   <script src="u_053/unit_053_exercises.js"></script>
+       <script src="u_011/unit_011_exercises.js"></script>
+    <script src="u_014/unit_014_exercises.js?v=1"></script>
+    <script src="u_053/unit_053_exercises.js"></script>
   <script>
     const firebaseConfig = {
       databaseURL: "https://esercizi-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
@@ -591,6 +601,12 @@
           const expected = document.createElement("p");
           expected.textContent = row.expected;
           line.append(expectedLabel, expected);
+          if (item.explanation) {
+            const explanation = document.createElement("p");
+            explanation.className = "review-explanation";
+            explanation.textContent = `Perché: ${item.explanation}`;
+            line.appendChild(explanation);
+          }
         }
         const result = document.createElement("strong");
         result.className = "review-outcome";
@@ -683,9 +699,24 @@
       });
     }
 
+    function countUnfixedRequiredAnswers() {
+      return resolvedExercises.reduce((count, ex) => {
+        if (ex.type !== "word_order" || ex.requireItemSubmission !== true) return count;
+        const savedAnswers = answers[ex.id] || {};
+        return count + (ex.items || []).filter(item => {
+          const saved = savedAnswers[item.id];
+          return !(saved && !Array.isArray(saved) && saved.locked === true);
+        }).length;
+      }, 0);
+    }
+
     submitBtn.addEventListener("click", async () => {
       if (!submissionRef || submissionStatus === "reviewed") return;
-             saveTimers.forEach(timer => clearTimeout(timer));
+      const unfixedCount = countUnfixedRequiredAnswers();
+      if (unfixedCount > 0 && !window.confirm(
+        `Ci sono ${unfixedCount} ${unfixedCount === 1 ? "risposta" : "risposte"} da riordino non ancora inviata/e e fissata/e. Se consegni ora, resteranno modificabili e non saranno salvate come definitive.\n\nVuoi consegnare comunque il compito?\n\nPremi Annulla per tornare agli esercizi e fissare le risposte mancanti.`
+      )) return;
+      saveTimers.forEach(timer => clearTimeout(timer));
        saveTimers.clear();
        submissionStatus = "pending";
        submitBtn.disabled = true;
