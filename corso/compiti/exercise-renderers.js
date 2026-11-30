@@ -180,8 +180,9 @@
         actions.append(undo, reset);
         if (requireItemSubmission) {
           const lock = document.createElement("button");
-          lock.type = "button";
-          lock.className = "word-order-action";
+                     lock.type = "button";
+           lock.className = "word-order-action word-order-submit";
+
           lock.addEventListener("click", async () => {
             if (disabled || isLocked || selected.length !== words.length) return;
             lock.disabled = true;
@@ -195,10 +196,12 @@
             }
           });
           actions.appendChild(lock);
-          const updateLockButton = () => {
-            lock.textContent = isLocked ? "Risposta fissata ✓ / Ответ зафиксирован ✓" : "Invia risposta / Зафиксировать ответ";
-            lock.disabled = disabled || isLocked || selected.length !== words.length;
-          };
+                     const updateLockButton = () => {
+             lock.textContent = isLocked ? "Risposta fissata ✓ / Ответ зафиксирован ✓" : "Invia e fissa la risposta ✓ / Отправить и зафиксировать ответ ✓";
+             lock.classList.toggle("is-locked", isLocked);
+             lock.disabled = disabled || isLocked || selected.length !== words.length;
+           };
+
           lock.updateLockButton = updateLockButton;
           updateLockButton();
         }
@@ -317,8 +320,8 @@
         header.appendChild(h3);
 
         const p = document.createElement("p");
-        p.className = "open-response-prompt";
-        p.textContent = item.prompt || "";
+        p.className = item.errorSentence ? "open-response-prompt error-correction-prompt" : "open-response-prompt";
+        p.textContent = item.errorSentence || item.prompt || "";
 
         const ta = document.createElement("textarea");
         ta.className = "answer-input open-input";

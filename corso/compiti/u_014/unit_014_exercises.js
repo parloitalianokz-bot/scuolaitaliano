@@ -108,9 +108,9 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     {
       id: "u014_s3_produzione", unitNumber: 14, sessionNumber: 3, tier: "Produzione",
       tierLabel: "Sessione 3 · Produzione", type: "open_response",
-      title: "3.3 Descrivi l’appuntamento / Опиши встречу",
-      instructions: "Scrivi 3–4 frasi usando almeno due articoli e due preposizioni. / Напиши 3–4 предложения, используя минимум два артикля и два предлога.",
-      items: [{ id: "p1", title: "Il colloquio", prompt: "Racconta dove va Marcello, con chi parla e quando arriva." }]
+             title: "3.3 Descrivi l’appuntamento / Опиши встречу",
+       instructions: "Scrivi 3–4 frasi usando almeno due articoli e due preposizioni. / Напиши 3–4 предложения, используя минимум два артикля и два предлога.",
+       items: [{ id: "p1", title: "Il colloquio / Собеседование", prompt: "Racconta dove va Marcello, con chi parla e quando arriva. / Расскажи, куда идёт Марчелло, с кем разговаривает и когда приходит." }]
     },
 
     {
@@ -275,10 +275,10 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
         ["Quale frase ha il soggetto plurale?", "Gli amici chiamano Marcello", ["Marcello cerca un lavoro", "Io telefono alla ditta"], "Gli amici è un soggetto plurale: il verbo è chiamano."],
         ["Quale forma completa: «Lei ___ usare il computer?»", "sa", ["sai", "sanno"], "Con Lei di cortesia si usa la terza persona singolare."]
       ],
-      gapItems: [
-        ["Gli amici ", " Marcello e gli ", "telefonano", "chiamano"],
-        ["La ditta ", " impiegati e Marcello ", "cerca", "telefona" ]
-      ],
+             gapItems: [
+         ["Gli amici ", " insieme a Marcello al bar.", "festeggiano", "festeggiare"],
+         ["Il capo del personale ", " a fare domande.", "comincia", "cominciare"]
+       ],
       openItems: [
         ["I soggetti del racconto", "Scrivi una frase con Marcello e una con gli amici, usando il presente."],
         ["La ditta", "Descrivi al presente che cosa cerca la ditta e che cosa fa Marcello."],
@@ -297,13 +297,13 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
         ["Marcello ha bisogno ", " un lavoro.", "di"],
         ["Prende un appuntamento ", " il capo ", "con", "del personale"]
       ],
-      openItems: [
-        ["La telefonata alla ditta", "Racconta la telefonata usando almeno due preposizioni."],
-        ["Il colloquio", "Descrivi dove va Marcello e con chi parla."],
-        ["Al bar", "Scrivi due frasi usando le espressioni al bar e con gli amici."],
-        ["Nel suo ufficio", "Descrivi dove riceve il capo del personale Marcello e che cosa fa."],
-        ["Articoli e preposizioni", "Scrivi un breve resoconto con almeno due articoli e due preposizioni dell’unità."]
-      ]
+             openItems: [
+         ["La telefonata alla ditta / Звонок в компанию", "Racconta la telefonata usando almeno due preposizioni. / Расскажи о телефонном разговоре, используя не менее двух предлогов."],
+         ["Il colloquio / Собеседование", "Descrivi dove va Marcello e con chi parla. / Опиши, куда идёт Марчелло и с кем разговаривает."],
+         ["Al bar / В баре", "Scrivi due frasi usando le espressioni al bar e con gli amici. / Напиши два предложения, используя выражения «в баре» и «с друзьями»."],
+         ["Nel suo ufficio / В его кабинете", "Descrivi dove riceve il capo del personale Marcello e che cosa fa. / Опиши, где руководитель отдела кадров принимает Марчелло и что он делает."],
+         ["Articoli e preposizioni / Артикли и предлоги", "Scrivi un breve resoconto con almeno due articoli e due preposizioni dell’unità. / Напиши короткий рассказ, используя не менее двух артиклей и двух предлогов из этого раздела."]
+       ]
     },
     4: {
       mc: "u014_s4_sapere_potere", gap: "u014_s4_coniugazione", open: "u014_s4_produzione",
@@ -402,7 +402,7 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
       functions: [["telefonare", "alla ditta"], ["festeggiare", "al bar"], ["parlare", "con il capo"], ["ricevere qualcuno", "nel proprio ufficio"], ["arrivare", "in ritardo"], ["avere", "mal di testa"]]
     },
     4: {
-      vocabulary: [["abilità imparata", "sapere + infinito"], ["permesso", "potere + infinito"], ["possibilità", "potere + infinito"], ["non conoscere un’abilità", "non sapere + infinito"], ["sa usare", "è capace di usare"], ["non può entrare", "è impossibile entrare"]],
+      vocabulary: [["Io ___ un lavoro perché ho bisogno di soldi. / Я ___ работу, потому что мне нужны деньги.", "cerco"], ["Tu ___ parlare italiano con il capo? / Ты ___ говорить с начальником по-итальянски?", "sai"], ["Marcello non ___ usare il computer. / Марчелло не ___ пользоваться компьютером.", "sa"], ["Noi ___ entrare: la porta è aperta. / Мы ___ войти: дверь открыта.", "possiamo"], ["Gli amici ___ festeggiare al bar. / Друзья ___ отпраздновать в баре.", "vogliono"], ["Lei ___ guidare, signora? / Вы ___ водить машину, синьора?", "sa"]],
       cloze: [["Marcello non ", " usare il computer.", "sa", "abilità che non possiede"], ["La porta è chiusa: non ", " entrare.", "possiamo", "impossibilità"], ["Io ", " cucinare bene.", "so", "abilità"], ["Lei ", " guidare la macchina?", "sa", "domanda cortese sull’abilità"], ["Oggi la piscina è chiusa: non ", " nuotare.", "posso", "impossibilità"], ["Gli studenti non ", " usare il telefono in classe.", "possono", "divieto o permesso"]],
       order: ["So usare il computer.", "Marcello non sa guidare la macchina.", "Oggi non possiamo entrare.", "Lei sa parlare le lingue straniere?", "Gli studenti possono usare il telefono?", "La porta è chiusa e non posso entrare."],
       comprehension: [["«So nuotare» esprime…", "un’abilità", ["un obbligo", "un divieto"], "Sapere + infinito indica un’abilità appresa."], ["«La porta è chiusa, non posso entrare» esprime…", "impossibilità", ["abilità", "desiderio"], "Potere riguarda una possibilità determinata dalla situazione."], ["Quale verbo completa una domanda sulle capacità?", "sa", ["deve", "vuole"], "Si chiede se la persona possiede l’abilità."], ["Quale frase esprime un permesso?", "Potete entrare", ["Sapete entrare", "Dovete entrare"], "Potere può esprimere permesso."], ["Quale frase parla di un’abilità?", "Sanno cucinare", ["Possono uscire adesso", "Devono uscire adesso"], "Sapere + infinito indica capacità."], ["Il museo è chiuso. Oggi noi…", "non possiamo entrare", ["non sappiamo entrare", "non vogliamo entrare"], "La chiusura crea un’impossibilità, non una mancanza di abilità."]],
@@ -410,7 +410,7 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     },
     5: {
       vocabulary: [["volere", "desiderio o volontà"], ["dovere", "necessità o obbligo"], ["potere", "possibilità o permesso"], ["sapere", "abilità appresa"], ["voglio fare il cuoco", "progetto professionale"], ["devo studiare", "necessità"]],
-      cloze: [["Io ", " imparare l’italiano. (volere)", "voglio", "desiderio"], ["Tu ", " studiare per il colloquio. (dovere)", "devi", "necessità"], ["Noi ", " uscire presto. (potere)", "possiamo", "possibilità"], ["Marcello ", " usare il computer. (sapere)", "sa", "abilità"], ["Gli amici ", " andare al bar. (volere)", "vogliono", "desiderio"], ["Lei ", " fare una domanda? (potere)", "può", "richiesta cortese"]],
+      cloze: [["Io ", " imparare l’italiano.", "voglio"], ["Tu ", " studiare per il colloquio.", "devi"], ["Noi ", " uscire presto.", "possiamo"], ["Io ", " alla ditta per prendere un appuntamento.", "telefono"], ["Gli amici ", " andare al bar.", "vogliono"], ["Lei ", " fare una domanda?", "può"]],
       order: ["Voglio fare una professione interessante.", "Devi studiare per il colloquio.", "So parlare due lingue straniere.", "Possiamo lavorare insieme.", "Marcello deve comprare un vestito nuovo.", "Gli amici vogliono festeggiare al bar."],
       comprehension: [["Per esprimere un desiderio scegli…", "volere", ["dovere", "sapere"], "Volere esprime volontà."], ["Per esprimere un obbligo scegli…", "dovere", ["potere", "sapere"], "Dovere esprime necessità o obbligo."], ["Una persona ha imparato a parlare russo: …", "sa parlare russo", ["deve parlare russo", "può parlare russo per abilità"], "L’abilità appresa si esprime con sapere."], ["Vuoi chiedere con cortesia: «___ aiutarmi?»", "Può", ["Deve", "Sa"], "Potere è adatto alla richiesta cortese."], ["«Sono stanco: ___ riposare» indica…", "necessità", ["abilità", "desiderio"], "Dovere può esprimere ciò che è necessario fare."], ["Completa: «Vogliamo ___ una professione»", "fare", ["facciamo", "fatti"], "Volere è seguito dall’infinito senza preposizione."]],
       functions: [["Voglio imparare", "esprimo un desiderio"], ["Devo lavorare", "esprimo un obbligo"], ["Posso uscire?", "chiedo un permesso"], ["So guidare", "descrivo un’abilità"], ["Vuoi fare l’interprete?", "chiedo un progetto"], ["Dobbiamo partire", "indichiamo una necessità"]]
@@ -420,7 +420,7 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
       cloze: [["Marcello non lavora ", " due anni.", "da", "durata"], ["Ha bisogno ", " un lavoro.", "di", "avere bisogno di"], ["Gli amici ", " a Marcello una notizia.", "dicono", "dire, loro"], ["Prende appuntamento ", " il capo del personale.", "con", "preposizione"], ["Marcello non ", " usare il computer.", "sa", "abilità"], ["Prima del colloquio ", " comprare un vestito.", "deve", "necessità"]],
       order: ["Marcello cerca un lavoro da due anni.", "Gli amici gli dicono che una ditta cerca impiegati.", "Telefona alla ditta e prende un appuntamento.", "Il capo riceve Marcello nel suo ufficio.", "Marcello non sa usare il computer.", "Alla fine diventa direttore generale."],
       comprehension: [["Perché il finale è ironico?", "Marcello diventa direttore pur non sapendo fare i lavori proposti", ["Perché rifiuta il colloquio", "Perché compra un vestito elegante"], "Il direttore gli propone diversi lavori che Marcello non sa fare e poi lo nomina direttore."], ["Quale forma esprime una capacità?", "sa usare", ["deve usare", "vuole usare"], "Sapere + infinito indica un’abilità."], ["Quale forma indica necessità?", "deve comprare", ["può comprare", "sa comprare"], "Dovere esprime necessità."], ["Quale preposizione completa: «appuntamento ___ il capo»?", "con", ["da", "per"], "L’espressione è prendere un appuntamento con qualcuno."], ["«Non può fare l’autista perché non sa guidare»: la seconda parte esprime…", "la mancanza di un’abilità", ["un desiderio", "un obbligo"], "Non sa guidare indica che non possiede l’abilità."], ["Che cosa cerca la ditta?", "Impiegati", ["Un appartamento", "Un nuovo bar"], "La ditta cerca degli impiegati."]],
-      functions: [["Non lavora da due anni", "indica una durata"], ["Ha bisogno di un lavoro", "indica una necessità"], ["Prende appuntamento con il capo", "indica la persona incontrata"], ["Sa parlare le lingue", "indica un’abilità"], ["Non può entrare", "indica un’impossibilità"], ["Deve comprare un vestito", "indica un obbligo"]]
+      functions: [["Io ___ disoccupato. / Я ___ безработный.", "sono"], ["Tu non ___ da due anni. / Ты не ___ уже два года.", "lavori"], ["Marcello ___ la barba lunga. / У Марчелло ___ длинная борода.", "ha"], ["Noi ___ al bar. / Мы ___ в баре.", "festeggiamo"], ["Gli amici ___ un bel vestito. / На друзьях ___ красивый костюм.", "hanno"], ["Lei non ___ fare niente. / Он ничего не ___ делать.", "sa"]]
     },
     7: {
       vocabulary: [["cercare un lavoro", "fare una ricerca di occupazione"], ["prendere un appuntamento", "fissare un incontro"], ["essere in ritardo", "arrivare dopo l’ora"], ["sapere fare", "avere un’abilità"], ["volere fare", "avere un progetto o desiderio"], ["dovere fare", "avere un obbligo"]],
@@ -454,7 +454,7 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
 
   function buildMatching(session, suffix, title, pairs, tierLabel = "Lessico e funzioni") {
     const options = pairs.map(([, label], index) => ({ value: `m${index + 1}`, label }));
-    const exercise = exerciseBase(session, suffix, title, tierLabel, "matching", "Abbina ogni elemento alla definizione o continuazione corretta.", pairs.map(([prompt], index) => ({
+    const exercise = exerciseBase(session, suffix, title, tierLabel, "matching", "Abbina ogni elemento alla definizione o continuazione corretta. / Соедини каждый элемент с подходящим определением или продолжением.", pairs.map(([prompt], index) => ({
       id: `m${index + 1}`, prompt, answers: [`m${index + 1}`], explanation: "Rileggi il contesto e osserva la relazione di significato tra i due elementi."
     })));
     exercise.options = options;
@@ -476,9 +476,18 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
   }
 
   function buildOrder(session, suffix, title, sentences) {
-    return exerciseBase(session, suffix, title, "Sintassi e incastro", "word_order", "Riordina le parole per ricostruire frasi corrette.", sentences.map((sentence, index) => {
-      const words = sentence.split(" ").reverse();
-      return { id: `o${index + 1}`, prompt: "Ricostruisci la frase.", words, answers: words.map((_, i) => words.length - 1 - i), explanation: `La frase corretta è: «${sentence}»` };
+    return exerciseBase(session, suffix, title, "Sintassi e incastro", "word_order", "Riordina le parole per ricostruire frasi corrette. / Расставь слова по порядку, чтобы составить правильные предложения.", sentences.map((sentence, index) => {
+      const words = sentence.split(" ");
+      for (let i = words.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [words[i], words[j]] = [words[j], words[i]];
+      }
+      const remaining = words.map((word, position) => ({ word, position }));
+      const answers = sentence.split(" ").map(word => {
+        const matchIndex = remaining.findIndex(entry => entry.word === word);
+        return remaining.splice(matchIndex, 1)[0].position;
+      });
+      return { id: `o${index + 1}`, prompt: "Ricostruisci la frase. / Составь предложение.", words, answers, explanation: `La frase corretta è: «${sentence}»` };
     }));
   }
 
@@ -608,11 +617,11 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     },
     6: {
       guided: [
-        ["La durata", "Completa: «Marcello non lavora ___ due anni».", "da", "Da + periodo indica una situazione che continua nel presente."],
-        ["Il bisogno", "Completa: «Ha bisogno ___ un lavoro».", "di", "La costruzione è avere bisogno di qualcosa."],
-        ["L’abilità", "Completa: «Marcello non ___ usare il computer».", "sa", "Non sapere + infinito indica un’abilità che manca."],
-        ["L’obbligo", "Completa: «Prima del colloquio Marcello ___ comprare un vestito».", "deve", "Dovere esprime necessità o obbligo."],
-        ["La telefonata", "Completa: «Gli amici ___ a Marcello che la ditta cerca impiegati».", "dicono", "Gli amici è un soggetto plurale: dicono."]
+        ["La durata", "Marcello non lavora per due anni.", "Marcello non lavora da due anni.", "Correggi la preposizione. / Исправь предлог."],
+        ["Il bisogno", "Marcello ha bisogno un lavoro.", "Marcello ha bisogno di un lavoro.", "Correggi la preposizione richiesta da «avere bisogno». / Исправь предлог после «нуждаться»."],
+        ["L’abilità", "Marcello non può usare il computer: non ha imparato.", "Marcello non sa usare il computer.", "Per un’abilità non appresa si usa sapere. / Для обозначения неосвоенного умения используется sapere."],
+        ["L’obbligo", "Prima del colloquio Marcello può comprare un vestito nuovo: è necessario.", "Prima del colloquio Marcello deve comprare un vestito nuovo.", "Per esprimere una necessità usa dovere. / Чтобы выразить необходимость, используй dovere."],
+        ["La telefonata", "Gli amici dice a Marcello che la ditta cerca impiegati.", "Gli amici dicono a Marcello che la ditta cerca impiegati.", "Correggi l’accordo tra soggetto e verbo. / Исправь согласование подлежащего и сказуемого."]
       ],
       personal: [
         ["Un obiettivo", "Descrivi un obiettivo personale usando volere."],
@@ -631,30 +640,30 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
         ["La cortesia", "Completa la richiesta: «___ aiutarmi, per favore?» (potere, Lei).", "Può", "La richiesta cortese con Lei usa può."]
       ],
       personal: [
-        ["La mia professione", "Descrivi il lavoro che fai o che vorresti fare."],
-        ["Un colloquio", "Scrivi una domanda cortese e una possibile risposta sulle tue capacità."],
-        ["Il mio piano", "Scrivi due frasi usando volere e dovere."],
-        ["Le mie competenze", "Descrivi che cosa sai fare e che cosa vuoi imparare."],
-        ["Una scelta", "Esprimi una preferenza professionale e spiegane il motivo."]
+        ["La mia professione / Моя профессия", "Descrivi il lavoro che fai o che vorresti fare. Usa almeno tre parole dell’unità. / Расскажи о своей нынешней или будущей профессии. Используй не менее трёх слов из этого раздела."],
+        ["Un colloquio / Собеседование", "Immagina un colloquio di lavoro: scrivi una domanda cortese e una risposta sulle tue capacità. / Представь собеседование: напиши вежливый вопрос и ответ о своих умениях."],
+        ["Il mio piano / Мой план", "Scrivi due frasi usando volere e dovere. / Напиши два предложения, используя volere и dovere."],
+        ["Le mie competenze / Мои навыки", "Descrivi che cosa sai fare e che cosa vuoi imparare. / Расскажи, что ты умеешь делать и чему хочешь научиться."],
+        ["Una scelta / Мой выбор", "Esprimi una preferenza professionale e spiegane il motivo. / Расскажи о своих профессиональных предпочтениях и объясни почему."]
       ]
     }
   };
 
   Object.entries(finalTasks).forEach(([sessionText, tasks]) => {
     const session = Number(sessionText);
-    const guidedItems = tasks.guided.map(([title, prompt, answer, explanation], index) => ({
-      id: `g${index + 1}`,
-      title,
-      prompt: `${prompt} Risposta attesa: ${answer}. ${explanation}`
-    }));
+    const guidedItems = tasks.guided.map(([title, prompt, answer, explanation], index) => session === 6
+      ? { id: `g${index + 1}`, title, prompt: "Individua e correggi l’errore. / Найди и исправь ошибку.", errorSentence: prompt, expectedAnswer: answer, explanation }
+      : { id: `g${index + 1}`, title, prompt: `${prompt} Risposta attesa: ${answer}. ${explanation}` });
     const personalItems = tasks.personal.map(([title, prompt], index) => ({
       id: `p${index + 1}`,
       title,
       prompt
     }));
+    const guidedExercise = exerciseBase(session, "produzione_guidata", session === 6 ? "Produzione guidata · Caccia all’errore" : "Produzione guidata · Rivedi e completa", "Produzione guidata", "open_response", session === 6 ? "Leggi ogni frase nel riquadro rosso e riscrivila corretta. / Прочитай предложение в красной рамке и запиши его правильно." : "Correggi o completa ogni situazione. Nella revisione l’insegnante valuterà le risposte. / Исправь или дополни каждую ситуацию. Ответы проверит преподаватель.", guidedItems);
+    if (session === 6) guidedExercise.exerciseMode = "error_correction";
     catalog.exercises.push(
-      exerciseBase(session, "produzione_guidata", "Produzione guidata · Rivedi e completa", "Produzione guidata", "open_response", "Correggi o completa ogni situazione. Nella revisione l’insegnante valuterà le risposte.", guidedItems),
-      exerciseBase(session, "personalizzazione", "Personalizzazione · Italiano nella mia vita", "Personalizzazione", "open_response", "Rispondi con frasi complete e collega il tema alla tua esperienza.", personalItems)
+      guidedExercise,
+      exerciseBase(session, "personalizzazione", "Personalizzazione · Italiano nella mia vita", "Personalizzazione", "open_response", "Rispondi con frasi complete e collega il tema alla tua esperienza. / Ответь полными предложениями и свяжи тему со своим личным опытом.", personalItems)
     );
   });
 })();

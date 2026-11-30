@@ -184,6 +184,7 @@
     }
     .open-response-title, .word-order-prompt { margin: 0; color: var(--green-dark); font-size: 1rem; font-weight: 800; line-height: 1.45; }
     .open-response-prompt { margin: 0; color: #343b34; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .error-correction-prompt { padding: 13px 15px; border: 2px solid #c62828; border-left-width: 6px; border-radius: 12px; background: #fde8e7; color: #8f1717; font-weight: 750; }
     textarea.open-input.answer-input {
       min-height: 112px; margin: 0; border: 1.5px solid #cbdacb; border-radius: 12px;
       background: #fff; color: #292d28; font-size: 1rem; line-height: 1.55;
@@ -366,7 +367,7 @@
    <script src="u_001/unit_001_exercises.js"></script>
    <script src="u_002/unit_002_exercises.js?v=2"></script>
        <script src="u_011/unit_011_exercises.js"></script>
-    <script src="u_014/unit_014_exercises.js?v=3"></script>
+    <script src="u_014/unit_014_exercises.js?v=4"></script>
     <script src="u_053/unit_053_exercises.js"></script>
   <script>
     const firebaseConfig = {
@@ -403,8 +404,13 @@
 
     function canEditExercise(ex) {
       if (isTeacherMode) return false;
-      if (!unit14InlineMode || submissionStatus !== "reviewed") return true;
-      return teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
+      if (!unit14InlineMode) return submissionStatus !== "reviewed";
+      const hasTeacherDecision = Object.keys(teacherReviewData.exercises || {}).length > 0;
+      if (submissionStatus === "reviewed" || (submissionStatus === "in-progress" && hasTeacherDecision)) {
+        return teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
+      }
+      if (submissionStatus === "pending" && hasTeacherDecision) return false;
+      return true;
     }
 
     function findExercisesByIds(ids) {
@@ -437,7 +443,7 @@
     function persistAnswer(exId, payload) {
       const exercise = resolvedExercises.find(item => String(item.id) === String(exId));
       if (isTeacherMode || (submissionStatus === "reviewed" && (!unit14InlineMode || !exercise || !canEditExercise(exercise)))) return;
-      if (submissionStatus === "pending") {
+      if (submissionStatus === "pending" || submissionStatus === "reviewed") {
         submissionStatus = "in-progress";
         setSubmittedVisualState(false);
       }
@@ -737,9 +743,20 @@
           card.appendChild(exBox);
         }
 
+        const savedExerciseAnswers = { ...(answers[ex.id] || {}) };
+        const isRedoingRejected = unit14InlineMode && canEditExercise(ex)
+          && teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
+        if (isRedoingRejected) {
+          Object.keys(savedExerciseAnswers).forEach(itemId => {
+            const saved = savedExerciseAnswers[itemId];
+            if (saved && !Array.isArray(saved) && saved.locked === true) {
+              savedExerciseAnswers[itemId] = { ...saved, locked: false };
+            }
+          });
+        }
         const bodyEl = window.renderExerciseBody({
           ex,
-          savedAnswers: answers[ex.id] || {},
+          savedAnswers: savedExerciseAnswers,
           disabled: !canEditExercise(ex),
           activePick: activePickByEx[ex.id] || null,
           onPickChange(nextPick) {
@@ -748,7 +765,9 @@
           },
                      onChangeItem(itemId, val) {
              const current = (answers[ex.id] || {})[itemId];
-             if (current && !Array.isArray(current) && current.locked === true) return;
+             const redoRejected = unit14InlineMode && submissionStatus === "reviewed"
+               && teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
+             if (current && !Array.isArray(current) && current.locked === true && !redoRejected) return;
              const nextExAnswers = { ...(answers[ex.id] || {}), [itemId]: val };
              persistAnswer(ex.id, nextExAnswers);
            },
@@ -830,10 +849,24 @@
        submissionStatus = "pending";
        submitBtn.disabled = true;
        saveStatus.textContent = "Invio in corso…";
-       try {
-         const snapshot = JSON.parse(JSON.stringify(answers));
-         await queueAnswerSave(() => submissionRef.update({ studentName, status: submissionStatus, submittedAt: Date.now(), answers: snapshot }));
-        setSubmittedVisualState(true);
+               try {
+          const snapshot = JSON.parse(JSON.stringify(answers));
+          resolvedExercises.filter(ex => ex.type === "word_order").forEach(ex => {
+            const exerciseAnswers = snapshot[ex.id] || {};
+            (ex.items || []).forEach(item => {
+              const saved = exerciseAnswers[item.id];
+              if (Array.isArray(saved)) {
+                exerciseAnswers[item.id] = { words: [...(item.words || [])], order: [...saved], locked: saved.length === (item.words || []).length };
+              } else if (saved && Array.isArray(saved.order) && Array.isArray(saved.words)) {
+                exerciseAnswers[item.id] = { ...saved, locked: saved.order.length === saved.words.length };
+              }
+            });
+            snapshot[ex.id] = exerciseAnswers;
+          });
+          await queueAnswerSave(() => submissionRef.update({ studentName, status: submissionStatus, submittedAt: Date.now(), answers: snapshot }));
+          answers = snapshot;
+          renderExercises();
+         setSubmittedVisualState(true);
         submitBtn.disabled = false;
         saveStatus.textContent = "Compito inviato all’insegnante! ✓";
       } catch (_) {
