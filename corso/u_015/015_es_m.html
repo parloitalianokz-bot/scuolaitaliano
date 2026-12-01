@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Riordina le parole per formare frasi, Unità 15, Esercizio M.">
+  <title>Unità 15 — Riordina le parole · Esercizio M</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/ordina-parole-frase.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 16px;
+      color: var(--text);
+    }
+    .container { width: min(100%, 880px); margin: 0 auto; }
+    .hero {
+      margin: 8px 0 20px;
+      padding: 24px 20px 22px;
+      text-align: center;
+      border: 1px solid rgba(71, 119, 85, .13);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 254, 250, .94), rgba(242, 247, 239, .91));
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      background: #eaf1e8;
+      color: var(--primary-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 4px 0;
+      color: var(--primary-dark);
+      font-size: clamp(1.85rem, 5vw, 2.55rem);
+      letter-spacing: -.04em;
+      line-height: 1.12;
+    }
+    .hero-subtitle { margin: 6px 0 0; color: var(--text-muted); font-size: .96rem; }
+    .instruction-box {
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      border: 1px solid #d8e5d8;
+      border-left: 5px solid var(--accent);
+      border-radius: 16px;
+      background: rgba(255, 254, 250, .97);
+    }
+    .instruction-title {
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .instruction-text { color: var(--text); font-size: .96rem; line-height: 1.55; }
+    .instruction-text p { margin: 0 0 8px; }
+    .instruction-text p:last-child { margin-bottom: 0; }
+    .card {
+      margin-bottom: 32px;
+      padding: clamp(18px, 4vw, 30px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--card-bg);
+    }
+    .progress-label { margin: 0 0 10px; color: var(--primary-dark); font-weight: 800; }
+    @media (max-width: 600px) { body { padding: 16px 8px; } }
+  </style>
+</head>
+<body data-page-key="015_es_m" data-next-href="015_es_n.html" data-next-label="Vai all’esercizio N →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 15 · Grammatica in contesto</span>
+      <h1>Riordina le parole</h1>
+      <p class="hero-subtitle">Esercizio M · Ricostruisci le frasi</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <div class="instruction-title">💡 Задание · Esercizio M</div>
+      <div class="instruction-text">
+        <p><strong>Расставьте слова в предложениях в правильном порядке.</strong></p>
+        <p>Нажимайте на слова, чтобы составить предложение. Слово с заглавной буквы обычно стоит в начале предложения. Затем нажмите «Проверьте предложение».</p>
+        <p>После проверки правильные ответы доступны для самопроверки в индивидуальном режиме; в онлайн-режиме они не показываются.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Riordina le parole per formare le frasi">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="015_es_n.html" hidden>Vai all’esercizio N →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/ordina-parole-frase.js?v=2"></script>
+  <script src="015_unit-nav.js?v=1"></script>
+  <script>
+    ParloWordOrderExercise.init({
+      unitNumber: 15,
+      exercisePath: "015_es_m",
+      shuffleWords: true,
+      personalFeedbackOnly: true,
+      showSolutionsInPersonalPractice: true,
+      submitLabel: "✅ Проверьте предложение",
+      sentences: [
+        {
+          id: "m1", title: "Il gatto e i topi",
+          words: ["Il", "gatto", "prende", "i", "topi."],
+          correctOrder: ["Il", "gatto", "prende", "i", "topi."]
+        },
+        {
+          id: "m2", title: "La casa di Emilio",
+          words: ["Emilio", "abita", "in", "una", "piccola", "casa."],
+          correctOrder: ["Emilio", "abita", "in", "una", "piccola", "casa."]
+        },
+        {
+          id: "m3", title: "Emilio e Basilio",
+          words: ["Emilio", "e", "Basilio", "parlano", "un", "po'", "della", "vita."],
+          correctOrder: ["Emilio", "e", "Basilio", "parlano", "un", "po'", "della", "vita."]
+        },
+        {
+          id: "m4", title: "La frutta e la verdura",
+          words: ["Emilio", "mangia", "la", "frutta", "e", "la", "verdura."],
+          correctOrder: ["Emilio", "mangia", "la", "frutta", "e", "la", "verdura."]
+        },
+        {
+          id: "m5", title: "Gli studenti",
+          words: ["Gli", "studenti", "leggono", "un", "libro."],
+          correctOrder: ["Gli", "studenti", "leggono", "un", "libro."]
+        },
+        {
+          id: "m6", title: "Le persone importanti",
+          words: ["Io", "conosco", "molte", "persone", "importanti."],
+          correctOrder: ["Io", "conosco", "molte", "persone", "importanti."]
+        },
+        {
+          id: "m7", title: "L’aria di campagna",
+          words: ["In", "campagna", "l’aria", "è", "pulita."],
+          correctOrder: ["In", "campagna", "l’aria", "è", "pulita."]
+        },
+        {
+          id: "m8", title: "Un bicchiere d’acqua",
+          words: ["Marco", "beve", "un", "bicchiere", "di", "acqua", "fresca."],
+          correctOrder: ["Marco", "beve", "un", "bicchiere", "di", "acqua", "fresca."]
+        },
+        {
+          id: "m9", title: "I due topi",
+          words: ["Il", "gatto", "mangia", "tutti", "e", "due", "i", "topi."],
+          correctOrder: ["Il", "gatto", "mangia", "tutti", "e", "due", "i", "topi."]
+        },
+        {
+          id: "m10", title: "La pizza",
+          words: ["Antonio", "cucina", "bene", "la", "pizza."],
+          correctOrder: ["Antonio", "cucina", "bene", "la", "pizza."]
+        },
+        {
+          id: "m11", title: "La sala da pranzo",
+          words: ["La", "sala", "da", "pranzo", "sedia", "è", "in"],
+          correctOrder: ["La", "sedia", "è", "in", "sala", "da", "pranzo."]
+        },
+        {
+          id: "m12", title: "Il salotto",
+          words: ["In", "salotto", "c’è", "un", "divano."],
+          correctOrder: ["In", "salotto", "c’è", "un", "divano."]
+        },
+        {
+          id: "m13", title: "Via Rossini",
+          words: ["Noi", "abitiamo", "in", "via", "Rossini", "al", "numero", "20."],
+          correctOrder: ["Noi", "abitiamo", "in", "via", "Rossini", "al", "numero", "20."]
+        },
+        {
+          id: "m14", title: "Dopo il lavoro",
+          words: ["Dopo", "il", "lavoro", "Dino", "passeggia", "in", "centro."],
+          correctOrder: ["Dopo", "il", "lavoro", "Dino", "passeggia", "in", "centro."]
+        },
+        {
+          id: "m15", title: "Il violino",
+          words: ["Giovanni", "il", "suona", "molto", "bene", "violino."],
+          correctOrder: ["Giovanni", "suona", "molto", "bene", "il", "violino."]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

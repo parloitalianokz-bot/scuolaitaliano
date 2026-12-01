@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Crea mini-dialoghi con Chi e i pronomi diretti, Unità 15, Esercizio N.">
+  <title>Unità 15 — Chi? · Esercizio N</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/speech-exercise.css?v=3">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    .teacher-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255, 254, 250, .96); }
+    .assignment-field { display: grid; gap: 6px; color: var(--primary-dark); font-size: .9rem; font-weight: 800; }
+    .assignment-select { width: 100%; min-height: 40px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; }
+    .card { margin-bottom: 24px; padding: clamp(18px, 4vw, 30px); border: 1px solid var(--border); border-radius: 26px; background: var(--card-bg); box-shadow: 0 22px 60px rgba(43, 69, 46, .11); }
+    .dialogue-slide[hidden] { display: none; }
+    .person-header { padding-bottom: 12px; border-bottom: 1px solid #eef2ee; }
+    .person-title { color: var(--primary-dark); font-size: 1.08rem; font-weight: 800; line-height: 1.5; }
+    .answer-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .answer-panel { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: #f8faf6; }
+    .answer-panel h2 { margin: 0 0 9px; color: var(--primary-dark); font-size: 1rem; line-height: 1.4; }
+    .answer-input { width: 100%; min-height: 100px; padding: 10px 12px; border: 1.5px solid #d4e1d5; border-radius: 10px; background: #fff; color: var(--text); font: inherit; line-height: 1.5; resize: vertical; }
+    .answer-input:disabled, .answer-input[readonly] { background: #f1f4f0; color: #475569; }
+    .accent-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .accent-toolbar button { min-width: 34px; min-height: 32px; padding: 3px 8px; border: 1px solid #d4e1d5; border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .assignment-status { margin: 0; padding: 9px 12px; border-radius: 9px; background: var(--primary-light); color: var(--primary-dark); font-size: .9rem; font-weight: 700; line-height: 1.45; }
+    .submit-answer { min-height: 39px; margin: 9px 0 0 auto; padding: 8px 14px; border: 0; border-radius: 9px; background: var(--primary); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+    .submit-answer:disabled { opacity: .5; cursor: not-allowed; }
+    .contributions { display: grid; gap: 8px; margin-top: 13px; }
+    .contributions h3 { margin: 0; color: var(--primary-dark); font-size: .95rem; }
+    .contribution-list { display: grid; gap: 8px; }
+    .contribution { padding: 10px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .contribution-meta { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: .8rem; font-weight: 700; }
+    .contribution-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+    .empty-message { margin: 0; color: var(--text-muted); font-size: .88rem; }
+    .suggestion { padding: 10px 14px; border: 1px solid #dfe7df; border-radius: 14px; background: #fafcf9; }
+    .suggestion summary { color: var(--primary-dark); font-size: .9rem; font-weight: 800; cursor: pointer; }
+    .suggestion p { margin: 8px 0 0; line-height: 1.5; }
+    .teacher-suggestion { border-left: 4px solid var(--accent); }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .slide-navigation button, .slide-navigation a { min-height: 42px; padding: 8px 15px; border: 1px solid #d8e5d8; border-radius: 9px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .slide-navigation button:disabled { opacity: .45; cursor: not-allowed; }
+    .slide-progress { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .save-status { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #e1f1e5; color: #17623c; font-size: .9rem; font-weight: 700; }
+    .save-status.error { background: #fde8e7; color: #991b1b; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .next-exercise-link { display: inline-flex; min-height: 42px; align-items: center; margin: 14px 0 0 auto; padding: 8px 14px; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; }
+    @media (max-width: 650px) { .answer-columns, .teacher-controls { grid-template-columns: 1fr; } .slide-navigation { flex-wrap: wrap; } .slide-navigation > * { flex: 1; text-align: center; } }
+  </style>
+</head>
+<body data-page-key="015_es_n" data-next-href="015_es_o.html" data-next-label="Vai all’esercizio O →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 15 · Grammatica in contesto</span>
+      <h1>Chi?</h1>
+      <p class="hero-subtitle">Esercizio N · Mini-dialoghi con i pronomi diretti</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <div class="instruction-title">💡 Задание · Esercizio N</div>
+      <div class="instruction-text">
+        <p><strong>Составьте мини-диалоги по образцу.</strong> По данному предложению задайте вопрос с <em>Chi…?</em>, а затем коротко ответьте, заменив существительное прямым местоимением <em>lo, la, li</em> или <em>le</em>.</p>
+        <p>В вопросе глагол после <em>Chi</em> всегда стоит в 3-м лице единственного числа. В ответе поставьте местоимение перед глаголом, а подлежащее — в конец фразы.</p>
+        <p><strong>Modello:</strong> <em>Il gatto prende i topi.</em> → <strong>Chi prende i topi? — Li prende il gatto.</strong></p>
+        <p>Работайте в парах: студент A формулирует вопрос, студент B отвечает.</p>
+      </div>
+    </section>
+
+    <section id="teacher-controls" class="teacher-controls" hidden aria-label="Assegnazione dei turni">
+      <label class="assignment-field" for="question-writer-select">🗣️ Turno per formulare le domande
+        <select id="question-writer-select" class="assignment-select"><option value="">— Nessuno assegnato —</option></select>
+      </label>
+      <label class="assignment-field" for="answer-writer-select">💬 Turno per scrivere le risposte
+        <select id="answer-writer-select" class="assignment-select"><option value="">— Nessuno assegnato —</option></select>
+      </label>
+    </section>
+
+    <section class="card" aria-label="Mini-dialoghi con Chi e i pronomi diretti">
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona una frase"></nav>
+      <div id="slides-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-slide" type="button">← Precedente</button>
+        <span id="slide-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-slide" type="button">Successiva →</button>
+      </nav>
+      <p id="save-status" class="save-status" role="status" aria-live="polite" hidden></p>
+      <a class="next-exercise-link" href="015_es_o.html">Vai all’esercizio O →</a>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="015_unit-nav.js?v=1"></script>
+  <script src="../shared/s2s.js?v=2"></script>
+  <script>
+    ParloS2S.init({
+      unitNumber: 15,
+      exercisePath: "015_es_n",
+      assignmentLabels: ["🗣️ Studente A · Formula la domanda", "💬 Studente B · Scrivi la risposta"],
+      firstPanelHeading: "🗣️ Domanda · Studente A",
+      secondPanelHeading: "💬 Risposta · Studente B",
+      firstPanelPlaceholder: "Es.: Chi prende i topi?",
+      secondPanelPlaceholder: "Es.: Li prende il gatto.",
+      studentHint: "Сначала составь вопрос с Chi и глаголом в 3-м лице единственного числа. В ответе замени дополнение подходящим местоимением lo, la, li или le; поставь его перед глаголом, а подлежащее — в конец. Например: Chi prende i topi? — Li prende il gatto.",
+      teacherHint: "Controllate che il verbo nella domanda con Chi sia alla terza persona singolare. Nella risposta verificate genere e numero del pronome diretto, l’accordo del verbo con il soggetto e la posizione finale del soggetto.",
+      cards: [
+        { id: "n1", name: "Paolo suona la chitarra." },
+        { id: "n2", name: "Io suono il violino." },
+        { id: "n3", name: "I ragazzi comprano il gelato." },
+        { id: "n4", name: "Voi mangiate le lasagne." },
+        { id: "n5", name: "Tu prepari la cena." },
+        { id: "n6", name: "Giacomo scrive una lettera ai genitori." },
+        { id: "n7", name: "Roberto legge un libro di Puškin." },
+        { id: "n8", name: "Noi guardiamo l’ultimo film di Tarantino." },
+        { id: "n9", name: "Io ascolto la radio." },
+        { id: "n10", name: "La mamma prepara il risotto." },
+        { id: "n11", name: "I nonni ascoltano le canzoni di Bocelli." },
+        { id: "n12", name: "Tu suoni la batteria." },
+        { id: "n13", name: "Paolo ama Francesca." },
+        { id: "n14", name: "Voi amate gli animali." },
+        { id: "n15", name: "Noi leggiamo una poesia." }
+      ]
+    });
+  </script>
+</body>
+</html>

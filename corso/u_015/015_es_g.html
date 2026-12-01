@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Dialogo in coppia sul tempo libero: pronomi personali, domande e risposte, Unità 15.">
+  <title>Unità 15 — Il topo di campagna e il topo di città · Esercizio G</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/speech-exercise.css?v=3">
+  <link rel="stylesheet" href="../shared/inline-s2s.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    .example-dialogue { margin: 12px 0 0; padding: 12px 14px; border-left: 4px solid var(--accent); border-radius: 8px; background: #f8f6ef; line-height: 1.7; }
+    .prompt-box select.inline-input { display: inline-block !important; width: auto !important; min-width: 105px; margin: 0 5px !important; padding: 5px 9px; border: 1.5px solid #bdc3c7; border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; vertical-align: baseline; }
+    @media (max-width: 720px) { .prompt-box select.inline-input { min-width: 92px; } }
+    .question-slide.active { position: relative; z-index: 1; overflow: visible; }
+    .prompt-box { max-height: none; overflow: visible; }
+    .prompt-box .vocab-tip::after { top: calc(100% + 9px); bottom: auto; z-index: 9999; }
+  </style>
+</head>
+<body data-page-key="015_es_g" data-next-href="015_es_h.html" data-next-label="Vai all’esercizio H →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 15 · Conversazione</span>
+      <h1>Il topo di campagna e il topo di città</h1>
+      <p class="hero-subtitle">Esercizio G · Il tempo libero — dialogo in coppia</p>
+    </header>
+
+    <p id="mode-note" class="mode-note" role="status" aria-live="polite"></p>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <div class="instruction-title">💡 Задание · Esercizio G</div>
+      <div class="instruction-text">
+        <p><strong>Свободное время: кто это делает? Работайте в парах по очереди.</strong></p>
+        <ol>
+          <li>Студент A: выберите в меню правильное местоимение по форме глагола и задайте собеседнику вопрос на «ты» или «вы» по этой теме.</li>
+          <li>Студент Б: дайте полный ответ от своего лица.</li>
+        </ol>
+        <p>Наведите курсор на подчёркнутые слова, чтобы увидеть перевод новых выражений.</p>
+        <div class="example-dialogue" lang="it">
+          <strong>Modello:</strong> <strong>Io</strong> gioco a ping pong<br>
+          <strong>Studente A:</strong> Tu giochi spesso a ping pong?<br>
+          <strong>Studente B:</strong> Sì, gioco a ping pong tutti i giorni! / No, non gioco mai a ping pong, preferisco giocare a tennis.
+        </div>
+      </div>
+    </section>
+
+    <section id="teacher-controls" class="teacher-controls" hidden aria-label="Assegnazione dei turni">
+      <div class="assignment-grid">
+        <label class="assignment-field" for="writer-a-select">🎭 Studente A · Domanda
+          <select id="writer-a-select"><option value="">— Nessuno assegnato —</option></select>
+        </label>
+        <label class="assignment-field" for="writer-b-select">🎭 Studente B · Risposta
+          <select id="writer-b-select"><option value="">— Nessuno assegnato —</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Dialoghi sul tempo libero">
+      <p id="assignment-status" class="assignment-status" role="status" aria-live="polite"></p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Vai direttamente alla frase"></nav>
+      <div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="015_es_h.html" hidden>Vai all’esercizio H →</a>
+      </nav>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inline-s2s.js?v=2"></script>
+  <script src="015_unit-nav.js?v=1"></script>
+  <script>
+    const itemsData = [
+      {
+        id: "g1", num: "1.", title: "Nuotare in piscina", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["io", "" , ""], keyRoles: ["A", "A", "B"], choices: { 0: ["io", "tu"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="плавать в бассейне">nuoto in piscina</span>.</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g2", num: "2.", title: "Giocare a tennis", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["loro", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["lui", "loro"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="играть в теннис">giocano a tennis</span> ogni sabato.</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g3", num: "3.", title: "Fare giardinaggio", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["io", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["io", "noi"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="заниматься садоводством">faccio giardinaggio</span> in campagna.</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g4", num: "4.", title: "Correre al parco", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["tu", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["tu", "voi"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="бегать в парке">corri al parco</span> la mattina presto?</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g5", num: "5.", title: "Andare in palestra", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["noi", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["noi", "loro"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="ходить в спортзал">andiamo in palestra</span> due volte a settimana.</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g6", num: "6.", title: "Uscire con gli amici", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["loro", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["lui", "loro"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="выходить с друзьями">escono con gli amici</span> il venerdì sera.</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g7", num: "7.", title: "Bere qualcosa", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["tu", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["io", "tu"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="пить горячий чай с мёдом">bevi il tè caldo con il miele</span> o la coca-cola?</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g8", num: "8.", title: "Fare shopping", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["voi", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["voi", "loro"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="ходить по магазинам в торговом центре">fate shopping al centro commerciale</span>?</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g9", num: "9.", title: "Leggere nel tempo libero", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["noi", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["io", "noi"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} <span class="vocab-tip" tabindex="0" data-tip="читать много интересных книг">leggiamo molti libri interessanti</span> nel tempo libero.</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g10", num: "10.", title: "Guardare le serie e navigare sui social", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["lui", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["lui", "loro"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} guarda le serie TV e <span class="vocab-tip" tabindex="0" data-tip="navigare sui social network">naviga sui social</span>.</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g11", num: "11.", title: "Cucinare o ordinare la pizza", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["voi", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["tu", "voi"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} cucinate a casa o <span class="vocab-tip" tabindex="0" data-tip="заказывать пиццу с доставкой на дом">ordinate la pizza a domicilio</span>?</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      },
+      {
+        id: "g12", num: "12.", title: "Andare al cinema o a una mostra", speakerA: "Studente A", speakerB: "Studente B",
+        keys: ["io", "", ""], keyRoles: ["A", "A", "B"], choices: { 0: ["io", "lui"] }, validatedFields: [0], placeholders: ["Scegli", "Scrivi una domanda per il tuo compagno", "Rispondi parlando di te"],
+        template: `<p>{{0:115}} vado al <span class="vocab-tip" tabindex="0" data-tip="кинотеатр">cinema</span> o a una <span class="vocab-tip" tabindex="0" data-tip="выставка">mostra</span> nel weekend.</p><p><strong>Studente A · Domanda:</strong> {{1:380}}</p><p><strong>Studente B · Risposta:</strong> {{2:380}}</p>`
+      }
+    ];
+
+    ParloInlineS2S.init({
+      dialogues: itemsData,
+      exercisePath: "015_es_g",
+      unitNumber: 15,
+      validateAnswers: false
+    });
+  </script>
+</body>
+</html>

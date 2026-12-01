@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 15 — riscrivi in prima persona le storie di Emilio e Basilio.">
+  <title>Unità 15 — Il topo di campagna e il topo di città · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="015_es_b" data-next-href="015_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 15 · Grammatica</span>
+      <h1>Il topo di campagna e il topo di città</h1>
+    </header>
+
+    <div class="instruction-box" lang="ru">
+      <div class="instruction-title">💡 Задание · Esercizio B</div>
+      <div class="instruction-text">
+        <p><strong>Кто вы: деревенская мышь Эмилио или городская мышь Базилио?</strong> Прочитайте истории двух братьев (по 5 абзацев о каждом) и перепишите их от первого лица единственного числа (<em>io</em>), заполняя пропуски правильными формами глаголов.</p>
+        <p><strong>Подсказка:</strong> обратите внимание на неправильные глаголы <em>essere, avere, fare, andare, bere, uscire</em> и на написание форм <em>io</em> глаголов <em>leggere, conoscere, navigare, mangiare</em>.</p>
+      </div>
+    </div>
+
+    <section class="card" aria-label="Storie di Emilio e Basilio da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona un paragrafo:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento dei paragrafi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei paragrafi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successivo →</button>
+        <a id="next-exercise" href="015_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const passages = [
+      {
+        id: "emilio-1",
+        text: "Ciao! Io {{0}} Emilio e {{1}} un topo. {{2}} in campagna, in una piccola casetta vicino alle montagne, lontano dal traffico. {{3}} un fratello che {{4}} Basilio; anche lui {{5}} un topo, però {{6}} in una grande città.",
+        keys: ["sono", "sono", "abito", "ho", "si chiama", "è", "vive"],
+        infinitives: ["essere", "essere", "abitare", "avere", "chiamarsi", "essere", "vivere"]
+      },
+      {
+        id: "emilio-2",
+        text: "La mattina io {{0}} presto, quando {{1}} gli uccelli. {{2}} subito in giardino perché l’aria {{3}} fresca e pulita. {{4}} un po’ di ginnastica e {{5}} il panorama delle montagne.",
+        keys: ["mi sveglio", "sento", "esco", "è", "faccio", "guardo"],
+        infinitives: ["svegliarsi", "sentire", "uscire", "essere", "fare", "guardare"]
+      },
+      {
+        id: "emilio-3",
+        text: "Qui in campagna non {{0}} mai! Nel tempo libero {{1}} nei boschi, {{2}} giardinaggio e {{3}} i fiori. Quando {{4}}, {{5}} in casa e {{6}} molti libri interessanti.",
+        keys: ["mi annoio", "passeggio", "faccio", "coltivo", "piove", "resto", "leggo"],
+        infinitives: ["annoiarsi", "passeggiare", "fare", "coltivare", "piovere", "restare", "leggere"]
+      },
+      {
+        id: "emilio-4",
+        text: "Io {{0}} molto bene e in modo sano. A pranzo {{1}} la verdura fresca del mio orto e {{2}} le mele dolci delle montagne. Non {{3}} mai bibite gassate: {{4}} solo l’acqua fresca di montagna e il tè caldo con il miele.",
+        keys: ["mangio", "preparo", "mangio", "bevo", "bevo"],
+        infinitives: ["mangiare", "preparare", "mangiare", "bere", "bere"]
+      },
+      {
+        id: "emilio-5",
+        text: "In campagna {{0}} molti amici veri: {{1}} un riccio simpatico, un gufo saggio e una rana verde. La sera noi {{2}} sotto le stelle e poi {{3}} a dormire presto e felice.",
+        keys: ["ho", "conosco", "chiacchieriamo", "vado"],
+        infinitives: ["avere", "conoscere", "chiacchierare", "andare"]
+      },
+      {
+        id: "basilio-1",
+        text: "Ciao a tutti! Io invece {{0}} Basilio e {{1}} in centro città, in un appartamento moderno al ventesimo piano. Non {{2}} la campagna perché {{3}} la natura troppo silenziosa: io {{4}} il ritmo veloce della metropoli!",
+        keys: ["mi chiamo", "abito", "amo", "trovo", "preferisco"],
+        infinitives: ["chiamarsi", "abitare", "amare", "trovare", "preferire"]
+      },
+      {
+        id: "basilio-2",
+        text: "La mattina io {{0}} tardi e {{1}} subito una doccia veloce. Poi {{2}} di casa e {{3}} un caffè americano da asporto al bar sotto casa, mentre {{4}} i messaggi sul telefono.",
+        keys: ["mi alzo", "faccio", "esco", "prendo", "guardo"],
+        infinitives: ["alzarsi", "fare", "uscire", "prendere", "guardare"]
+      },
+      {
+        id: "basilio-3",
+        text: "Quando {{0}} tempo libero, {{1}} a tennis, {{2}} in piscina e {{3}} nei grandi centri commerciali. A casa invece {{4}} le serie su internet, {{5}} la musica e {{6}} sui social.",
+        keys: ["ho", "gioco", "nuoto", "vado", "guardo", "ascolto", "navigo"],
+        infinitives: ["avere", "giocare", "nuotare", "andare", "guardare", "ascoltare", "navigare"]
+      },
+      {
+        id: "basilio-4",
+        text: "In città non {{0}} quasi mai! {{1}} spesso il sushi o la pizza a domicilio. Quando {{2}} fame, {{3}} le patate fritte con il ketchup e {{4}} la coca-cola ghiacciata.",
+        keys: ["cucino", "ordino", "ho", "mangio", "bevo"],
+        infinitives: ["cucinare", "ordinare", "avere", "mangiare", "bere"]
+      },
+      {
+        id: "basilio-5",
+        text: "Qui in città {{0}} i cani di razza — i rottweiler, i pitbull, i barboncini — perché {{1}} i cani di avvocati, dottori e professori di italiano! Il venerdì sera {{2}} sempre con gli amici e {{3}} in discoteca fino a tardi.",
+        keys: ["conosco", "sono", "esco", "ballo"],
+        infinitives: ["conoscere", "essere", "uscire", "ballare"]
+      }
+    ];
+
+    const sentences = passages.map(paragraph => ({
+      id: paragraph.id,
+      itemsLabel: "Paragrafo",
+      parts: paragraph.text.split(/(\{\{\d+\}\})/g).map(part => {
+          const match = part.match(/^\{\{(\d+)\}\}$/);
+          if (!match) return part;
+          const index = Number(match[1]);
+          return {
+            id: `${paragraph.id}-${index}`,
+            input: true,
+            correct: paragraph.keys[index],
+            placeholder: paragraph.infinitives[index]
+          };
+        })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 15,
+      exercisePath: "015_es_b",
+      itemsLabel: "Paragrafo",
+      selfCorrection: true,
+      sentences
+    });
+  </script>
+  <script src="015_unit-nav.js?v=1"></script>
+</body>
+</html>

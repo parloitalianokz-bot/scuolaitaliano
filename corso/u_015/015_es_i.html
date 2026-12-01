@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Scegli il pronome diretto corretto: lo, la, li o le. Unità 15, Esercizio I.">
+  <title>Unità 15 — I pronomi diretti · Esercizio I</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="015_es_i" data-next-href="015_es_j.html" data-next-label="Vai all’esercizio J →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 15 · Grammatica in contesto</span>
+      <h1>I pronomi diretti</h1>
+      <p class="hero-subtitle">Esercizio I · Scegli il pronome corretto</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <div class="instruction-title">💡 Задание · Esercizio I</div>
+      <div class="instruction-text">
+        <p><strong>Выберите подходящее прямое местоимение (<span lang="it">lo, la, li, le</span>):</strong></p>
+        <p>Внимательно определите род и число существительного, которое заменяет местоимение, и выберите правильный вариант в скобках.</p>
+        <p><strong>Подсказка:</strong> обращайте внимание на заглавные буквы, если местоимение стоит в начале фразы.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Scegli il pronome diretto corretto">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Navigazione delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="015_es_j.html" hidden>Vai all’esercizio J →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script src="015_unit-nav.js?v=1"></script>
+  <script>
+    const prompts = [
+      { text: "Conosci Anna? — Sì, {{0}} conosco bene.", answer: "la" },
+      { text: "Conosci il signor Rossi? — No, non {{0}} conosco: chi è?", answer: "lo" },
+      { text: "Con che cosa lavi le tazze? — {{0}} lavo con il detersivo per i piatti.", answer: "Le", capitalized: true },
+      { text: "Se i tuoi parenti domani sono liberi, perché non {{0}} inviti a pranzo?", answer: "li" },
+      { text: "Vuoi una pastiglia per il mal di gola? — No, grazie; non {{0}} voglio.", answer: "la" },
+      { text: "Io prendo un tè: {{0}} vuoi anche tu?", answer: "lo" },
+      { text: "Il nostro cane fa il bagno tutti i giorni: di solito {{0}} fa di mattina.", answer: "lo" },
+      { text: "Il maestro incontra i bambini e {{0}} saluta.", answer: "li" },
+      { text: "Conosci quei ragazzi? — No, non {{0}} conosco.", answer: "li" },
+      { text: "Dove lasciate la bicicletta? — {{0}} lasciamo sempre davanti a casa.", answer: "La", capitalized: true },
+      { text: "Il nonno cerca il suo bastone, perché {{0}} perde sempre.", answer: "lo" },
+      { text: "Fate la spesa al centro commerciale? — No, di solito {{0}} facciamo in negozio.", answer: "La", capitalized: true },
+      { text: "Io ho molte amiche, ma tu non {{0}} conosci.", answer: "le" },
+      { text: "Mio fratello deve fare i compiti di matematica, e io {{0}} aiuto.", answer: "lo" },
+      { text: "Da quanto tempo aspettate il treno? — {{0}} aspettiamo da mezz'ora.", answer: "Lo", capitalized: true },
+      { text: "Chi va a comprare la verdura? — {{0}} compro io.", answer: "La", capitalized: true },
+      { text: "A chi regali queste bottiglie di vino? — {{0}} regalo a Luca.", answer: "Le", capitalized: true },
+      { text: "Mia moglie guida la macchina, io invece non {{0}} guido.", answer: "la" },
+      { text: "A Paolo piace il pesce? — Sì, lui {{0}} mangia spesso.", answer: "lo" },
+      { text: "La nonna ha un gatto, e {{0}} ama molto.", answer: "lo" }
+    ];
+
+    const sentences = prompts.map((prompt, index) => {
+      const options = prompt.capitalized ? ["Lo", "La", "Li", "Le"] : ["lo", "la", "li", "le"];
+      return {
+        id: `pronomi-diretti-${index + 1}`,
+        parts: prompt.text.split(/(\{\{\d+\}\})/g).map(part => {
+          if (part !== "{{0}}") return part;
+          return {
+            id: `pronome-${index + 1}`,
+            select: true,
+            options,
+            correct: prompt.answer,
+            placeholder: "Scegli…"
+          };
+        })
+      };
+    });
+
+    ParloInlineFillExercise.init({
+      unitNumber: 15,
+      exercisePath: "015_es_i",
+      itemsLabel: "Frase",
+      selfCorrection: true,
+      sentences
+    });
+  </script>
+</body>
+</html>

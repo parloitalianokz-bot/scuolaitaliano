@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Scheda grammaticale sui pronomi diretti atoni lo, la, li, le, con esempi dalla storia di Emilio e Basilio.">
+  <title>Unità 15 — I pronomi diretti atoni</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/speech-exercise.css?v=3">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    .grammar-section { margin-bottom: 20px; }
+    .grammar-section h2 { margin: 0 0 12px; color: var(--primary-dark); font-size: 1.25rem; }
+    .grammar-section h3 { margin: 18px 0 8px; color: var(--primary-dark); font-size: 1.05rem; }
+    .excerpt-list, .rule-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .excerpt { padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; background: #fff; line-height: 1.7; }
+    .pronoun { color: var(--accent); font-weight: 900; text-decoration: underline; text-decoration-color: #e9c2b4; text-underline-offset: 3px; }
+    .instruction-ru { line-height: 1.65; }
+    .observation-table-wrap, .reference-table-wrap { overflow-x: auto; margin: 12px 0; }
+    .grammar-table { width: 100%; min-width: 560px; border-collapse: collapse; }
+    .grammar-table th, .grammar-table td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.5; }
+    .grammar-table th { background: var(--primary-light); color: var(--primary-dark); }
+    .grammar-table tbody tr:nth-child(even) { background: #fbfaf6; }
+    .note-box { margin: 12px 0; padding: 12px 15px; border-radius: 12px; background: #f3f8f3; line-height: 1.6; }
+    .step-menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    .step-menu button, .step-navigation button { min-height: 42px; padding: 8px 14px; border: 1px solid #d8e5d8; border-radius: 9px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .step-menu button[aria-current="step"] { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .grammar-step[hidden] { display: none !important; }
+    .identify-list { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .identify-item { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; transition: border-color .18s, background .18s; }
+    .identify-item > label { display: block; margin-bottom: 8px; color: var(--primary-dark); font-weight: 800; }
+    .identify-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .8fr) auto; gap: 9px; }
+    .identify-fields input, .identify-fields select { width: 100%; min-height: 42px; padding: 8px 11px; border: 1.5px solid #d4e1d5; border-radius: 9px; background: #fff; color: var(--text); font: inherit; }
+    .identify-fields input:focus, .identify-fields select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(71, 119, 85, .15); outline: none; }
+    .identify-check { min-height: 42px; padding: 8px 13px; border: 0; border-radius: 9px; background: var(--primary); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+    .identify-check:hover { background: var(--primary-dark); }
+    .identify-feedback { min-height: 1.3em; margin: 7px 0 0; font-size: .9rem; font-weight: 800; }
+    .identify-item.correct { border-color: #70ad7e; background: #eff8f0; }
+    .identify-item.correct .identify-feedback { color: #17623c; }
+    .identify-item.incorrect { border-color: #d78383; background: #fff2f1; }
+    .identify-item.incorrect .identify-feedback { color: #a12626; }
+    .identify-item.correct input, .identify-item.correct select { border-color: #70ad7e; }
+    .identify-item.incorrect input, .identify-item.incorrect select { border-color: #d78383; }
+    .step-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+    .step-navigation button:disabled { cursor: not-allowed; opacity: .45; }
+    .step-counter { color: var(--text-muted); font-weight: 700; }
+    .quiz-list { display: grid; gap: 12px; margin: 0; padding-left: 26px; }
+    .quiz-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .quiz-question { margin: 0 0 8px; font-weight: 700; }
+    .quiz-answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .quiz-answer { flex: 1 1 260px; min-width: 0; min-height: 42px; padding: 8px 11px; border: 1.5px solid #d4e1d5; border-radius: 9px; background: #fff; color: var(--text); font: inherit; }
+    .quiz-answer:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(71, 119, 85, .15); outline: none; }
+    .quiz-feedback { flex-basis: 100%; min-height: 1.3em; margin: 0; font-size: .9rem; font-weight: 700; }
+    .quiz-feedback.correct { color: var(--success); }
+    .quiz-feedback.incorrect { color: var(--error); }
+    .quiz-check { min-height: 42px; padding: 8px 14px; border: 0; border-radius: 9px; background: var(--primary); color: white; font: inherit; font-weight: 800; cursor: pointer; }
+    .quiz-check:hover { background: var(--primary-dark); }
+    .grammar-navigation { display: flex; justify-content: flex-end; margin-top: 18px; }
+    .grammar-navigation a { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 15px; border: 1px solid #d8e5d8; border-radius: 9px; background: #fff; color: var(--primary-dark); font-weight: 700; text-decoration: none; }
+    @media (max-width: 640px) {
+      body { padding: 16px 8px; }
+      .identify-fields { grid-template-columns: 1fr; }
+      .identify-check { width: 100%; }
+      .quiz-answer-row { align-items: stretch; }
+      .quiz-check { flex: 1 1 100%; }
+      .step-navigation { flex-wrap: wrap; }
+      .step-counter { order: -1; flex-basis: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body data-page-key="prondir">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 15 · Grammatica</span>
+      <h1>I pronomi diretti atoni</h1>
+      <p class="hero-subtitle">Lo, la, li, le · La storia di Emilio e Basilio</p>
+    </header>
+
+    <nav id="step-menu" class="step-menu" aria-label="Menu delle schede">
+      <button type="button" data-go-step="0" aria-current="step">1 · Osserviamo</button>
+      <button type="button" data-go-step="1">2 · Scopriamo</button>
+      <button type="button" data-go-step="2">3 · Regola</button>
+      <button type="button" data-go-step="3">4 · Proviamo</button>
+    </nav>
+
+    <section class="card grammar-section instruction-ru grammar-step" lang="ru" aria-labelledby="input-title">
+      <h2 id="input-title">1. Наблюдаем за языком: Что заменяют выделенные слова?</h2>
+      <p>Прочитайте четыре отрывка из знакомой истории. Обратите внимание на выделенные короткие слова перед глаголами (<span lang="it">lo, la, li, le</span>) и определите, какое существительное из текста заменяет каждое из них и зачем автор использует их вместо повтора слова.</p>
+      <ol class="excerpt-list" lang="it">
+        <li class="excerpt"><strong>Отрывок 1.</strong> Emilio ama molto la campagna. Quando guarda il panorama, <span class="pronoun">lo (1)</span> trova bellissimo. In casa ha molti libri e <span class="pronoun">li (2)</span> legge ogni sera.</li>
+        <li class="excerpt"><strong>Отрывок 2.</strong> Basilio invece ama la città. Ogni sera accende la televisione e <span class="pronoun">la (3)</span> guarda per due ore. Spesso compra le patate fritte e <span class="pronoun">le (4)</span> mangia con il ketchup.</li>
+        <li class="excerpt"><strong>Отрывок 3.</strong> Emilio beve il tè con il miele e <span class="pronoun">lo (5)</span> prepara sempre da solo. Non beve mai la coca-cola: non <span class="pronoun">la (6)</span> compra mai!</li>
+        <li class="excerpt"><strong>Отрывок 4.</strong> Alla fine arriva un gatto. Il gatto prende i due topi, <span class="pronoun">li (7)</span> guarda con fame e poi <span class="pronoun">li (8)</span> mangia tutti e due!</li>
+      </ol>
+      <p><strong>Запишите, что заменяет каждое местоимение, и выберите род и число существительного:</strong></p>
+      <ol class="identify-list">
+        <li class="identify-item" data-nouns="panorama|il panorama" data-gender="m-s"><label for="noun-1">(1) <span lang="it">lo</span> = что заменяет?</label><div class="identify-fields"><input id="noun-1" type="text" autocomplete="off" aria-label="Какое существительное заменяет lo (1)?"><select id="gender-1" aria-label="Род и число существительного для lo (1)"><option value="">Выберите род и число</option><option value="m-s">м. р., ед. ч.</option><option value="f-s">ж. р., ед. ч.</option><option value="m-p">м. р., мн. ч.</option><option value="f-p">ж. р., мн. ч.</option></select><button class="identify-check" type="button">Проверить</button></div><p class="identify-feedback" role="status" aria-live="polite"></p></li>
+        <li class="identify-item" data-nouns="libri|i libri" data-gender="m-p"><label for="noun-2">(2) <span lang="it">li</span> = что заменяет?</label><div class="identify-fields"><input id="noun-2" type="text" autocomplete="off" aria-label="Какое существительное заменяет li (2)?"><select id="gender-2" aria-label="Род и число существительного для li (2)"><option value="">Выберите род и число</option><option value="m-s">м. р., ед. ч.</option><option value="f-s">ж. р., ед. ч.</option><option value="m-p">м. р., мн. ч.</option><option value="f-p">ж. р., мн. ч.</option></select><button class="identify-check" type="button">Проверить</button></div><p class="identify-feedback" role="status" aria-live="polite"></p></li>
+        <li class="identify-item" data-nouns="televisione|la televisione" data-gender="f-s"><label for="noun-3">(3) <span lang="it">la</span> = что заменяет?</label><div class="identify-fields"><input id="noun-3" type="text" autocomplete="off" aria-label="Какое существительное заменяет la (3)?"><select id="gender-3" aria-label="Род и число существительного для la (3)"><option value="">Выберите род и число</option><option value="m-s">м. р., ед. ч.</option><option value="f-s">ж. р., ед. ч.</option><option value="m-p">м. р., мн. ч.</option><option value="f-p">ж. р., мн. ч.</option></select><button class="identify-check" type="button">Проверить</button></div><p class="identify-feedback" role="status" aria-live="polite"></p></li>
+        <li class="identify-item" data-nouns="patate fritte|le patate fritte" data-gender="f-p"><label for="noun-4">(4) <span lang="it">le</span> = что заменяет?</label><div class="identify-fields"><input id="noun-4" type="text" autocomplete="off" aria-label="Какое существительное заменяет le (4)?"><select id="gender-4" aria-label="Род и число существительного для le (4)"><option value="">Выберите род и число</option><option value="m-s">м. р., ед. ч.</option><option value="f-s">ж. р., ед. ч.</option><option value="m-p">м. р., мн. ч.</option><option value="f-p">ж. р., мн. ч.</option></select><button class="identify-check" type="button">Проверить</button></div><p class="identify-feedback" role="status" aria-live="polite"></p></li>
+        <li class="identify-item" data-nouns="te|tè|il te|il tè" data-gender="m-s"><label for="noun-5">(5) <span lang="it">lo</span> = что заменяет?</label><div class="identify-fields"><input id="noun-5" type="text" autocomplete="off" aria-label="Какое существительное заменяет lo (5)?"><select id="gender-5" aria-label="Род и число существительного для lo (5)"><option value="">Выберите род и число</option><option value="m-s">м. р., ед. ч.</option><option value="f-s">ж. р., ед. ч.</option><option value="m-p">м. р., мн. ч.</option><option value="f-p">ж. р., мн. ч.</option></select><button class="identify-check" type="button">Проверить</button></div><p class="identify-feedback" role="status" aria-live="polite"></p></li>
+        <li class="identify-item" data-nouns="coca-cola|coca cola|la coca-cola|la coca cola" data-gender="f-s"><label for="noun-6">(6) <span lang="it">la</span> = что заменяет?</label><div class="identify-fields"><input id="noun-6" type="text" autocomplete="off" aria-label="Какое существительное заменяет la (6)?"><select id="gender-6" aria-label="Род и число существительного для la (6)"><option value="">Выберите род и число</option><option value="m-s">м. р., ед. ч.</option><option value="f-s">ж. р., ед. ч.</option><option value="m-p">м. р., мн. ч.</option><option value="f-p">ж. р., мн. ч.</option></select><button class="identify-check" type="button">Проверить</button></div><p class="identify-feedback" role="status" aria-live="polite"></p></li>
+        <li class="identify-item" data-nouns="topi|i topi|due topi|i due topi" data-gender="m-p"><label for="noun-7">(7) <span lang="it">li</span> = что заменяет?</label><div class="identify-fields"><input id="noun-7" type="text" autocomplete="off" aria-label="Какое существительное заменяет li (7)?"><select id="gender-7" aria-label="Род и число существительного для li (7)"><option value="">Выберите род и число</option><option value="m-s">м. р., ед. ч.</option><option value="f-s">ж. р., ед. ч.</option><option value="m-p">м. р., мн. ч.</option><option value="f-p">ж. р., мн. ч.</option></select><button class="identify-check" type="button">Проверить</button></div><p class="identify-feedback" role="status" aria-live="polite"></p></li>
+        <li class="identify-item" data-nouns="topi|i topi|due topi|i due topi" data-gender="m-p"><label for="noun-8">(8) <span lang="it">li</span> = что заменяет?</label><div class="identify-fields"><input id="noun-8" type="text" autocomplete="off" aria-label="Какое существительное заменяет li (8)?"><select id="gender-8" aria-label="Род и число существительного для li (8)"><option value="">Выберите род и число</option><option value="m-s">м. р., ед. ч.</option><option value="f-s">ж. р., ед. ч.</option><option value="m-p">м. р., мн. ч.</option><option value="f-p">ж. р., мн. ч.</option></select><button class="identify-check" type="button">Проверить</button></div><p class="identify-feedback" role="status" aria-live="polite"></p></li>
+      </ol>
+    </section>
+
+    <section class="card grammar-section instruction-ru grammar-step" lang="ru" aria-labelledby="discovery-title" hidden>
+      <h2 id="discovery-title">2. Открываем правило сами</h2>
+      <p>Соедините существительные из отрывков с подходящими местоимениями и заполните таблицу наблюдений:</p>
+      <div class="observation-table-wrap">
+        <table class="grammar-table">
+          <thead><tr><th scope="col">Существительное</th><th scope="col">Род и число</th><th scope="col">Местоимение</th></tr></thead>
+          <tbody>
+            <tr><td><em>il panorama</em></td><td>мужской род, ед. ч.</td><td>___</td></tr>
+            <tr><td><em>la televisione</em></td><td>женский род, ед. ч.</td><td>___</td></tr>
+            <tr><td><em>i libri / i due topi</em></td><td>мужской род, мн. ч.</td><td>___</td></tr>
+            <tr><td><em>le patate fritte</em></td><td>женский род, мн. ч.</td><td>___</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Ответьте на вопросы:</strong></p>
+      <ol>
+        <li>Где стоит местоимение по отношению к глаголу — до глагола или после него? Сравните: «читаю их» → <em lang="it">li leggo</em>.</li>
+        <li>Куда ставится отрицание <em lang="it">non</em>? Посмотрите на пример: <em lang="it">non la compra mai</em>.</li>
+      </ol>
+    </section>
+
+    <section class="card grammar-section instruction-ru grammar-step" lang="ru" aria-labelledby="reference-title" hidden>
+      <h2 id="reference-title">3. Краткая система: прямые безударные местоимения</h2>
+      <p>Чтобы не повторять существительное, отвечающее на вопрос «кого? что?» без предлога, итальянский язык использует короткое безударное местоимение перед глаголом.</p>
+      <div class="reference-table-wrap">
+        <table class="grammar-table">
+          <thead><tr><th scope="col">Род и число существительного</th><th scope="col">Пример</th><th scope="col">Местоимение</th><th scope="col">Пример с местоимением</th></tr></thead>
+          <tbody>
+            <tr><td>Мужской род, ед. ч.</td><td><em lang="it">il panorama, il tè</em></td><td><strong lang="it">lo</strong> (его)</td><td><em lang="it">Lo guardo. / Lo bevo.</em></td></tr>
+            <tr><td>Женский род, ед. ч.</td><td><em lang="it">la TV, la coca-cola</em></td><td><strong lang="it">la</strong> (её)</td><td><em lang="it">La guardo. / La bevo.</em></td></tr>
+            <tr><td>Мужской род, мн. ч.</td><td><em lang="it">i libri, i due topi</em></td><td><strong lang="it">li</strong> (их)</td><td><em lang="it">Li leggo. / Li mangia.</em></td></tr>
+            <tr><td>Женский род, мн. ч.</td><td><em lang="it">le patate fritte</em></td><td><strong lang="it">le</strong> (их)</td><td><em lang="it">Le mangio.</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Важные детали</h3>
+      <ul class="rule-list">
+        <li class="note-box"><strong>Порядок слов:</strong> местоимение обычно стоит перед глаголом: <em lang="it">Sì, lo leggo.</em></li>
+        <li class="note-box"><strong>Отрицание:</strong> <em lang="it">non</em> ставится перед местоимением: <em lang="it">No, non lo leggo.</em></li>
+        <li class="note-box"><strong>Итальянский род:</strong> выбирайте местоимение по роду существительного в итальянском, а не в русском: <em lang="it">il libro</em> → <em lang="it">lo</em>, но <em lang="it">la televisione</em> → <em lang="it">la</em>.</li>
+      </ul>
+    </section>
+
+    <section class="card grammar-section instruction-ru grammar-step" lang="ru" aria-labelledby="quiz-title" hidden>
+      <h2 id="quiz-title">4. Попробуйте прямо сейчас!</h2>
+      <p>Замените выделенное дополнение подходящим местоимением (<em lang="it">lo, la, li, le</em>) и напишите короткий ответ по образцу.</p>
+      <div class="note-box"><strong>Образец:</strong> <span lang="it">Tu leggi il libro?</span> → <span lang="it">Sì, lo leggo. / No, non lo leggo.</span></div>
+      <ol class="quiz-list" lang="it">
+        <li class="quiz-item" data-answer="sì lo bevo"><p class="quiz-question">Bevi il caffè la mattina?</p><div class="quiz-answer-row"><input class="quiz-answer" type="text" aria-label="Risposta a Bevi il caffè la mattina?" autocomplete="off"><button class="quiz-check" type="button">Проверить</button><p class="quiz-feedback" aria-live="polite"></p></div></li>
+        <li class="quiz-item" data-answer="sì la mangiamo"><p class="quiz-question">Mangiate la frutta ogni giorno?</p><div class="quiz-answer-row"><input class="quiz-answer" type="text" aria-label="Risposta a Mangiate la frutta ogni giorno?" autocomplete="off"><button class="quiz-check" type="button">Проверить</button><p class="quiz-feedback" aria-live="polite"></p></div></li>
+        <li class="quiz-item" data-answer="sì le guardo"><p class="quiz-question">Guardi le serie TV in italiano?</p><div class="quiz-answer-row"><input class="quiz-answer" type="text" aria-label="Risposta a Guardi le serie TV in italiano?" autocomplete="off"><button class="quiz-check" type="button">Проверить</button><p class="quiz-feedback" aria-live="polite"></p></div></li>
+        <li class="quiz-item" data-answer="no non li compro mai"><p class="quiz-question">Compri i giornali in edicola?</p><div class="quiz-answer-row"><input class="quiz-answer" type="text" aria-label="Risposta a Compri i giornali in edicola?" autocomplete="off"><button class="quiz-check" type="button">Проверить</button><p class="quiz-feedback" aria-live="polite"></p></div></li>
+        <li class="quiz-item" data-answer="sì la conosco bene"><p class="quiz-question">Conosci Maria?</p><div class="quiz-answer-row"><input class="quiz-answer" type="text" aria-label="Risposta a Conosci Maria?" autocomplete="off"><button class="quiz-check" type="button">Проверить</button><p class="quiz-feedback" aria-live="polite"></p></div></li>
+        <li class="quiz-item" data-answer="sì lo aspettiamo"><p class="quiz-question">Aspettate l’autobus?</p><div class="quiz-answer-row"><input class="quiz-answer" type="text" aria-label="Risposta a Aspettate l’autobus?" autocomplete="off"><button class="quiz-check" type="button">Проверить</button><p class="quiz-feedback" aria-live="polite"></p></div></li>
+      </ol>
+      <div class="note-box" style="margin-top:16px"><strong>Risposte:</strong> <span lang="it">Sì, lo bevo. · Sì, la mangiamo. · Sì, le guardo. · No, non li compro mai. · Sì, la conosco bene. · Sì, lo aspettiamo.</span></div>
+      <nav class="grammar-navigation" aria-label="Navigazione dell’unità">
+        <a href="015_es_a.html">Vai agli esercizi dell’Unità 15 →</a>
+      </nav>
+    </section>
+
+    <div class="step-navigation" aria-label="Navigazione delle schede">
+      <button id="previous-step" type="button" disabled>← Precedente</button>
+      <span id="step-counter" class="step-counter" aria-live="polite">Scheda 1 di 4</span>
+      <button id="next-step" type="button">Successiva →</button>
+    </div>
+  </main>
+
+  <script src="015_unit-nav.js?v=1"></script>
+  <script>
+    const steps = [...document.querySelectorAll(".grammar-step")];
+    const menuButtons = [...document.querySelectorAll("[data-go-step]")];
+    const previousButton = document.getElementById("previous-step");
+    const nextButton = document.getElementById("next-step");
+    const stepCounter = document.getElementById("step-counter");
+    let currentStep = 0;
+
+    function showStep(index) {
+      currentStep = Math.max(0, Math.min(index, steps.length - 1));
+      steps.forEach((step, stepIndex) => { step.hidden = stepIndex !== currentStep; });
+      menuButtons.forEach((button, stepIndex) => {
+        if (stepIndex === currentStep) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
+      previousButton.disabled = currentStep === 0;
+      nextButton.disabled = currentStep === steps.length - 1;
+      stepCounter.textContent = `Scheda ${currentStep + 1} di ${steps.length}`;
+    }
+
+    menuButtons.forEach(button => {
+      button.addEventListener("click", () => showStep(Number(button.dataset.goStep)));
+    });
+    previousButton.addEventListener("click", () => showStep(currentStep - 1));
+    nextButton.addEventListener("click", () => showStep(currentStep + 1));
+
+    document.querySelectorAll(".identify-item").forEach(item => {
+      const nounInput = item.querySelector("input");
+      const genderSelect = item.querySelector("select");
+      const feedback = item.querySelector(".identify-feedback");
+
+      item.querySelector(".identify-check").addEventListener("click", () => {
+        const normalize = value => value.trim().toLocaleLowerCase("it").replace(/[.!?,;:]+$/g, "").replace(/\\s+/g, " ");
+        const acceptedNouns = item.dataset.nouns.split("|").map(normalize);
+        const nounCorrect = acceptedNouns.includes(normalize(nounInput.value));
+        const genderCorrect = genderSelect.value === item.dataset.gender;
+        const complete = nounInput.value.trim() && genderSelect.value;
+        item.classList.toggle("correct", Boolean(complete && nounCorrect && genderCorrect));
+        item.classList.toggle("incorrect", Boolean(complete && !(nounCorrect && genderCorrect)));
+        feedback.textContent = !complete ? "Заполните оба поля." : nounCorrect && genderCorrect ? "Верно!" : "Проверьте ответ и род/число.";
+        nounInput.setAttribute("aria-invalid", complete && !nounCorrect ? "true" : "false");
+        genderSelect.setAttribute("aria-invalid", complete && !genderCorrect ? "true" : "false");
+      });
+
+      [nounInput, genderSelect].forEach(field => {
+        field.addEventListener("input", () => {
+          item.classList.remove("correct", "incorrect");
+          feedback.textContent = "";
+          field.removeAttribute("aria-invalid");
+        });
+        field.addEventListener("change", () => {
+          item.classList.remove("correct", "incorrect");
+          feedback.textContent = "";
+          field.removeAttribute("aria-invalid");
+        });
+      });
+    });
+
+    document.querySelectorAll(".quiz-item").forEach(item => {
+      const input = item.querySelector(".quiz-answer");
+      const feedback = item.querySelector(".quiz-feedback");
+      item.querySelector(".quiz-check").addEventListener("click", () => {
+        const answer = input.value.trim().toLocaleLowerCase("it").replace(/[.!?]+$/g, "").replace(/[,]+/g, "").replace(/\s+/g, " ");
+        const expected = item.dataset.answer;
+        const correct = answer === expected;
+        feedback.className = `quiz-feedback ${correct ? "correct" : "incorrect"}`;
+        feedback.textContent = correct ? "Corretto!" : input.value.trim() ? `Riprova. Soluzione: ${item.dataset.answer}.` : "Scrivi una risposta prima di controllare.";
+        input.setAttribute("aria-invalid", correct ? "false" : "true");
+      });
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") item.querySelector(".quiz-check").click();
+      });
+    });
+  </script>
+</body>
+</html>
