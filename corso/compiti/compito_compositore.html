@@ -31,8 +31,9 @@
     <section class="panel">
       <div class="fields">
         <label class="field">Gruppo / Группа<select id="group"></select></label>
-        <label class="field">Unità / Раздел<select id="unit"></select></label>
-        <label class="field">Titolo / Название<input id="title" value="Compito personalizzato · Unità 1"></label>
+              <label class="field">Unità / Раздел<select id="unit"></select></label>
+      <label class="field">Sessione / Сессия<select id="session"></select></label>
+      <label class="field">Titolo / Название<input id="title" value="Compito personalizzato · Unità 1"></label>
       </div>
       <label class="field" style="margin-top:14px">Indicazioni aggiuntive / Дополнительные инструкции<textarea id="description" rows="3"></textarea></label>
     </section>
@@ -53,7 +54,7 @@
        <script src="u_002/unit_002_exercises.js?v=2"></script>
        <script src="u_011/unit_011_exercises.js"></script>
          <script src="u_014/unit_014_exercises.js?v=4"></script>
-     <script src="u_047/unit_047_exercises.js?v=1"></script>
+           <script src="u_047/unit_047_exercises.js?v=2"></script>
 
    <script>
     const firebaseConfig = {
@@ -64,6 +65,7 @@
     const catalog = window.HOMEWORK_EXERCISES_CATALOG || {};
     const groupSelect = document.getElementById("group");
     const unitSelect = document.getElementById("unit");
+    const sessionSelect = document.getElementById("session");
     const list = document.getElementById("exercise-list");
     const status = document.getElementById("status");
     let session = null;
@@ -72,7 +74,13 @@
     function renderExercises() {
       list.replaceChildren();
       const unit = catalog[unitSelect.value];
-      const exercises = unit?.exercises || [];
+      const sessions = unit?.sessions || [];
+      const allExercises = unit?.exercises || [];
+      sessionSelect.replaceChildren(new Option("Tutte le sessioni / Все сессии", ""));
+      sessions.forEach(item => sessionSelect.add(new Option(item.title || `Sessione ${item.number}`, String(item.number))));
+      const exercises = sessionSelect.value
+        ? allExercises.filter(ex => String(ex.sessionNumber) === sessionSelect.value)
+        : allExercises;
       const defaults = new Set(unit?.defaultExerciseIds || []);
       document.getElementById("empty").hidden = exercises.length > 0;
       exercises.forEach(ex => {
@@ -92,7 +100,10 @@
         row.append(checkbox, info);
         list.appendChild(row);
       });
-      document.getElementById("title").value = `Compito personalizzato · Unità ${unitSelect.value}`;
+      const activeSession = sessions.find(item => String(item.number) === sessionSelect.value);
+      document.getElementById("title").value = activeSession
+        ? `${unit.unitTitle || `Unità ${unitSelect.value}`} · ${activeSession.title}`
+        : `Compito personalizzato · Unità ${unitSelect.value}`;
     }
 
     async function initialize() {
@@ -111,17 +122,21 @@
           .forEach(([id, group]) => groupSelect.add(new Option(`${group.nome || id} · ${id}`, id)));
         if (!groupSelect.options.length) throw new Error("Nessun gruppo attivo. / Нет активных групп.");
         Object.keys(catalog).sort((a, b) => Number(a) - Number(b)).forEach(key => {
-          unitSelect.add(new Option(catalog[key].unitTitle || `Unità ${key}`, key));
-        });
-        unitSelect.value = "1" in catalog ? "1" : unitSelect.options[0]?.value;
-        renderExercises();
+                  unitSelect.add(new Option(catalog[key].unitTitle || `Unità ${key}`, key));
+      });
+      unitSelect.value = "1" in catalog ? "1" : unitSelect.options[0]?.value;
+      renderExercises();
       } catch (error) {
         status.textContent = error.message || "Impossibile caricare gruppi e cataloghi. / Не удалось загрузить группы и каталог.";
         document.getElementById("publish").disabled = true;
       }
     }
 
-    unitSelect.addEventListener("change", renderExercises);
+    unitSelect.addEventListener("change", () => {
+      sessionSelect.value = "";
+      renderExercises();
+    });
+    sessionSelect.addEventListener("change", renderExercises);
     document.getElementById("publish").addEventListener("click", async event => {
       const selectedExerciseIds = Array.from(list.querySelectorAll("input:checked"), input => input.value);
       if (!selectedExerciseIds.length) {
@@ -141,6 +156,12 @@
           taskPath: "compiti/compito_dinamico.html",
           source: "automatic-composer",
           selectedExerciseIds,
+          selectedExercises: (catalog[String(unitNumber)]?.exercises || [])
+            .filter(exercise => selectedExerciseIds.includes(String(exercise.id)))
+            .map(exercise => ({
+              ...JSON.parse(JSON.stringify(exercise)),
+              unitTitle: catalog[String(unitNumber)]?.unitTitle || `Unità ${unitNumber}`
+            })),
           createdAt: Date.now(),
           createdBy: session.teacher,
           consegne: {}

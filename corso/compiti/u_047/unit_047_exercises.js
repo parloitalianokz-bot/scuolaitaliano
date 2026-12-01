@@ -5,8 +5,17 @@ window.HOMEWORK_EXERCISES_CATALOG["47"] = {
   unitSlug: "u_047",
   unitTitle: "Unità 47 · I mostri / Урок 47 · Монстры",
   level: "A2",
-  description: "Sette sessioni di comprensione, pronomi, preposizioni, verbi e produzione sul racconto I mostri.",
-  defaultExerciseIds: ["u047_s1_comprensione", "u047_s2_pronomi_racconto", "u047_s3_indiretti", "u047_s4_diretti_ne", "u047_s5_preposizioni", "u047_s6_verbi", "u047_s7_produzione"],
+  description: "Sette sessioni progressive di comprensione, pronomi, preposizioni, verbi e produzione sul racconto I mostri.",
+  sessions: [
+    { number: 1, title: "Il racconto · Comprensione" },
+    { number: 2, title: "Pronomi diretti e indiretti nel racconto" },
+    { number: 3, title: "Pronomi indiretti" },
+    { number: 4, title: "Pronomi diretti e ne" },
+    { number: 5, title: "Preposizioni" },
+    { number: 6, title: "Sapere, conoscere, dire e parlare" },
+    { number: 7, title: "Produzione e ripasso" }
+  ],
+  defaultExerciseIds: ["u047_s1_comprensione", "u047_s1_risposte"],
   exercises: [
     {
       id: "u047_s1_comprensione", unitNumber: 47, sessionNumber: 1, tier: "Base",
