@@ -45,11 +45,11 @@ window.HOMEWORK_EXERCISES_CATALOG = window.HOMEWORK_EXERCISES_CATALOG || {};
           ["Il narratore li vede di solito…", "dopo il tramonto", "alle sette del mattino", "a Natale", "Il testo specifica dopo il tramonto."]
         ],
         [
-          ["Il narratore incontra la famiglia dopo il tramonto.", "Il narratore incontra la famiglia dopo il tramonto.", "Dopo il tramonto incontra famiglia il narratore.", "Il narratore famiglia incontra al mattino.", "In italiano l’ordine neutro è soggetto, verbo e complementi."],
-          ["Il marito è un vampiro.", "Il marito è un vampiro.", "È marito il vampiro un.", "Il marito una vampira è.", "La frase segue l’ordine soggetto + essere + nome."],
-          ["La moglie è una vampira.", "La moglie è una vampira.", "La moglie un vampiro è.", "È una la moglie vampira.", "Il nome vampira concorda al femminile con la moglie."],
-          ["I vampiri amano la carne al sangue.", "I vampiri amano la carne al sangue.", "La carne al sangue amano il vampiro.", "I vampiri ama carne al sangue.", "Il soggetto plurale i vampiri richiede amano."],
-          ["Hanno un bellissimo pipistrello.", "Hanno un bellissimo pipistrello.", "Un pipistrello bellissimo hanno il.", "Ha un pipistrello bellissimo.", "Il soggetto plurale sottinteso sono i vampiri: hanno."]
+          ["Il narratore incontra la famiglia. Sostituisci «la famiglia» con il pronome diretto.", "Il narratore la incontra.", "Il narratore le incontra.", "Il narratore li incontra.", "Famiglia è complemento oggetto femminile singolare: la."],
+          ["Il narratore invita la famiglia a cena. Sostituisci «la famiglia» con il pronome diretto.", "La invita a cena.", "Le invita a cena.", "Li invita a cena.", "La famiglia è complemento oggetto femminile singolare: la."],
+          ["Il narratore incontra i vampiri dopo il tramonto. Sostituisci «i vampiri» con il pronome diretto.", "Li incontra dopo il tramonto.", "Gli incontra dopo il tramonto.", "Le incontra dopo il tramonto.", "I vampiri è complemento oggetto maschile plurale: li."],
+          ["La moglie è una vampira. Trasforma il soggetto in «la moglie e la figlia».", "La moglie e la figlia sono vampire.", "La moglie e la figlia è vampire.", "La moglie e la figlia sono vampiri.", "Il soggetto composto richiede sono; moglie e figlia sono femminili."],
+          ["I vampiri amano la carne al sangue. Sostituisci «la carne al sangue» con il pronome diretto.", "I vampiri la amano.", "I vampiri lo amano.", "I vampiri gli amano.", "La carne al sangue è complemento oggetto femminile singolare: la."]
         ]
       ],
       cloze: [
@@ -58,7 +58,7 @@ window.HOMEWORK_EXERCISES_CATALOG = window.HOMEWORK_EXERCISES_CATALOG || {};
       ],
       guided: [
         [["Correggi la frase: «Il marito è una vampira». Riscrivi tutta la frase: ", "Il marito è un vampiro.", "", "Il soggetto maschile marito richiede un vampiro."], ["Correggi: «La moglie è un vampiro». Riscrivi tutta la frase: ", "La moglie è una vampira.", "", "Moglie è femminile: si dice una vampira."], ["Correggi: «I vampiri detesta l’aglio». Riscrivi tutta la frase: ", "I vampiri detestano l’aglio.", "", "Il soggetto plurale i vampiri richiede detestano."], ["Correggi: «Frequentiamo lo stessa dentista». Riscrivi tutta la frase: ", "Frequentiamo lo stesso dentista.", "", "Dentista è maschile singolare: lo stesso dentista."], ["Correggi: «Li incontro dopo il tramonto» riferito alla famiglia (una famiglia). Riscrivi: ", "La incontro dopo il tramonto.", "", "Famiglia è un nome femminile singolare: il pronome è la."]],
-        [["Correggi: «I vampiri amano l’aglio». Riscrivi la frase secondo il racconto: ", "I vampiri detestano l’aglio.", "", "Nel racconto i vampiri detestano l’aglio."], ["Correggi: «Il pipistrello è un animale selvaggia». Riscrivi tutta la frase: ", "Il pipistrello è un animale selvaggio.", "", "Animale è maschile singolare: selvaggio."], ["Correggi: «Invito i vampiri a la cena». Riscrivi tutta la frase: ", "Invito i vampiri a cena.", "", "La collocazione è invitare a cena, senza articolo."], ["Correggi: «Il marito e la moglie è gentili». Riscrivi tutta la frase: ", "Il marito e la moglie sono gentili.", "", "Un soggetto composto richiede il verbo plurale sono."], ["Correggi: «Hanno un bellissima pipistrello». Riscrivi tutta la frase: ", "Hanno un bellissimo pipistrello.", "", "Pipistrello è maschile: bellissimo."]]
+        [["Correggi: «I vampiri amano l’aglio». Riscrivi la frase secondo il racconto: ", "I vampiri detestano l’aglio.", "", "Nel racconto i vampiri detestano l’aglio."], ["Correggi l’accordo oppure usa la descrizione del racconto: «Il pipistrello è un animale selvaggia». Riscrivi tutta la frase: ", ["Il pipistrello è un animale selvaggio.", "Il pipistrello è un animale domestico."], "", "Selvaggio concorda con animale, maschile singolare. Anche domestico è corretto e rispecchia il testo, che definisce il pipistrello un animale domestico."], ["Correggi: «Invito i vampiri a la cena». Riscrivi tutta la frase: ", "Invito i vampiri a cena.", "", "La collocazione è invitare a cena, senza articolo."], ["Correggi: «Il marito e la moglie è gentili». Riscrivi tutta la frase: ", "Il marito e la moglie sono gentili.", "", "Un soggetto composto richiede il verbo plurale sono."], ["Correggi: «Hanno un bellissima pipistrello». Riscrivi tutta la frase: ", "Hanno un bellissimo pipistrello.", "", "Pipistrello è maschile: bellissimo."]]
       ],
       personal: [
         ["Descrivi una famiglia che conosci. Scrivi 2–3 frasi e usa almeno tre elementi: famiglia, gentile, alla mano, avere, essere."], ["Descrivi un animale domestico reale o immaginario. Usa almeno tre elementi: animale domestico, bello/bella, avere, essere."], ["Racconta quando incontri un amico. Usa almeno tre elementi: incontrare, di solito, mattina/sera, dopo."], ["Descrivi una cena con amici. Usa almeno tre elementi: invitare, a cena, amare, detestare."], ["Immagina una famiglia insolita ma simpatica. Usa almeno tre elementi: marito, moglie, figli, gentile, normale."]
@@ -242,7 +242,7 @@ window.HOMEWORK_EXERCISES_CATALOG = window.HOMEWORK_EXERCISES_CATALOG || {};
         const result = stableScramble(tuple.split(" "), `${id}|${index}|${tuple}`);
         return { id: itemId, prompt: "Ricostruisci la frase. / Составь предложение.", words: result.words, answers: result.answers, explanation: `Ordine corretto: «${tuple}»` };
       }
-      if (type === "gap_fill") return { id: itemId, before: tuple[0], after: tuple[2], answers: [tuple[1]], explanation: tuple[3] };
+      if (type === "gap_fill") return { id: itemId, before: tuple[0], after: tuple[2], answers: Array.isArray(tuple[1]) ? tuple[1] : [tuple[1]], explanation: tuple[3] };
       return { id: itemId, prompt: tuple };
     });
     target.push({
