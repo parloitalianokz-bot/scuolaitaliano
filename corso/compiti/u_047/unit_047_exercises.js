@@ -280,6 +280,16 @@ window.HOMEWORK_EXERCISES_CATALOG = window.HOMEWORK_EXERCISES_CATALOG || {};
     d.personal.forEach((prompts, index) => addExercise(exercises, number, 4, index ? "b" : "a", "open_response", `Personalizzazione · ${index ? "la mia esperienza" : "parlo di me"}`, `Scrivi 2–3 frasi per ogni traccia e usa almeno tre parole o strutture indicate. Risposte da rivedere con l’insegnante.${bilingual}`, prompts));
   });
 
+  const publishedExercises = [];
+  let sessionOneCount = 0;
+  exercises.forEach(exercise => {
+    if (exercise.sessionNumber === 1) {
+      if (sessionOneCount >= 10) return;
+      sessionOneCount++;
+    }
+    publishedExercises.push(exercise);
+  });
+
   window.HOMEWORK_EXERCISES_CATALOG["47"] = {
     unitNumber: 47,
     unitSlug: "u_047",
@@ -287,7 +297,7 @@ window.HOMEWORK_EXERCISES_CATALOG = window.HOMEWORK_EXERCISES_CATALOG || {};
     level: "A2",
     description: "7 sessioni complete · 10 esercizi per sessione (2 per ciascuna delle 5 fasi) · 5 item per esercizio. Correzione inline e revisione docente in stile Unità 14.",
     sessions,
-    defaultExerciseIds: exercises.filter(ex => ex.sessionNumber === 1).map(ex => ex.id),
-    exercises
+    defaultExerciseIds: publishedExercises.filter(ex => ex.sessionNumber === 1).map(ex => ex.id),
+    exercises: publishedExercises
   };
 })();
