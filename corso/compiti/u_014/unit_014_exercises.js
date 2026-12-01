@@ -428,7 +428,7 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     },
                    2: {
         vocabulary: [["Io (—) a Marcello.", "telefono"], ["Marcello (—) un lavoro da due anni.", "cerca"], ["Gli amici (—) al bar con Marcello.", "festeggiano"], ["La ditta (—) impiegati.", "cerca"], ["Lei non (—) fare niente?", "sa"], ["Marcello (—) tutti i soldi al bar con gli amici.", "spende"]],
-        cloze: [["Marcello ", " un lavoro." , "cerca"], ["Gli amici ", " a Marcello.", "telefonano"], ["Gli amici gli ", " che una ditta cerca impiegati.", "dicono"], ["Io ", " alla ditta.", "telefono"], ["La ditta ", " degli impiegati.", "cerca"], ["Lei ", " fare niente?", "sa"]],
+        cloze: [["Marcello ", " un lavoro." , "cerca"], ["Gli amici ", " a Marcello.", "telefonano"], ["Gli amici gli ", " che una ditta cerca impiegati.", "dicono"], ["Io ", " alla ditta.", "telefono"], ["La ditta ", " degli impiegati.", "cerca"], ["Lei non ", " fare niente?", "sa"]],
        order: ["Io telefono subito alla ditta.", "Gli amici dicono una cosa importante.", "La ditta cerca degli impiegati.", "Marcello prende un appuntamento.", "Il capo riceve Marcello nel suo ufficio.", "Gli amici vanno a festeggiare al bar."],
        comprehension: [["Qual è la forma corretta con io?", "Io cerco un lavoro", ["Io cerca un lavoro", "Io cercano un lavoro"], "Io richiede la prima persona singolare: cerco."], ["Quale verbo concorda con gli amici?", "chiamano", ["chiama", "chiamate"], "Gli amici corrisponde a loro."], ["Completa: «Lei ___ parlare italiano?»", "sa", ["sai", "sanno"], "Lei di cortesia concorda con la terza persona singolare."], ["Quale soggetto è plurale?", "Marcello e gli amici", ["Marcello", "la ditta"], "Il soggetto composto richiede il plurale."], ["Completa: «Io ___ alla ditta».", "telefono", ["telefona", "telefonano"], "La forma di io è telefono."], ["Quale frase è corretta?", "La ditta cerca impiegati", ["La ditta cercano impiegati", "La ditta cerco impiegati"], "La ditta è singolare: cerca."]],
       functions: [["io", "cerco"], ["tu", "cerchi"], ["Marcello", "cerca"], ["noi", "cerchiamo"], ["gli amici", "cercano"], ["Lei", "cerca"]]
@@ -575,8 +575,9 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
      const orderExercise = buildOrder(session, "riordino", "Manipolazione · Ricostruisci le frasi", data.order);
      const comprehensionExercise = buildMultipleChoice(session, "comprensione", "Comprensione · Testo e grammatica", data.comprehension);
      const functionsExercise = buildMatching(session, "funzioni", "Comprensione · Funzioni e situazioni", data.functions, "Comprensione");
-                                if (session === 2) {
-          vocabularyExercise.emptyOptionLabel = "—";
+                                         if (session === 2) {
+           vocabularyExercise.emptyOptionLabel = "—";
+           clozeExercise.title = "5 Consolidamento · Completa nel contesto";
           vocabularyExercise.title = `${vocabularyExercise.title.split(" ")[0]} Manipolazione · Lessico e significati`;
           clozeExercise.items.forEach(item => { delete item.cue; });
           comprehensionExercise.title = `${comprehensionExercise.title.split(" ").slice(0, 1).join(" ")} Comprensione · Scegli la risposta corretta / Понимание · Выбери правильный ответ`;
@@ -614,11 +615,11 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
         ["La forma di cortesia", "Lei sai usare il computer?", "sa", "Lei di cortesia concorda con la terza persona singolare."]
       ],
       personal: [
-        ["La mia giornata", "Scrivi una frase su ciò che fai ogni mattina. Usa un verbo al presente."],
-        ["Una telefonata", "Scrivi una frase su una telefonata che fai spesso. Usa: telefonare."],
-        ["Le persone vicine", "Scrivi una frase su ciò che fanno i tuoi amici o familiari."],
-        ["Una domanda cortese", "Formula una domanda a una persona usando Lei."],
-        ["La durata", "Scrivi da quanto tempo studi italiano usando da + periodo."]
+        ["La mia giornata", "Scrivi una frase su ciò che fai ogni mattina. Usa un verbo al presente. / Напиши предложение о том, что ты делаешь каждое утро. Используй глагол в настоящем времени."],
+        ["Una telefonata", "Scrivi una frase su una telefonata che fai spesso. Usa: telefonare. / Напиши предложение о телефонном звонке, который ты часто делаешь. Используй глагол telefonare."],
+        ["Le persone vicine", "Scrivi una frase su ciò che fanno i tuoi amici o familiari. / Напиши предложение о том, что делают твои друзья или родственники."],
+        ["Una domanda cortese", "Formula una domanda a una persona usando Lei. / Задай вежливый вопрос, обращаясь на «Вы» (Lei)."],
+        ["La durata", "Scrivi da quanto tempo studi italiano usando da + periodo. / Напиши, как долго ты изучаешь итальянский, используя da + период времени."]
       ]
     },
     3: {
@@ -705,15 +706,17 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
 
   Object.entries(finalTasks).forEach(([sessionText, tasks]) => {
     const session = Number(sessionText);
-    const guidedItems = tasks.guided.map(([title, prompt, answer, explanation], index) => session === 6
-      ? { id: `g${index + 1}`, title, prompt: "Individua e correggi l’errore. / Найди и исправь ошибку.", errorSentence: prompt, expectedAnswer: answer, explanation }
-      : { id: `g${index + 1}`, title, prompt: `${prompt} Risposta attesa: ${answer}. ${explanation}` });
+    const guidedItems = tasks.guided.map(([title, prompt, answer, explanation], index) => session === 2
+      ? { id: `g${index + 1}`, title, errorSentence: prompt, expectedAnswer: answer, explanation }
+      : session === 6
+        ? { id: `g${index + 1}`, title, prompt: "Individua e correggi l’errore. / Найди и исправь ошибку.", errorSentence: prompt, expectedAnswer: answer, explanation }
+        : { id: `g${index + 1}`, title, prompt: `${prompt} Risposta attesa: ${answer}. ${explanation}` });
     const personalItems = tasks.personal.map(([title, prompt], index) => ({
       id: `p${index + 1}`,
       title,
       prompt
     }));
-    const guidedExercise = exerciseBase(session, "produzione_guidata", session === 6 ? "Produzione guidata · Caccia all’errore" : "Produzione guidata · Rivedi e completa", "Produzione guidata", "open_response", session === 6 ? "Leggi ogni frase nel riquadro rosso e riscrivila corretta. / Прочитай предложение в красной рамке и запиши его правильно." : "Correggi o completa ogni situazione. Nella revisione l’insegnante valuterà le risposte. / Исправь или дополни каждую ситуацию. Ответы проверит преподаватель.", guidedItems);
+    const guidedExercise = exerciseBase(session, "produzione_guidata", session === 6 ? "Produzione guidata · Caccia all’errore" : "Produzione guidata · Rivedi e completa", "Produzione guidata", "open_response", session === 2 ? "Correggi la frase errata in ogni punto. / Исправь ошибочное предложение в каждом пункте." : session === 6 ? "Leggi ogni frase nel riquadro rosso e riscrivila corretta. / Прочитай предложение в красной рамке и запиши его правильно." : "Correggi o completa ogni situazione. Nella revisione l’insegnante valuterà le risposte. / Исправь или дополни каждую ситуацию. Ответы проверит преподаватель.", guidedItems);
     if (session === 6) guidedExercise.exerciseMode = "error_correction";
     catalog.exercises.push(
       guidedExercise,
