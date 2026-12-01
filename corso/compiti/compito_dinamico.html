@@ -393,8 +393,10 @@
      let answerSaveQueue = Promise.resolve();
         let resolvedExercises = [];
     let teacherReviewData = {};
-    let isTeacherMode = false;
-    let unit14InlineMode = false;
+         let isTeacherMode = false;
+     let previewMode = false;
+     let unit14InlineMode = false;
+
     let teacherFinalCommentInput = null;
     const activePickByEx = {};
 
@@ -402,8 +404,10 @@
       return String(value).replace(/[.#$\/\[\]]/g, "_");
     }
 
-    function canEditExercise(ex) {
-      if (isTeacherMode) return false;
+         function canEditExercise(ex) {
+       if (isTeacherMode) return false;
+       if (previewMode) return true;
+
       if (!unit14InlineMode) return submissionStatus !== "reviewed";
       const hasTeacherDecision = Object.keys(teacherReviewData.exercises || {}).length > 0;
       if (submissionStatus === "reviewed" || (submissionStatus === "in-progress" && hasTeacherDecision)) {
@@ -440,9 +444,14 @@
       return answerSaveQueue;
     }
 
-    function persistAnswer(exId, payload) {
-      const exercise = resolvedExercises.find(item => String(item.id) === String(exId));
-      if (isTeacherMode || (submissionStatus === "reviewed" && (!unit14InlineMode || !exercise || !canEditExercise(exercise)))) return;
+         function persistAnswer(exId, payload) {
+       const exercise = resolvedExercises.find(item => String(item.id) === String(exId));
+       if (previewMode) {
+         answers[exId] = payload;
+         return;
+       }
+       if (isTeacherMode || (submissionStatus === "reviewed" && (!unit14InlineMode || !exercise || !canEditExercise(exercise)))) return;
+
       if (submissionStatus === "pending" || submissionStatus === "reviewed") {
         submissionStatus = "in-progress";
         setSubmittedVisualState(false);
@@ -463,9 +472,14 @@
       }, 350));
     }
 
-    async function finalizeExerciseItem(exId, itemId, payload) {
-      const exercise = resolvedExercises.find(item => String(item.id) === String(exId));
-      if (!submissionRef || isTeacherMode || (submissionStatus === "reviewed" && (!unit14InlineMode || !exercise || !canEditExercise(exercise)))) return false;
+         async function finalizeExerciseItem(exId, itemId, payload) {
+       const exercise = resolvedExercises.find(item => String(item.id) === String(exId));
+       if (previewMode) {
+         answers[exId] = { ...(answers[exId] || {}), [itemId]: { ...payload, locked: true } };
+         return true;
+       }
+       if (!submissionRef || isTeacherMode || (submissionStatus === "reviewed" && (!unit14InlineMode || !exercise || !canEditExercise(exercise)))) return false;
+
       const exerciseAnswers = { ...(answers[exId] || {}) };
       const existing = exerciseAnswers[itemId];
       if (existing && !Array.isArray(existing) && existing.locked === true) return true;
@@ -920,8 +934,33 @@
       });
     }
 
-    async function init() {
-      if (!assignmentId) {
+         async function init() {
+       previewMode = params.get("preview") === "1";
+       if (previewMode) {
+         try {
+           const ids = JSON.parse(params.get("exercises") || "[]");
+           if (!Array.isArray(ids) || !ids.length) throw new Error("Seleziona almeno un esercizio per visualizzare l’anteprima.");
+           document.getElementById("task-title").textContent = params.get("title") || "Compito personalizzato";
+           const description = params.get("description") || "Esercizi selezionati dal docente per il tuo gruppo.";
+           document.getElementById("task-subtitle").textContent = description;
+           resolvedExercises = findExercisesByIds(ids);
+           unit14InlineMode = Number(params.get("unit")) === 14 || resolvedExercises.some(ex => Number(ex.unitNumber) === 14);
+           if (!resolvedExercises.length) throw new Error("Gli esercizi selezionati non sono disponibili nel catalogo.");
+           pageMessage.textContent = "Anteprima studente · le risposte non verranno salvate e il compito non sarà consegnato.";
+           workspace.hidden = false;
+           submitDesc.innerHTML = '<strong>Anteprima della consegna</strong><br><span class="note">Il pulsante di invio è disattivato in anteprima.</span>';
+           submitBtn.textContent = "Invio disattivato in anteprima";
+           submitBtn.disabled = true;
+           saveStatus.textContent = "";
+           renderExercises();
+           return;
+         } catch (err) {
+           pageMessage.textContent = err.message || "Impossibile caricare l’anteprima del compito.";
+           return;
+         }
+       }
+       if (!assignmentId) {
+
         pageMessage.textContent = "Manca il parametro ?assignment= nell'URL.";
         return;
       }
