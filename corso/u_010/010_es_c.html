@@ -3,651 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Unità 10 — La borsa rossa (Esercizio C)</title>
+  <meta name="description" content="Rispondi alle domande di comprensione sul racconto La borsa rossa, Unità 10." />
+  <title>Unità 10 — La borsa rossa · Esercizio C</title>
   <link rel="stylesheet" href="../shared/theme.css?v=2" />
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-      --primary: #477755;
-      --primary-light: #edf4ed;
-      --primary-dark: #2f5739;
-      --accent: #bd694d;
-      --bg-main: #f5f1e7;
-      --card-bg: #fffefa;
-      --text: #292d28;
-      --text-muted: #6b7069;
-      --success: #278253;
-      --success-bg: #e1f1e5;
-      --border: #e7e5dc;
-    }
-
-    * { box-sizing: border-box; }
-    :focus-visible { outline: 3px solid rgba(189, 105, 77, .55); outline-offset: 3px; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 32px 16px;
-      color: var(--text);
-      background:
-        linear-gradient(rgba(250, 248, 241, .78), rgba(250, 248, 241, .78)),
-        url("img/sfondo.jpg") center / cover fixed,
-        radial-gradient(ellipse at 50% -12%, rgba(111, 151, 116, .18), transparent 42%),
-        var(--bg-main);
-    }
-
-        .container { width: min(100%, 880px); margin: 0 auto; }
-
-
-    .hero {
-      margin: 8px 0 22px;
-      padding: 28px 20px 26px;
-      text-align: center;
-      border: 1px solid rgba(71, 119, 85, .13);
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(255, 254, 250, .94), rgba(242, 247, 239, .91));
-      box-shadow: 0 12px 32px rgba(43, 69, 46, .07);
-    }
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 8px 15px;
-      border-radius: 20px;
-      background: #eaf1e8;
-      color: var(--primary-dark);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 4px 0;
-      color: var(--primary-dark);
-      font-size: clamp(1.9rem, 5vw, 2.65rem);
-      letter-spacing: -.04em;
-      line-height: 1.12;
-    }
-    .hero-subtitle { margin: 8px 0 0; color: var(--text-muted); font-size: .98rem; }
-
-    .instruction-box, .top-controls {
-      margin-bottom: 24px;
-      padding: 16px 20px;
-      border: 1px solid #d8e5d8;
-      border-radius: 16px;
-      background: #fff;
-      box-shadow: 0 6px 18px rgba(43, 69, 46, .04);
-    }
-    .instruction-box { border-left: 5px solid var(--accent); }
-    .instruction-title {
-      margin-bottom: 6px;
-      color: var(--accent);
-      font-size: .85rem;
-      font-weight: 800;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-    }
-    .instruction-text { font-size: .98rem; line-height: 1.5; }
-    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: rgba(255, 254, 250, .96); }
-    .teacher-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
-    .teacher-toggle { display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 600; cursor: pointer; }
-    .teacher-toggle input { accent-color: var(--primary); }
-    .mode-select-box { display: none; align-items: center; gap: 8px; color: var(--primary-dark); font-size: .88rem; font-weight: 700; }
-    .mode-select-box.visible { display: flex; }
-    .mode-select-box select {
-      padding: 6px 10px;
-      border: 1.5px solid #d4e1d5;
-      border-radius: 8px;
-      color: var(--primary-dark);
-      background: #fff;
-      font: inherit;
-      font-size: .85rem;
-    }
-    button.reset-btn {
-      min-height: 42px;
-      padding: 6px 14px;
-      border: 1px solid #fca5a5;
-      border-radius: 10px;
-      background: #fff;
-      color: #dc2626;
-      font: inherit;
-      font-size: .8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.reset-btn:hover { background: #fef2f2; }
-
-    .card {
-      margin-bottom: 32px;
-      padding: clamp(20px, 4vw, 32px);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      background: var(--card-bg);
-      box-shadow: 0 22px 60px rgba(43, 69, 46, .11);
-    }
-    #token-mode-section, #all-students-mode-section { display: none; }
-    #token-mode-section.active-mode, #all-students-mode-section.active-mode { display: block; }
-    body.teacher-mode #student-form-card { display: none; }
-
-    .token-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--primary-light);
-    }
-    .btn-token {
-      min-height: 42px;
-      padding: 8px 14px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--primary-dark);
-      color: #fff;
-      font-size: .85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-token.release { background: var(--accent); }
-    .btn-token.busy { background: #e8ebea; color: #5f6863; cursor: not-allowed; }
-
-    .slide-item {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding: 20px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: #fff;
-      box-shadow: 0 6px 18px rgba(43, 69, 46, .03);
-    }
-    .slide-item[hidden] { display: none; }
-    .question-title { color: var(--primary-dark); font-size: 1.15rem; font-weight: 800; line-height: 1.45; }
-    textarea.open-answer {
-      width: 100%;
-      min-height: 130px;
-      padding: 12px 14px;
-      border: 1.5px solid #d4e1d5;
-      border-radius: 12px;
-      background: #fff;
-      color: var(--text);
-      font: inherit;
-      font-size: 1rem;
-      line-height: 1.5;
-      resize: vertical;
-    }
-    textarea.open-answer:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(71, 119, 85, .15); }
-    textarea.open-answer:disabled { background: #f1f5f1; color: #5f6863; }
-
-    .login-box { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 16px; border-radius: 14px; background: var(--primary-light); }
-    .login-box label { color: var(--primary-dark); font-size: .9rem; font-weight: 700; white-space: nowrap; }
-    .login-box input { flex: 1; min-width: 0; padding: 10px 14px; border: 1.5px solid #d4e1d5; border-radius: 10px; background: #fff; font: inherit; }
-    .save-status { margin: 0 0 18px; padding: 11px 14px; border: 1px solid #b7dfc1; border-radius: 12px; background: var(--success-bg); color: #17623c; font-size: .9rem; font-weight: 700; }
-    .save-status[hidden] { display: none; }
-    .btn-submit { width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 14px; background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(71, 119, 85, .3); }
-
-    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .slide-navigation button, .slide-navigation a {
-      min-height: 42px;
-      padding: 8px 18px;
-      border: 1px solid #d8e5d8;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--primary-dark);
-      font: inherit;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .slide-navigation a { display: inline-flex; align-items: center; }
-    .slide-navigation [hidden] { display: none; }
-    .slide-navigation button:hover:not(:disabled), .slide-navigation a:hover { border-color: var(--primary); background: var(--primary-light); }
-    .slide-navigation button:disabled { cursor: not-allowed; opacity: .45; }
-    .slide-progress { color: var(--primary-dark); font-size: .95rem; font-weight: 800; text-align: center; }
-
-    .results-section h2 { margin-bottom: 16px; color: var(--primary-dark); font-size: 1.3rem; }
-    .question-responses details { margin-bottom: 10px; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-    .question-responses summary { padding: 14px 16px; background: var(--primary-light); color: var(--primary-dark); font-weight: 800; cursor: pointer; }
-    .answer-list { padding: 4px 16px 12px; }
-    .answer-row { display: grid; grid-template-columns: minmax(120px, .35fr) 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .92rem; }
-    .answer-row:last-child { border-bottom: 0; }
-    .answer-author { color: var(--primary-dark); font-weight: 700; }
-    .answer-text { display: block; padding: 8px 10px; border-radius: 8px; background: #faf9f5; overflow-wrap: anywhere; white-space: pre-wrap; font-weight: 600; }
-
-    @media (max-width: 600px) {
-      body { padding: 16px 8px; }
-      .slide-item { padding: 14px; }
-      .slide-navigation { flex-direction: column; gap: 8px; }
-      .slide-navigation button, .slide-navigation a { width: 100%; justify-content: center; }
-      .login-box { align-items: stretch; flex-direction: column; }
-      .login-box label { white-space: normal; }
-      .answer-row { grid-template-columns: 1fr; gap: 4px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1" />
   <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    .ai-corrector { margin-top: 14px; padding: 14px; border: 1px solid #e0e0e0; border-radius: 10px; background: #fff; }
+    .ai-corrector label { display: block; margin-bottom: 5px; font-size: .88rem; font-weight: 600; }
+    .ai-corrector select { width: 100%; box-sizing: border-box; margin-bottom: 10px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+    .ai-corrector button { padding: 9px 14px; border: 0; border-radius: 8px; background: #1a73e8; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    .ai-corrector button:disabled { opacity: .65; cursor: wait; }
+    .ai-result { margin: 12px 0 0; padding: 12px; border-left: 4px solid #1a73e8; border-radius: 5px; background: #f8f9fa; white-space: pre-wrap; line-height: 1.5; }
+  </style>
 </head>
-<body>
+<body data-page-key="010_es_c" data-next-href="010_es_d.html" data-next-label="Vai all’esercizio D →">
   <main class="container">
-        <nav class="top-exercises" aria-label="Menu dell’Unità 10">
-      <a class="home-link" href="../index.html" aria-label="Torna alla pagina iniziale" title="Home">⌂</a>
+    <nav class="top-exercises" aria-label="Menu dell’Unità 10">
+      <a id="home-link" class="home-link" href="../index.html" aria-label="Torna alla pagina iniziale" title="Home">⌂</a>
       <span id="user-badge" aria-live="polite"></span>
     </nav>
 
     <header class="hero">
       <span class="eyebrow">Unità 10 · Comprensione</span>
       <h1>La borsa rossa</h1>
-            <p class="hero-subtitle">Rispondi alle domande con frasi complete in italiano.</p>
+      <p class="hero-subtitle">Rispondi alle domande con frasi complete in italiano.</p>
     </header>
 
-    <div class="instruction-box">
-      <div class="instruction-title">💡 Задание · Esercizio C</div>
-      <div class="instruction-text">👉 <strong>Ответьте на вопросы по тексту полными предложениями на итальянском языке:</strong></div>
-    </div>
-
-    <div id="top-controls" class="top-controls">
-      <div class="teacher-controls">
-        <label class="teacher-toggle"><input type="checkbox" id="teacher-mode"> Режим учителя · Modalità insegnante</label>
-        <div class="mode-select-box" id="mode-selector-container">
-          <label for="work-mode">Режим работы:</label>
-          <select id="work-mode">
-            <option value="token">Uno alla volta · По одному</option>
-            <option value="all">Tutti insieme · Все вместе</option>
-          </select>
-        </div>
-        <button id="reset" class="reset-btn" type="button" hidden>⚠️ Сбросить · Azzera</button>
-        <button id="teacher-release-token" class="btn-token" type="button" hidden>🔓 Libera il token</button>
+    <section class="instruction-box" lang="ru" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">💡 Задание · Esercizio C</h2>
+      <div class="instruction-text">
+        👉 <strong>Ответьте на вопросы по тексту полными предложениями на итальянском языке.</strong>
+        <br /><span lang="it">Rispondi alle domande sul racconto con frasi complete. In modalità online rispetta i turni assegnati; a distanza e in allenamento puoi esercitarti individualmente.</span>
       </div>
-    </div>
-
-    <section id="token-mode-section" class="card active-mode">
-      <div class="token-bar">
-        <span id="token-status-text" style="font-weight:700;color:var(--primary-dark);"></span>
-        <button id="btn-take-token" class="btn-token" type="button">✋ Взять слово · Prendi la parola</button>
-      </div>
-      <div id="token-slides-container"></div>
-      <nav class="slide-navigation" aria-label="Navigazione domande">
-        <button id="prev-token-slide" type="button">← Precedente</button>
-        <span id="progress-token-slide" class="slide-progress" aria-live="polite"></span>
-        <button id="next-token-slide" type="button">Successiva →</button>
-        <a id="next-token-exercise" href="es_d.html" hidden>Vai all’esercizio D →</a>
-      </nav>
     </section>
 
-    <section id="all-students-mode-section">
-      <div class="card" id="student-form-card">
-        <div class="login-box">
-          <label for="student-name-input">Ваше имя (Имя Фамилия) · Nome e cognome:</label>
-          <input type="text" id="student-name-input" placeholder="Inserisci il tuo nome e cognome">
-        </div>
-        <p id="save-status" class="save-status" role="status" aria-live="polite" hidden></p>
-        <div id="student-slides-container"></div>
-        <nav class="slide-navigation" aria-label="Navigazione domande">
-          <button id="prev-student-slide" type="button">← Precedente</button>
-          <span id="progress-student-slide" class="slide-progress" aria-live="polite"></span>
-          <button id="next-student-slide" type="button">Successiva →</button>
-          <a id="next-student-exercise" href="es_d.html" hidden>Vai all’esercizio D →</a>
-        </nav>
-        <button type="button" id="btn-submit-all" class="btn-submit">📤 Отправить решение · Invia le risposte</button>
-      </div>
-
-      <div class="results-section">
-        <h2>📋 Ответы студентов · Risposte degli studenti</h2>
-        <div id="responses-list"></div>
-      </div>
+    <section class="card" aria-label="Domande di comprensione sul racconto La borsa rossa">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una domanda:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle domande"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle domande">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="010_es_d.html" hidden>Vai all’esercizio D →</a>
+      </nav>
     </section>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="../shared/group-scope.js?v=5"></script>
+  <script src="../shared/group-scope.js?v=5"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=5"></script>
+  <script src="../shared/inbox-exercise.js?v=2"></script>
   <script src="010_unit-nav.js?v=2"></script>
   <script>
-    const firebaseConfig = {
-      apiKey: "INSERISCI_API_KEY",
-      authDomain: "esercizi-parlo-italiano.firebaseapp.com",
-      databaseURL: "https://esercizi-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "esercizi-parlo-italiano",
-      appId: "INSERISCI_APP_ID"
-    };
+    ParloInboxExercise.init({
+      unitNumber: 10,
+      exercisePath: "010_es_c",
+      itemsLabel: "Domanda",
+      hintsLang: "it",
+      placeholder: "Scrivi una risposta completa in italiano...",
+      submitLabel: "Invia risposta",
+      questions: [
+        { key: "c1", title: "Chi sono i due personaggi di questa storia?" },
+        { key: "c2", title: "Com’è la signora?" },
+        { key: "c3", title: "Com’è il commesso?" },
+        { key: "c4", title: "Dove è il commesso?" },
+        { key: "c5", title: "Che cosa cerca la signora?" },
+        { key: "c6", title: "Perché nel primo negozio non ci sono borse?" },
+        { key: "c7", title: "Che cosa compra il primo giorno la signora?" },
+        { key: "c8", title: "Dove va il secondo giorno la signora?" },
+        { key: "c9", title: "Chi è il commesso?" },
+        { key: "c10", title: "Che cosa compra alla fine la signora?" }
+      ]
+    });
 
-    const questionsData = [
-      { id: "c1", num: "1.", text: "Chi sono i due personaggi di questa storia?" },
-      { id: "c2", num: "2.", text: "Com’è la signora?" },
-      { id: "c3", num: "3.", text: "Com’è il commesso?" },
-      { id: "c4", num: "4.", text: "Dove è il commesso?" },
-      { id: "c5", num: "5.", text: "Che cosa cerca la signora?" },
-      { id: "c6", num: "6.", text: "Perché nel primo negozio non ci sono borse?" },
-      { id: "c7", num: "7.", text: "Che cosa compra il primo giorno la signora?" },
-      { id: "c8", num: "8.", text: "Dove va il secondo giorno la signora?" },
-      { id: "c9", num: "9.", text: "Chi è il commesso?" },
-      { id: "c10", num: "10.", text: "Che cosa compra alla fine la signora?" }
-    ];
+    const aiCorrectorUrl = "https://correttore-italiano.parloitaliano-kz.workers.dev";
+    document.querySelectorAll("#questions-container .section-box").forEach((questionCard, index) => {
+      const answerCard = questionCard.querySelector(".answer-form-card");
+      const answerInput = questionCard.querySelector(".answer-input");
+      const questionTitle = questionCard.querySelector(".section-title");
+      if (!answerCard || !answerInput || !questionTitle) return;
 
-    function createEmptyState() {
-      return Object.fromEntries(questionsData.map(item => [item.id, ""]));
-    }
-
-    let studentState = createEmptyState();
-    let tokenState = createEmptyState();
-    let activeTokenSlide = 0;
-    let activeStudentSlide = 0;
-    let answersRef = null;
-    let isTeacher = false;
-    let currentWorkMode = "token";
-    let currentWriter = null;
-    let allResponses = {};
-    let lastResetId = null;
-    const tokenSaveTimers = new Map();
-    const urlParams = new URLSearchParams(location.search);
-    const isTeacherView = !!urlParams.get("gruppo") && !urlParams.get("nome");
-
-    // Nascondi controlli insegnante se non è l'insegnante
-    if (!isTeacherView) {
-      document.getElementById("top-controls").hidden = true;
-    }
-
-    const myClientId = "user_" + Math.random().toString(36).substring(2, 9);
-
-    const teacherToggle = document.getElementById("teacher-mode");
-    const workModeSelect = document.getElementById("work-mode");
-    const modeSelectorContainer = document.getElementById("mode-selector-container");
-    const resetButton = document.getElementById("reset");
-    const teacherReleaseTokenButton = document.getElementById("teacher-release-token");
-    const tokenSection = document.getElementById("token-mode-section");
-    const allSection = document.getElementById("all-students-mode-section");
-    const studentNameInput = document.getElementById("student-name-input");
-    const saveStatus = document.getElementById("save-status");
-    const responsesList = document.getElementById("responses-list");
-    const btnTakeToken = document.getElementById("btn-take-token");
-    const tokenStatusText = document.getElementById("token-status-text");
-
-    studentNameInput.value = localStorage.getItem("parlo_student_name") || "";
-
-    function buildSlideItem(item, isTokenMode, canEdit, state, onInputChange) {
-      const box = document.createElement("div");
-      box.className = "slide-item";
-
-      const title = document.createElement("div");
-      title.className = "question-title";
-      title.textContent = `${item.num} ${item.text}`;
-
-      const textarea = document.createElement("textarea");
-      textarea.className = "open-answer";
-      textarea.rows = 4;
-      textarea.placeholder = "Scrivi la tua risposta completa in italiano...";
-      textarea.value = state[item.id] || "";
-      textarea.disabled = !canEdit;
-      textarea.setAttribute("aria-label", `Risposta alla domanda ${item.num}`);
-
-      textarea.addEventListener("input", event => onInputChange(event.target.value));
-      if (isTokenMode) textarea.addEventListener("blur", () => flushTokenSave(item.id));
-
-      box.append(title, textarea);
-      return box;
-    }
-
-    function renderSlides(mode) {
-      const isTokenMode = mode === "token";
-      const container = document.getElementById(isTokenMode ? "token-slides-container" : "student-slides-container");
-      const activeSlide = isTokenMode ? activeTokenSlide : activeStudentSlide;
-      const state = isTokenMode ? tokenState : studentState;
-      const canEdit = isTokenMode ? currentWriter === myClientId : !isTeacher;
-      container.replaceChildren();
-
-      questionsData.forEach((item, index) => {
-        const card = buildSlideItem(item, isTokenMode, canEdit, state, value => {
-          state[item.id] = value;
-          if (isTokenMode) {
-            scheduleTokenSave(item.id, value);
-          } else {
-            saveStatus.hidden = true;
-          }
-        });
-        card.hidden = index !== activeSlide;
-        container.appendChild(card);
+      const panel = document.createElement("section");
+      panel.className = "ai-corrector";
+      const levelLabel = document.createElement("label");
+      levelLabel.htmlFor = `ai-level-${index}`;
+      levelLabel.textContent = "Livello · Уровень:";
+      const levelSelect = document.createElement("select");
+      levelSelect.id = levelLabel.htmlFor;
+      [
+        ["A1 - Principiante", "A1 · Начальный"],
+        ["A2 - Elementare", "A2 · Элементарный"],
+        ["B1 - Intermedio", "B1 · Средний"],
+        ["B2 - Intermedio superiore", "B2 · Выше среднего"]
+      ].forEach(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        levelSelect.appendChild(option);
       });
-      updateNavigation(mode);
-    }
 
-    function updateNavigation(mode) {
-      const isTokenMode = mode === "token";
-      const index = isTokenMode ? activeTokenSlide : activeStudentSlide;
-      const prefix = isTokenMode ? "token" : "student";
-      document.getElementById(`prev-${prefix}-slide`).disabled = index === 0;
-      document.getElementById(`next-${prefix}-slide`).hidden = index === questionsData.length - 1;
-      document.getElementById(`next-${prefix}-exercise`).hidden = index !== questionsData.length - 1;
-      document.getElementById(`progress-${prefix}-slide`).textContent = `Domanda ${index + 1} di ${questionsData.length}`;
-    }
+      const checkButton = document.createElement("button");
+      checkButton.type = "button";
+      checkButton.textContent = "Verifica con l’IA · Проверить с ИИ";
+      const result = document.createElement("p");
+      result.className = "ai-result";
+      result.setAttribute("role", "status");
+      result.setAttribute("aria-live", "polite");
+      result.hidden = true;
 
-    function navigate(mode, direction) {
-      if (mode === "token") {
-        activeTokenSlide = Math.max(0, Math.min(questionsData.length - 1, activeTokenSlide + direction));
-        flushTokenSaves();
-        renderSlides("token");
-      } else {
-        activeStudentSlide = Math.max(0, Math.min(questionsData.length - 1, activeStudentSlide + direction));
-        renderSlides("student");
-      }
-    }
-
-    document.getElementById("prev-token-slide").addEventListener("click", () => navigate("token", -1));
-    document.getElementById("next-token-slide").addEventListener("click", () => navigate("token", 1));
-    document.getElementById("prev-student-slide").addEventListener("click", () => navigate("student", -1));
-    document.getElementById("next-student-slide").addEventListener("click", () => navigate("student", 1));
-
-    document.addEventListener("keydown", event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.target.closest("input, textarea, select, button, a, [tabindex]")) return;
-      const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1
-        : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0;
-      if (!direction) return;
-      event.preventDefault();
-      navigate(currentWorkMode, direction);
-    });
-
-    function saveTokenAnswer(questionId) {
-      if (answersRef && currentWriter === myClientId) {
-        answersRef.child("tokenData").child("answers").child(questionId).set(tokenState[questionId]);
-      }
-    }
-
-    function scheduleTokenSave(questionId, value) {
-      tokenState[questionId] = value;
-      clearTimeout(tokenSaveTimers.get(questionId));
-      tokenSaveTimers.set(questionId, setTimeout(() => {
-        tokenSaveTimers.delete(questionId);
-        saveTokenAnswer(questionId);
-      }, 350));
-    }
-
-    function flushTokenSave(questionId) {
-      const timer = tokenSaveTimers.get(questionId);
-      if (timer === undefined) return;
-      clearTimeout(timer);
-      tokenSaveTimers.delete(questionId);
-      saveTokenAnswer(questionId);
-    }
-
-    function flushTokenSaves() {
-      Array.from(tokenSaveTimers.keys()).forEach(flushTokenSave);
-    }
-
-        teacherToggle.addEventListener("change", event => {
-      isTeacher = event.target.checked;
-      document.body.classList.toggle("teacher-mode", isTeacher);
-      modeSelectorContainer.classList.toggle("visible", isTeacher);
-      resetButton.hidden = !isTeacher;
-      updateUIState();
-    });
-    if (window.ParloSession?.isTeacher) {
-      teacherToggle.checked = true;
-      teacherToggle.dispatchEvent(new Event("change", { bubbles: true }));
-      teacherToggle.closest("label").hidden = true;
-    }
-
-    workModeSelect.addEventListener("change", event => {
-      if (answersRef && isTeacher) answersRef.child("workMode").set(event.target.value);
-    });
-
-    btnTakeToken.addEventListener("click", () => {
-      if (!answersRef) return;
-      if (currentWriter === myClientId) {
-        flushTokenSaves();
-        answersRef.child("tokenData").child("currentWriter").set(null);
-      } else if (!currentWriter) {
-        answersRef.child("tokenData").child("currentWriter").set(myClientId);
-      }
-    });
-
-    teacherReleaseTokenButton.addEventListener("click", () => {
-      if (isTeacher && currentWorkMode === "token" && answersRef) {
-        answersRef.child("tokenData").child("currentWriter").set(null);
-      }
-    });
-
-    function updateUIState() {
-      teacherReleaseTokenButton.hidden = !(isTeacher && currentWorkMode === "token");
-      tokenSection.classList.toggle("active-mode", currentWorkMode === "token");
-      allSection.classList.toggle("active-mode", currentWorkMode === "all");
-
-      if (currentWorkMode === "token") {
-        if (!currentWriter) {
-          tokenStatusText.textContent = "";
-          btnTakeToken.textContent = "✋ Взять слово · Prendi la parola";
-          btnTakeToken.className = "btn-token";
-          btnTakeToken.disabled = false;
-        } else if (currentWriter === myClientId) {
-          tokenStatusText.textContent = "Вы редактируете · Stai scrivendo";
-          btnTakeToken.textContent = "✔ Передать слово · Lascia la parola";
-          btnTakeToken.className = "btn-token release";
-          btnTakeToken.disabled = false;
-        } else {
-          tokenStatusText.textContent = "🔒 Пишет одноклассник · Un compagno sta scrivendo";
-          btnTakeToken.textContent = "🔒 Пишет одноклассник · Un compagno sta scrivendo";
-          btnTakeToken.className = "btn-token busy";
-          btnTakeToken.disabled = true;
+      checkButton.addEventListener("click", async () => {
+        const testo = answerInput.value.trim();
+        if (!testo) {
+          result.hidden = false;
+          result.textContent = "Scrivi prima la tua risposta. · Сначала напишите ответ.";
+          answerInput.focus();
+          return;
         }
-        const container = document.getElementById("token-slides-container");
-        if (!container.contains(document.activeElement)) renderSlides("token");
-      } else {
-        const container = document.getElementById("student-slides-container");
-        if (!container.contains(document.activeElement)) renderSlides("student");
-        renderResponsesAllMode();
-      }
-    }
 
-    function renderResponsesAllMode() {
-      responsesList.replaceChildren();
-      const entries = Object.entries(allResponses.students || {});
-      if (!entries.length) {
-        const empty = document.createElement("p");
-        empty.style.color = "var(--text-muted)";
-        empty.style.fontSize = ".9rem";
-        empty.textContent = "Пока никто не отправил ответы...";
-        responsesList.appendChild(empty);
-        return;
-      }
-
-      const grouped = document.createElement("div");
-      grouped.className = "question-responses";
-      questionsData.forEach((item, index) => {
-        const details = document.createElement("details");
-        if (index === 0) details.open = true;
-        const summary = document.createElement("summary");
-        summary.textContent = `${item.num} ${item.text}`;
-        const list = document.createElement("div");
-        list.className = "answer-list";
-
-        entries.forEach(([, student]) => {
-          const row = document.createElement("div");
-          row.className = "answer-row";
-          const author = document.createElement("span");
-          author.className = "answer-author";
-          author.textContent = student.name || "Studente";
-          const answer = document.createElement("span");
-          answer.className = "answer-text";
-          answer.textContent = student.answers?.[item.id]?.trim() || "—";
-          row.append(author, answer);
-          list.appendChild(row);
-        });
-
-        details.append(summary, list);
-        grouped.appendChild(details);
+        checkButton.disabled = true;
+        checkButton.textContent = "Analisi in corso... · Проверка...";
+        result.hidden = false;
+        result.textContent = "⏳ L’insegnante IA sta leggendo la tua risposta...";
+        try {
+          const response = await fetch(aiCorrectorUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              testo,
+              consegna: `Rispondi con una frase completa in italiano alla domanda: ${questionTitle.textContent.trim()}`,
+              livello: levelSelect.value
+            })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data?.error || `Errore HTTP ${response.status}`);
+          result.textContent = data?.correzione || "Nessuna correzione generata.";
+        } catch (error) {
+          result.textContent = "❌ Errore di connessione o risposta non valida. Riprova tra poco. · Ошибка соединения.";
+        } finally {
+          checkButton.disabled = false;
+          checkButton.textContent = "Verifica con l’IA · Проверить с ИИ";
+        }
       });
-      responsesList.appendChild(grouped);
-    }
 
-    if (window.firebase) {
-      try {
-        firebase.initializeApp(firebaseConfig);
-        answersRef = firebase.database().ref("esercizi/unita10-domande-aperte");
-        answersRef.on("value", snapshot => {
-          const data = snapshot.val() || {};
-          const resetId = data.resetId || null;
-          if (resetId && resetId !== lastResetId) {
-            studentState = createEmptyState();
-            saveStatus.hidden = true;
-          }
-          lastResetId = resetId;
-          currentWorkMode = data.workMode || "token";
-          workModeSelect.value = currentWorkMode;
-          const tokenData = data.tokenData || {};
-          currentWriter = tokenData.currentWriter || null;
-          tokenState = tokenData.answers || createEmptyState();
-          allResponses = data.allStudentsData || {};
-          updateUIState();
-        });
-      } catch (error) {
-        console.error("Errore Firebase:", error);
-      }
-    }
-
-    document.getElementById("btn-submit-all").addEventListener("click", async () => {
-      const name = studentNameInput.value.trim();
-      if (!name) {
-        alert("Пожалуйста, введите ваше имя! · Inserisci il tuo nome e cognome!");
-        studentNameInput.focus();
-        return;
-      }
-      if (!answersRef) {
-        alert("Нет соединения с базой данных. · Connessione non disponibile.");
-        return;
-      }
-
-      localStorage.setItem("parlo_student_name", name);
-      const studentId = name.replace(/[.#$\/\[\]]/g, "_");
-      try {
-        await answersRef.child("allStudentsData").child("students").child(studentId).update({
-          name,
-          answers: studentState,
-          timestamp: Date.now()
-        });
-        saveStatus.textContent = "✅ Risposte inviate all’insegnante!";
-        saveStatus.hidden = false;
-      } catch (error) {
-        alert("Ошибка при отправке · Errore durante l'invio.");
-      }
+      panel.append(levelLabel, levelSelect, checkButton, result);
+      answerCard.appendChild(panel);
     });
-
-    resetButton.addEventListener("click", () => {
-      if (!answersRef || !confirm("Сбросить все ответы? · Azzera tutte le risposte?")) return;
-      answersRef.set({
-        resetId: `${Date.now()}_${myClientId}`,
-        workMode: currentWorkMode,
-        tokenData: { currentWriter: null, answers: createEmptyState() },
-        allStudentsData: {}
-      });
-    });
-
-    renderSlides("student");
-    renderSlides("token");
-    updateUIState();
   </script>
-  
 </body>
 </html>
