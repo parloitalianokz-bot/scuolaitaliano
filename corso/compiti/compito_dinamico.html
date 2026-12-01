@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compito personalizzato · Parlo Italiano</title>
+  <link rel="stylesheet" href="shared-review-engine.css?v=1">
   <style>
     :root {
       color-scheme: light;
@@ -371,6 +372,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="homework-review.js"></script>
      <script src="exercise-renderers.js?v=3"></script>
+           <script src="shared-review-engine.js?v=1"></script>
 
      <script src="u_000/unit_000_exercises.js"></script>
    <script src="u_001/unit_001_exercises.js"></script>
@@ -424,23 +426,25 @@
       return Object.keys(items).length > 0 || Boolean(teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade);
     }
 
-    function canEditExercise(ex) {
-      if (isTeacherMode) return false;
-      if (previewMode) return true;
-      if (!unit14InlineMode) return submissionStatus !== "reviewed";
-      if (submissionStatus === "pending") return false;
-      if (submissionStatus === "in-progress" && !hasReviewDecision(ex)) return true;
-      const rejectedItem = (ex.items || []).some(item => exerciseReviewItems(ex)[safeReviewKey(item.id)]?.grade === "rejected");
-      return rejectedItem || teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
-    }
+        function canEditExercise(ex) {
+       if (isTeacherMode) return false;
+       if (previewMode) return true;
+       if (!unit14InlineMode) return submissionStatus !== "reviewed";
+       if (submissionStatus === "pending") return false;
+       if (submissionStatus === "in-progress" && !hasReviewDecision(ex)) return true;
+       return (ex.items || []).some(item => {
+         const review = exerciseReviewItems(ex)[safeReviewKey(item.id)];
+         return review?.grade === "rejected" && review.retry === true;
+       });
+     }
 
-    function canEditReviewItem(ex, item) {
-      if (previewMode) return true;
-      if (isTeacherMode || submissionStatus === "pending") return false;
-      if (submissionStatus === "in-progress" && !hasReviewDecision(ex)) return true;
-      return exerciseReviewItems(ex)[safeReviewKey(item.id)]?.grade === "rejected"
-        || teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
-    }
+     function canEditReviewItem(ex, item) {
+       if (previewMode) return true;
+       if (isTeacherMode || submissionStatus === "pending") return false;
+       if (submissionStatus === "in-progress" && !hasReviewDecision(ex)) return true;
+       const review = exerciseReviewItems(ex)[safeReviewKey(item.id)];
+       return review?.grade === "rejected" && review.retry === true;
+     }
 
     function findExercisesByIds(ids) {
       const catalog = window.HOMEWORK_EXERCISES_CATALOG || {};
@@ -576,22 +580,29 @@
       return itemIsCorrect(ex, item, saved) ? "correct" : "incorrect";
     }
 
-    async function saveItemReview(ex, item, grade) {
-      const exKey = safeReviewKey(ex.id);
-      const itemKey = safeReviewKey(item.id);
-      const record = { grade, reviewedBy: teacherName || "Docente", updatedAt: Date.now() };
-      teacherReviewData.items = { ...(teacherReviewData.items || {}), [exKey]: { ...(teacherReviewData.items?.[exKey] || {}), [itemKey]: record } };
-      if (!teacherPreviewMode && submissionRef) {
-        try {
-          await submissionRef.child(`teacherReview/items/${exKey}/${itemKey}`).set(record);
-        } catch (_) {
-          saveStatus.textContent = "Errore nel salvare l’esito della risposta.";
-          return;
-        }
-      }
-      saveStatus.textContent = teacherPreviewMode ? "Esito simulato nell’anteprima." : "Esito della risposta salvato. ✓";
-      renderExercises();
-    }
+        async function saveItemReview(ex, item, grade, updates = {}, shouldRender = true) {
+       const exKey = safeReviewKey(ex.id);
+       const itemKey = safeReviewKey(item.id);
+       const previous = exerciseReviewItems(ex)[itemKey] || {};
+       const record = {
+         ...previous,
+         ...updates,
+         grade,
+         reviewedBy: teacherName || "Docente",
+         updatedAt: Date.now()
+       };
+       teacherReviewData.items = { ...(teacherReviewData.items || {}), [exKey]: { ...(teacherReviewData.items?.[exKey] || {}), [itemKey]: record } };
+       if (!teacherPreviewMode && submissionRef) {
+         try {
+           await submissionRef.child(`teacherReview/items/${exKey}/${itemKey}`).set(record);
+         } catch (_) {
+           saveStatus.textContent = "Errore nel salvare la revisione della risposta.";
+           return;
+         }
+       }
+       saveStatus.textContent = teacherPreviewMode ? "Revisione simulata nell’anteprima." : "Revisione della risposta salvata. ✓";
+       if (shouldRender) renderExercises();
+     }
 
     function decorateReviewItems(bodyEl, ex) {
       if (!unit14InlineMode) return;
@@ -612,21 +623,29 @@
           status.textContent = outcome === "correct" ? "✓ Corretta" : outcome === "incorrect" ? "✕ Da rivedere" : "○ Da valutare";
           node.appendChild(status);
         }
-        if (isTeacherMode || teacherPreviewMode) {
-          const tools = document.createElement("div");
-          tools.className = "item-review-tools";
-          [["approved", "✓ Approva", "approve"], ["rejected", "✕ Non approva", "reject"]].forEach(([value, label, cls]) => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = cls;
-            button.textContent = label;
-            button.setAttribute("aria-pressed", String(grade === value));
-            button.addEventListener("click", () => saveItemReview(ex, item, value));
-            tools.appendChild(button);
-          });
-          node.appendChild(tools);
-        }
-        if (!isTeacherMode && !teacherPreviewMode && submissionStatus !== "in-progress") {
+                 if (isTeacherMode || teacherPreviewMode) {
+           const review = exerciseReviewItems(ex)[safeReviewKey(item.id)] || {};
+           const tools = window.SharedReviewEngine.createItemTools({
+             grade,
+             comment: review.comment || "",
+             retry: review.retry === true,
+             onApprove: () => saveItemReview(ex, item, "approved", { retry: false }),
+             onReject: () => saveItemReview(ex, item, "rejected", { retry: false }),
+             onComment: comment => saveItemReview(ex, item, "rejected", { comment }, false),
+             onRetry: () => saveItemReview(ex, item, "rejected", { retry: true })
+           });
+           node.appendChild(tools);
+         }
+         const itemComment = exerciseReviewItems(ex)[safeReviewKey(item.id)]?.comment;
+         if (!isTeacherMode && !teacherPreviewMode && submissionStatus === "reviewed" && itemComment) {
+           const feedback = document.createElement("p");
+           feedback.className = "item-teacher-comment";
+           const label = document.createElement("strong");
+           label.textContent = "Commento dell’insegnante: ";
+           feedback.append(label, document.createTextNode(itemComment));
+           node.appendChild(feedback);
+         }
+         if (!isTeacherMode && !teacherPreviewMode && submissionStatus !== "in-progress") {
           node.querySelectorAll("input, textarea, select, button").forEach(control => {
             if (!control.closest(".item-review-tools")) control.disabled = !canEditReviewItem(ex, item);
           });
