@@ -379,7 +379,7 @@
    <script src="u_002/unit_002_exercises.js?v=2"></script>
        <script src="u_011/unit_011_exercises.js"></script>
          <script src="u_014/unit_014_exercises.js?v=9"></script>
-     <script src="u_047/unit_047_exercises.js?v=2"></script>
+     <script src="u_047/unit_047_exercises.js?v=4"></script>
      <script src="u_053/unit_053_exercises.js"></script>
 
   <script>
@@ -1028,7 +1028,7 @@
            const description = params.get("description") || "Esercizi selezionati dal docente per il tuo gruppo.";
            document.getElementById("task-subtitle").textContent = description;
            resolvedExercises = findExercisesByIds(ids);
-           unit14InlineMode = Number(params.get("unit")) === 14 || resolvedExercises.some(ex => Number(ex.unitNumber) === 14);
+           unit14InlineMode = [14, 47].includes(Number(params.get("unit"))) || resolvedExercises.some(ex => [14, 47].includes(Number(ex.unitNumber)));
            if (!resolvedExercises.length) throw new Error("Gli esercizi selezionati non sono disponibili nel catalogo.");
            try { teacherName = JSON.parse(localStorage.getItem("parlo_session") || "null")?.teacher || "Docente"; } catch (_) { teacherName = "Docente"; }
            pageMessage.textContent = teacherPreviewMode ? "Anteprima insegnante · pagina e strumenti di revisione senza salvataggio." : "Anteprima studente · le risposte non verranno salvate e il compito non sarà consegnato.";
@@ -1080,7 +1080,7 @@
         resolvedExercises = Array.isArray(assignment.selectedExercises) && assignment.selectedExercises.length
           ? assignment.selectedExercises
           : findExercisesByIds(assignment.selectedExerciseIds || []);
-        unit14InlineMode = Number(assignment.unitNumber) === 14 || resolvedExercises.some(ex => Number(ex.unitNumber) === 14);
+        unit14InlineMode = [14, 47].includes(Number(assignment.unitNumber)) || resolvedExercises.some(ex => [14, 47].includes(Number(ex.unitNumber)));
         if (!resolvedExercises.length) {
           throw new Error("Nessun esercizio del catalogo corrisponde agli ID selezionati. Verifica che i file unit_XXX_exercises.js siano caricati.");
         }
