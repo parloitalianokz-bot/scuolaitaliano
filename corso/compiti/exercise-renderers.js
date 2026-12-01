@@ -17,6 +17,7 @@
       (ex.items || []).forEach((item, idx) => {
         const block = document.createElement("div");
         block.className = "item-block";
+        block.dataset.reviewItem = item.id;
         const label = document.createElement("label");
         label.className = "gap-line";
         const prompt = document.createElement("strong");
@@ -76,6 +77,7 @@
       const tbody = document.createElement("tbody");
       (ex.items || []).forEach(item => {
         const tr = document.createElement("tr");
+        tr.dataset.reviewItem = item.id;
         (item.cells || []).forEach(cell => {
           const td = document.createElement("td");
           if (cell && typeof cell === "object" && cell.input) {
@@ -107,6 +109,7 @@
       (ex.items || []).forEach((item, idx) => {
         const block = document.createElement("section");
         block.className = "answer-form-card word-order-card";
+        block.dataset.reviewItem = item.id;
         const header = document.createElement("div");
         header.className = "answer-form-header";
         const prompt = document.createElement("strong");
@@ -217,9 +220,10 @@
       const wrap = document.createElement("div");
 
       (ex.items || []).forEach((item, idx) => {
-        const block = document.createElement("div");
-        block.className = "item-block";
-        const savedVal = savedAnswers[item.id] || "";
+                  const block = document.createElement("div");
+          block.className = "item-block";
+          block.dataset.reviewItem = item.id;
+          const savedVal = savedAnswers[item.id] || "";
 
                 const q = document.createElement("div");
          q.className = "mc-question";
@@ -266,9 +270,10 @@
       const wrap = document.createElement("div");
 
       (ex.items || []).forEach((item, idx) => {
-        const block = document.createElement("div");
-        block.className = "item-block";
-        const savedVal = savedAnswers[item.id] || "";
+                  const block = document.createElement("div");
+          block.className = "item-block";
+          block.dataset.reviewItem = item.id;
+          const savedVal = savedAnswers[item.id] || "";
 
         const line = document.createElement("div");
         line.className = "gap-line";
@@ -312,6 +317,7 @@
       (ex.items || []).forEach((item, idx) => {
         const block = document.createElement("section");
         block.className = "answer-form-card open-response-card";
+        block.dataset.reviewItem = item.id;
         const header = document.createElement("div");
         header.className = "answer-form-header";
         const h3 = document.createElement("h3");
@@ -347,8 +353,9 @@
 
       function buildTile(item) {
         const isSelectedCard = activePick && activePick.kind === "card" && activePick.id === item.id;
-        const tile = document.createElement("div");
-        tile.className = `word-tile${isSelectedCard ? " selected-tile" : ""}`;
+                  const tile = document.createElement("div");
+          tile.dataset.reviewItem = item.id;
+          tile.className = `word-tile${isSelectedCard ? " selected-tile" : ""}`;
         tile.draggable = !disabled;
 
         tile.addEventListener("dragstart", (e) => {

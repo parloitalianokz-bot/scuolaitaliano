@@ -249,6 +249,15 @@
       .review-item { margin: 8px 0; padding: 12px 14px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 10px; background: #fff; }
       .review-item.correct { border-color: var(--success); background: var(--success-bg); }
       .review-item.incorrect { border-color: #c62828; background: #fde8e7; }
+      .review-mark-correct { border-color: var(--success) !important; background: var(--success-bg) !important; }
+      .review-mark-incorrect { border-color: #c62828 !important; background: #fde8e7 !important; }
+      .review-mark-ungraded { border-color: #b7b9b1 !important; background: #f5f5f1 !important; }
+      .item-review-tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+      .item-review-tools button { min-height:38px; padding:6px 12px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--green-dark); font:inherit; font-weight:800; cursor:pointer; }
+      .item-review-tools button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px currentColor; }
+      .item-review-tools .approve { color:var(--success); }
+      .item-review-tools .reject { color:#b42318; }
+      .item-review-status { display:inline-block; margin-top:8px; font-weight:800; }
       .review-item.ungraded { border-color: #b7b9b1; background: #f5f5f1; }
       .review-item p { margin: 5px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
       .review-prompt { font-weight: 700; }
@@ -394,27 +403,43 @@
         let resolvedExercises = [];
     let teacherReviewData = {};
          let isTeacherMode = false;
-     let previewMode = false;
+          let previewMode = false;
+     let teacherPreviewMode = false;
      let unit14InlineMode = false;
-
-    let teacherFinalCommentInput = null;
+     const teacherExerciseCommentInputs = new Map();
+ 
+     let teacherFinalCommentInput = null;
     const activePickByEx = {};
 
     function safeReviewKey(value) {
       return String(value).replace(/[.#$\/\[\]]/g, "_");
     }
 
-         function canEditExercise(ex) {
-       if (isTeacherMode) return false;
-       if (previewMode) return true;
+    function exerciseReviewItems(ex) {
+      return teacherReviewData.items?.[safeReviewKey(ex.id)] || {};
+    }
 
+    function hasReviewDecision(ex) {
+      const items = exerciseReviewItems(ex);
+      return Object.keys(items).length > 0 || Boolean(teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade);
+    }
+
+    function canEditExercise(ex) {
+      if (isTeacherMode) return false;
+      if (previewMode) return true;
       if (!unit14InlineMode) return submissionStatus !== "reviewed";
-      const hasTeacherDecision = Object.keys(teacherReviewData.exercises || {}).length > 0;
-      if (submissionStatus === "reviewed" || (submissionStatus === "in-progress" && hasTeacherDecision)) {
-        return teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
-      }
-      if (submissionStatus === "pending" && hasTeacherDecision) return false;
-      return true;
+      if (submissionStatus === "pending") return false;
+      if (submissionStatus === "in-progress" && !hasReviewDecision(ex)) return true;
+      const rejectedItem = (ex.items || []).some(item => exerciseReviewItems(ex)[safeReviewKey(item.id)]?.grade === "rejected");
+      return rejectedItem || teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
+    }
+
+    function canEditReviewItem(ex, item) {
+      if (previewMode) return true;
+      if (isTeacherMode || submissionStatus === "pending") return false;
+      if (submissionStatus === "in-progress" && !hasReviewDecision(ex)) return true;
+      return exerciseReviewItems(ex)[safeReviewKey(item.id)]?.grade === "rejected"
+        || teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
     }
 
     function findExercisesByIds(ids) {
@@ -551,6 +576,64 @@
       return itemIsCorrect(ex, item, saved) ? "correct" : "incorrect";
     }
 
+    async function saveItemReview(ex, item, grade) {
+      const exKey = safeReviewKey(ex.id);
+      const itemKey = safeReviewKey(item.id);
+      const record = { grade, reviewedBy: teacherName || "Docente", updatedAt: Date.now() };
+      teacherReviewData.items = { ...(teacherReviewData.items || {}), [exKey]: { ...(teacherReviewData.items?.[exKey] || {}), [itemKey]: record } };
+      if (!teacherPreviewMode && submissionRef) {
+        try {
+          await submissionRef.child(`teacherReview/items/${exKey}/${itemKey}`).set(record);
+        } catch (_) {
+          saveStatus.textContent = "Errore nel salvare l’esito della risposta.";
+          return;
+        }
+      }
+      saveStatus.textContent = teacherPreviewMode ? "Esito simulato nell’anteprima." : "Esito della risposta salvato. ✓";
+      renderExercises();
+    }
+
+    function decorateReviewItems(bodyEl, ex) {
+      if (!unit14InlineMode) return;
+      const showReview = isTeacherMode || teacherPreviewMode || submissionStatus !== "in-progress";
+      const reviewRows = reviewRowsForExercise(ex, { answers });
+      const rowById = new Map(reviewRows.map(row => [safeReviewKey(row.id), row]));
+      (ex.items || []).forEach(item => {
+        const node = [...bodyEl.querySelectorAll("[data-review-item]")].find(el => el.dataset.reviewItem === String(item.id));
+        if (!node) return;
+        const grade = exerciseReviewItems(ex)[safeReviewKey(item.id)]?.grade;
+        const row = rowById.get(safeReviewKey(item.id)) || { expected: "" };
+        const outcome = showReview ? getReviewOutcome(ex, item, (answers[ex.id] || {})[item.id], row, grade) : "";
+        node.classList.remove("review-mark-correct", "review-mark-incorrect", "review-mark-ungraded");
+        if (outcome) {
+          node.classList.add(outcome === "correct" ? "review-mark-correct" : outcome === "incorrect" ? "review-mark-incorrect" : "review-mark-ungraded");
+          const status = document.createElement("span");
+          status.className = "item-review-status";
+          status.textContent = outcome === "correct" ? "✓ Corretta" : outcome === "incorrect" ? "✕ Da rivedere" : "○ Da valutare";
+          node.appendChild(status);
+        }
+        if (isTeacherMode || teacherPreviewMode) {
+          const tools = document.createElement("div");
+          tools.className = "item-review-tools";
+          [["approved", "✓ Approva", "approve"], ["rejected", "✕ Non approva", "reject"]].forEach(([value, label, cls]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = cls;
+            button.textContent = label;
+            button.setAttribute("aria-pressed", String(grade === value));
+            button.addEventListener("click", () => saveItemReview(ex, item, value));
+            tools.appendChild(button);
+          });
+          node.appendChild(tools);
+        }
+        if (!isTeacherMode && !teacherPreviewMode && submissionStatus !== "in-progress") {
+          node.querySelectorAll("input, textarea, select, button").forEach(control => {
+            if (!control.closest(".item-review-tools")) control.disabled = !canEditReviewItem(ex, item);
+          });
+        }
+      });
+    }
+
     function renderReviewSummary() {
       let correct = 0;
       let incorrect = 0;
@@ -595,55 +678,27 @@
     function appendExerciseReview(card, ex) {
       if (unit14InlineMode) {
         const key = safeReviewKey(ex.id);
-        const review = teacherReviewData.exercises?.[key] || {};
+        const commentData = teacherReviewData.exerciseComments?.[key] || {};
+        const oldComment = teacherReviewData.exercises?.[key]?.comment || "";
         const panel = document.createElement("section");
         panel.className = "exercise-review";
         const heading = document.createElement("h3");
-        heading.textContent = isTeacherMode ? "Revisione di questo esercizio" : "Esito e commento dell’insegnante";
+        heading.textContent = isTeacherMode || teacherPreviewMode ? "Revisione di questo esercizio" : "Commento dell’insegnante";
         panel.appendChild(heading);
-
-        if (isTeacherMode) {
+        if (isTeacherMode || teacherPreviewMode) {
           const comment = document.createElement("textarea");
           comment.className = "open-input";
           comment.maxLength = 1000;
           comment.placeholder = "Commento per questo esercizio (facoltativo)";
-          comment.value = review.comment || "";
+          comment.value = commentData.comment || oldComment;
           comment.setAttribute("aria-label", `Commento per ${ex.title || ex.id}`);
-          const actions = document.createElement("div");
-          actions.className = "word-order-actions";
-          [["approved", "✓ Approva"], ["rejected", "✕ Non approva"]].forEach(([grade, label]) => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "primary";
-            button.textContent = review.grade === grade ? `${label} · salvato` : label;
-            button.addEventListener("click", async () => {
-              button.disabled = true;
-              saveStatus.textContent = "Salvataggio della revisione…";
-              try {
-                const record = { grade, comment: comment.value.trim(), reviewedBy: teacherName, updatedAt: Date.now() };
-                await submissionRef.child(`teacherReview/exercises/${key}`).set(record);
-                teacherReviewData.exercises = { ...(teacherReviewData.exercises || {}), [key]: record };
-                actions.querySelectorAll("button").forEach(item => { item.disabled = false; item.textContent = item === button ? `${label} · salvato` : item.textContent.replace(" · salvato", ""); });
-                saveStatus.textContent = "Esito e commento dell’esercizio salvati. ✓";
-              } catch (_) {
-                button.disabled = false;
-                saveStatus.textContent = "Errore nel salvare la revisione dell’esercizio.";
-              }
-            });
-            actions.appendChild(button);
-          });
-          panel.append(comment, actions);
-        } else {
-          const outcome = document.createElement("p");
-          outcome.className = `review-item ${review.grade === "approved" ? "correct" : review.grade === "rejected" ? "incorrect" : "ungraded"}`;
-          outcome.textContent = review.grade === "approved" ? "✓ Esercizio approvato" : review.grade === "rejected" ? "✕ Da rifare: modifica le risposte e invia di nuovo il compito" : "In attesa della revisione dell’insegnante";
-          panel.appendChild(outcome);
-          if (review.comment) {
-            const comment = document.createElement("p");
-            comment.className = "teacher-comment-text";
-            comment.textContent = `Commento dell’insegnante: ${review.comment}`;
-            panel.appendChild(comment);
-          }
+          teacherExerciseCommentInputs.set(key, comment);
+          panel.appendChild(comment);
+        } else if (commentData.comment || oldComment) {
+          const comment = document.createElement("p");
+          comment.className = "teacher-comment-text";
+          comment.textContent = `Commento dell’insegnante: ${commentData.comment || oldComment}`;
+          panel.appendChild(comment);
         }
         card.appendChild(panel);
         return;
@@ -727,6 +782,7 @@
 
     function renderExercises() {
       container.replaceChildren();
+      teacherExerciseCommentInputs.clear();
       const disabled = submissionStatus === "reviewed";
       if (disabled && !unit14InlineMode) renderReviewSummary();
 
@@ -770,17 +826,18 @@
         }
         const bodyEl = window.renderExerciseBody({
           ex,
-          savedAnswers: savedExerciseAnswers,
-          disabled: !canEditExercise(ex),
+                     savedAnswers: savedExerciseAnswers,
+           disabled: isTeacherMode || !canEditExercise(ex),
           activePick: activePickByEx[ex.id] || null,
           onPickChange(nextPick) {
             activePickByEx[ex.id] = nextPick;
             renderExercises();
           },
                      onChangeItem(itemId, val) {
+             const item = (ex.items || []).find(entry => String(entry.id) === String(itemId));
+             if (unit14InlineMode && item && !canEditReviewItem(ex, item)) return;
              const current = (answers[ex.id] || {})[itemId];
-             const redoRejected = unit14InlineMode && submissionStatus === "reviewed"
-               && teacherReviewData.exercises?.[safeReviewKey(ex.id)]?.grade === "rejected";
+             const redoRejected = unit14InlineMode && item && canEditReviewItem(ex, item);
              if (current && !Array.isArray(current) && current.locked === true && !redoRejected) return;
              const nextExAnswers = { ...(answers[ex.id] || {}), [itemId]: val };
              persistAnswer(ex.id, nextExAnswers);
@@ -797,11 +854,12 @@
           }
         });
 
-                card.appendChild(bodyEl);
-        if (isTeacherMode || (unit14InlineMode && (submissionStatus === "reviewed" || teacherReviewData.exercises?.[safeReviewKey(ex.id)]))) appendExerciseReview(card, ex);
+                        decorateReviewItems(bodyEl, ex);
+        card.appendChild(bodyEl);
+        if (isTeacherMode || teacherPreviewMode || (unit14InlineMode && submissionStatus !== "in-progress")) appendExerciseReview(card, ex);
         container.appendChild(card);
       });
-      if (isTeacherMode && unit14InlineMode) renderUnit14TeacherFooter();
+      if ((isTeacherMode || teacherPreviewMode) && unit14InlineMode) renderUnit14TeacherFooter();
     }
 
     function renderUnit14TeacherFooter() {
@@ -819,8 +877,8 @@
       label.appendChild(teacherFinalCommentInput);
       footer.appendChild(label);
       container.appendChild(footer);
-      submitDesc.innerHTML = "<strong>Revisione dell’insegnante</strong><br><span class=\"note\">Approva o non approvare ogni scheda, aggiungi i commenti e invia la revisione allo studente.</span>";
-      submitBtn.textContent = "Invia la revisione allo studente";
+      submitDesc.innerHTML = "<strong>Revisione dell’insegnante</strong><br><span class=\"note\">Valuta ogni risposta, aggiungi i commenti e invia la revisione allo studente.</span>";
+      submitBtn.textContent = teacherPreviewMode ? "Invio disattivato in anteprima" : "Invia la revisione allo studente";
       submitBox.hidden = false;
     }
 
@@ -843,8 +901,12 @@
         try {
           const now = Date.now();
           const finalComment = teacherFinalCommentInput?.value.trim() || "";
-          await submissionRef.update({ status: "reviewed", reviewedAt: now, reviewedBy: teacherName, "teacherReview/finalComment": finalComment, "teacherReview/finalCommentBy": teacherName, "teacherReview/finalCommentUpdatedAt": now });
-          teacherReviewData.finalComment = finalComment;
+          const exerciseComments = { ...(teacherReviewData.exerciseComments || {}) };
+          teacherExerciseCommentInputs.forEach((input, key) => {
+            exerciseComments[key] = { comment: input.value.trim(), reviewedBy: teacherName, updatedAt: now };
+          });
+          teacherReviewData = { ...teacherReviewData, exerciseComments, finalComment, finalCommentBy: teacherName, finalCommentUpdatedAt: now };
+          await submissionRef.update({ status: "reviewed", reviewedAt: now, reviewedBy: teacherName, teacherReview: teacherReviewData });
           submissionStatus = "reviewed";
           saveStatus.textContent = "Revisione inviata allo studente. ✓";
           submitBtn.textContent = "Revisione inviata";
@@ -935,7 +997,8 @@
     }
 
          async function init() {
-       previewMode = params.get("preview") === "1";
+               previewMode = params.get("preview") === "1";
+       teacherPreviewMode = params.get("teacherPreview") === "1";
        if (previewMode) {
          try {
            const ids = JSON.parse(params.get("exercises") || "[]");
@@ -946,7 +1009,8 @@
            resolvedExercises = findExercisesByIds(ids);
            unit14InlineMode = Number(params.get("unit")) === 14 || resolvedExercises.some(ex => Number(ex.unitNumber) === 14);
            if (!resolvedExercises.length) throw new Error("Gli esercizi selezionati non sono disponibili nel catalogo.");
-           pageMessage.textContent = "Anteprima studente · le risposte non verranno salvate e il compito non sarà consegnato.";
+           try { teacherName = JSON.parse(localStorage.getItem("parlo_session") || "null")?.teacher || "Docente"; } catch (_) { teacherName = "Docente"; }
+           pageMessage.textContent = teacherPreviewMode ? "Anteprima insegnante · pagina e strumenti di revisione senza salvataggio." : "Anteprima studente · le risposte non verranno salvate e il compito non sarà consegnato.";
            workspace.hidden = false;
            submitDesc.innerHTML = '<strong>Anteprima della consegna</strong><br><span class="note">Il pulsante di invio è disattivato in anteprima.</span>';
            submitBtn.textContent = "Invio disattivato in anteprima";

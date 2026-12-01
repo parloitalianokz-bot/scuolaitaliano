@@ -589,19 +589,15 @@
              title,
              description: assignmentDescription.value.trim(),
              unit: assignmentUnit.value,
-             exercises: JSON.stringify(selectedCustomExerciseIds)
-           });
+                           exercises: JSON.stringify(selectedCustomExerciseIds),
+              teacherPreview: "1"
+            });
            previewUrl = `${CUSTOM_TASK_PATH}?${params.toString()}`;
          } else {
            previewUrl = new URL(selectedPath, new URL(".", location.href)).href;
          }
 
-         const frame = document.createElement("iframe");
-         frame.className = "assignment-preview-frame";
-         frame.title = `Anteprima per lo studente: ${title}`;
-         frame.src = previewUrl;
-         assignmentPreviewContent.appendChild(frame);
-         assignmentPreviewDialog.showModal();
+                   window.open(previewUrl, "_blank", "noopener");
        } catch (error) {
          assignmentPreviewContent.replaceChildren();
          showMessage(error.message || "Impossibile caricare l’anteprima del compito.");

@@ -13,8 +13,9 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
      { number: 4, title: "Tema 4 · Capacità e possibilità: sapere o potere?" },
      { number: 5, title: "Tema 5 · Progetti professionali: volere e dovere" },
      { number: 6, title: "Consolidamento 1 · Sintesi e interferenze" },
-     { number: 7, title: "Consolidamento 2 · Simulazione comunicativa" }
-  ],
+           { number: 7, title: "Consolidamento 2 · Simulazione comunicativa" },
+      { number: 8, title: "Compito pilota · Il lavoro e le capacità" }
+   ],
   defaultExerciseIds: ["u014_s1_comprensione", "u014_s1_lessico", "u014_s1_produzione"],
   exercises: [
     {
@@ -247,10 +248,49 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
 // Estensione del catalogo: conserva gli ID e gli item già assegnati, aggiungendo
 // attività compatibili con i motori di esercizio e con la revisione esistente.
 (() => {
-  const catalog = window.HOMEWORK_EXERCISES_CATALOG["14"];
-  const byId = new Map(catalog.exercises.map(ex => [ex.id, ex]));
+     const catalog = window.HOMEWORK_EXERCISES_CATALOG["14"];
+   const byId = new Map(catalog.exercises.map(ex => [ex.id, ex]));
 
-  const legacyAdditions = {
+   catalog.exercises.push(
+     {
+       id: "u014_s8_scelta", unitNumber: 14, sessionNumber: 8, tier: "Base",
+       tierLabel: "Sessione 8 · Compito pilota", type: "multiple_choice",
+       title: "8.1 Scegli la forma corretta / Выбери правильную форму",
+       instructions: "Leggi ogni frase completa e scegli la risposta corretta. / Прочитай предложения и выбери правильный ответ.",
+       items: [
+         { id: "q1", prompt: "Io ___ un lavoro perché ho bisogno di soldi.", options: [{ value: "a", label: "cerco" }, { value: "b", label: "cerca" }, { value: "c", label: "cercano" }], answers: ["a"] },
+         { id: "q2", prompt: "Tu non ___ da due anni.", options: [{ value: "a", label: "lavorano" }, { value: "b", label: "lavori" }, { value: "c", label: "lavora" }], answers: ["b"] },
+         { id: "q3", prompt: "Marcello ___ la barba lunga.", options: [{ value: "a", label: "hanno" }, { value: "b", label: "hai" }, { value: "c", label: "ha" }], answers: ["c"] },
+         { id: "q4", prompt: "Noi ___ al bar con gli amici.", options: [{ value: "a", label: "festeggiamo" }, { value: "b", label: "festeggiano" }, { value: "c", label: "festeggia" }], answers: ["a"] },
+         { id: "q5", prompt: "Gli amici ___ un bel vestito.", options: [{ value: "a", label: "ha" }, { value: "b", label: "hanno" }, { value: "c", label: "abbiamo" }], answers: ["b"] },
+         { id: "q6", prompt: "Lei non ___ fare niente.", options: [{ value: "a", label: "sai" }, { value: "b", label: "so" }, { value: "c", label: "sa" }], answers: ["c"] }
+       ]
+     },
+     {
+       id: "u014_s8_completa", unitNumber: 14, sessionNumber: 8, tier: "Intermedio",
+       tierLabel: "Sessione 8 · Compito pilota", type: "gap_fill",
+       title: "8.2 Completa le frasi / Заполни предложения",
+       instructions: "Scrivi la forma corretta del verbo tra parentesi. / Напиши правильную форму глагола в скобках.",
+       items: [
+         { id: "g1", before: "Gli amici ", after: " insieme a Marcello al bar. (festeggiare)", answers: ["festeggiano"] },
+         { id: "g2", before: "Il capo del personale ", after: " a fare domande. (cominciare)", answers: ["comincia"] },
+         { id: "g3", before: "Io ", after: " alla ditta per prendere un appuntamento. (telefonare)", answers: ["telefono"] },
+         { id: "g4", before: "Marcello non ", after: " usare il computer. (sapere)", answers: ["sa"] }
+       ]
+     },
+     {
+       id: "u014_s8_risposta", unitNumber: 14, sessionNumber: 8, tier: "Produzione",
+       tierLabel: "Sessione 8 · Compito pilota", type: "open_response",
+       title: "8.3 Rispondi con frasi complete / Ответь полными предложениями",
+       instructions: "Scrivi una o due frasi complete per ogni richiesta. L’insegnante rivedrà ogni risposta. / Напиши одно или два полных предложения. Преподаватель проверит каждый ответ.",
+       items: [
+         { id: "p1", title: "Le tue capacità / Твои умения", prompt: "Che cosa sai fare e che cosa vuoi imparare? / Что ты умеешь делать и чему хочешь научиться?" },
+         { id: "p2", title: "Un appuntamento / Встреча", prompt: "Scrivi una frase in cui telefoni alla ditta per prendere un appuntamento. / Напиши предложение о звонке в компанию, чтобы договориться о встрече." }
+       ]
+     }
+   );
+
+   const legacyAdditions = {
     1: {
       mc: "u014_s1_comprensione", gap: "u014_s1_lessico", open: "u014_s1_produzione",
       mcItems: [
