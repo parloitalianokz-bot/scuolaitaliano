@@ -309,9 +309,9 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
         ["Una causa e una conseguenza", "Spiega perché Marcello cerca lavoro e che cosa fa dopo aver ricevuto la notizia."]
       ]
     },
-    2: {
-      mc: "u014_s2_presente", gap: "u014_s2_durata", open: "u014_s2_produzione",
-             mcItems: [
+         2: {
+       mc: "u014_s2_presente", gap: "u014_s2_durata", open: "u014_s2_produzione",
+              mcItems: [
          ["Quale frase ha il soggetto plurale? / В каком предложении подлежащее стоит во множественном числе?", "Gli amici chiamano Marcello", ["Marcello cerca un lavoro", "Io telefono alla ditta"], "Gli amici è un soggetto plurale: il verbo è chiamano."]
        ],
        gapItems: [
@@ -426,9 +426,9 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
       comprehension: [["Perché Marcello cerca un lavoro?", "Deve pagare l’affitto", ["Vuole comprare una macchina", "Vuole diventare interprete"], "Il testo dice che deve pagare l’affitto e comprare un vestito."], ["Chi telefona a Marcello?", "I suoi amici", ["Il direttore generale", "La segretaria"], "Sono gli amici a dargli la notizia."], ["Che cosa cerca la ditta?", "Impiegati", ["Appartamenti", "Autisti soltanto"], "La ditta sta cercando degli impiegati."], ["Con chi prende appuntamento?", "Con il capo del personale", ["Con gli amici", "Con il direttore generale"], "L’appuntamento è con il capo del personale."], ["Che cosa spende al bar?", "Gli ultimi soldi", ["Il denaro dell’affitto", "I soldi della ditta"], "La sera spende gli ultimi soldi."], ["Come arriva al colloquio?", "In ritardo e trasandato", ["In anticipo ed elegante", "Puntuale e riposato"], "Arriva in ritardo, con il vestito vecchio e la barba lunga."]],
       functions: [["Ha bisogno di un lavoro", "deve pagare l’affitto"], ["Riceve una notizia", "la ditta cerca impiegati"], ["Organizza un incontro", "prende un appuntamento"], ["Va a parlare per un lavoro", "fa un colloquio"], ["Arriva dopo l’ora", "è in ritardo"], ["Festeggia con gli amici", "va al bar"]]
     },
-         2: {
-       vocabulary: [["Io (—) a Marcello.", "telefono"], ["Marcello (—) un lavoro da due anni.", "cerca"], ["Gli amici (—) al bar con Marcello.", "festeggiano"], ["La ditta (—) impiegati.", "cerca"], ["Lei non (—) fare niente?", "sa"], ["Marcello (—) tutti i soldi al bar con gli amici.", "spende"]],
-       cloze: [["Marcello ", " un lavoro.", "cerca"], ["Gli amici ", " a Marcello.", "telefonano"], ["Gli amici gli ", " che una ditta cerca impiegati.", "dicono"], ["Io ", " alla ditta.", "telefono"], ["La ditta ", " degli impiegati.", "cerca"], ["Lei ", " fare niente?", "sa"]],
+                   2: {
+        vocabulary: [["Io (—) a Marcello.", "telefono"], ["Marcello (—) un lavoro da due anni.", "cerca"], ["Gli amici (—) al bar con Marcello.", "festeggiano"], ["La ditta (—) impiegati.", "cerca"], ["Lei non (—) fare niente?", "sa"], ["Marcello (—) tutti i soldi al bar con gli amici.", "spende"]],
+        cloze: [["Marcello ", " un lavoro." , "cerca"], ["Gli amici ", " a Marcello.", "telefonano"], ["Gli amici gli ", " che una ditta cerca impiegati.", "dicono"], ["Io ", " alla ditta.", "telefono"], ["La ditta ", " degli impiegati.", "cerca"], ["Lei ", " fare niente?", "sa"]],
        order: ["Io telefono subito alla ditta.", "Gli amici dicono una cosa importante.", "La ditta cerca degli impiegati.", "Marcello prende un appuntamento.", "Il capo riceve Marcello nel suo ufficio.", "Gli amici vanno a festeggiare al bar."],
        comprehension: [["Qual è la forma corretta con io?", "Io cerco un lavoro", ["Io cerca un lavoro", "Io cercano un lavoro"], "Io richiede la prima persona singolare: cerco."], ["Quale verbo concorda con gli amici?", "chiamano", ["chiama", "chiamate"], "Gli amici corrisponde a loro."], ["Completa: «Lei ___ parlare italiano?»", "sa", ["sai", "sanno"], "Lei di cortesia concorda con la terza persona singolare."], ["Quale soggetto è plurale?", "Marcello e gli amici", ["Marcello", "la ditta"], "Il soggetto composto richiede il plurale."], ["Completa: «Io ___ alla ditta».", "telefono", ["telefona", "telefonano"], "La forma di io è telefono."], ["Quale frase è corretta?", "La ditta cerca impiegati", ["La ditta cercano impiegati", "La ditta cerco impiegati"], "La ditta è singolare: cerca."]],
       functions: [["io", "cerco"], ["tu", "cerchi"], ["Marcello", "cerca"], ["noi", "cerchiamo"], ["gli amici", "cercano"], ["Lei", "cerca"]]
@@ -503,23 +503,25 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
 
   function buildGap(session, suffix, title, tuples, tierLabel = "Consolidamento") {
     return exerciseBase(session, suffix, title, tierLabel, "gap_fill", "Completa ogni messaggio o frase contestualizzata.", tuples.map(([before, after, answer, cue], index) => ({
-      id: `g${index + 1}`, before, after, answers: [answer], cue,
-      explanation: `La forma corretta è «${answer}»: ${cue.toLowerCase()}.`
+      id: `g${index + 1}`, before, after, answers: [answer], ...(cue ? { cue } : {}),
+      explanation: cue ? `La forma corretta è «${answer}»: ${cue.toLowerCase()}.` : `La forma corretta è «${answer}».`
     })));
   }
 
   function buildGapItems(session, suffix, title, tuples, tierLabel = "Completamento") {
     return exerciseBase(session, suffix, title, tierLabel, "gap_fill", "Completa ogni messaggio o frase contestualizzata.", tuples.map(([before, after, answer, cue], index) => ({
-      id: `g${index + 1}`, before, after, answers: [answer], cue,
-      explanation: `La forma corretta è «${answer}»: ${cue.toLowerCase()}.`
+      id: `g${index + 1}`, before, after, answers: [answer], ...(cue ? { cue } : {}),
+      explanation: cue ? `La forma corretta è «${answer}»: ${cue.toLowerCase()}.` : `La forma corretta è «${answer}».`
     })));
   }
 
   function buildOrder(session, suffix, title, sentences) {
     return exerciseBase(session, suffix, title, "Sintassi e incastro", "word_order", "Riordina le parole per ricostruire frasi corrette. / Расставь слова по порядку, чтобы составить правильные предложения.", sentences.map((sentence, index) => {
       const words = sentence.split(" ");
+      let seed = Array.from(`${session}|${suffix}|${sentence}`).reduce((value, character) => (Math.imul(value ^ character.charCodeAt(0), 16777619) >>> 0), 2166136261);
       for (let i = words.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const j = seed % (i + 1);
         [words[i], words[j]] = [words[j], words[i]];
       }
       const remaining = words.map((word, position) => ({ word, position }));
@@ -551,6 +553,9 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
       const options = [{ value: "a", label: correct }, ...distractors.map((label, i) => ({ value: String.fromCharCode(98 + i), label }))];
       mc.items.push({ id: `q${mc.items.length + 1}`, prompt, options, answers: ["a"], explanation });
     });
+    if (session === 2 && mc) {
+      mc.items = mc.items.filter(item => !String(item.prompt || "").startsWith("Quale forma completa"));
+    }
     if (gap) data.gapItems.forEach((item, index) => {
       if (Array.isArray(item) && item.length === 3) {
         const [before, after, answer] = item;
@@ -570,16 +575,15 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
      const orderExercise = buildOrder(session, "riordino", "Manipolazione · Ricostruisci le frasi", data.order);
      const comprehensionExercise = buildMultipleChoice(session, "comprensione", "Comprensione · Testo e grammatica", data.comprehension);
      const functionsExercise = buildMatching(session, "funzioni", "Comprensione · Funzioni e situazioni", data.functions, "Comprensione");
-           if (session === 2) {
-        vocabularyExercise.emptyOptionLabel = "—";
-        comprehensionExercise.items = comprehensionExercise.items.filter(item =>
-          !String(item.prompt || "").startsWith("Quale forma completa")
-        );
-        comprehensionExercise.title = `${comprehensionExercise.title.split(" ").slice(0, 1).join(" ")} Comprensione · Scegli la risposta corretta / Понимание · Выбери правильный ответ`;
-        comprehensionExercise.instructions = "Scegli la risposta corretta. / Выбери правильный ответ.";
-        functionsExercise.title = functionsExercise.title.replace("Comprensione · ", "");
-        functionsExercise.instructions = "Abbina ogni persona alla voce del verbo. / Соедини каждого человека с формой глагола.";
-      }
+                                if (session === 2) {
+          vocabularyExercise.emptyOptionLabel = "—";
+          vocabularyExercise.title = `${vocabularyExercise.title.split(" ")[0]} Manipolazione · Lessico e significati`;
+          clozeExercise.items.forEach(item => { delete item.cue; });
+          comprehensionExercise.title = `${comprehensionExercise.title.split(" ").slice(0, 1).join(" ")} Comprensione · Scegli la risposta corretta / Понимание · Выбери правильный ответ`;
+          comprehensionExercise.instructions = "Scegli la risposta corretta. / Выбери правильный ответ.";
+          functionsExercise.title = `${functionsExercise.title.split(" ")[0]} Cercare / Искать`;
+          functionsExercise.instructions = "Abbina ogni persona alla voce del verbo. / Соедини каждого человека с формой глагола.";
+        }
      [vocabularyExercise, clozeExercise, orderExercise, comprehensionExercise, functionsExercise]
        .forEach(exercise => catalog.exercises.push(exercise));
    });

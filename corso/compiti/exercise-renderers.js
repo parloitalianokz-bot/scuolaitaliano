@@ -50,8 +50,18 @@
           label.append(prompt, select);
           block.append(visual, label);
         } else {
-          prompt.textContent = `${idx + 1}. ${item.prompt} `;
-          label.append(prompt, select);
+          const promptText = String(item.prompt || "");
+          const blankIndex = promptText.indexOf("(—)");
+          if (blankIndex >= 0) {
+            label.append(
+              document.createTextNode(`${idx + 1}. ${promptText.slice(0, blankIndex)}`),
+              select,
+              document.createTextNode(promptText.slice(blankIndex + 3))
+            );
+          } else {
+            prompt.textContent = `${idx + 1}. ${promptText} `;
+            label.append(prompt, select);
+          }
           block.appendChild(label);
         }
         wrap.appendChild(block);
