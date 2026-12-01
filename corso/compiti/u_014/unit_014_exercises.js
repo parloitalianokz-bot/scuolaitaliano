@@ -79,7 +79,7 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
       tierLabel: "Sessione 2 · Produzione", type: "open_response",
       title: "2.3 Racconta che cosa succede / Расскажи, что происходит",
       instructions: "Scrivi 4 frasi al presente usando almeno due soggetti diversi. / Напиши 4 предложения в настоящем времени, используй как минимум два разных подлежащих.",
-      items: [{ id: "p1", title: "La telefonata", prompt: "Racconta che cosa fanno gli amici e che cosa fa Marcello." }]
+      items: [        { id: "p1", title: "Gli amici e Marcello / Друзья и Марчелло", prompt: "Racconta che cosa fanno gli amici e che cosa fa Marcello. / Расскажи, что делают друзья и что делает Марчелло." }]
     },
 
     {
