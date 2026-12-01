@@ -311,21 +311,20 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     },
     2: {
       mc: "u014_s2_presente", gap: "u014_s2_durata", open: "u014_s2_produzione",
-      mcItems: [
-        ["Quale frase ha il soggetto plurale?", "Gli amici chiamano Marcello", ["Marcello cerca un lavoro", "Io telefono alla ditta"], "Gli amici è un soggetto plurale: il verbo è chiamano."],
-        ["Quale forma completa: «Lei ___ usare il computer?»", "sa", ["sai", "sanno"], "Con Lei di cortesia si usa la terza persona singolare."]
-      ],
-             gapItems: [
-         ["Gli amici ", " (festeggiare) insieme a Marcello al bar.", "festeggiano", "La forma di festeggiare con gli amici è festeggiano."],
-         ["Il capo del personale ", " (cominciare) a fare domande.", "comincia", "La forma di cominciare con il capo del personale è comincia."]
+             mcItems: [
+         ["Quale frase ha il soggetto plurale? / В каком предложении подлежащее стоит во множественном числе?", "Gli amici chiamano Marcello", ["Marcello cerca un lavoro", "Io telefono alla ditta"], "Gli amici è un soggetto plurale: il verbo è chiamano."]
        ],
-      openItems: [
-        ["I soggetti del racconto", "Scrivi una frase con Marcello e una con gli amici, usando il presente."],
-        ["La ditta", "Descrivi al presente che cosa cerca la ditta e che cosa fa Marcello."],
-        ["La telefonata", "Racconta la telefonata usando almeno tre verbi al presente."],
-        ["Una giornata di Marcello", "Descrivi in 3 frasi che cosa fa Marcello prima e dopo la telefonata."],
-        ["Domande e risposte", "Formula una domanda con Lei e rispondi usando una forma verbale al presente."]
-      ]
+       gapItems: [
+         ["Gli amici ", " (festeggiare) insieme a Marcello al bar.", "festeggiano", "La forma di festeggiare con gli amici è festeggiano."],
+         ["Il capo del personale comincia a fare ", " domande.", "le", "Davanti al nome plurale femminile domande si usa l’articolo le."]
+       ],
+       openItems: [
+         ["Una frase con Marcello / Предложение с Марчелло", "Scrivi una frase con Marcello e una con gli amici, usando il presente. / Напиши предложение о Марчелло и предложение о друзьях, используя настоящее время."],
+         ["La ditta / Компания", "Descrivi al presente che cosa cerca la ditta e che cosa fa Marcello. / Опиши в настоящем времени, кого ищет компания и что делает Марчелло."],
+         ["La telefonata / Телефонный разговор", "Racconta la telefonata usando almeno tre verbi al presente. / Расскажи о телефонном разговоре, используя не менее трёх глаголов в настоящем времени."],
+         ["Prima e dopo la telefonata / До и после звонка", "Descrivi in 3 frasi che cosa fa Marcello prima e dopo la telefonata. / Опиши в трёх предложениях, что Марчелло делает до и после телефонного разговора."],
+         ["Domande e risposte / Вопросы и ответы", "Formula una domanda con Lei e rispondi usando una forma verbale al presente. / Задай вопрос с Lei и ответь, используя форму глагола в настоящем времени."]
+       ]
     },
     3: {
       mc: "u014_s3_articoli", gap: "u014_s3_preposizioni", open: "u014_s3_produzione",
@@ -427,11 +426,11 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
       comprehension: [["Perché Marcello cerca un lavoro?", "Deve pagare l’affitto", ["Vuole comprare una macchina", "Vuole diventare interprete"], "Il testo dice che deve pagare l’affitto e comprare un vestito."], ["Chi telefona a Marcello?", "I suoi amici", ["Il direttore generale", "La segretaria"], "Sono gli amici a dargli la notizia."], ["Che cosa cerca la ditta?", "Impiegati", ["Appartamenti", "Autisti soltanto"], "La ditta sta cercando degli impiegati."], ["Con chi prende appuntamento?", "Con il capo del personale", ["Con gli amici", "Con il direttore generale"], "L’appuntamento è con il capo del personale."], ["Che cosa spende al bar?", "Gli ultimi soldi", ["Il denaro dell’affitto", "I soldi della ditta"], "La sera spende gli ultimi soldi."], ["Come arriva al colloquio?", "In ritardo e trasandato", ["In anticipo ed elegante", "Puntuale e riposato"], "Arriva in ritardo, con il vestito vecchio e la barba lunga."]],
       functions: [["Ha bisogno di un lavoro", "deve pagare l’affitto"], ["Riceve una notizia", "la ditta cerca impiegati"], ["Organizza un incontro", "prende un appuntamento"], ["Va a parlare per un lavoro", "fa un colloquio"], ["Arriva dopo l’ora", "è in ritardo"], ["Festeggia con gli amici", "va al bar"]]
     },
-    2: {
-      vocabulary: [["io", "telefono"], ["Marcello", "cerca"], ["gli amici", "chiamano"], ["la ditta", "cerca"], ["Lei", "sa"], ["Marcello e gli amici", "vanno"]],
-      cloze: [["Marcello ", " un lavoro.", "cerca", "Presente di cercare, lui"], ["Gli amici ", " a Marcello.", "telefonano", "Presente di telefonare, loro"], ["Gli amici gli ", " che una ditta cerca impiegati.", "dicono", "Presente di dire, loro"], ["Io ", " alla ditta.", "telefono", "Presente di telefonare, io"], ["La ditta ", " degli impiegati.", "cerca", "Presente di cercare, lei"], ["Lei ", " usare il computer?", "sa", "Forma di cortesia"]],
-      order: ["Io telefono subito alla ditta.", "Gli amici dicono una cosa importante.", "La ditta cerca degli impiegati.", "Marcello prende un appuntamento.", "Il capo riceve Marcello nel suo ufficio.", "Gli amici vanno a festeggiare al bar."],
-      comprehension: [["Qual è la forma corretta con io?", "Io cerco un lavoro", ["Io cerca un lavoro", "Io cercano un lavoro"], "Io richiede la prima persona singolare: cerco."], ["Quale verbo concorda con gli amici?", "chiamano", ["chiama", "chiamate"], "Gli amici corrisponde a loro."], ["Completa: «Lei ___ parlare italiano?»", "sa", ["sai", "sanno"], "Lei di cortesia concorda con la terza persona singolare."], ["Quale soggetto è plurale?", "Marcello e gli amici", ["Marcello", "la ditta"], "Il soggetto composto richiede il plurale."], ["Completa: «Io ___ alla ditta».", "telefono", ["telefona", "telefonano"], "La forma di io è telefono."], ["Quale frase è corretta?", "La ditta cerca impiegati", ["La ditta cercano impiegati", "La ditta cerco impiegati"], "La ditta è singolare: cerca."]],
+         2: {
+       vocabulary: [["Io (—) a Marcello.", "telefono"], ["Marcello (—) un lavoro da due anni.", "cerca"], ["Gli amici (—) al bar con Marcello.", "festeggiano"], ["La ditta (—) impiegati.", "cerca"], ["Lei non (—) fare niente?", "sa"], ["Marcello (—) tutti i soldi al bar con gli amici.", "spende"]],
+       cloze: [["Marcello ", " un lavoro.", "cerca"], ["Gli amici ", " a Marcello.", "telefonano"], ["Gli amici gli ", " che una ditta cerca impiegati.", "dicono"], ["Io ", " alla ditta.", "telefono"], ["La ditta ", " degli impiegati.", "cerca"], ["Lei ", " fare niente?", "sa"]],
+       order: ["Io telefono subito alla ditta.", "Gli amici dicono una cosa importante.", "La ditta cerca degli impiegati.", "Marcello prende un appuntamento.", "Il capo riceve Marcello nel suo ufficio.", "Gli amici vanno a festeggiare al bar."],
+       comprehension: [["Qual è la forma corretta con io?", "Io cerco un lavoro", ["Io cerca un lavoro", "Io cercano un lavoro"], "Io richiede la prima persona singolare: cerco."], ["Quale verbo concorda con gli amici?", "chiamano", ["chiama", "chiamate"], "Gli amici corrisponde a loro."], ["Completa: «Lei ___ parlare italiano?»", "sa", ["sai", "sanno"], "Lei di cortesia concorda con la terza persona singolare."], ["Quale soggetto è plurale?", "Marcello e gli amici", ["Marcello", "la ditta"], "Il soggetto composto richiede il plurale."], ["Completa: «Io ___ alla ditta».", "telefono", ["telefona", "telefonano"], "La forma di io è telefono."], ["Quale frase è corretta?", "La ditta cerca impiegati", ["La ditta cercano impiegati", "La ditta cerco impiegati"], "La ditta è singolare: cerca."]],
       functions: [["io", "cerco"], ["tu", "cerchi"], ["Marcello", "cerca"], ["noi", "cerchiamo"], ["gli amici", "cercano"], ["Lei", "cerca"]]
     },
     3: {
@@ -492,14 +491,15 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     };
   }
 
-  function buildMatching(session, suffix, title, pairs, tierLabel = "Lessico e funzioni") {
-    const options = pairs.map(([, label], index) => ({ value: `m${index + 1}`, label }));
-    const exercise = exerciseBase(session, suffix, title, tierLabel, "matching", "Abbina ogni elemento alla definizione o continuazione corretta. / Соедини каждый элемент с подходящим определением или продолжением.", pairs.map(([prompt], index) => ({
-      id: `m${index + 1}`, prompt, answers: [`m${index + 1}`], explanation: "Rileggi il contesto e osserva la relazione di significato tra i due elementi."
-    })));
-    exercise.options = options;
-    return exercise;
-  }
+     function buildMatching(session, suffix, title, pairs, tierLabel = "Lessico e funzioni") {
+     const optionLabels = [...new Set(pairs.map(([, label]) => label))];
+     const options = optionLabels.map((label, index) => ({ value: `m${index + 1}`, label }));
+     const exercise = exerciseBase(session, suffix, title, tierLabel, "matching", "Abbina ogni elemento alla definizione o continuazione corretta. / Соедини каждый элемент с подходящим определением или продолжением.", pairs.map(([prompt, label], index) => ({
+       id: `m${index + 1}`, prompt, answers: [`m${optionLabels.indexOf(label) + 1}`], explanation: "Rileggi il contesto e osserva la relazione di significato tra i due elementi."
+     })));
+     exercise.options = options;
+     return exercise;
+   }
 
   function buildGap(session, suffix, title, tuples, tierLabel = "Consolidamento") {
     return exerciseBase(session, suffix, title, tierLabel, "gap_fill", "Completa ogni messaggio o frase contestualizzata.", tuples.map(([before, after, answer, cue], index) => ({
@@ -563,16 +563,26 @@ window.HOMEWORK_EXERCISES_CATALOG["14"] = {
     if (open) data.openItems.forEach(([title, prompt], index) => open.items.push({ id: `p${index + 2}`, title, prompt }));
   });
 
-  Object.entries(additions).forEach(([sessionText, data]) => {
-    const session = Number(sessionText);
-    [
-      buildMatching(session, "abbinamento", "Manipolazione · Lessico e significati", data.vocabulary, "Manipolazione"),
-      buildGapItems(session, "cloze", "Consolidamento · Completa nel contesto", data.cloze),
-      buildOrder(session, "riordino", "Manipolazione · Ricostruisci le frasi", data.order),
-      buildMultipleChoice(session, "comprensione", "Comprensione · Testo e grammatica", data.comprehension),
-      buildMatching(session, "funzioni", "Comprensione · Funzioni e situazioni", data.functions, "Comprensione")
-    ].forEach(exercise => catalog.exercises.push(exercise));
-  });
+     Object.entries(additions).forEach(([sessionText, data]) => {
+     const session = Number(sessionText);
+     const vocabularyExercise = buildMatching(session, "abbinamento", "Manipolazione · Lessico e significati", data.vocabulary, "Manipolazione");
+     const clozeExercise = buildGapItems(session, "cloze", "Consolidamento · Completa nel contesto", data.cloze);
+     const orderExercise = buildOrder(session, "riordino", "Manipolazione · Ricostruisci le frasi", data.order);
+     const comprehensionExercise = buildMultipleChoice(session, "comprensione", "Comprensione · Testo e grammatica", data.comprehension);
+     const functionsExercise = buildMatching(session, "funzioni", "Comprensione · Funzioni e situazioni", data.functions, "Comprensione");
+           if (session === 2) {
+        vocabularyExercise.emptyOptionLabel = "—";
+        comprehensionExercise.items = comprehensionExercise.items.filter(item =>
+          !String(item.prompt || "").startsWith("Quale forma completa")
+        );
+        comprehensionExercise.title = `${comprehensionExercise.title.split(" ").slice(0, 1).join(" ")} Comprensione · Scegli la risposta corretta / Понимание · Выбери правильный ответ`;
+        comprehensionExercise.instructions = "Scegli la risposta corretta. / Выбери правильный ответ.";
+        functionsExercise.title = functionsExercise.title.replace("Comprensione · ", "");
+        functionsExercise.instructions = "Abbina ogni persona alla voce del verbo. / Соедини каждого человека с формой глагола.";
+      }
+     [vocabularyExercise, clozeExercise, orderExercise, comprehensionExercise, functionsExercise]
+       .forEach(exercise => catalog.exercises.push(exercise));
+   });
 
   const finalTasks = {
     1: {

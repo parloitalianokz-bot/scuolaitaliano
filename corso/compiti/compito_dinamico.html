@@ -378,7 +378,7 @@
    <script src="u_001/unit_001_exercises.js"></script>
    <script src="u_002/unit_002_exercises.js?v=2"></script>
        <script src="u_011/unit_011_exercises.js"></script>
-    <script src="u_014/unit_014_exercises.js?v=5"></script>
+    <script src="u_014/unit_014_exercises.js?v=7"></script>
     <script src="u_053/unit_053_exercises.js"></script>
   <script>
     const firebaseConfig = {
@@ -1075,7 +1075,9 @@
         }
 
         document.getElementById("task-title").textContent = assignment.title || "Compito personalizzato";
-        resolvedExercises = findExercisesByIds(assignment.selectedExerciseIds || []);
+        resolvedExercises = Array.isArray(assignment.selectedExercises) && assignment.selectedExercises.length
+          ? assignment.selectedExercises
+          : findExercisesByIds(assignment.selectedExerciseIds || []);
         unit14InlineMode = Number(assignment.unitNumber) === 14 || resolvedExercises.some(ex => Number(ex.unitNumber) === 14);
         if (!resolvedExercises.length) {
           throw new Error("Nessun esercizio del catalogo corrisponde agli ID selezionati. Verifica che i file unit_XXX_exercises.js siano caricati.");

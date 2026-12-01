@@ -24,7 +24,7 @@
         const select = document.createElement("select");
         select.className = "matching-select";
         select.disabled = disabled;
-        select.appendChild(new Option("— scegli / выбери —", ""));
+        select.appendChild(new Option(ex.emptyOptionLabel || "— scegli / выбери —", ""));
         shuffledOptions.forEach(option => select.appendChild(new Option(option.label, option.value)));
         select.value = savedAnswers[item.id] || "";
         select.addEventListener("change", () => onChangeItem(item.id, select.value));

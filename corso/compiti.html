@@ -301,7 +301,7 @@
    <script src="compiti/u_001/unit_001_exercises.js"></script>
        <script src="compiti/u_002/unit_002_exercises.js?v=2"></script>
      <script src="compiti/u_011/unit_011_exercises.js"></script>
-   <script src="compiti/u_014/unit_014_exercises.js?v=5"></script>
+   <script src="compiti/u_014/unit_014_exercises.js?v=7"></script>
    <script src="compiti/u_053/unit_053_exercises.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
@@ -1118,6 +1118,13 @@
           };
           if (isCustomComposer) {
             payload.selectedExerciseIds = [...selectedCustomExerciseIds];
+            const unitCatalog = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(unitNumber)];
+            payload.selectedExercises = unitCatalogExercises(unitNumber)
+              .filter(exercise => selectedCustomExerciseIds.includes(String(exercise.id)))
+              .map(exercise => ({
+                ...JSON.parse(JSON.stringify(exercise)),
+                unitTitle: unitCatalog?.unitTitle || unitOptionLabel(unitNumber)
+              }));
           }
           await newAssignment.set(payload);
           assignmentTitle.value = "";
