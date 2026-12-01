@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pagina autonoma per verificare il correttore IA italiano." />
+  <title>Prova correttore IA</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+    .test-card { width: min(100%, 680px); padding: clamp(20px, 4vw, 32px); border: 1px solid var(--border); border-radius: 26px; background: var(--card-bg); box-shadow: 0 22px 60px rgba(43, 69, 46, .11); }
+    .answer-label { display: block; margin-bottom: 8px; color: var(--primary-dark); font-weight: 700; }
+    .answer-input { display: block; width: 100%; min-height: 170px; margin-bottom: 14px; padding: 12px 14px; border: 1.5px solid #d4e1d5; border-radius: 12px; background: #fff; color: var(--text); font: inherit; font-size: 1rem; line-height: 1.5; resize: vertical; }
+    .ai-check-button { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .ai-check-button:disabled { opacity: .65; cursor: wait; }
+    .ai-result { margin: 16px 0 0; padding: 14px; border-left: 4px solid var(--primary); border-radius: 8px; background: #f4f7f3; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ai-result[hidden] { display: none; }
+    @media (max-width: 600px) { .test-card { padding: 18px; } .ai-check-button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main class="test-card">
+    <p class="answer-label">Consegna: presentati in italiano.</p>
+    <label class="answer-label" for="test-answer">La tua risposta</label>
+    <textarea class="answer-input" id="test-answer" placeholder="Ciao! Mi chiamo..." autocomplete="off"></textarea>
+    <button class="ai-check-button" id="check-ai" type="button">Verifica IA</button>
+    <p class="ai-result" id="ai-result" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <script>
+    const aiCorrectorUrl = "https://correttore-italiano.parloitaliano-kz.workers.dev";
+    const answerInput = document.getElementById("test-answer");
+    const checkButton = document.getElementById("check-ai");
+    const result = document.getElementById("ai-result");
+
+    checkButton.addEventListener("click", async () => {
+      const testo = answerInput.value.trim();
+      if (!testo) {
+        result.hidden = false;
+        result.textContent = "Scrivi prima la tua risposta.";
+        answerInput.focus();
+        return;
+      }
+
+      checkButton.disabled = true;
+      checkButton.textContent = "Analisi in corso...";
+      result.hidden = false;
+      result.textContent = "⏳ Il correttore IA sta leggendo la tua risposta...";
+      try {
+        const response = await fetch(aiCorrectorUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            testo,
+            consegna: "Presentati in italiano.",
+            livello: "A1 - Principiante"
+          })
+        });
+        const responseText = await response.text();
+        let data;
+        try {
+          data = responseText ? JSON.parse(responseText) : {};
+        } catch {
+          throw new Error(`Risposta non JSON (HTTP ${response.status}): ${responseText.slice(0, 300) || "risposta vuota"}`);
+        }
+        if (!response.ok) throw new Error(data?.error || `Errore HTTP ${response.status}`);
+        result.textContent = data?.correzione || "Nessuna correzione generata.";
+      } catch (error) {
+        const detail = error?.message || "errore sconosciuto";
+        result.textContent = `❌ ${detail}\nControlla la connessione e, se compare “Failed to fetch”, la configurazione CORS del Worker.`;
+      } finally {
+        checkButton.disabled = false;
+        checkButton.textContent = "Verifica IA";
+      }
+    });
+  </script>
+</body>
+</html>
