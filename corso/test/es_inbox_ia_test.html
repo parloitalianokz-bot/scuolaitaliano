@@ -19,7 +19,12 @@
   </style>
 </head>
 <body>
-  <main class="test-card">
+  <main
+    class="test-card"
+    data-consegna="Presentati in italiano."
+    data-livello="A1 - Principiante"
+    data-istruzioni="Sei un correttore, non un interlocutore: correggi esclusivamente il testo dello studente, seguendo la consegna. Livello A1: usa spiegazioni molto brevi e semplici in russo, la lingua madre dello studente. Se ci sono errori, scrivi la frase completa corretta in italiano e subito dopo spiega in russo solo gli errori effettivi, riferendoti precisamente alla consegna. Per esempio, per Mi ciamo Antonio: Mi chiamo Antonio. В слове chiamo буква h нужна, чтобы c перед i читалась как [к]. Non aggiungere saluti, introduzioni, titoli, numerazioni, complimenti, consigli, domande, inviti o conclusioni; non parlare del corso né aggiungere dialoghi o informazioni. Se il testo è corretto, scrivi soltanto in russo: Текст правильный. Ошибок нет. Non inventare errori e conserva il significato originale."
+  >
     <p class="answer-label">Consegna: presentati in italiano.</p>
     <label class="answer-label" for="test-answer">La tua risposta</label>
     <textarea class="answer-input" id="test-answer" placeholder="Ciao! Mi chiamo..." autocomplete="off"></textarea>
@@ -29,6 +34,7 @@
 
   <script>
     const aiCorrectorUrl = "https://correttore-italiano.parloitaliano-kz.workers.dev";
+    const exerciseCard = document.querySelector(".test-card");
     const answerInput = document.getElementById("test-answer");
     const checkButton = document.getElementById("check-ai");
     const result = document.getElementById("ai-result");
@@ -52,8 +58,9 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             testo,
-            consegna: "Presentati in italiano.",
-            livello: "A1 - Principiante"
+            consegna: exerciseCard.dataset.consegna,
+            livello: exerciseCard.dataset.livello,
+            istruzioni: exerciseCard.dataset.istruzioni
           })
         });
         const responseText = await response.text();
