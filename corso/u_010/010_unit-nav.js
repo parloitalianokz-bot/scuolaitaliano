@@ -1,6 +1,10 @@
 (() => {
   "use strict";
 
+  const accessGuard = document.createElement("script");
+  accessGuard.src = "../shared/access-guard.js?v=3";
+  document.head.appendChild(accessGuard);
+
   const exercisePages = [
     ["010_lettura.html", "Lettura"],
     ..."abcdefghijklmnopqrst".split("").map(letter => [
