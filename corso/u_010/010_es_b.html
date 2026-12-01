@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Completa i dialoghi della Borsa rossa con le desinenze corrette degli aggettivi." />
+  <title>Unità 10 — La borsa rossa · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1" />
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    .container { width: min(100%, 880px); margin: 0 auto; }
+    .instruction-box {
+      margin-bottom: 20px; padding: 16px 20px; border: 1px solid #d8e5d8;
+      border-left: 5px solid var(--accent); border-radius: 16px;
+      background: rgba(255, 254, 250, .96); line-height: 1.55;
+    }
+    .instruction-title { margin-bottom: 6px; color: var(--accent); font-size: .85rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .progress-label { margin: 0 0 9px; color: var(--primary-dark); font-size: .9rem; font-weight: 800; }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .slide-navigation button, .slide-navigation a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
+      padding: 8px 15px; border: 1px solid #d8e5d8; border-radius: 9px;
+      background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .slide-navigation button:disabled { cursor: not-allowed; opacity: .45; }
+    .slide-navigation a[hidden] { display: none; }
+    .slide-progress { color: var(--primary-dark); font-size: .95rem; font-weight: 800; text-align: center; }
+    @media (max-width: 640px) {
+      .slide-navigation { flex-wrap: wrap; }
+      .slide-navigation > * { flex: 1; }
+    }
+  </style>
+</head>
+<body data-page-key="010_es_b" data-next-href="010_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <nav class="top-exercises" aria-label="Menu dell’Unità 10">
+      <a id="home-link" class="home-link" href="../index.html" aria-label="Torna alla pagina iniziale" title="Home">⌂</a>
+      <span id="user-badge" aria-live="polite"></span>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 10 · Grammatica</span>
+      <h1>La borsa rossa</h1>
+      <p class="hero-subtitle">Completa le frasi con le desinenze corrette degli aggettivi.</p>
+    </header>
+
+    <div class="instruction-box" lang="ru">
+      <div class="instruction-title">💡 Задание · Esercizio B</div>
+      👉 <strong>Добавьте правильные окончания прилагательных:</strong><br />
+      <span lang="it">Completa gli spazi e controlla le risposte.</span>
+    </div>
+
+    <section class="card" aria-label="Completa le frasi con le desinenze corrette">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="010_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=5"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="010_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 10,
+      exercisePath: "010_es_b",
+      specialChars: ["'", "à", "è", "ì", "ò", "ù", "È"],
+      sentences: [
+        {
+          id: "dialogo-borsa-piccola",
+          parts: [
+            "Buongiorno, avete una borsa? Una borsa piccol", { id: "b1-1", input: true, correct: "a" },
+            " e ross", { id: "b1-2", input: true, correct: "a" }, "? — Mi dispiace, ma non abbiamo borse piccol",
+            { id: "b1-3", input: true, correct: "e" }, " e ross", { id: "b1-4", input: true, correct: "e" }, "."
+          ]
+        },
+        {
+          id: "dialogo-borsa-grande",
+          parts: [
+            "— Bene. Forse allora avete una borsa ross", { id: "b2-1", input: true, correct: "a" },
+            " grand", { id: "b2-2", input: true, correct: "e" }, ", non piccol", { id: "b2-3", input: true, correct: "a" },
+            "? — Mi dispiace, Signora, ma non abbiamo borse ross", { id: "b2-4", input: true, correct: "e" },
+            ": né grand", { id: "b2-5", input: true, correct: "i" }, " né piccol", { id: "b2-6", input: true, correct: "e" }, "."
+          ]
+        },
+        {
+          id: "dialogo-borsa-normale",
+          parts: [
+            "— E una borsa ross", { id: "b3-1", input: true, correct: "a" }, " normal", { id: "b3-2", input: true, correct: "e" },
+            "? — Mi dispiace, non abbiamo borse ross", { id: "b3-3", input: true, correct: "e" },
+            ": né grand", { id: "b3-4", input: true, correct: "i" }, ", né piccol", { id: "b3-5", input: true, correct: "e" },
+            ", né normal", { id: "b3-6", input: true, correct: "i" }, "."
+          ]
+        },
+        {
+          id: "spesa-frutta-verdura",
+          parts: [
+            "Alla fine, la signora decide di fare la spesa. Compra un pomodoro, piccol", { id: "b4-1", input: true, correct: "o" },
+            " e ross", { id: "b4-2", input: true, correct: "o" }, ", un peperone, piccol", { id: "b4-3", input: true, correct: "o" },
+            " e ross", { id: "b4-4", input: true, correct: "o" }, ", e una mela, piccol", { id: "b4-5", input: true, correct: "a" },
+            " e ross", { id: "b4-6", input: true, correct: "a" }, ". Compra anche un chilo di ciliegie, piccol",
+            { id: "b4-7", input: true, correct: "e" }, " e ross", { id: "b4-8", input: true, correct: "e" }, "."
+          ]
+        },
+        {
+          id: "borsa-rossa-momento",
+          parts: [
+            "Buongiorno, avete una borsa? Una borsa piccol", { id: "b5-1", input: true, correct: "a" },
+            " e ross", { id: "b5-2", input: true, correct: "a" }, "? Mi dispiace, Signora, non abbiamo borse piccol",
+            { id: "b5-3", input: true, correct: "e" }, " e ross", { id: "b5-4", input: true, correct: "e" }, " in questo momento."
+          ]
+        },
+        {
+          id: "borsa-bianca",
+          parts: [
+            "Peccato! Allora forse avete una borsa grand", { id: "b6-1", input: true, correct: "e" },
+            " e bianc", { id: "b6-2", input: true, correct: "a" }, "? Sì, abbiamo molte borse grand",
+            { id: "b6-3", input: true, correct: "i" }, " e bianch", { id: "b6-4", input: true, correct: "e" }, "."
+          ]
+        },
+        {
+          id: "borsa-altri-colori",
+          parts: [
+            "La stess", { id: "b7-1", input: true, correct: "a" }, " borsa c’è anche marron", { id: "b7-2", input: true, correct: "e" },
+            ", ner", { id: "b7-3", input: true, correct: "a" }, ", bianc", { id: "b7-4", input: true, correct: "a" },
+            ", giall", { id: "b7-5", input: true, correct: "a" }, " e verd", { id: "b7-6", input: true, correct: "e" },
+            ". Preferisco il colore ross", { id: "b7-7", input: true, correct: "o" }, "."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Riordina i dialoghi in negozio, Unità 10, Esercizio I." />
+  <title>Unità 10 — Riordina i dialoghi · Esercizio I</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=2" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    .section-header { align-items: center; }
+    .turn-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px;
+      border: 1px solid #dce6dc; border-radius: 999px; background: #f7faf7;
+      color: var(--primary-dark); font-size: .82rem; font-weight: 700; white-space: nowrap;
+    }
+    .turn-pill.is-me { border-color: var(--accent); background: #fff3ed; color: #9c4a30; }
+    .turn-assignment-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 14px; border: 1px solid #d5e2d5; border-radius: 14px; background: #f3f8f3;
+    }
+    .turn-assignment-bar label { color: var(--primary-dark); font-size: .82rem; font-weight: 800; }
+    .turn-assignment-bar select {
+      flex: 1; min-width: 210px; max-width: 360px; min-height: 40px; padding: 6px 10px;
+      border: 1.5px solid #c7d8c8; border-radius: 10px; background: #fff; color: var(--text); font: inherit;
+    }
+    .worksheet-card {
+      padding: 14px 16px; border: 1.5px solid #dce8dc; border-radius: 16px; background: #f8faf6;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .worksheet-card.active-turn { border-color: var(--accent); background: #fffdfb; box-shadow: 0 0 0 3px rgba(189,105,77,.14); }
+    .worksheet-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .worksheet-label { color: var(--primary-dark); font-size: .92rem; font-weight: 800; }
+    .turn-hint-tag { color: var(--text-muted); font-size: .8rem; font-weight: 700; }
+    .worksheet-card.active-turn .turn-hint-tag { color: var(--accent); }
+    .dialogue-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+    .dialogue-lines { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    .line-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 54px;
+      padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 12px; background: #fff;
+    }
+    .line-item.fixed { background: var(--primary-light); border-color: #c2d8c5; color: var(--primary-dark); font-weight: 700; }
+    .line-item.line-correct { border-color: #6ab082; background: #f0fdf4; }
+    .line-item.line-incorrect { border-color: #fca5a5; background: #fff7f7; }
+    .line-badge {
+      display: inline-grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center;
+      border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary-dark); font-size: .86rem; font-weight: 800;
+    }
+    .line-content { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
+    .line-text { flex: 1; min-width: 0; font-size: .96rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .line-check-tag { font-size: .78rem; font-weight: 700; }
+    .line-item.line-correct .line-check-tag { color: #17623c; }
+    .line-item.line-incorrect .line-check-tag { color: #991b1b; }
+    .arrow-btns { display: flex; flex-shrink: 0; gap: 6px; }
+    .btn-arrow {
+      display: grid; width: 42px; height: 42px; place-items: center; border: 1.5px solid #c7d8c8;
+      border-radius: 10px; background: #fff; color: var(--primary-dark); font-size: .95rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-arrow:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .btn-arrow:disabled { cursor: not-allowed; opacity: .35; }
+    .actions-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .sync-feedback { min-height: 1.2em; color: var(--text-muted); font-size: .84rem; font-weight: 700; }
+    .sync-feedback.saving { color: #9a6700; }
+    .sync-feedback.saved { color: #17623c; }
+    .sync-feedback.error { color: #991b1b; }
+    .btn-verify {
+      min-height: 42px; margin-left: auto; padding: 8px 18px; border: 0; border-radius: 11px;
+      background: var(--primary); color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-verify:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-verify:disabled { background: #cbd5cb; color: #5f6863; cursor: not-allowed; opacity: .75; }
+    .automatic-score { margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--primary-light); color: var(--primary-dark); font-size: .9rem; font-weight: 800; }
+    @media (max-width: 600px) {
+      .turn-assignment-bar select { min-width: 0; width: 100%; }
+      .line-item { gap: 8px; padding: 8px 10px; }
+      .btn-arrow { width: 42px; height: 42px; }
+    }
+  </style>
+</head>
+<body data-page-key="010_es_i" data-next-href="es_j.html" data-next-label="Vai all’esercizio J →">
+  <main class="container">
+    <nav class="top-exercises" aria-label="Menu dell’Unità 10">
+      <a id="home-link" class="home-link" href="../index.html" aria-label="Torna alla pagina iniziale" title="Home">⌂</a>
+      <span id="user-badge" aria-live="polite"></span>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 10 · Диалоги</span>
+      <h1>Расставьте реплики в диалогах</h1>
+      <p class="hero-subtitle">Metti in ordine le battute dei tre dialoghi.</p>
+    </header>
+
+    <section class="instruction-box" lang="ru">
+      <div class="instruction-title">💡 Задание · Esercizio I</div>
+      <div class="instruction-text">👉 <strong>Расположите реплики в правильном порядке.</strong><br /><span lang="it">Riordina le battute di ogni dialogo. La prima battuta è già al suo posto; usa le frecce per spostare le altre.</span></div>
+    </section>
+
+    <section class="card" aria-label="Dialoghi da riordinare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona un dialogo:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Vai direttamente a un dialogo"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei dialoghi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="es_j.html" hidden>Vai all’esercizio J →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=5"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/dialogue-order-exercise.js?v=4"></script>
+  <script src="010_unit-nav.js?v=2"></script>
+  <script>
+    ParloDialogueOrderExercise.init({
+      unitNumber: 10,
+      exercisePath: "010_es_i",
+      dialogues: [
+        {
+          id: "dialogo-a",
+          title: "Диалог A · Al negozio di borse",
+          fixed: "— Scusi, quanto costa questa borsa?",
+          initialOrder: [
+            "— Anche questa costa 75 euro.",
+            "— Bene, prendo tutte e due le borse. Quant’è?",
+            "— In tutto sono 150 euro, Signora.",
+            "— Costa 75 euro, Signora.",
+            "— E questa, quanto costa?"
+          ],
+          correctOrder: [
+            "— Costa 75 euro, Signora.",
+            "— E questa, quanto costa?",
+            "— Anche questa costa 75 euro.",
+            "— Bene, prendo tutte e due le borse. Quant’è?",
+            "— In tutto sono 150 euro, Signora."
+          ]
+        },
+        {
+          id: "dialogo-b",
+          title: "Диалог B · La giacca",
+          fixed: "— Buongiorno, avete una giacca sportiva di lana?",
+          initialOrder: [
+            "— 280 euro.",
+            "— Sì, ma è di ottima qualità.",
+            "— Mi dispiace, non abbiamo giacche di questo colore. Va bene anche una nera?",
+            "— Sì, Signore, di che colore?",
+            "— E quanto costa quella nera?",
+            "— Grigia o bianca.",
+            "— Mi sembra un po’ cara, però."
+          ],
+          correctOrder: [
+            "— Sì, Signore, di che colore?",
+            "— Grigia o bianca.",
+            "— Mi dispiace, non abbiamo giacche di questo colore. Va bene anche una nera?",
+            "— E quanto costa quella nera?",
+            "— 280 euro.",
+            "— Mi sembra un po’ cara, però.",
+            "— Sì, ma è di ottima qualità."
+          ]
+        },
+        {
+          id: "dialogo-c",
+          title: "Диалог C · Il cappotto",
+          fixed: "— Buongiorno, cerco un cappotto nero o blu.",
+          initialOrder: [
+            "— No, purtroppo non abbiamo pellicce.",
+            "— Mi sembra un po’ troppo giovanile.",
+            "— Non troppo lungo.",
+            "— Lungo o corto?",
+            "— Guardi, Signora, questo modello va bene?",
+            "— Sì, grazie. Avete anche pellicce?",
+            "— Vuole vedere un modello più elegante?"
+          ],
+          correctOrder: [
+            "— Lungo o corto?",
+            "— Non troppo lungo.",
+            "— Guardi, Signora, questo modello va bene?",
+            "— Mi sembra un po’ troppo giovanile.",
+            "— Vuole vedere un modello più elegante?",
+            "— Sì, grazie. Avete anche pellicce?",
+            "— No, purtroppo non abbiamo pellicce."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Traduci le frasi usando i pronomi indiretti, Unità 10, Esercizio P." />
+  <title>Unità 10 — Traduzione · Esercizio P</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=3" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    .grammar-box {
+      margin: 0 0 20px;
+      padding: 14px 18px;
+      border: 1px solid #d8e5d8;
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      background: rgba(255, 254, 250, .97);
+      line-height: 1.55;
+    }
+    .grammar-box summary { color: var(--primary-dark); font-weight: 800; cursor: pointer; }
+    .grammar-content { padding-top: 10px; }
+    .grammar-content p { margin: 0 0 8px; }
+    .grammar-content p:last-child { margin-bottom: 0; }
+    .grammar-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .grammar-section { padding: 10px 12px; border: 1px solid #dce8dc; border-radius: 12px; background: #f8faf6; }
+    .grammar-section h3 { margin: 0 0 6px; color: var(--primary-dark); font-size: .92rem; }
+    .grammar-section ul { margin: 0; padding-left: 20px; }
+    .it-highlight { color: var(--primary-dark); font-weight: 700; }
+    @media (max-width: 640px) { .grammar-sections { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="top-exercises" aria-label="Menu dell’Unità 10">
+      <a id="home-link" class="home-link" href="../index.html" aria-label="Torna alla pagina iniziale" title="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5H15v-6H9v6H3.5a.5.5 0 0 1-.5-.5z"/></svg>
+      </a>
+      <span id="user-badge" aria-live="polite"></span>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 10 · Traduzione</span>
+      <h1>Перевод на итальянский</h1>
+      <p class="hero-subtitle">Переведите предложения с русского на итальянский язык.</p>
+    </header>
+
+    <section class="instruction-box" lang="ru">
+      <div class="instruction-title">💡 Задание · Esercizio P</div>
+      <div class="instruction-text">
+        👉 <strong>Переведите предложения на итальянский язык, используя косвенные местоимения.</strong><br />
+        <span lang="it">Traduci ogni frase in italiano. Prendi il turno per scrivere e formula una frase completa.</span>
+      </div>
+    </section>
+
+    <details class="grammar-box" lang="ru">
+      <summary>💡 Грамматическая заметка: косвенные местоимения · Pronomi indiretti</summary>
+      <div class="grammar-content">
+        <p>Косвенные местоимения отвечают на вопрос <strong>«кому?» (a chi?)</strong> и употребляются с такими глаголами, как <em>piacere, dire, scrivere, dare, telefonare, rispondere</em>.</p>
+        <div class="grammar-sections">
+          <section class="grammar-section"><h3>Единственное число · Singolare</h3><ul><li>мне → <span class="it-highlight">mi</span></li><li>тебе → <span class="it-highlight">ti</span></li><li>ему → <span class="it-highlight">gli</span></li><li>ей / Вам → <span class="it-highlight">le / Le</span></li></ul></section>
+          <section class="grammar-section"><h3>Множественное число · Plurale</h3><ul><li>нам → <span class="it-highlight">ci</span></li><li>вам → <span class="it-highlight">vi</span></li><li>им → <span class="it-highlight">gli / loro</span></li></ul></section>
+        </div>
+      </div>
+    </details>
+
+    <section class="card" aria-label="Traduci le frasi usando i pronomi indiretti">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="es_q.html" hidden>Vai all’esercizio Q →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=5"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="010_unit-nav.js?v=2"></script>
+  <script src="../shared/inbox-exercise.js?v=3"></script>
+  <script>
+    ParloInboxExercise.init({
+      unitNumber: 10,
+      exercisePath: "010_es_p",
+      specialChars: ["'", "à", "è", "ì", "ò", "ù", "È"],
+      placeholder: "Traduci la frase in italiano...",
+      hintsLang: "ru",
+      questions: [
+        { key: "bambini-gelato", title: "Детям нравится мороженое.", hints: ["Вопрос «кому?» относится к детям: используй форму для множественного числа."], vocabulary: ["ai bambini — детям", "il gelato — мороженое"] },
+        { key: "libro-paolo", title: "Можешь отдать книгу Паоло?", hints: ["Паоло — получатель книги: подумай, какое местоимение заменяет a Paolo."], vocabulary: ["potere — мочь", "dare — давать", "il libro — книга"] },
+        { key: "parlare-mamma", title: "Я говорю маме, что я голоден.", hints: ["Маме соответствует косвенное местоимение в единственном числе."], vocabulary: ["dire — говорить", "la mamma — мама", "avere fame — быть голодным"] },
+        { key: "scrivere-lui", title: "Я пишу ему письмо каждый день.", hints: ["«Ему» — косвенное местоимение gli."], vocabulary: ["scrivere — писать", "la lettera — письмо", "ogni giorno — каждый день"] },
+        { key: "rispondere-domande", title: "Вы отвечаете на вопросы.", hints: ["Обратите внимание на форму обращения voi и на косвенное местоимение."], vocabulary: ["rispondere a — отвечать на", "le domande — вопросы"] },
+        { key: "macchina-signor-rossi", title: "Вам нравится моя новая машина, мистер Росси?", hints: ["Это вежливое обращение к одному человеку: местоимение пишется с заглавной буквы."], vocabulary: ["piacere — нравиться", "la macchina — машина", "nuova — новая", "signor Rossi — господин Росси"] },
+        { key: "madre-bambina", title: "Мать читает книгу маленькой девочке.", hints: ["Маленькая девочка — получатель книги: выбери соответствующее местоимение."], vocabulary: ["leggere — читать", "la bambina — девочка", "piccola — маленькая"] },
+        { key: "domanda", title: "Можно я задам тебе вопрос?", hints: ["«Тебе» соответствует местоимение ti."], vocabulary: ["potere — мочь", "fare una domanda — задать вопрос"] },
+        { key: "verdure", title: "Мне не нравятся овощи.", hints: ["«Мне» соответствует mi; согласуй piacere с существительным во множественном числе."], vocabulary: ["le verdure — овощи", "non piacere — не нравиться"] },
+        { key: "telefonare-domani", title: "Я позвоню тебе завтра.", hints: ["«Тебе» соответствует местоимение ti; используй будущее время глагола telefonare."], vocabulary: ["telefonare — звонить", "domani — завтра"] },
+        { key: "fiore-nonna", title: "Сегодня мы дарим бабушке цветок, потому что сегодня 8 марта.", hints: ["Бабушка — получатель цветка. Для даты используй выражение l’otto marzo."], vocabulary: ["regalare — дарить", "la nonna — бабушка", "il fiore — цветок", "l’otto marzo — 8 марта"] },
+        { key: "lettera-lei", title: "Он пишет ей письмо каждый день, но она никогда не отвечает ему.", hints: ["В предложении есть два получателя: «ей» и «ему». Обрати внимание на оба местоимения."], vocabulary: ["scrivere — писать", "rispondere a — отвечать кому-либо", "mai — никогда", "ogni giorno — каждый день"] }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rispondi alle domande sul verbo piacere con l’aiuto delle immagini, Unità 10, Esercizio M." />
+  <title>Unità 10 — Rispondi alle domande · Esercizio M</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=3" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    .grammar-box {
+      margin: 0 0 20px;
+      padding: 16px 18px;
+      border: 1px solid #d8e5d8;
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      background: rgba(255, 254, 250, .97);
+      line-height: 1.55;
+    }
+    .grammar-box p { margin: 0 0 8px; }
+    .grammar-box p:last-child { margin-bottom: 0; }
+    .grammar-box ul { margin: 6px 0 8px 18px; padding: 0; }
+    .grammar-box li { margin-bottom: 4px; }
+    .it-highlight { color: var(--primary-dark); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="top-exercises" aria-label="Menu dell’Unità 10">
+      <a id="home-link" class="home-link" href="../index.html" aria-label="Torna alla pagina iniziale" title="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5H15v-6H9v6H3.5a.5.5 0 0 1-.5-.5z"/></svg>
+      </a>
+      <span id="user-badge" aria-live="polite"></span>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 10 · Domande e risposte</span>
+      <h1>Ответьте на вопросы</h1>
+      <p class="hero-subtitle">Esercizio M · Rispondi in italiano a ogni domanda osservando l’immagine.</p>
+    </header>
+
+    <section class="instruction-box" lang="ru">
+      <div class="instruction-title">💡 Задание · Esercizio M</div>
+      Ответьте на вопросы полным предложением. Обратите внимание, кому адресован вопрос, и согласуйте <em>piace</em> или <em>piacciono</em> с тем, что нравится.
+    </section>
+
+    <details class="exercise-explanation">
+      <summary>📘 Краткое объяснение: ответы с глаголом piacere</summary>
+      <div class="exercise-explanation-content" lang="ru">
+        <p>При ответе обращайте внимание на то, кому адресован вопрос:</p>
+        <ul>
+          <li><span class="it-highlight">Ti piace...?</span> → <span class="it-highlight">Sì, mi piace... / No, non mi piace...</span></li>
+          <li><span class="it-highlight">Vi piace...?</span> → <span class="it-highlight">Sì, ci piace... / No, non ci piace...</span></li>
+          <li><span class="it-highlight">A Marina piace...?</span> → <span class="it-highlight">Sì, le piace... / No, non le piace...</span></li>
+          <li><span class="it-highlight">A Paolo piace...?</span> → <span class="it-highlight">Sì, gli piace... / No, non gli piace...</span></li>
+        </ul>
+        <p><span class="it-highlight">Piace</span> si usa con un nome singolare o un verbo; <span class="it-highlight">piacciono</span> con un nome plurale.</p>
+      </div>
+    </details>
+
+    <section class="card" aria-label="Domande sul verbo piacere">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle domande"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle domande">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="010_es_n.html" hidden>Vai all’esercizio N →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=5"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="010_unit-nav.js?v=2"></script>
+  <script src="../shared/inbox-exercise.js?v=3"></script>
+  <script>
+    ParloInboxExercise.init({
+      unitNumber: 10,
+      exercisePath: "010_es_m",
+      specialChars: ["'", "à", "è", "é", "ì", "ò", "ù", "È"],
+      placeholder: "Scrivi una risposta completa in italiano…",
+      hintsLang: "ru",
+      questions: [
+        {
+          key: "grappa",
+          title: "Ti piace la grappa?",
+          image: "img/m1.jpeg",
+          imageAlt: "Immagine per la domanda sulla grappa",
+          vocabulary: ["la grappa — граппа, виноградная водка"],
+          hints: ["Вопрос обращён к тебе: отвечай от первого лица.", "Определи, единственное или множественное число у предмета."]
+        },
+        {
+          key: "bambini-gelato",
+          title: "Ai bambini piace il gelato?",
+          image: "img/m2.jpeg",
+          imageAlt: "Immagine per la domanda sui bambini e il gelato",
+          hints: ["Вопрос о детях: используй местоимение gli.", "Gelato — существительное в единственном числе: piace или piacciono?"]
+        },
+        {
+          key: "film-orrore",
+          title: "Ti piacciono i film dell’orrore?",
+          image: "img/m3.jpeg",
+          imageAlt: "Immagine per la domanda sui film horror",
+          vocabulary: ["i film dell’orrore — фильмы ужасов"],
+          hints: ["Вопрос обращён к тебе: отвечай от первого лица.", "Film — существительное во множественном числе."]
+        },
+        {
+          key: "marina-insalata",
+          title: "A Marina piace l’insalata?",
+          image: "img/m4.jpeg",
+          imageAlt: "Immagine per la domanda su Marina e l’insalata",
+          hints: ["Вопрос о Марине: используй местоимение le.", "Insalata — существительное в единственном числе."]
+        },
+        {
+          key: "vestito-nuovo",
+          title: "Ti piace il mio vestito nuovo?",
+          image: "img/m5.jpeg",
+          imageAlt: "Immagine per la domanda sul vestito nuovo",
+          hints: ["Вопрос обращён к тебе: отвечай от первого лица.", "Vestito — существительное в единственном числе."]
+        },
+        {
+          key: "frutti-mare",
+          title: "Vi piacciono i frutti di mare?",
+          image: "img/m6.jpeg",
+          imageAlt: "Immagine per la domanda sui frutti di mare",
+          vocabulary: ["i frutti di mare — морепродукты"],
+          hints: ["Вопрос обращён к группе: отвечайте от имени группы, используя ci.", "Frutti di mare — выражение во множественном числе."]
+        },
+        {
+          key: "mobili-appartamento",
+          title: "Ti piacciono i mobili del mio appartamento?",
+          image: "img/m7.jpeg",
+          imageAlt: "Immagine per la domanda sui mobili dell’appartamento",
+          vocabulary: ["i mobili — мебель"],
+          hints: ["Вопрос обращён к тебе: отвечай от первого лица.", "Mobili — существительное во множественном числе."]
+        },
+        {
+          key: "ballare",
+          title: "Vi piace ballare?",
+          image: "img/m8.jpeg",
+          imageAlt: "Immagine per la domanda sul ballo",
+          vocabulary: ["ballare — танцевать"],
+          hints: ["Вопрос обращён к группе: отвечайте от имени группы, используя ci.", "С глаголом в инфинитиве употребляется piace."]
+        },
+        {
+          key: "paolo-cravatte",
+          title: "A Paolo piacciono le cravatte?",
+          image: "img/m9.jpeg",
+          imageAlt: "Immagine per la domanda su Paolo e le cravatte",
+          vocabulary: ["le cravatte — галстуки"],
+          hints: ["Вопрос о Паоло: используй местоимение gli.", "Cravatte — существительное во множественном числе."]
+        },
+        {
+          key: "funghi",
+          title: "Ti piacciono i funghi?",
+          image: "img/m10.jpeg",
+          imageAlt: "Immagine per la domanda sui funghi",
+          vocabulary: ["i funghi — грибы"],
+          hints: ["Вопрос обращён к тебе: отвечай от первого лица.", "Funghi — существительное во множественном числе."]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Attività Wordwall e dialoghi sui vestiti, Unità 10, Esercizio H." />
+  <title>Unità 10 — I vestiti e il negozio · Esercizio H</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/embedded-activities.css?v=2" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    .teacher-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; padding: 12px 16px; border: 1px solid #d8e5d8; border-radius: 14px; background: rgba(255, 254, 250, .96); }
+    .teacher-toggle { display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 600; cursor: pointer; }
+    .teacher-toggle input { accent-color: var(--primary); }
+    .reset-btn { display: none; padding: 7px 12px; border: 1px solid #fca5a5; border-radius: 10px; background: #fff; color: #dc2626; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .reset-btn:hover { background: #fef2f2; }
+    .activity-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .activity-title { margin: 0; }
+    .btn-token { flex-shrink: 0; min-height: 42px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--primary-dark); color: #fff; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+    .btn-token:hover:not(:disabled) { background: var(--primary); }
+    .btn-token:disabled { cursor: not-allowed; opacity: .65; }
+    .btn-token.release { background: var(--accent); }
+    .answer-input { display: block; width: 100%; min-height: 110px; margin-top: 14px; padding: 12px 14px; border: 1.5px solid #d4e1d5; border-radius: 12px; background: #fff; color: var(--text); font: inherit; font-size: 1rem; line-height: 1.5; resize: vertical; }
+    .answer-input:focus { border-color: var(--primary); outline: 3px solid rgba(71, 119, 85, .15); }
+    .answer-input:disabled { background: #f4f5f1; border-color: #dfe5dc; color: #4b554b; cursor: not-allowed; }
+    .example-box { margin-top: 12px; padding: 12px 16px; border: 1px solid #d0e2d2; border-radius: 12px; background: var(--primary-light); color: var(--primary-dark); font-size: .92rem; line-height: 1.55; }
+    .activity-navigation .exercise-link { white-space: nowrap; }
+    @media (max-width: 600px) {
+      .activity-heading { align-items: stretch; flex-direction: column; }
+      .btn-token { width: 100%; }
+      .teacher-tools { align-items: stretch; flex-direction: column; }
+      .reset-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body data-page-key="010_es_h">
+  <main class="container">
+    <nav class="top-exercises" aria-label="Menu dell’Unità 10">
+      <a id="home-link" class="home-link" href="../index.html" aria-label="Torna alla pagina iniziale" title="Home">⌂</a>
+      <span id="user-badge" aria-live="polite"></span>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 10 · Vocabolario e negozio</span>
+      <h1>I vestiti e il dialogo in negozio</h1>
+      <p class="hero-subtitle">Esercizi H1, H2 e H3</p>
+    </header>
+
+    <section class="instruction-box" lang="ru">
+      <div class="instruction-title">🎯 Задание · Esercizio H</div>
+      <div class="instruction-text">Выполните задания Wordwall и составьте диалоги по картинкам. Для ответа сначала возьмите слово.<br /><span lang="it">Completa le attività Wordwall e scrivi i dialoghi seguendo le immagini. Per scrivere, prendi prima il turno.</span></div>
+    </section>
+
+    <div class="teacher-tools">
+      <label class="teacher-toggle"><input type="checkbox" id="teacher-mode" /> Режим учителя · Modalità insegnante</label>
+      <button id="reset" class="reset-btn" type="button">⚠️ Сбросить ответы · Azzera risposte</button>
+    </div>
+
+    <section class="activities-card" aria-label="Attività interattive sui vestiti">
+      <nav id="activity-tabs" class="activity-tabs" aria-label="Seleziona un esercizio"></nav>
+      <div class="activity-scroller" id="activity-scroller" tabindex="0" aria-label="Schede degli esercizi, scorri orizzontalmente"></div>
+      <nav class="activity-navigation" aria-label="Navigazione degli esercizi">
+        <a class="exercise-link" href="010_es_g.html">← Esercizio G</a>
+        <button id="activity-previous" type="button" aria-label="Esercizio precedente">← Precedente</button>
+        <span id="activity-counter" class="activity-counter" aria-live="polite"></span>
+        <button id="activity-next" type="button" aria-label="Esercizio successivo">Successiva →</button>
+        <a id="next-exercise" class="exercise-link next-exercise" href="010_es_i.html" hidden>Vai all’esercizio I →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=5"></script>
+  <script src="010_unit-nav.js?v=2"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "INSERISCI_API_KEY",
+      authDomain: "esercizi-parlo-italiano.firebaseapp.com",
+      databaseURL: "https://esercizi-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "esercizi-parlo-italiano",
+      appId: "INSERISCI_APP_ID"
+    };
+
+    const exerciseParts = [
+      {
+        title: "Esercizio H1 · I vestiti",
+        instruction: "👉 <strong>Посмотрите на картинку и выберите правильное название одежды из предложенных вариантов:</strong>",
+        embedUrl: "https://wordwall.net/it/embed/8e903b2115014e029d53ad041083f1e6?themeId=1&amp;templateId=5&amp;fontStackId=0",
+        iframeTitle: "Wordwall — I vestiti"
+      },
+      {
+        title: "Esercizio H2 · Dialogo in negozio (нет в наличии)",
+        instruction: "👉 <strong>Составьте диалог по картинке: Покупатель просит предмет в единственном числе, а продавец отвечает, что этого товара нет (во множественном числе).</strong>",
+        example: "<strong>Esempio:</strong><br>— Buongiorno, avete una borsa rossa?<br>— Mi dispiace signora, non abbiamo borse rosse.",
+        embedUrl: "https://wordwall.net/it/embed/43ef04145f124eb095de0b690592802f?themeId=41&amp;templateId=70&amp;fontStackId=15",
+        iframeTitle: "Wordwall — Dialogo in negozio: articolo non disponibile",
+        hasAnswer: true
+      },
+      {
+        title: "Esercizio H3 · Dialogo dettagliato in negozio",
+        instruction: "👉 <strong>Составьте диалог: Покупатель просит вещь с картинки, а продавец уточняет цвет, материал и размер/номер.</strong>",
+        example: "<strong>Esempio:</strong><br>— Avete un maglione?<br>— Di che colore?<br>— Un maglione verde.<br>— Di che tessuto?<br>— Di cotone.<br>— Di che taglia?<br>— Una M (emme) / Una 46.",
+        embedUrl: "https://wordwall.net/it/embed/78201ba1aff5471daa0a8cf5702f4c67?themeId=2&amp;templateId=70&amp;fontStackId=15",
+        iframeTitle: "Wordwall — Dialogo dettagliato in negozio",
+        hasAnswer: true
+      }
+    ];
+
+    const myClientId = "user_" + Math.random().toString(36).substring(2, 9);
+    const scroller = document.getElementById("activity-scroller");
+    const tabsContainer = document.getElementById("activity-tabs");
+    const previousButton = document.getElementById("activity-previous");
+    const nextButton = document.getElementById("activity-next");
+    const nextExercise = document.getElementById("next-exercise");
+    const counter = document.getElementById("activity-counter");
+    const teacherToggle = document.getElementById("teacher-mode");
+    const resetButton = document.getElementById("reset");
+    let answersRef = null;
+    let activeActivity = 0;
+    let writersData = {};
+    const activityCards = [];
+    const tabs = [];
+
+    exerciseParts.forEach((part, index) => {
+      const tab = document.createElement("button");
+      tab.className = "activity-tab";
+      tab.type = "button";
+      tab.textContent = String(index + 1);
+      tab.setAttribute("aria-controls", "activity-scroller");
+      tab.setAttribute("aria-label", `Vai all’esercizio ${index + 1}`);
+      tab.addEventListener("click", () => goToActivity(index));
+      tabsContainer.appendChild(tab);
+      tabs.push(tab);
+
+      const card = document.createElement("article");
+      card.className = "activity-card";
+      card.setAttribute("aria-labelledby", `activity-title-${index}`);
+
+      const heading = document.createElement("div");
+      heading.className = "activity-heading";
+      const title = document.createElement("h2");
+      title.id = `activity-title-${index}`;
+      title.className = "activity-title";
+      title.textContent = part.title;
+      heading.appendChild(title);
+
+      const tokenButton = document.createElement("button");
+      tokenButton.className = "btn-token";
+      tokenButton.type = "button";
+      tokenButton.textContent = "✋ Взять слово · Prendi la parola";
+      tokenButton.addEventListener("click", () => {
+        if (!answersRef) return;
+        const writer = writersData[index] || null;
+        if (writer === myClientId) answersRef.child("writers").child(String(index)).set(null);
+        else if (!writer) answersRef.child("writers").child(String(index)).set(myClientId);
+      });
+      heading.appendChild(tokenButton);
+      card.appendChild(heading);
+
+      const instruction = document.createElement("div");
+      instruction.className = "instruction-box";
+      instruction.lang = "ru";
+      instruction.innerHTML = `<div class="instruction-text">${part.instruction}</div>${part.example ? `<div class="example-box">${part.example}</div>` : ""}`;
+      card.appendChild(instruction);
+
+      const iframe = document.createElement("iframe");
+      iframe.src = part.embedUrl;
+      iframe.title = part.iframeTitle;
+      iframe.width = "500";
+      iframe.height = "380";
+      iframe.loading = "lazy";
+      iframe.setAttribute("allowfullscreen", "");
+      card.appendChild(iframe);
+
+      if (part.hasAnswer) {
+        const input = document.createElement("textarea");
+        input.className = "answer-input";
+        input.rows = 4;
+        input.placeholder = "Напишите диалог здесь · Scrivi il dialogo qui...";
+        input.setAttribute("aria-label", `Risposta per ${part.title}`);
+        input.addEventListener("input", () => {
+          if (answersRef && activeActivity === index && writersData[index] === myClientId) {
+            answersRef.child("responses").child(String(index)).set(input.value);
+          }
+        });
+        card.appendChild(input);
+      }
+
+      scroller.appendChild(card);
+      activityCards.push(card);
+    });
+
+    function goToActivity(index) {
+      const target = Math.max(0, Math.min(activityCards.length - 1, index));
+      scroller.scrollTo({
+        left: activityCards[target].offsetLeft - scroller.offsetLeft,
+        behavior: "smooth"
+      });
+    }
+
+    function updateActivityNavigation() {
+      activeActivity = activityCards.reduce((closestIndex, card, index) => {
+        const closestDistance = Math.abs(activityCards[closestIndex].offsetLeft - scroller.offsetLeft - scroller.scrollLeft);
+        const distance = Math.abs(card.offsetLeft - scroller.offsetLeft - scroller.scrollLeft);
+        return distance < closestDistance ? index : closestIndex;
+      }, 0);
+      tabs.forEach((tab, index) => {
+        if (index === activeActivity) tab.setAttribute("aria-current", "step");
+        else tab.removeAttribute("aria-current");
+      });
+      previousButton.disabled = activeActivity === 0;
+      nextButton.hidden = activeActivity === activityCards.length - 1;
+      nextExercise.hidden = activeActivity !== activityCards.length - 1;
+      counter.textContent = `Scheda ${activeActivity + 1} di ${activityCards.length}`;
+    }
+
+    function updateWriterControls() {
+      activityCards.forEach((card, index) => {
+        const input = card.querySelector("textarea.answer-input");
+        const tokenButton = card.querySelector(".btn-token");
+        if (!tokenButton) return;
+        const currentWriter = writersData[index] || null;
+        if (!currentWriter) {
+          if (input) input.disabled = true;
+          tokenButton.textContent = "✋ Взять слово · Prendi la parola";
+          tokenButton.className = "btn-token";
+          tokenButton.disabled = false;
+        } else if (currentWriter === myClientId) {
+          if (input) input.disabled = false;
+          tokenButton.textContent = "✔ Сдать слово · Lascia la parola";
+          tokenButton.className = "btn-token release";
+          tokenButton.disabled = false;
+        } else {
+          if (input) input.disabled = true;
+          tokenButton.textContent = "🔒 Пишет одноклассник · Un compagno scrive";
+          tokenButton.className = "btn-token release";
+          tokenButton.disabled = true;
+        }
+      });
+    }
+
+    previousButton.addEventListener("click", () => goToActivity(activeActivity - 1));
+    nextButton.addEventListener("click", () => goToActivity(activeActivity + 1));
+    scroller.addEventListener("scroll", updateActivityNavigation, { passive: true });
+    window.addEventListener("resize", updateActivityNavigation);
+    document.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest("input, textarea, select, button, a, [tabindex]")) return;
+      const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1
+        : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0;
+      if (direction) goToActivity(activeActivity + direction);
+    });
+
+    teacherToggle.addEventListener("change", event => {
+      resetButton.style.display = event.target.checked ? "inline-block" : "none";
+    });
+    if (window.ParloSession?.isTeacher) {
+      teacherToggle.checked = true;
+      teacherToggle.dispatchEvent(new Event("change", { bubbles: true }));
+      teacherToggle.closest("label").hidden = true;
+    }
+    resetButton.addEventListener("click", () => {
+      if (confirm("Сбросить все ответы? · Vuoi azzerare tutte le risposte?")) {
+        if (answersRef) answersRef.set({ writers: {}, responses: {} });
+      }
+    });
+
+    if (window.firebase) {
+      try {
+        firebase.initializeApp(firebaseConfig);
+        answersRef = firebase.database().ref("esercizi/unita10-domande-h-embed");
+        answersRef.on("value", snapshot => {
+          const data = snapshot.val() || {};
+          const responses = data.responses || {};
+          writersData = data.writers || {};
+          activityCards.forEach((card, index) => {
+            const input = card.querySelector("textarea.answer-input");
+            if (input && writersData[index] !== myClientId) input.value = responses[index] || "";
+          });
+          updateWriterControls();
+        });
+      } catch (error) {
+        console.error("Errore Firebase:", error);
+      }
+    }
+
+    updateActivityNavigation();
+    updateWriterControls();
+  </script>
+</body>
+</html>
