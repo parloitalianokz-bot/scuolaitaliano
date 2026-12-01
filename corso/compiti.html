@@ -1058,7 +1058,7 @@
         try {
           const parsed = JSON.parse(composerJson.value);
           if (!Array.isArray(parsed.selectedExerciseIds)) throw new Error("selectedExerciseIds mancante");
-          selectedCustomExerciseIds = parsed.selectedExerciseIds.map(String);
+          selectedCustomExerciseIds = [...new Set(parsed.selectedExerciseIds.map(String))];
           if (parsed.assignmentTitle) assignmentTitle.value = parsed.assignmentTitle;
           renderComposerExercises();
           showMessage("JSON applicato alla selezione esercizi.", "success");
@@ -1119,7 +1119,7 @@
             consegne: {}
           };
           if (isCustomComposer) {
-            payload.selectedExerciseIds = [...selectedCustomExerciseIds];
+            payload.selectedExerciseIds = [...new Set(selectedCustomExerciseIds)];
             const unitCatalog = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(unitNumber)];
             payload.selectedExercises = unitCatalogExercises(unitNumber)
               .filter(exercise => selectedCustomExerciseIds.includes(String(exercise.id)))

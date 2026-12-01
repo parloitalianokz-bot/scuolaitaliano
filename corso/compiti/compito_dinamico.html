@@ -459,7 +459,17 @@
           map.set(String(ex.id), { ...ex, unitTitle: catalog[uKey].unitTitle || `Unità ${uKey}` });
         });
       });
-      return (ids || []).map(id => map.get(String(id))).filter(Boolean);
+      return [...new Set((ids || []).map(String))].map(id => map.get(id)).filter(Boolean);
+    }
+
+    function uniqueExercisesById(exercises) {
+      const seen = new Set();
+      return (exercises || []).filter(ex => {
+        const id = String(ex?.id ?? "");
+        if (!id || seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
     }
 
     function setSubmittedVisualState(isSubmitted) {
@@ -1080,9 +1090,11 @@
         }
 
         document.getElementById("task-title").textContent = assignment.title || "Compito personalizzato";
-        resolvedExercises = Array.isArray(assignment.selectedExercises) && assignment.selectedExercises.length
-          ? assignment.selectedExercises
-          : findExercisesByIds(assignment.selectedExerciseIds || []);
+        resolvedExercises = uniqueExercisesById(
+          Array.isArray(assignment.selectedExercises) && assignment.selectedExercises.length
+            ? assignment.selectedExercises
+            : findExercisesByIds(assignment.selectedExerciseIds || [])
+        );
         unit14InlineMode = [14, 47].includes(Number(assignment.unitNumber)) || resolvedExercises.some(ex => [14, 47].includes(Number(ex.unitNumber)));
         if (!resolvedExercises.length) {
           throw new Error("Nessun esercizio del catalogo corrisponde agli ID selezionati. Verifica che i file unit_XXX_exercises.js siano caricati.");
