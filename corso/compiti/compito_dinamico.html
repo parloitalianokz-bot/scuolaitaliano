@@ -534,16 +534,25 @@
        return review?.grade === "rejected" && review.retry === true;
      }
 
-    function findExercisesByIds(ids) {
-      const catalog = window.HOMEWORK_EXERCISES_CATALOG || {};
-      const map = new Map();
-      Object.keys(catalog).forEach(uKey => {
-        (catalog[uKey].exercises || []).forEach(ex => {
-          map.set(String(ex.id), { ...ex, unitTitle: catalog[uKey].unitTitle || `Unità ${uKey}` });
-        });
-      });
-      return [...new Set((ids || []).map(String))].map(id => map.get(id)).filter(Boolean);
-    }
+         function findExercisesByIds(ids) {
+       const catalog = window.HOMEWORK_EXERCISES_CATALOG || {};
+       const map = new Map();
+       Object.keys(catalog).forEach(uKey => {
+         (catalog[uKey].exercises || []).forEach(ex => {
+           map.set(String(ex.id), { ...ex, unitTitle: catalog[uKey].unitTitle || `Unità ${uKey}` });
+         });
+       });
+       return [...new Set((ids || []).map(String))].map(id => map.get(id)).filter(Boolean);
+     }
+
+     function findExercisesByUnitSession(unitNumber, sessionNumber) {
+       const unit = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(unitNumber)];
+       if (!Array.isArray(unit?.exercises)) return [];
+       return unit.exercises
+         .filter(ex => Number(ex.sessionNumber) === Number(sessionNumber))
+         .map(ex => ({ ...ex, unitTitle: unit.unitTitle || `Unità ${unitNumber}` }));
+     }
+
 
     function uniqueExercisesById(exercises) {
       const seen = new Set();
@@ -1255,10 +1264,16 @@
         }
 
         document.getElementById("task-title").textContent = assignment.title || "Compito personalizzato";
+        const sessionPath = assignment.taskPath || params.get("sessionPath") || "";
+        const sessionMatch = sessionPath.match(/sessione_(\d+)\.html/i);
+        const exercisesFromIds = findExercisesByIds(assignment.selectedExerciseIds || []);
+        const exercisesFromSession = sessionMatch
+          ? findExercisesByUnitSession(assignment.unitNumber, sessionMatch[1])
+          : [];
         resolvedExercises = uniqueExercisesById(
           Array.isArray(assignment.selectedExercises) && assignment.selectedExercises.length
             ? assignment.selectedExercises
-            : findExercisesByIds(assignment.selectedExerciseIds || [])
+            : (exercisesFromIds.length ? exercisesFromIds : exercisesFromSession)
         );
         unit14InlineMode = [14, 47].includes(Number(assignment.unitNumber)) || resolvedExercises.some(ex => [14, 47].includes(Number(ex.unitNumber)));
         if (!resolvedExercises.length) {
