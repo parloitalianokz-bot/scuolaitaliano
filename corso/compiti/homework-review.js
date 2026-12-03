@@ -44,10 +44,15 @@
 
   function taskPathMatches(taskPath) {
     try {
-      const expectedPath = new URL(taskPath, location.origin).pathname.replace(/\/+$/, "");
-      const currentPath = location.pathname.replace(/\/+$/, "");
-      const sessionPath = new URLSearchParams(location.search).get("sessionPath")?.replace(/\/+$/, "");
-      return currentPath === expectedPath || currentPath.endsWith(expectedPath) || sessionPath === expectedPath;
+      const normalize = path => {
+        try { return decodeURIComponent(path || "").replace(/\\/g, "/").replace(/\/+$/, ""); }
+        catch (_) { return String(path || "").replace(/\/+$/, ""); }
+      };
+      const expectedPath = normalize(new URL(taskPath, location.origin).pathname);
+      const currentPath = normalize(location.pathname);
+      const sessionPath = normalize(new URLSearchParams(location.search).get("sessionPath"));
+      const matches = path => path === expectedPath || path.endsWith(expectedPath);
+      return matches(currentPath) || matches(sessionPath);
     } catch (_) { return false; }
   }
 
