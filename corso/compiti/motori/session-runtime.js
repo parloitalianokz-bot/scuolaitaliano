@@ -22,6 +22,7 @@
   let teacherReview = {};
   let answers = {};
   let aiCorrections = {};
+  let aiCorrectionGrades = {};
   let isTeacher = false;
   let isPreview = false;
   let activeSectionIndex = 0;
@@ -51,6 +52,19 @@
     return !isTeacher && (isPreview || !["pending", "reviewed"].includes(submission.status));
   }
 
+  function applyAIGrade(input, grade) {
+    input.classList.toggle("is-correct", grade === "approved");
+    input.classList.toggle("is-incorrect", grade === "rejected");
+  }
+
+  function updateSubmissionFromSnapshot(snapshot) {
+    submission = snapshot.val() || {};
+    answers = submission.answers || {};
+    teacherReview = submission.teacherReview || {};
+    aiCorrections = submission.aiCorrections || {};
+    aiCorrectionGrades = submission.aiCorrectionGrades || {};
+  }
+
   function savedAnswer(sectionId, itemId) {
     return answers?.[sectionId]?.[itemId]?.answer ?? "";
   }
@@ -77,17 +91,73 @@
     return teacherReview.items?.[safeFirebaseKey(sectionId)]?.[safeFirebaseKey(itemId)] || {};
   }
 
-  function persistAnswer(sectionId, itemId, value) {
-    answers[sectionId] = { ...(answers[sectionId] || {}), [itemId]: { answer: value } };
-    if (isPreview || !submissionRef || !canStudentEdit()) return;
-    const nextStatus = "in-progress";
-    submission.status = nextStatus;
-    return submissionRef.update({
-      [`answers/${sectionId}/${itemId}`]: { answer: value },
-      studentName: session.name,
-      status: nextStatus,
-      updatedAt: Date.now()
-    }).catch(() => say("Errore nel salvataggio della risposta. Controlla la connessione.", "error"));
+  async function persistAnswer(sectionId, itemId, value) {
+    const previous = savedAnswer(sectionId, itemId);
+    if (isPreview || !submissionRef) {
+      answers[sectionId] = { ...(answers[sectionId] || {}), [itemId]: { answer: value } };
+      return true;
+    }
+    if (!canStudentEdit()) return false;
+
+    try {
+      const result = await submissionRef.transaction(current => {
+        current = current || { studentName: session.name, status: "in-progress", answers: {} };
+        if (["pending", "reviewed"].includes(current.status)) return;
+        const currentAnswers = current.answers || {};
+        const currentSection = currentAnswers[sectionId] || {};
+        const priorValue = currentSection[itemId]?.answer ?? "";
+        current.answers = {
+          ...currentAnswers,
+          [sectionId]: { ...currentSection, [itemId]: { answer: value } }
+        };
+        current.studentName = session.name;
+        if (current.status !== "revision-needed") current.status = "in-progress";
+        current.updatedAt = Date.now();
+
+        if (normalizeAnswer(priorValue) !== normalizeAnswer(value)) {
+          const sectionKey = safeFirebaseKey(sectionId);
+          const itemKey = safeFirebaseKey(itemId);
+          if (current.aiCorrections?.[sectionKey]) {
+            delete current.aiCorrections[sectionKey][itemKey];
+            if (!Object.keys(current.aiCorrections[sectionKey]).length) delete current.aiCorrections[sectionKey];
+          }
+          if (current.aiCorrectionGrades?.[sectionKey]) {
+            delete current.aiCorrectionGrades[sectionKey][itemKey];
+            if (!Object.keys(current.aiCorrectionGrades[sectionKey]).length) delete current.aiCorrectionGrades[sectionKey];
+          }
+        }
+        return current;
+      });
+      updateSubmissionFromSnapshot(result.snapshot);
+      if (!result.committed) {
+        if (["pending", "reviewed"].includes(submission.status)) {
+          say("Il compito è già stato inviato e non può essere modificato.", "error");
+          render();
+        }
+        return false;
+      }
+      return true;
+    } catch (_) {
+      say("Errore nel salvataggio della risposta. Controlla la connessione.", "error");
+      return false;
+    }
+  }
+
+  async function persistAICorrection(sectionId, itemId, answer, correction, grade) {
+    const sectionKey = safeFirebaseKey(sectionId);
+    const itemKey = safeFirebaseKey(itemId);
+    const result = await submissionRef.transaction(current => {
+      if (!current || ["pending", "reviewed"].includes(current.status)) return;
+      const saved = current.answers?.[sectionId]?.[itemId]?.answer ?? "";
+      if (normalizeAnswer(saved) !== normalizeAnswer(answer)) return;
+      current.aiCorrections = current.aiCorrections || {};
+      current.aiCorrectionGrades = current.aiCorrectionGrades || {};
+      current.aiCorrections[sectionKey] = { ...(current.aiCorrections[sectionKey] || {}), [itemKey]: correction };
+      current.aiCorrectionGrades[sectionKey] = { ...(current.aiCorrectionGrades[sectionKey] || {}), [itemKey]: grade };
+      return current;
+    });
+    updateSubmissionFromSnapshot(result.snapshot);
+    return result.committed;
   }
 
   function renderStudentItem(section, item, index) {
@@ -98,7 +168,8 @@
     if (section.type === "inline_gap_fill" || isStory) {
       const row = isStory ? card : element("div", "session-inline-row");
       if (!isStory) row.appendChild(element("span", "session-inline-number", `${index + 1}.`));
-      if (item.image) {
+              if (item.image) {
+
         const image = document.createElement("img");
         image.className = "session-place-image";
         image.src = item.image;
@@ -193,12 +264,19 @@
         textarea.addEventListener("blur", () => persistAnswer(section.id, item.id, textarea.value));
         card.appendChild(textarea);
         if (section.aiCorrection) {
+          textarea.classList.add("session-ai-answer");
+          const savedGrade = aiCorrectionGrades?.[safeFirebaseKey(section.id)]?.[safeFirebaseKey(item.id)];
+          applyAIGrade(textarea, savedGrade);
           const checkButton = element("button", "session-ai-check", "Verifica con IA");
           checkButton.type = "button";
           checkButton.disabled = !canStudentEdit();
           const result = element("p", "session-ai-result");
           result.setAttribute("role", "status");
           result.setAttribute("aria-live", "polite");
+          textarea.addEventListener("input", () => {
+            applyAIGrade(textarea, "");
+            result.hidden = true;
+          });
           const savedAiCorrection = aiCorrections?.[safeFirebaseKey(section.id)]?.[safeFirebaseKey(item.id)];
           if (savedAiCorrection) result.textContent = savedAiCorrection;
           result.hidden = !savedAiCorrection;
@@ -231,7 +309,14 @@
               catch { throw new Error(`Risposta non valida (HTTP ${response.status}).`); }
               if (!response.ok) throw new Error(data?.error || `Errore HTTP ${response.status}`);
               const correction = data?.correzione || "Nessuna correzione generata.";
-              await persistAnswer(section.id, item.id, testo);
+              if (!await persistAnswer(section.id, item.id, testo)) {
+                throw new Error("Il compito è stato inviato all’insegnante e non può essere modificato.");
+              }
+              const grade = /текст правильный[\s\S]*ошибок нет/i.test(correction.trim()) ? "approved" : "rejected";
+              if (!isPreview && submissionRef) {
+                const saved = await persistAICorrection(section.id, item.id, testo, correction, grade);
+                if (!saved) throw new Error("La risposta è cambiata o il compito è stato inviato; riprova se necessario.");
+              }
               aiCorrections = {
                 ...(aiCorrections || {}),
                 [safeFirebaseKey(section.id)]: {
@@ -239,9 +324,14 @@
                   [safeFirebaseKey(item.id)]: correction
                 }
               };
-              if (!isPreview && submissionRef) {
-                await submissionRef.child(`aiCorrections/${safeFirebaseKey(section.id)}/${safeFirebaseKey(item.id)}`).set(correction);
-              }
+              aiCorrectionGrades = {
+                ...(aiCorrectionGrades || {}),
+                [safeFirebaseKey(section.id)]: {
+                  ...(aiCorrectionGrades?.[safeFirebaseKey(section.id)] || {}),
+                  [safeFirebaseKey(item.id)]: grade
+                }
+              };
+              applyAIGrade(textarea, grade);
               result.textContent = correction;
             } catch (error) {
               result.textContent = `❌ ${error?.message || "Errore sconosciuto"} Controlla la connessione.`;
@@ -278,9 +368,11 @@
     const answerNode = element("div", "session-answer", answer || "Nessuna risposta registrata.");
     const review = reviewFor(section.id, item.id);
     const autoCorrect = section.autoCorrection && saved !== "" ? autoAnswerIsCorrect(section, item, saved) : null;
+    const aiGrade = aiCorrectionGrades?.[safeFirebaseKey(section.id)]?.[safeFirebaseKey(item.id)];
+    const aiCorrect = aiGrade === "approved" ? true : aiGrade === "rejected" ? false : null;
     const displayedCorrect = review.grade === "approved" ? true
       : review.grade === "rejected" ? false
-        : autoCorrect;
+        : autoCorrect !== null ? autoCorrect : aiCorrect;
     if (displayedCorrect !== null) answerNode.classList.add(displayedCorrect ? "is-correct" : "is-incorrect");
     card.appendChild(answerNode);
     if (section.autoCorrection && saved !== "") {
@@ -425,13 +517,22 @@
     submit.addEventListener("click", async () => {
       submit.disabled = true;
       try {
-        await submissionRef.update({
-          studentName: session.name,
-          status: "pending",
-          answers,
-          submittedAt: Date.now()
+        const result = await submissionRef.transaction(current => {
+          current = current || { studentName: session.name, answers: {} };
+          if (["pending", "reviewed"].includes(current.status)) return;
+          current.studentName = session.name;
+          current.status = "pending";
+          current.answers = answers;
+          current.submittedAt = Date.now();
+          return current;
         });
-        submission.status = "pending";
+        if (!result.committed) {
+          updateSubmissionFromSnapshot(result.snapshot);
+          say("Il compito è già stato inviato e non può essere modificato.", "error");
+          render();
+          return;
+        }
+        updateSubmissionFromSnapshot(result.snapshot);
         location.replace(new URL("../../compiti.html", location.href).href);
       } catch (_) {
         say("Impossibile inviare il compito. Controlla la connessione e riprova.", "error");
@@ -510,10 +611,20 @@
       answers = submission.answers || {};
       teacherReview = submission.teacherReview || {};
       aiCorrections = submission.aiCorrections || {};
+      aiCorrectionGrades = submission.aiCorrectionGrades || {};
       if (isTeacher && !submissionSnapshot.exists()) throw new Error("Lo studente non ha ancora una consegna da revisionare.");
       if (!isTeacher) submission.status = submission.status || "in-progress";
       if (isTeacher) session.studentName = submission.studentName || params.get("student");
       if (assignment.description) data.instructions = assignment.description;
+      if (!isTeacher) {
+        submissionRef.child("status").on("value", snapshot => {
+          const nextStatus = snapshot.val();
+          if (nextStatus && nextStatus !== submission.status) {
+            submission.status = nextStatus;
+            render();
+          }
+        });
+      }
       render();
     } catch (error) {
       say(error.message || "Impossibile caricare la sessione.", "error");
