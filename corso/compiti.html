@@ -201,7 +201,7 @@
         <div class="field">
           <label for="student-status">Mostra</label>
           <select id="student-status">
-            <option value="assigned">Da svolgere</option>
+            <option value="assigned">Da svolgere / da modificare</option>
             <option value="pending">In attesa di correzione</option>
             <option value="reviewed">Archivio — revisionati</option>
           </select>
@@ -656,10 +656,13 @@
                 const updatedAnswers = { ...(submission.answers || {}), [question.id]: { ...response, grade, comment: comment.value.trim() } };
                 const complete = questions.every(item => updatedAnswers[item.id]?.grade === "approved" || updatedAnswers[item.id]?.grade === "rejected");
                 const update = { answers: updatedAnswers };
-                if (complete) Object.assign(update, { status: "reviewed", reviewedAt: Date.now(), reviewedBy: session.teacher });
+                if (complete) {
+                  const needsRevision = Object.values(updatedAnswers).some(answer => answer?.grade === "rejected");
+                  Object.assign(update, { status: needsRevision ? "revision-needed" : "reviewed", reviewedAt: Date.now(), reviewedBy: session.teacher });
+                }
                 try {
                   await homeworkRef.child(`${assignmentId}/consegne/${studentKey}`).update(update);
-                  showMessage(complete ? `Tutte le risposte di ${studentName} sono state corrette e archiviate.` : `Esito salvato per la risposta di ${studentName}.`, "success");
+                  showMessage(complete ? (Object.values(updatedAnswers).some(answer => answer?.grade === "rejected") ? `Compito di ${studentName} restituito per le modifiche.` : `Tutte le risposte di ${studentName} sono state corrette e archiviate.`) : `Esito salvato per la risposta di ${studentName}.`, "success");
                 } catch (_) {
                   showMessage("Impossibile salvare la correzione. Controlla la connessione.");
                   button.disabled = false;
@@ -723,7 +726,7 @@
             submit.disabled = true;
             const answers = Object.fromEntries(Object.entries(controls).map(([key, getValue]) => [key, { answer: getValue() }]));
             try {
-              await homeworkRef.child(`${assignmentId}/consegne/${safeNameKey(session.name)}`).set({
+              await homeworkRef.child(`${assignmentId}/consegne/${safeNameKey(session.name)}`).update({
                 studentName: session.name, status: "pending", answers, submittedAt: Date.now()
               });
               showMessage("Risposte inviate: l’insegnante le vedrà in attesa di correzione.", "success");
@@ -742,7 +745,7 @@
             if (question.options && response.answer !== undefined) answerText = question.options[Number(response.answer)] || answerText;
             questionCard.appendChild(makeElement("div", `task-answer${response.grade ? ` ${response.grade}` : ""}`, answerText));
             if (wanted === "reviewed") {
-              questionCard.appendChild(makeElement("span", "status", response.grade === "approved" ? "Approvata" : "Non approvata"));
+              questionCard.appendChild(makeElement("span", "status", response.grade === "approved" ? "Approvata" : response.grade === "rejected" ? (response.retry === true ? "Da rivedere" : "Non approvata") : "Da valutare"));
               if (response.comment) questionCard.appendChild(makeElement("div", "task-feedback", `Commento: ${response.comment}`));
             }
             strip.appendChild(questionCard);
@@ -760,7 +763,7 @@
       const visible = sortedAssignments().filter(([, assignment]) => {
         if (Number(assignment.unitNumber) > studentLimit(session.group, session.name)) return false;
         const submission = assignment.consegne?.[safeNameKey(session.name)];
-        if (wanted === "assigned") return !submission || submission.status === "in-progress";
+        if (wanted === "assigned") return !submission || submission.status === "in-progress" || submission.status === "revision-needed";
         if (wanted === "pending") return submission?.status === "pending";
         return submission?.status === "reviewed";
       });
@@ -784,6 +787,10 @@
           card.appendChild(taskLink);
           if (wanted === "assigned" && submission?.status === "in-progress") {
             card.appendChild(makeElement("span", "status", "In corso · risposte salvate"));
+          } else if (wanted === "assigned" && submission?.status === "revision-needed") {
+            card.appendChild(makeElement("span", "status", "Restituito dall’insegnante · modifica le risposte richieste"));
+            if (submission.teacherReview?.finalComment) card.appendChild(makeElement("div", "task-feedback", `Indicazioni dell’insegnante: ${submission.teacherReview.finalComment}`));
+            appendTeacherReviewToStudentCard(card, submission);
           }
           if (wanted !== "assigned") {
             card.appendChild(makeElement("span", "status", wanted === "reviewed" ? "Revisionato" : "In attesa di correzione"));
@@ -798,13 +805,14 @@
           answer.required = true;
           answer.maxLength = 10000;
           answer.setAttribute("aria-label", `Risposta per ${assignment.title || `Unità ${assignment.unitNumber}`}`);
+          answer.value = submission?.status === "revision-needed" ? submission.answer || "" : "";
           const submit = makeElement("button", "", "Invia per la correzione");
           form.append(label, answer, submit);
           form.addEventListener("submit", async event => {
             event.preventDefault();
             submit.disabled = true;
             try {
-              await homeworkRef.child(`${id}/consegne/${safeNameKey(session.name)}`).set({
+              await homeworkRef.child(`${id}/consegne/${safeNameKey(session.name)}`).update({
                 studentName: session.name,
                 status: "pending",
                 answer: answer.value.trim(),
@@ -843,7 +851,7 @@
             if (Number(assignment.unitNumber) > studentLimit(reviewGroup.value, studentName)) return;
             const studentKey = safeNameKey(studentName);
             const submission = submissions[studentKey];
-            if (!submission || submission.status === "in-progress") {
+            if (!submission || submission.status === "in-progress" || submission.status === "revision-needed") {
               rows.push({ assignmentId, assignment, studentKey, studentName, submission });
             }
           });
@@ -874,7 +882,7 @@
           card.appendChild(makeElement("h3", "", `${studentName} · ${assignment.title || `Unità ${assignment.unitNumber}`}`));
           card.appendChild(makeElement("div", "task-meta", `${unitOptionLabel(Number(assignment.unitNumber))} · assegnato il ${formatDate(assignment.createdAt) || "data non disponibile"}`));
           if (assignment.description) card.appendChild(makeElement("p", "task-description", assignment.description));
-          card.appendChild(makeElement("span", "status", submission?.status === "in-progress" ? "In corso · non consegnato" : "Non consegnato"));
+          card.appendChild(makeElement("span", "status", submission?.status === "revision-needed" ? "Restituito · in attesa delle modifiche" : submission?.status === "in-progress" ? "In corso · non consegnato" : "Non consegnato"));
           teacherTasks.appendChild(card);
         });
         return;

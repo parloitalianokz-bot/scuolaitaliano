@@ -49,6 +49,13 @@
     return String(value);
   }
 
+  function containsRequestedRetry(value) {
+    if (!value || typeof value !== "object") return false;
+    if (Array.isArray(value)) return value.some(containsRequestedRetry);
+    if (value.grade === "rejected" && value.retry === true) return true;
+    return Object.values(value).some(containsRequestedRetry);
+  }
+
   window.getHomeworkTeacherSubmission = async function () {
     const params = new URLSearchParams(location.search);
     const hasReviewTarget = params.has("group") && params.has("student");
@@ -77,7 +84,7 @@
 
     const submissionRef = assignmentRef.child(`consegne/${studentKey}`);
     const submission = (await submissionRef.once("value")).val();
-    if (!submission || !["pending", "reviewed"].includes(submission.status)) {
+    if (!submission || !["pending", "reviewed", "revision-needed"].includes(submission.status)) {
       throw new Error("La consegna non è in attesa di correzione o non è disponibile.");
     }
     return { submission, submissionRef, session, assignment, studentKey };
@@ -116,7 +123,7 @@
         try {
           const now = Date.now();
           await submissionRef.update({
-            status: "reviewed",
+            status: outcome === "rejected" ? "revision-needed" : "reviewed",
             reviewedAt: now,
             reviewedBy: session.teacher,
             "teacherReview/outcome": outcome,
@@ -126,7 +133,7 @@
           });
           actions.querySelectorAll("button").forEach(item => item.classList.toggle("selected", item === button));
           status.className = "review-status";
-          status.textContent = outcome === "approved" ? "Compito approvato e revisione salvata." : "Compito non approvato: revisione salvata.";
+          status.textContent = outcome === "approved" ? "Compito approvato e archiviato." : "Compito restituito allo studente per le modifiche.";
         } catch (_) {
           status.className = "review-status error";
           status.textContent = "Impossibile salvare la revisione. Controlla la connessione e riprova.";
@@ -171,7 +178,7 @@
     const submissionRef = assignmentRef.child(`consegne/${studentKey}`);
     const submissionSnapshot = await submissionRef.once("value");
     const submission = submissionSnapshot.val();
-    if (!submission || !["pending", "reviewed"].includes(submission.status)) {
+    if (!submission || !["pending", "reviewed", "revision-needed"].includes(submission.status)) {
       throw new Error("La consegna non è in attesa di correzione o non è disponibile.");
     }
 
@@ -277,20 +284,26 @@
             });
             actions.appendChild(saveComment);
           }
-        [["approved", "✓ Approva", ""], ["rejected", "✕ Da rivedere", "reject"]].forEach(([grade, text, className]) => {
+        [
+          { action: "approved", grade: "approved", retry: false, text: "✓ Approva", className: "" },
+          { action: "rejected", grade: "rejected", retry: false, text: "✕ Non approva", className: "reject" },
+          { action: "retry", grade: "rejected", retry: true, text: "↻ Rimanda per modifiche", className: "reject" }
+        ].forEach(({ action, grade, retry, text, className }) => {
           const button = document.createElement("button");
           button.type = "button";
-          button.className = `${className}${prior.grade === grade ? " selected" : ""}`.trim();
+          button.className = `${className}${prior.grade === grade && (action !== "retry" || prior.retry === true) && (action !== "rejected" || prior.retry !== true) ? " selected" : ""}`.trim();
           button.textContent = text;
           button.addEventListener("click", async () => {
             button.disabled = true;
             try {
-              const review = { grade, comment: comment.value.trim(), reviewedBy: session.teacher, updatedAt: Date.now() };
+              const review = { grade, retry, comment: comment.value.trim(), reviewedBy: session.teacher, updatedAt: Date.now() };
               await rowRef.set(review);
               card.dataset.grade = grade;
               actions.querySelectorAll("button").forEach(item => item.classList.toggle("selected", item === button));
               status.className = "review-status";
-              status.textContent = "Esito salvato. Puoi continuare la correzione o inviarla allo studente.";
+              status.textContent = retry
+                ? "Punto segnato da rifare. Invia la correzione quando hai concluso."
+                : "Esito salvato. Puoi continuare la correzione o inviarla allo studente.";
             } catch (_) {
               status.className = "review-status error";
               status.textContent = "Impossibile salvare l’esito. Controlla la connessione e riprova.";
@@ -368,8 +381,10 @@
       finish.disabled = true;
       try {
         const now = Date.now();
+        const needsRevision = containsRequestedRetry(submission.teacherReview?.answers)
+          || containsRequestedRetry(submission.teacherReview?.exercises);
         await submissionRef.update({
-          status: "reviewed",
+          status: needsRevision ? "revision-needed" : "reviewed",
           reviewedAt: now,
           reviewedBy: session.teacher,
           "teacherReview/finalComment": finalComment.value.trim(),
@@ -377,8 +392,10 @@
           "teacherReview/finalCommentUpdatedAt": now
         });
         status.className = "review-status";
-        status.textContent = `Correzione inviata a ${submission.studentName || studentKey}.`;
-        finish.textContent = "Revisione salvata";
+        status.textContent = needsRevision
+          ? `Compito restituito a ${submission.studentName || studentKey}: in attesa delle modifiche.`
+          : `Correzione inviata a ${submission.studentName || studentKey}; compito revisionato.`;
+        finish.textContent = needsRevision ? "In attesa delle modifiche" : "Revisione salvata";
       } catch (_) {
         status.className = "review-status error";
         status.textContent = "Impossibile inviare la correzione. Controlla la connessione e riprova.";

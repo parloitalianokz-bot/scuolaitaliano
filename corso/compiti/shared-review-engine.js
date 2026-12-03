@@ -22,20 +22,20 @@
       makeButton("✕", "Non approva", "reject-icon", grade === "rejected", onReject)
     );
 
+    const editor = document.createElement("div");
+    editor.className = "item-review-editor";
+    const textarea = document.createElement("textarea");
+    textarea.rows = 2;
+    textarea.maxLength = 240;
+    textarea.value = comment || "";
+    textarea.placeholder = "Commento per lo studente (facoltativo)";
+    textarea.setAttribute("aria-label", "Commento per lo studente");
+    editor.appendChild(textarea);
+    editor.appendChild(makeButton("💾", "Salva il commento", "comment-save-icon", false, () => onComment(textarea.value)));
     if (grade === "rejected") {
-      const editor = document.createElement("div");
-      editor.className = "item-review-editor";
-      const textarea = document.createElement("textarea");
-      textarea.rows = 2;
-      textarea.maxLength = 240;
-      textarea.value = comment || "";
-      textarea.placeholder = "Breve commento per lo studente (facoltativo)";
-      textarea.setAttribute("aria-label", "Breve commento per lo studente");
-      textarea.addEventListener("change", () => onComment(textarea.value));
-      editor.appendChild(textarea);
-      editor.appendChild(makeButton("↻", retry ? "Esempio rimandato allo studente" : "Rimanda l’esempio allo studente", "retry-icon", retry, onRetry));
-      root.appendChild(editor);
+      editor.appendChild(makeButton("↻", retry ? "Punto rimandato allo studente" : "Rimanda il punto allo studente per modifiche", "retry-icon", retry, onRetry));
     }
+    root.appendChild(editor);
     return root;
   }
 
