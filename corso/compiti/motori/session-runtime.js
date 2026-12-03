@@ -87,19 +87,31 @@
   }
 
   function autoAnswerIsCorrect(section, item, value) {
-    const accepted = (item.answers || [item.answer]).filter(Boolean).map(normalizeAnswer);
-    return accepted.includes(normalizeAnswer(value));
+    const acceptedValues = item.answers == null
+      ? [item.answer]
+      : Array.isArray(item.answers) ? item.answers : [item.answers];
+    return acceptedValues.filter(Boolean).map(normalizeAnswer).includes(normalizeAnswer(value));
   }
 
-  function autoFeedbackText(section, answer, correct) {
-    const preposition = section.autoCorrection === "preposition";
-    if (correct) {
-      return `🇮🇹 Esatto: «${answer}». ${preposition ? "Con questo luogo si usa questa preposizione." : "Hai scelto la forma corretta per il soggetto."}\n🇷🇺 Верно: «${answer}». ${preposition ? "С этим местом используется этот предлог." : "Это правильная форма для данного подлежащего."}`;
-    }
-    return `🇮🇹 Non ancora. La risposta attesa è «${answer}». ${preposition ? "Con questo luogo si usa questa preposizione." : "Controlla il soggetto: io o noi."}\n🇷🇺 Пока неверно. Правильный ответ: «${answer}». ${preposition ? "С этим местом используется этот предлог." : "Проверь подлежащее: io или noi."}`;
+  function autoFeedbackText(section, item) {
+    const italianHint = item.hintIt || (section.autoCorrection === "preposition"
+      ? "Controlla la preposizione che si usa con questo luogo."
+      : section.autoCorrection === "conjugation"
+        ? "Rileggi il soggetto e controlla la forma del verbo."
+        : "Rileggi la frase e scegli la parola più adatta al contesto.");
+    const russianHint = item.hintRu || (section.autoCorrection === "preposition"
+      ? "Проверь предлог, который употребляется с этим местом."
+      : section.autoCorrection === "conjugation"
+        ? "Внимательно посмотри на подлежащее и проверь форму глагола."
+        : "Перечитай предложение и выбери слово, которое подходит по смыслу.");
+    return `🇮🇹 Non ancora. Indizio: ${italianHint}\n🇷🇺 Пока не совсем. Подсказка: ${russianHint}`;
   }
 
   function aiCorrectionInstructions(section, item) {
+    if (section.id === "caccia_errori") {
+      return "Questa è un'attività di correzione di una frase: la consegna contiene la frase errata e il testo dello studente è il suo tentativo di riscrittura. Valuta il tentativo rispetto alla regola grammaticale da correggere e al contesto. La risposta attesa fornita nella consegna è un esempio di soluzione, non l'unica formulazione accettabile: accetta qualsiasi variante grammaticalmente corretta, naturale e coerente con il significato e con la regola richiesta, anche se usa una preposizione o una formulazione diversa dall'esempio (per esempio, «nel parco» può essere corretto quanto «al parco» nel contesto appropriato). Non segnare come errore una variante italiana valida solo perché diversa dalla risposta attesa. Se la frase dello studente corregge l'errore richiesto ed è corretta, scrivi esclusivamente: Текст правильный. Ошибок нет. Se resta un errore, scrivi soltanto la frase corretta, poi una sola spiegazione breve in russo adatta a uno studente A1. Rivolgiti allo studente, mai al docente; non aggiungere introduzioni, commenti sul compito, citazioni della consegna o testo come «Correggiamo la frase». Non racchiudere la frase tra virgolette.";
+    }
+
     if (section.id === "settimana") {
       const weeklyInstructions = {
         week1: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «Dal lunedì al venerdì, dove vai di solito per lavoro o per studiare, e a che ora torni a casa?». Verifica che siano indicati sia un luogo sia l’orario di rientro. Per errori su preposizioni di luogo (in ufficio, all’università, a casa; attenzione a «nel ufficio» e a «in casa» quando significa andare a casa) usa [PREP], senza dare subito la forma corretta; per l’orario usa [PREP] se manca o è errata la costruzione «alle + numero»; per il presente indicativo (vado, lavoro, studio, torno, esco) usa [VERB]. Usa «→ ...» solo per parole mancanti ([X]) o lessico di professioni/luoghi fuori dal programma A1.",
@@ -262,18 +274,36 @@
       const sentence = element(isStory ? "span" : "p", isStory ? "" : "session-inline-sentence");
       const parts = String(item.prompt || "").split("___");
       sentence.appendChild(document.createTextNode(parts[0]));
-      const input = document.createElement("input");
+      const selectOptions = Array.isArray(item.options) ? item.options : null;
+      const input = document.createElement(selectOptions?.length ? "select" : "input");
       input.className = "session-gap-input";
-      input.type = "text";
-      input.value = current;
-      input.maxLength = isStory ? 24 : 8;
-      input.autocomplete = "off";
-      input.autocapitalize = "off";
-      input.spellcheck = false;
+      if (selectOptions?.length) {
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "— scegli —";
+        input.appendChild(placeholder);
+        selectOptions.forEach((option, optionIndex) => {
+          const choice = document.createElement("option");
+          choice.value = String(option.value ?? optionIndex);
+          choice.textContent = option.label ?? option.value ?? option;
+          input.appendChild(choice);
+        });
+        input.value = String(current);
+      } else {
+        input.type = "text";
+        input.value = current;
+        input.maxLength = isStory ? 24 : 8;
+        input.autocomplete = "off";
+        input.autocapitalize = "off";
+        input.spellcheck = false;
+      }
       input.disabled = !canStudentEdit();
-      input.setAttribute("aria-label", isStory ? `Forma verbale per ${item.id}` : `Preposizione per ${item.place || item.id}`);
+      input.setAttribute("aria-label", item.ariaLabel || (isStory ? `Risposta per ${item.id}` : `Preposizione per ${item.place || item.id}`));
       input.addEventListener("input", () => setAnswerDraft(section.id, item.id, input.value));
-      input.addEventListener("change", () => persistAnswer(section.id, item.id, input.value.trim()));
+      input.addEventListener("change", () => {
+        setAnswerDraft(section.id, item.id, input.value);
+        persistAnswer(section.id, item.id, input.value.trim());
+      });
       sentence.append(input, document.createTextNode(parts.slice(1).join("___")));
       row.appendChild(sentence);
       if (section.autoCorrection) {
@@ -293,11 +323,8 @@
           input.classList.toggle("is-correct", correct);
           input.classList.toggle("is-incorrect", !correct);
           feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
-          const answer = item.answer || (item.answers || [])[0] || "";
-          feedback.textContent = correct
-            ? `🇮🇹 Esatto: «${answer}». ${section.autoCorrection === "preposition" ? "Con questo luogo si usa questa preposizione." : "Hai scelto la forma corretta per il soggetto."}\n🇷🇺 Верно: «${answer}». ${section.autoCorrection === "preposition" ? "С этим местом используется этот предлог." : "Это правильная форма для данного подлежащего."}`
-            : `🇮🇹 Non ancora. La risposta attesa è «${answer}». ${section.autoCorrection === "preposition" ? "Con questo luogo si usa questa preposizione." : "Controlla il soggetto: io o noi."}\n🇷🇺 Пока неверно. Правильный ответ: «${answer}». ${section.autoCorrection === "preposition" ? "С этим местом используется этот предлог." : "Проверь подлежащее: io или noi."}`;
-          feedback.hidden = false;
+          feedback.textContent = correct ? "" : autoFeedbackText(section, item);
+          feedback.hidden = correct;
         };
         input.addEventListener("change", check);
         input.addEventListener("blur", check);
@@ -384,7 +411,11 @@
             if (!await persistAnswer(section.id, item.id, testo)) {
               throw new Error("La risposta non è stata salvata. Controlla la connessione e riprova.");
             }
-            const expected = item.answer ? `Risposta attesa (solo come riferimento, possono essere corrette formulazioni equivalenti): ${item.answer}` : "";
+            const expected = item.answer
+              ? section.id === "caccia_errori"
+                ? `Esempio di risposta attesa per questa correzione (non è l'unica soluzione accettabile; accetta anche varianti grammaticalmente corrette e naturali nel contesto): ${item.answer}`
+                : `Risposta attesa (solo come riferimento, possono essere corrette formulazioni equivalenti): ${item.answer}`
+              : "";
             const consegna = [section.title, section.instructions, item.prompt, expected].filter(Boolean).join("\n");
             try {
               const response = await fetch("https://correttore-italiano.parloitaliano-kz.workers.dev", {
@@ -475,9 +506,8 @@
         : autoCorrect !== null ? autoCorrect : aiCorrect;
     if (displayedCorrect !== null) answerNode.classList.add(displayedCorrect ? "is-correct" : "is-incorrect");
     card.appendChild(answerNode);
-    if (section.autoCorrection && saved !== "") {
-      const expected = item.answer || (item.answers || [])[0] || "";
-      card.appendChild(element("p", `session-auto-feedback ${autoCorrect ? "is-correct" : "is-incorrect"}`, autoFeedbackText(section, expected, autoCorrect)));
+    if (section.autoCorrection && saved !== "" && !autoCorrect) {
+      card.appendChild(element("p", "session-auto-feedback is-incorrect", autoFeedbackText(section, item)));
     }
     if (review.grade) {
       card.appendChild(element("p", `session-feedback ${review.grade === "approved" ? "is-correct" : "is-incorrect"}`, `Esito dell’insegnante: ${review.grade === "approved" ? "approvata" : "non approvata"}.`));

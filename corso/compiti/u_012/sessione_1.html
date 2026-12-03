@@ -25,9 +25,9 @@
     .session-section[hidden] { display: none; }
     .session-section#session-section-1:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
     .session-section#session-section-1 > h2, .session-section#session-section-1 > .session-instructions { grid-column: 1 / -1; }
-    .session-section#session-section-3:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
-    .session-section#session-section-3 > h2, .session-section#session-section-3 > .session-instructions { grid-column: 1 / -1; }
-    .session-section#session-section-3 .session-item { margin-top: 8px; padding: 11px; }
+         .session-section#session-section-4:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+     .session-section#session-section-4 > h2, .session-section#session-section-4 > .session-instructions { grid-column: 1 / -1; }
+     .session-section#session-section-4 .session-item { margin-top: 8px; padding: 11px; }
     .session-section#session-section-3 .session-item > textarea:not(.session-comment) { height: 3.4em; min-height: 3.4em; max-height: 3.4em; resize: none; }
     .session-section#session-section-1 .session-inline-row { flex-direction: column; align-items: center; gap: 7px; }
     .session-section#session-section-1 .session-inline-number { align-self: flex-start; }
@@ -79,8 +79,10 @@
     .session-true-false-option:focus-within { outline: 3px solid rgba(189,105,77,.5); outline-offset: 2px; }
     .session-true-false-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
     .session-true-false-option:has(input:disabled) { cursor: not-allowed; opacity: .7; }
-    .session-answer { padding: 12px; border-radius: 9px; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .session-feedback { padding: 11px; border-left: 4px solid var(--accent); background: #fff8f2; white-space: pre-wrap; }
+          .session-answer { padding: 12px; border-radius: 9px; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .session-answer.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+      .session-answer.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+      .session-feedback { padding: 11px; border-left: 4px solid var(--accent); background: #fff8f2; white-space: pre-wrap; }
     .session-review-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .session-review-controls .secondary { border: 1px solid #a51d1d; background: #fff; color: #a51d1d; }
     .session-grade { display: inline-block; margin-top: 9px; padding: 4px 9px; border-radius: 20px; font-size: .84rem; font-weight: 800; }
@@ -89,7 +91,7 @@
     #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
     #session-message[hidden] { display: none; } #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; } #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-review-controls button { flex: 1; } .session-section#session-section-1:not([hidden]), .session-section#session-section-3:not([hidden]) { display: block; } }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-review-controls button { flex: 1; } .session-section#session-section-1:not([hidden]), .session-section#session-section-4:not([hidden]) { display: block; } }
   </style>
 </head>
 <body>
@@ -167,9 +169,30 @@
         ]
       },
       {
+        "id": "giulia",
+        "type": "inline_story",
+        "autoCorrection": "choice",
+        "title": "4. La domenica di Giulia a Milano",
+        "postTitle": "La domenica di Giulia a Milano",
+        "postMeta": "Una domenica a Milano",
+        "instructions": "🇮🇹 Giulia è la cugina dei tre gemelli e abita a Milano. Completa il racconto della sua domenica scegliendo la preposizione o la parola-ponte giusta per ogni spazio.\n🇷🇺 Джулия — двоюродная сестра трёх близнецов, она живёт в Милане. Дополните рассказ о её воскресенье, выбрав подходящий предлог или слово-связку для каждого пропуска.",
+        "items": [
+          {"id":"giulia1","prompt":"La domenica mattina Giulia non va (1) ___ università e non va nemmeno (2) ___","options":[{"value":"all’","label":"all’"},{"value":"in","label":"in"},{"value":"dall’","label":"dall’"}],"answer":"all’","ariaLabel":"Spazio 1, preposizione prima di università","hintIt":"Controlla la preposizione richiesta da università quando indica la destinazione.","hintRu":"Проверь предлог, который нужен перед словом università, когда речь идёт о направлении."},
+          {"id":"giulia2","prompt":"___ ufficio: resta (3) ___","options":[{"value":"al","label":"al"},{"value":"in","label":"in"},{"value":"a","label":"a"}],"answer":"in","ariaLabel":"Spazio 2, preposizione prima di ufficio","hintIt":"Ripassa la costruzione usata con ufficio quando indica il luogo in cui si resta.","hintRu":"Вспомни конструкцию со словом ufficio, когда оно указывает место, где кто-то остаётся."},
+          {"id":"giulia3","prompt":"___ casa fino alle dieci e fa colazione con calma.\n\n(4) ___","options":[{"value":"a","label":"a"},{"value":"in","label":"in"},{"value":"al","label":"al"}],"answer":"a","ariaLabel":"Spazio 3, preposizione prima di casa","hintIt":"Quale preposizione accompagna casa nell’espressione che completa «resta ...»?","hintRu":"Какой предлог употребляется со словом casa в выражении со значением «остаётся ...»?"},
+          {"id":"giulia4","prompt":"___ esce di casa, incontra la sua amica Chiara e vanno insieme (5) ___","options":[{"value":"Quando","label":"Quando"},{"value":"Perché","label":"Perché"},{"value":"Invece","label":"Invece"}],"answer":"Quando","ariaLabel":"Spazio 4, parola che introduce il momento","hintIt":"Scegli la parola che introduce il momento in cui Giulia esce di casa.","hintRu":"Выбери слово, которое указывает, когда Джулия выходит из дома."},
+          {"id":"giulia5","prompt":"___ centro. Le due ragazze non vanno mai (6) ___","options":[{"value":"al","label":"al"},{"value":"in","label":"in"},{"value":"a","label":"a"}],"answer":"in","ariaLabel":"Spazio 5, preposizione prima di centro","hintIt":"Controlla la preposizione usata con centro quando si indica la destinazione.","hintRu":"Проверь предлог, который употребляется со словом centro, когда речь идёт о направлении."},
+          {"id":"giulia6","prompt":"___ palestra la domenica: (7) ___","options":[{"value":"in","label":"in"},{"value":"alla","label":"alla"},{"value":"a","label":"a"}],"answer":"in","ariaLabel":"Spazio 6, preposizione prima di palestra","hintIt":"Ripensa all’espressione abituale usata per dire che si frequenta questo luogo per fare sport.","hintRu":"Вспомни устойчивое выражение, которое обозначает посещение этого места для занятий спортом."},
+          {"id":"giulia7","prompt":"___, preferiscono fare una passeggiata e poi pranzare (8) ___","options":[{"value":"perché","label":"perché"},{"value":"invece","label":"invece"},{"value":"quando","label":"quando"}],"answer":"invece","ariaLabel":"Spazio 7, parola-ponte di contrasto","hintIt":"La frase contrappone ciò che le ragazze non fanno a ciò che preferiscono.","hintRu":"В предложении противопоставляются то, чего девушки не делают, и то, что они предпочитают."},
+          {"id":"giulia8","prompt":"___ trattoria.\n\nNel pomeriggio Chiara torna (9) ___","options":[{"value":"in","label":"in"},{"value":"alla","label":"alla"},{"value":"al","label":"al"}],"answer":"in","ariaLabel":"Spazio 8, preposizione prima di trattoria","hintIt":"Controlla la preposizione che accompagna trattoria per indicare il luogo del pranzo.","hintRu":"Проверь предлог, который употребляется со словом trattoria, чтобы указать место обеда."},
+          {"id":"giulia9","prompt":"___ casa per studiare, (10) ___","options":[{"value":"a","label":"a"},{"value":"in","label":"in"},{"value":"da","label":"da"}],"answer":"a","ariaLabel":"Spazio 9, preposizione prima di casa","hintIt":"Ripassa la preposizione usata con casa per indicare il rientro a casa.","hintRu":"Вспомни предлог со словом casa, который обозначает возвращение домой."},
+          {"id":"giulia10","prompt":"___ Giulia va al museo o a teatro con il suo ragazzo!","options":[{"value":"perché","label":"perché"},{"value":"ma","label":"ma"},{"value":"invece","label":"invece"}],"answer":"invece","ariaLabel":"Spazio 10, parola-ponte di contrasto","hintIt":"Scegli il connettivo che mette a confronto ciò che fanno Chiara e Giulia.","hintRu":"Выбери союз, который противопоставляет занятия Кьяры и Джулии."}
+        ]
+      },
+      {
         "id": "caccia_errori",
         "aiCorrection": true,
-        "title": "4. Caccia all’errore!",
+        "title": "5. Caccia all’errore!",
         "instructions": "Ogni frase contiene un errore. Riscrivila correttamente.",
         "items": [
           {"id":"correction1","prompt":"Il venerdì sera Paolo va in cinema con i suoi amici.","answer":"Il venerdì sera Paolo va al cinema con i suoi amici."},
@@ -183,7 +206,7 @@
       {
         "id": "settimana",
         "aiCorrection": true,
-        "title": "5. La mia settimana tipo",
+        "title": "6. La mia settimana tipo",
         "instructions": "Scrivi almeno una frase per domanda. Usa il presente, le preposizioni e gli avverbi di frequenza.",
         "items": [
           {"id":"week1","prompt":"Dal lunedì al venerdì, dove vai per lavoro o per studiare e a che ora torni a casa?"},
