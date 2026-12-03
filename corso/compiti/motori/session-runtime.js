@@ -338,16 +338,17 @@
             if (!await persistAnswer(section.id, item.id, testo)) {
               throw new Error("La risposta non è stata salvata. Controlla la connessione e riprova.");
             }
-            const expected = item.answer ? ` Risposta attesa: ${item.answer}` : "";
+            const expected = item.answer ? `Risposta attesa (solo come riferimento, possono essere corrette formulazioni equivalenti): ${item.answer}` : "";
+            const consegna = [section.title, section.instructions, item.prompt, expected].filter(Boolean).join("\n");
             try {
               const response = await fetch("https://correttore-italiano.parloitaliano-kz.workers.dev", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                   testo,
-                  consegna: `${item.prompt || section.title}${expected}`,
+                  consegna,
                   livello: "A1 - metà percorso",
-                  istruzioni: "Sei un correttore, non un interlocutore. Valuta solo la risposta dello studente rispetto alla consegna. Considera corrette formulazioni equivalenti. Se contenuto e grammatica sono corretti, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, scrivi una versione completa e corretta in italiano e aggiungi una spiegazione molto breve e semplice in russo, adatta a uno studente A1 a metà percorso. Per l’esercizio 4 correggi la frase mantenendone il significato; per l’esercizio 5 valuta la risposta rispetto alla domanda. Non inventare errori o informazioni mancanti. Non aggiungere saluti, introduzioni, titoli, elenchi, complimenti, consigli o domande."
+                  istruzioni: "Sei un correttore, non un interlocutore. Valuta la risposta usando esclusivamente il contesto e la consegna qui sopra: non dedurre il criterio dal numero dell’esercizio e non applicare istruzioni di altri esercizi. Segui il tipo di attività richiesto: se si chiede di correggere o riformulare una frase, correggila mantenendone il significato; se si chiede di rispondere a una domanda o di produrre un testo, valuta pertinenza, contenuto e grammatica secondo la consegna, senza imporre una risposta modello. Considera corrette formulazioni equivalenti. Se contenuto e grammatica sono corretti, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, scrivi una versione completa e corretta in italiano e aggiungi una spiegazione molto breve e semplice in russo, adatta a uno studente A1 a metà percorso. Non inventare errori o informazioni mancanti. Non aggiungere saluti, introduzioni, titoli, elenchi, complimenti, consigli o domande."
                 })
               });
               const responseText = await response.text();
