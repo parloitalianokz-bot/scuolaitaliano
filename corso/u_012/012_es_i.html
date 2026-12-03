@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Scegli e coniuga andare o venire al presente in base alla direzione del movimento. Unità 12, Esercizio I." />
+  <title>Unità 12 — Andare o venire? · Esercizio I</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1" />
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    .grammar-link-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 4px 0;
+      padding: 9px 14px;
+      border: 1px solid var(--primary-dark);
+      border-radius: 10px;
+      background: var(--primary-dark);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .grammar-link-button:hover { background: var(--primary); }
+    .grammar-link-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  </style>
+</head>
+<body data-page-key="012_es_i">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 12 · Grammatica</span>
+      <h1>Andare o venire?</h1>
+      <p class="hero-subtitle">Scegli la direzione giusta e coniuga il verbo al presente.</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">🧭 Esercizio I · Scegli la direzione giusta!</h2>
+      <div class="instruction-text">
+        <p>Prima di iniziare, rileggi la scheda grammaticale su <em>andare</em> e <em>venire</em>. Poi completa ogni frase coniugando al presente il verbo giusto. In classe lavorate a turni e spiegate perché avete scelto quel verbo.</p>
+        <p lang="ru">Перед выполнением загляни в грамматическую памятку о глаголах <em>andare</em> и <em>venire</em>. Затем дополни предложения, поставив нужный глагол в настоящее время. В классе работайте по очереди и объясняйте свой выбор.</p>
+        <a class="grammar-link-button" href="venire.html">📘 Venire, andare e arrivare</a>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa le frasi con andare o venire">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="venire.html" hidden>Ripassa la scheda grammaticale →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=5"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script src="012_unit-nav.js?v=2"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 12,
+      exercisePath: "012_es_i",
+      itemsLabel: "Frase",
+      sentences: [
+        {
+          id: "i1",
+          hints: [
+            { lang: "it", text: "Indizio: osserva l’espressione «da te». La destinazione coincide con il luogo in cui si trova l’interlocutore?" },
+            { lang: "ru", text: "Подсказка: обрати внимание на выражение «da te». Место назначения — там, где находится собеседник?" }
+          ],
+          parts: ["Io ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "vengo" }, " da te fra un’ora."]
+        },
+        {
+          id: "i2",
+          hints: [
+            { lang: "it", text: "Indizio: il mare è il luogo in cui si dirigono insieme le persone che parlano?" },
+            { lang: "ru", text: "Подсказка: море — это место, куда вместе направляются говорящие?" }
+          ],
+          parts: ["In estate, di solito, noi ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "andiamo" }, " al mare."]
+        },
+        {
+          id: "i3",
+          hints: [
+            { lang: "it", text: "Indizio: chi parla è già a casa; chiediti verso quale luogo si sta muovendo Marco." },
+            { lang: "ru", text: "Подсказка: говорящий уже дома; подумай, куда направляется Марко." }
+          ],
+          parts: ["(Al telefono, sei già a casa) «Marco, a che ora ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "vieni" }, " a casa?»"]
+        },
+        {
+          id: "i4",
+          hints: [
+            { lang: "it", text: "Indizio: il supermercato è il luogo in cui si trova chi parla o l’interlocutore, oppure è un’altra destinazione?" },
+            { lang: "ru", text: "Подсказка: говорящий или собеседник находится в супермаркете, или это другое место назначения?" }
+          ],
+          parts: ["Antonio ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "va" }, " al supermercato a fare la spesa."]
+        },
+        {
+          id: "i5",
+          hints: [
+            { lang: "it", text: "Indizio: l’invito propone all’interlocutore di unirsi a chi parla." },
+            { lang: "ru", text: "Подсказка: собеседника приглашают присоединиться к говорящему." }
+          ],
+          parts: ["Io vado a fare due passi; ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "vieni" }, " anche tu?"]
+        },
+        {
+          id: "i6",
+          hints: [
+            { lang: "it", text: "Indizio: il lavoro è il luogo in cui si trova chi parla o una destinazione diversa?" },
+            { lang: "ru", text: "Подсказка: работа — это место, где находится говорящий, или другое место назначения?" }
+          ],
+          parts: ["Il sabato io non ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "vado" }, " a lavorare."]
+        },
+        {
+          id: "i7",
+          hints: [
+            { lang: "it", text: "Indizio: considera separatamente «i miei amici» e «io». Il cinema è un punto d’incontro con chi parla o un’altra destinazione?" },
+            { lang: "ru", text: "Подсказка: рассмотри отдельно «i miei amici» и «io». Кинотеатр — это место встречи с говорящим или другая цель?" }
+          ],
+          parts: ["I miei amici ", { id: "amici", input: true, placeholder: "andare o venire", correct: "vanno" }, " al cinema; io invece non ", { id: "io", input: true, placeholder: "andare o venire", correct: "vado" }, " con loro, perché ho da fare."]
+        },
+        {
+          id: "i8",
+          hints: [
+            { lang: "it", text: "Indizio: «a casa nostra» indica il luogo in cui si trovano le persone che parlano?" },
+            { lang: "ru", text: "Подсказка: выражение «a casa nostra» указывает на место, где находятся говорящие?" }
+          ],
+          parts: ["A casa nostra stasera ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "vengono" }, " alcuni ospiti."]
+        },
+        {
+          id: "i9",
+          hints: [
+            { lang: "it", text: "Indizio: la scuola è il luogo in cui si trovano chi parla o l’interlocutore, oppure un’altra destinazione?" },
+            { lang: "ru", text: "Подсказка: школа — это место, где находятся говорящий или собеседник, или другая цель?" }
+          ],
+          parts: ["I bambini ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "vanno" }, " a scuola tutti i giorni."]
+        },
+        {
+          id: "i10",
+          hints: [
+            { lang: "it", text: "Indizio: «da noi» indica il luogo in cui si trova chi parla insieme ad altre persone?" },
+            { lang: "ru", text: "Подсказка: выражение «da noi» указывает на место, где говорящий находится вместе с другими людьми?" }
+          ],
+          parts: ["La zia Franca ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "viene" }, " da noi domenica."]
+        },
+        {
+          id: "i11",
+          hints: [
+            { lang: "it", text: "Indizio: la casa di Francesco coincide con il luogo in cui si trova chi parla o l’interlocutore?" },
+            { lang: "ru", text: "Подсказка: дом Франческо — это место, где находится говорящий или собеседник?" }
+          ],
+          parts: ["Domani io e Marco ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "andiamo" }, " a casa di Francesco."]
+        },
+        {
+          id: "i12",
+          hints: [
+            { lang: "it", text: "Indizio: l’invito è rivolto a una persona o a più persone? Il gruppo di chi parla è incluso nella proposta?" },
+            { lang: "ru", text: "Подсказка: приглашение обращено к одному человеку или к нескольким? Говорящий предлагает присоединиться к своей компании?" }
+          ],
+          parts: ["Perché non ", { id: "verbo", input: true, placeholder: "andare o venire", correct: ["vieni", "venite"] }, " al cinema con noi?"]
+        },
+        {
+          id: "i13",
+          hints: [
+            { lang: "it", text: "Indizio: Giorgio è invitato a condividere la passeggiata con la persona che parla?" },
+            { lang: "ru", text: "Подсказка: Джорджо приглашают пойти на прогулку вместе с говорящим?" }
+          ],
+          parts: ["Giorgio, ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "vieni" }, " a fare una passeggiata con me?"]
+        },
+        {
+          id: "i14",
+          hints: [
+            { lang: "it", text: "Indizio: chi parla incontra i ragazzi per strada e chiede la loro destinazione. È il luogo in cui si trova chi parla?" },
+            { lang: "ru", text: "Подсказка: говорящий встречает ребят на улице и спрашивает, куда они направляются. Он сам находится в этом месте?" }
+          ],
+          parts: ["(Incontri i tuoi amici per strada) «Ragazzi, dove ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "andate" }, "?»"]
+        },
+        {
+          id: "i15",
+          hints: [
+            { lang: "it", text: "Indizio: lo studio del dottore è il luogo in cui si trova chi parla o una destinazione diversa?" },
+            { lang: "ru", text: "Подсказка: кабинет врача — это место, где находится говорящий, или другое место назначения?" }
+          ],
+          parts: ["Oggi io ", { id: "verbo", input: true, placeholder: "andare o venire", correct: "vado" }, " dal dottore, perché non sto bene."]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

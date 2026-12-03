@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Introduzione e attività di pre-lettura dell’Unità 12: I fratelli gemelli." />
+  <title>Unità 12 — I fratelli gemelli</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/reading.css?v=1" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    main { width: min(100%, 900px); }
+    .page-heading { margin-top: 8px; }
+    .intro-card {
+      margin: 0 auto 22px;
+      padding: clamp(18px, 4vw, 30px);
+      border: 1px solid #d8e5d8;
+      border-radius: 22px;
+      background: rgba(255, 254, 250, .96);
+      box-shadow: 0 10px 30px rgba(43, 69, 46, .12);
+    }
+    .hero-figure { margin: 0; }
+    .hero-figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 15px;
+      object-fit: cover;
+      background: #edf4ed;
+    }
+    .hero-figure figcaption {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: .95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .elicitation { border-left: 5px solid var(--accent); }
+    .elicitation h2 {
+      margin: 0 0 7px;
+      color: var(--primary-dark);
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      line-height: 1.4;
+      text-align: center;
+    }
+    .elicitation .lead { margin: 0 0 20px; color: var(--text-muted); line-height: 1.55; text-align: center; }
+    .elicitation .lead span { display: block; margin-top: 4px; }
+    .elicitation ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: discussion; }
+    .elicitation ol > li {
+      position: relative;
+      margin: 0;
+      padding: 15px 16px 15px 54px;
+      border: 1px solid #e6e9df;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #fff, #f8faf5);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      counter-increment: discussion;
+    }
+    .elicitation ol > li::before {
+      content: counter(discussion);
+      position: absolute;
+      top: 14px;
+      left: 15px;
+      display: grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 800;
+    }
+    .elicitation ul { display: grid; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .elicitation ul li { margin: 0; padding: 9px 12px; border: 1px solid #dce8dc; border-radius: 10px; background: var(--primary-light); color: var(--primary-dark); font-weight: 650; }
+    .translation { display: block; margin-top: 5px; color: var(--text-muted); font-size: .94em; }
+    .answer-frame { margin-top: 13px; padding: 12px 15px; border: 1px dashed #8eaa91; border-radius: 12px; background: #f2f7ef; color: var(--primary-dark); }
+    .answer-frame strong { display: block; margin-bottom: 4px; font-size: .9rem; }
+    .answer-frame p { margin: 0; font-weight: 750; }
+    .answer-frame .translation { font-weight: 500; }
+    .poll-intro { margin: 18px 0 10px; color: var(--primary-dark); font-weight: 700; }
+    .poll-intro span { display: block; margin-top: 3px; color: var(--text-muted); font-weight: 500; }
+    .poll-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .poll-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 54px;
+      padding: 10px 12px 10px 15px;
+      border: 1px solid var(--primary-dark);
+      border-radius: 14px;
+      background: var(--primary-dark);
+      color: #fff;
+      font: inherit;
+      font-weight: 750;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 9px rgba(35, 58, 39, .07);
+      transition: background .16s, border-color .16s, transform .16s, box-shadow .16s;
+    }
+    .poll-chip:hover:not(:disabled) { transform: translateY(-2px); border-color: #1e3d27; background: #1e3d27; box-shadow: 0 6px 14px rgba(35, 58, 39, .18); }
+    .poll-chip:disabled { cursor: wait; opacity: .65; }
+    .poll-chip.is-voted { border-color: var(--accent); background: #356b45; box-shadow: 0 0 0 3px rgba(71, 119, 85, .2); }
+    .poll-count {
+      display: inline-grid;
+      flex: 0 0 auto;
+      min-width: 29px;
+      height: 29px;
+      place-items: center;
+      padding: 0 7px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .18);
+      color: #fff;
+      font-size: .88rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .poll-status { min-height: 1.4em; margin: 10px 0 0; color: var(--text-muted); font-size: .88rem; }
+    .poll-reset-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .poll-reset {
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid #d8ccb5;
+      border-radius: 8px;
+      background: rgba(255, 254, 250, .8);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: .78rem;
+      cursor: pointer;
+    }
+    .poll-reset:hover { border-color: var(--accent); color: var(--accent); }
+    .intro-cta-row { display: flex; justify-content: flex-end; margin: 0 auto 28px; }
+    .intro-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 22px;
+      border-radius: 13px;
+      background: var(--primary-dark);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 7px 18px rgba(43, 69, 46, .18);
+      transition: background .16s, transform .16s;
+    }
+    .intro-cta:hover { transform: translateY(-1px); background: #1e3d27; }
+    @media (max-width: 600px) {
+      body { padding: 20px 12px; }
+      .intro-card { padding: 18px; border-radius: 18px; }
+      .elicitation ol > li { padding: 13px 13px 13px 48px; }
+      .elicitation ol > li::before { top: 12px; left: 12px; }
+      .poll-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .poll-chip { min-height: 50px; padding: 8px 9px 8px 11px; font-size: .92rem; }
+      .elicitation ol > li { font-size: 1rem; }
+      .intro-cta-row { justify-content: stretch; }
+      .intro-cta { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .poll-chip, .intro-cta { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="unit-navigation"></div>
+
+    <div class="page-heading">
+      <span class="eyebrow">Introduzione · Unità 12</span>
+    </div>
+    <header class="page-heading">
+      <h1>I fratelli gemelli</h1>
+      <p class="subtitle" lang="ru">Братья-близнецы — Знакомство с темой и героями</p>
+    </header>
+
+    <figure class="intro-card hero-figure">
+      <img src="img/01_gemelli.webp" alt="Paolo, Marcello e Massimiliano: i tre fratelli gemelli" fetchpriority="high" />
+      <figcaption>👤 Paolo · 👤 Marcello · 👤 Massimiliano</figcaption>
+    </figure>
+
+    <section class="intro-card elicitation" aria-labelledby="elicitation-title">
+      <h2 id="elicitation-title">💡 Prima di guardare il video · Перед просмотром</h2>
+      <p class="lead">Discutiamo insieme (potete rispondere in italiano o in russo).<span lang="ru">Обсудите в группе (можно отвечать по-итальянски или по-русски).</span></p>
+      <ol>
+        <li>Il titolo del testo è <span lang="it">«I fratelli gemelli»</span>. Secondo voi, i gemelli hanno sempre lo stesso carattere e gli stessi interessi, oppure possono essere molto diversi?<span class="translation" lang="ru">Название текста — «I fratelli gemelli» («Братья-близнецы»). Как вы думаете, близнецы всегда похожи по характеру и интересам или могут быть совсем разными?</span></li>
+        <li>Guardate la prima immagine della storia (Paolo, Marcello e Massimiliano):<span class="translation" lang="ru">Посмотрите на первый кадр истории (Паоло, Марчелло и Массимилиано):</span>
+          <ul>
+            <li>Chi di loro, secondo voi, ama lo sport?<span class="translation" lang="ru">Кто из них, по-вашему, любит спорт?</span></li>
+            <li>Chi ama le feste e gli amici?<span class="translation" lang="ru">Кто любит шумные вечеринки и друзей?</span></li>
+            <li>E chi preferisce i libri e il silenzio?<span class="translation" lang="ru">А кто предпочитает книги и тишину?</span></li>
+          </ul>
+          <div class="answer-frame"><strong>Per formulare un’ipotesi:</strong><p lang="it">Secondo me, Paolo / Marcello / Massimiliano ama…</p><span class="translation" lang="ru">Чтобы высказать предположение: «По-моему, Паоло / Марчелло / Массимилиано любит…»</span></div>
+        </li>
+        <li>Quali parole ed espressioni italiane sul tema <span lang="it">«Il tempo libero»</span> conoscete già? (Per esempio: <span lang="it">il cinema, lo sport, i libri, ascoltare la musica...</span>)<span class="translation" lang="ru">Какие итальянские слова и выражения на тему «Свободное время» вы уже знаете?</span></li>
+      </ol>
+
+      <p class="poll-intro">Scegliete le parole che già conoscete o che vorreste usare:<span lang="ru">Выберите слова, которые уже знаете или хотели бы использовать:</span></p>
+      <div id="intro-poll" class="poll-chips" aria-label="Vota le parole italiane" aria-busy="true">
+        <button class="poll-chip" type="button" data-poll-word="cinema" disabled><span lang="it">il cinema</span><span class="poll-count" aria-live="polite">…</span></button>
+        <button class="poll-chip" type="button" data-poll-word="sport" disabled><span lang="it">lo sport</span><span class="poll-count" aria-live="polite">…</span></button>
+        <button class="poll-chip" type="button" data-poll-word="libri" disabled><span lang="it">i libri</span><span class="poll-count" aria-live="polite">…</span></button>
+        <button class="poll-chip" type="button" data-poll-word="musica" disabled><span lang="it">la musica</span><span class="poll-count" aria-live="polite">…</span></button>
+        <button class="poll-chip" type="button" data-poll-word="amici" disabled><span lang="it">gli amici</span><span class="poll-count" aria-live="polite">…</span></button>
+        <button class="poll-chip" type="button" data-poll-word="pizzeria" disabled><span lang="it">la pizzeria</span><span class="poll-count" aria-live="polite">…</span></button>
+      </div>
+      <p id="poll-status" class="poll-status" role="status" aria-live="polite">Caricamento dei voti… / Загрузка голосов…</p>
+      <div id="poll-reset-row" class="poll-reset-row" hidden>
+        <button id="poll-reset" class="poll-reset" type="button">↺ Azzera i voti / Сбросить голоса</button>
+      </div>
+    </section>
+
+    <div class="intro-cta-row">
+      <a class="intro-cta" href="012_lettura.html">Guarda il video e leggi il testo / Смотреть видео и читать текст →</a>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="012_unit-nav.js?v=1"></script>
+  <script>
+    (() => {
+      "use strict";
+      const config = {
+        databaseURL: "https://esercizi-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "esercizi-parlo-italiano"
+      };
+      const words = ["cinema", "sport", "libri", "musica", "amici", "pizzeria"];
+      const poll = document.getElementById("intro-poll");
+      const status = document.getElementById("poll-status");
+      const resetRow = document.getElementById("poll-reset-row");
+      const resetButton = document.getElementById("poll-reset");
+      let pollRef = null;
+
+      let storedSession = {};
+      try { storedSession = JSON.parse(localStorage.getItem("parlo_session") || "{}"); } catch (_) {}
+      const isTeacher = storedSession.loginVerified === true && storedSession.isTeacher === true && Boolean(storedSession.teacher) && !window.ParloTeacherPreview;
+      resetRow.hidden = !isTeacher;
+
+      function showStatus(message) { status.textContent = message; }
+      function setBusy(busy) {
+        poll.setAttribute("aria-busy", String(busy));
+        poll.querySelectorAll(".poll-chip").forEach(button => { button.disabled = busy; });
+      }
+      function renderCounts(value) {
+        words.forEach(word => {
+          const button = poll.querySelector(`[data-poll-word="${word}"]`);
+          const count = Math.max(0, Number(value?.[word]) || 0);
+          button.querySelector(".poll-count").textContent = String(count);
+          button.setAttribute("aria-label", `${button.querySelector('[lang="it"]').textContent}: ${count} voti`);
+        });
+      }
+
+      try {
+        if (!window.firebase) throw new Error("Firebase non disponibile");
+        if (!firebase.apps.length) firebase.initializeApp(config);
+        const session = window.ParloSession || {};
+        const rawGroup = String(session.group || storedSession.group || "sconosciuto");
+        const groupKey = rawGroup.trim().replace(/[.#$\/\[\]]/g, "_");
+        if (!groupKey || groupKey === "sconosciuto") throw new Error("Gruppo non disponibile");
+        pollRef = firebase.database().ref(`u_012/intro_poll/${groupKey}`);
+
+        pollRef.on("value", snapshot => {
+          renderCounts(snapshot.val() || {});
+          setBusy(false);
+          showStatus("Voti aggiornati in tempo reale per il gruppo. / Голоса группы обновляются в реальном времени.");
+        }, () => {
+          setBusy(true);
+          showStatus("Impossibile caricare i voti. Verifica la connessione. / Не удалось загрузить голоса. Проверьте подключение.");
+        });
+
+        poll.querySelectorAll("[data-poll-word]").forEach(button => {
+          button.addEventListener("click", async () => {
+            const word = button.dataset.pollWord;
+            if (!words.includes(word)) return;
+            button.classList.add("is-voted");
+            window.setTimeout(() => button.classList.remove("is-voted"), 650);
+            button.disabled = true;
+            try {
+              await pollRef.child(word).transaction(current => (Number(current) || 0) + 1);
+              showStatus("Il tuo voto è stato aggiunto. / Ваш голос учтён.");
+            } catch (_) {
+              showStatus("Voto non riuscito. Riprova tra poco. / Не удалось учесть голос. Попробуйте ещё раз чуть позже.");
+            } finally {
+              button.disabled = false;
+            }
+          });
+        });
+
+        resetButton.addEventListener("click", async () => {
+          if (!isTeacher || !window.confirm("Azzerare i voti di questo gruppo? / Сбросить голоса этой группы?")) return;
+          resetButton.disabled = true;
+          try {
+            const emptyCounts = Object.fromEntries(words.map(word => [word, 0]));
+            await pollRef.set(emptyCounts);
+            showStatus("Voti azzerati per il gruppo. / Голоса группы сброшены.");
+          } catch (_) {
+            showStatus("Impossibile azzerare i voti. Verifica i privilegi Firebase. / Не удалось сбросить голоса. Проверьте права доступа Firebase.");
+          } finally {
+            resetButton.disabled = false;
+          }
+        });
+      } catch (_) {
+        setBusy(true);
+        showStatus("Voti non disponibili: accedi da un gruppo e verifica la connessione. / Голоса недоступны: войдите в группу и проверьте подключение.");
+      }
+    })();
+  </script>
+</body>
+</html>

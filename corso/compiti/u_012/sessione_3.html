@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unità 12 · Sessione 3</title>
+</head>
+<body>
+  <p>Caricamento del compito…</p>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
+
+      if (preview) {
+        params.set("preview", "1");
+        params.set("unit", "12");
+        params.set("title", "Unità 12 · Sessione 3");
+        params.set("description", "Sessione 3 · Dopo la Lezione 3 · Venire, andare, arrivare e da solo/a/i/e");
+        params.set("exercises", JSON.stringify([
+          "u012_s3_es1_chat",
+          "u012_s3_es2_reazioni",
+          "u012_s3_es3_da_solo",
+          "u012_s3_es4_ordine_chat",
+          "u012_s3_es5_deittici",
+          "u012_s3_es6_produzione"
+        ]));
+      }
+
+      params.set("sessionPath", location.pathname);
+      location.replace(`../compito_dinamico.html?${params.toString()}`);
+    })();
+  </script>
+</body>
+</html>

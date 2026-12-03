@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unità 12 · Consolidamento 1</title>
+</head>
+<body>
+  <p>Caricamento del compito…</p>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
+
+      if (preview) {
+        params.set("preview", "1");
+        params.set("unit", "12");
+        params.set("title", "🛠️ Consolidamento 1 · Luoghi, abitudini e creatività");
+        params.set("description", "Focus: preposizioni di luogo in / a / al / allo / all’, presente indicativo, piacere e vita personale");
+        params.set("exercises", JSON.stringify([
+          "u012_c1_es1_identikit",
+          "u012_c1_es2_weekend",
+          "u012_c1_es3_ritratto"
+        ]));
+      }
+
+      params.set("sessionPath", location.pathname);
+      location.replace(`../compito_dinamico.html?${params.toString()}`);
+    })();
+  </script>
+</body>
+</html>

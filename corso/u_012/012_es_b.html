@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Completa il racconto I fratelli gemelli con i verbi al presente indicativo, Unità 12." />
+  <title>Unità 12 — I fratelli gemelli · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1" />
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+</head>
+<body data-page-key="012_es_b" data-next-href="012_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 12 · Grammatica</span>
+      <h1>Parlano i gemelli!</h1>
+      <p class="hero-subtitle">Completa il racconto con i verbi al presente indicativo.</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">✍️ Es B · Parlano i gemelli!</h2>
+      <div class="instruction-text">
+        <p lang="ru"><strong>Теперь братья рассказывают о себе сами! Поставьте глаголы в скобках в нужную форму настоящего времени (presente indicativo).</strong></p>
+        <p>Ora parlano i gemelli! Metti i verbi tra parentesi al presente indicativo. Completa gli spazi e controlla le risposte.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa il racconto con i verbi al presente indicativo">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="012_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="012_unit-nav.js?v=2"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 12,
+      exercisePath: "012_es_b",
+      specialChars: ["'", "à", "è", "ì", "ò", "ù", "È"],
+      sentences: [
+        {
+          id: "paolo-presentazione",
+          parts: [
+            "Ciao! Io ", { id: "paolo-essere", input: true, correct: "sono", placeholder: "essere" },
+            " Paolo. Io e i miei fratelli Marcello e Massimiliano ", { id: "fratelli-abitare", input: true, correct: "abitiamo", placeholder: "abitare" },
+            " insieme nello stesso appartamento e ", { id: "fratelli-studiare", input: true, correct: "studiamo", placeholder: "studiare" }, " tutti e tre all’università."
+          ]
+        },
+        {
+          id: "paolo-tempo-libero",
+          parts: [
+            "Di solito, dopo l’università, io ", { id: "paolo-uscire", input: true, correct: "esco", placeholder: "uscire" },
+            " con i miei compagni di corso. La sera non ", { id: "paolo-mangiare", input: true, correct: "mangio", placeholder: "mangiare" },
+            " mai a casa: ", { id: "paolo-preferire", input: true, correct: "preferisco", placeholder: "preferire" }, " andare in pizzeria o in trattoria."
+          ]
+        },
+        {
+          id: "paolo-amici",
+          parts: [
+            "Il sabato e la domenica io e i miei amici ", { id: "amici-andare", input: true, correct: "andiamo", placeholder: "andare" },
+            " in discoteca. Lì noi ", { id: "amici-bere", input: true, correct: "beviamo", placeholder: "bere" },
+            ", ", { id: "amici-fumare", input: true, correct: "fumiamo", placeholder: "fumare" },
+            " e ", { id: "amici-divertirsi", input: true, correct: "ci divertiamo", placeholder: "divertirsi" }, " molto!"
+          ]
+        },
+        {
+          id: "marcello-sport",
+          parts: [
+            "Invece io ", { id: "marcello-essere", input: true, correct: "sono", placeholder: "essere" },
+            " Marcello e ", { id: "marcello-amare", input: true, correct: "amo", placeholder: "amare" },
+            " fare sport. Il lunedì, il mercoledì e il venerdì ", { id: "marcello-piscina", input: true, correct: "vado", placeholder: "andare" },
+            " in piscina; il martedì, il giovedì e il sabato ", { id: "marcello-palestra", input: true, correct: "vado", placeholder: "andare" }, " in palestra."
+          ]
+        },
+        {
+          id: "amici-marcello",
+          parts: [
+            "Anch’io ", { id: "marcello-avere", input: true, correct: "ho", placeholder: "avere" },
+            " molti amici sportivi: loro ", { id: "amici-fare", input: true, correct: "fanno", placeholder: "fare" },
+            " sport tutti i giorni, ", { id: "amici-giocare", input: true, correct: "giocano", placeholder: "giocare" },
+            " a calcio e a tennis, ", { id: "amici-nuotare", input: true, correct: "nuotano", placeholder: "nuotare" },
+            " e ", { id: "amici-sciare", input: true, correct: "sciano", placeholder: "sciare" }, "."
+          ]
+        },
+        {
+          id: "massimiliano-presentazione",
+          parts: [
+            "Io invece ", { id: "massimiliano-essere", input: true, correct: "sono", placeholder: "essere" },
+            " Massimiliano e non ", { id: "massimiliano-avere", input: true, correct: "ho", placeholder: "avere" },
+            " molti amici. Io non ", { id: "massimiliano-discoteca", input: true, correct: "vado", placeholder: "andare" },
+            " mai in discoteca e non ", { id: "massimiliano-palestra", input: true, correct: "vado", placeholder: "andare" }, " mai in palestra."
+          ]
+        },
+        {
+          id: "massimiliano-interessi",
+          parts: [
+            "A me ", { id: "massimiliano-piacere", input: true, correct: "piace", placeholder: "piacere" },
+            " studiare, e dopo l’università di solito ", { id: "massimiliano-biblioteca", input: true, correct: "vado", placeholder: "andare" },
+            " in biblioteca. Qualche volta la sera ", { id: "massimiliano-uscire", input: true, correct: "esco", placeholder: "uscire" },
+            ", però ", { id: "massimiliano-visitare", input: true, correct: "visito", placeholder: "visitare" },
+            " solamente i musei o vado a teatro."
+          ]
+        },
+        {
+          id: "invito-paolo",
+          parts: [
+            "Quando Paolo e Marcello ", { id: "fratelli-uscire", input: true, correct: "escono", placeholder: "uscire" },
+            ", io ", { id: "massimiliano-restare", input: true, correct: "resto", placeholder: "restare" },
+            " a casa. Paolo mi ", { id: "paolo-dire", input: true, correct: "dice", placeholder: "dire" },
+            " sempre: «Massimiliano, perché non ", { id: "paolo-venire", input: true, correct: "vieni", placeholder: "venire" }, " con me al cinema?»."
+          ]
+        },
+        {
+          id: "invito-marcello",
+          parts: [
+            "E Marcello ", { id: "marcello-dire", input: true, correct: ["aggiunge", "dice"], placeholder: "aggiungere / dire" },
+            ": «Dai, Massimiliano, ", { id: "marcello-andare", input: true, correct: "andiamo", placeholder: "andare" },
+            " in palestra insieme!». Ma io ", { id: "massimiliano-restare-final", input: true, correct: "resto", placeholder: "restare" }, " a casa con i miei libri."
+          ]
+        },
+        {
+          id: "ritorno-a-casa",
+          parts: [
+            "Più tardi, quando Paolo e Marcello ", { id: "fratelli-tornare", input: true, correct: "tornano", placeholder: "tornare" },
+            " a casa, ", { id: "fratelli-entrare", input: true, correct: "entrano", placeholder: "entrare" },
+            " in salotto e mi ", { id: "fratelli-trovare", input: true, correct: "trovano", placeholder: "trovare" },
+            " sul divano: io non ", { id: "massimiliano-essere-solo", input: true, correct: "sono", placeholder: "essere" },
+            " solo, con me ", { id: "esserci-ragazza", input: true, correct: "c’è", placeholder: "esserci" }, " sempre una bella ragazza!"
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

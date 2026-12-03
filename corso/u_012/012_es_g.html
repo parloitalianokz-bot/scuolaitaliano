@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dialoghi in coppia con ci e il verbo andare, Unità 12, Esercizio G." />
+  <title>Unità 12 — I fratelli gemelli · Esercizio G</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/speech-exercise.css?v=4" />
+  <link rel="stylesheet" href="../shared/inline-s2s.css?v=2" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+</head>
+<body data-page-key="012_es_g" data-next-href="012_es_h.html" data-next-label="Vai all’esercizio H →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 12 · Conversazione</span>
+      <h1>Quando, come, con chi, perché?</h1>
+      <p class="hero-subtitle">Esercizio G · Dialogo in coppia con ci + andare</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">🔄 Lavorate in coppia a turni!</h2>
+      <div class="instruction-text">
+        <p>Lo Studente A guarda il terzo indizio e sceglie la domanda giusta: <strong>Quando?</strong>, <strong>Come?</strong>, <strong>Con chi?</strong> o <strong>Perché?</strong> Lo Studente B risponde usando <strong>ci</strong> (= lì, in quel posto) e il verbo <strong>andare</strong> coniugato. Poi scambiatevi i ruoli.</p>
+        <p lang="ru">Работайте в парах по очереди! Студент А смотрит на третью подсказку и выбирает подходящий вопрос: Когда? Как? С кем? или Почему / зачем? Студент Б отвечает, используя частицу <strong>ci</strong> (= там, в этом месте) и глагол <strong>andare</strong> в нужной форме. Затем поменяйтесь ролями.</p>
+        <div class="example-dialogue">
+          <strong>Promemoria / Подсказка:</strong><br />
+          <span lang="ru">Частица <strong>ci</strong> заменяет уже названное место и ставится перед глаголом:</span><br />
+          <em>Quando vai in piscina?</em> → <em>Ci vado il lunedì.</em><br />
+          <em>Con chi andate al cinema?</em> → <em>Ci andiamo con Paolo.</em><br />
+          <strong>Domande:</strong> Quando? · Come? · Con chi? · Perché?
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Dialoghi con ci e il verbo andare">
+      <p id="assignment-status" class="assignment-status" role="status" aria-live="polite"></p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Vai direttamente a un indizio"></nav>
+      <div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione degli indizi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="012_es_h.html" hidden>Vai all’esercizio H →</a>
+      </nav>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inline-s2s.js?v=2"></script>
+  <script src="012_unit-nav.js?v=2"></script>
+  <script>
+    const prompts = [
+      ["voi-piscina-giovedi", "Voi — piscina — giovedì", "Quando andate in piscina?", "Ci andiamo il giovedì."],
+      ["genitori-teatro-macchina", "I tuoi genitori — teatro — macchina", "Come vanno a teatro i tuoi genitori?", "Ci vanno in macchina."],
+      ["tu-palestra-marcello", "Tu — palestra — Marcello", "Con chi vai in palestra?", "Ci vado con Marcello."],
+      ["nonna-discoteca-ragazzo", "Tua nonna — discoteca — il suo ragazzo", "Con chi va in discoteca tua nonna?", "Ci va con il suo ragazzo!"],
+      ["amici-stadio-partita", "I tuoi amici — stadio — vedere la partita", "Perché vanno allo stadio i tuoi amici?", "Ci vanno per vedere la partita. (Oppure: a vedere la partita.)"],
+      ["padre-ufficio-settimana", "Tuo padre — ufficio — dal lunedì al venerdì", "Quando va in ufficio tuo padre?", "Ci va dal lunedì al venerdì."],
+      ["tu-biblioteca-bicicletta", "Tu — biblioteca — bicicletta", "Come vai in biblioteca?", "Ci vado in bicicletta."],
+      ["tu-pizzeria-sabato", "Tu — pizzeria — sabato", "Quando vai in pizzeria?", "Ci vado il sabato. (Va bene anche: sabato.)"],
+      ["tu-paolo-discoteca-venerdi", "Tu e Paolo — discoteca — venerdì sera", "Quando andate in discoteca tu e Paolo?", "Ci andiamo il venerdì sera. (Va bene anche: venerdì sera.)"],
+      ["voi-cinema-paolo", "Voi — cinema — Paolo", "Con chi andate al cinema?", "Ci andiamo con Paolo."]
+    ];
+
+    const dialogues = prompts.map(([id, title, modelQuestion, modelAnswer], index) => ({
+      id,
+      num: `${index + 1}.`,
+      title,
+      speakerA: "Studente A · Domanda",
+      speakerB: "Studente B · Risposta",
+      keys: [modelQuestion, modelAnswer],
+      keyRoles: ["A", "B"],
+      placeholders: ["Scrivi la domanda corretta", "Scrivi la risposta completa"],
+      template: `<p><strong>Indizi:</strong> ${title}</p><p><strong>Studente A · Domanda:</strong> {{0:380}}</p><p><strong>Studente B · Risposta:</strong> {{1:380}}</p>`
+    }));
+
+    ParloInlineS2S.init({
+      dialogues,
+      exercisePath: "012_es_g",
+      unitNumber: 12,
+      validateAnswers: false
+    });
+  </script>
+</body>
+</html>

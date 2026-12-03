@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Crea mini-dialoghi con ci, andare e venire. Unità 12, Esercizio J." />
+  <title>Unità 12 — Ci vai da solo? · Esercizio J</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    .grammar-link-button, .next-exercise-link { display: inline-flex; min-height: 42px; align-items: center; margin: 4px 0; padding: 8px 14px; border-radius: 10px; background: var(--primary-dark); color: #fff; font-weight: 700; text-decoration: none; }
+    .grammar-link-button:hover, .next-exercise-link:hover { background: var(--primary); }
+    .grammar-link-button:focus-visible, .next-exercise-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .teacher-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
+    .assignment-field { display: grid; gap: 6px; color: var(--primary-dark); font-size: .9rem; font-weight: 800; }
+    .assignment-select { width: 100%; min-height: 40px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; }
+    .card { margin-bottom: 24px; padding: clamp(18px, 4vw, 30px); border: 1px solid var(--border); border-radius: 26px; background: var(--card-bg); box-shadow: 0 22px 60px rgba(43, 69, 46, .11); }
+    .overall-progress { display: flex; gap: 6px; overflow-x: auto; padding: 2px 1px 9px; margin: 0 0 12px; }
+    .progress-step, .slide-navigation button { min-height: 40px; padding: 8px 13px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .progress-step { flex: 0 0 36px; min-height: 36px; padding: 4px; }
+    .progress-step[aria-current="step"] { background: var(--primary-dark); color: #fff; }
+    .dialogue-slide[hidden] { display: none; }
+    .person-header { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .person-title { color: var(--primary-dark); font-size: 1.08rem; font-weight: 800; line-height: 1.5; }
+              .chat-thread.whatsapp-chat { display: grid; gap: 14px; overflow: visible; padding: 0 70px 18px; border: 1px solid #d5ddd8; border-radius: 14px; background: #efeae2; box-shadow: 0 8px 24px rgba(28, 49, 39, .12); }
+      .s2s-chat-header { display: flex; grid-column: 1 / -1; align-items: center; gap: 11px; margin: 0 -70px 3px; padding: 12px 16px; background: #075e54; color: #fff; }
+     .s2s-chat-avatar { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #d9fdd3; font-size: 1.35rem; }
+     .s2s-chat-header strong, .s2s-chat-header span:not(.s2s-chat-avatar) { display: block; }
+     .s2s-chat-header strong { font-size: .98rem; }
+     .s2s-chat-header span:not(.s2s-chat-avatar) { margin-top: 2px; color: #d5e9e2; font-size: .8rem; }
+                                               .chat-thread.whatsapp-chat .chat-message { position: relative; width: min(calc(82% - 64px), 518px); min-width: 0; margin: 0; padding: 10px 12px; border: 0; border-radius: 8px; box-shadow: 0 1px 2px rgba(11, 20, 26, .13); }
+       .chat-thread.whatsapp-chat .chat-message-left { justify-self: start; background: #fff; border-top-left-radius: 0; }
+       .chat-thread.whatsapp-chat .chat-message-right { justify-self: end; background: #d9fdd3; border-top-right-radius: 0; }
+               .chat-thread.whatsapp-chat .chat-profile-avatar { position: absolute; top: 4px; width: 56px; height: 56px; border: 2px solid #fff; border-radius: 50%; object-fit: cover; box-shadow: 0 1px 3px rgba(11, 20, 26, .2); }
+        .chat-thread.whatsapp-chat .chat-message-left .chat-profile-avatar { left: -64px; }
+        .chat-thread.whatsapp-chat .chat-message-right .chat-profile-avatar { right: -64px; border-color: #d9fdd3; }
+      .chat-thread.whatsapp-chat .chat-message-left::after, .chat-thread.whatsapp-chat .chat-message-right::after { content: ""; position: absolute; top: 0; width: 0; height: 0; }
+      .chat-thread.whatsapp-chat .chat-message-left::after { left: -8px; border-top: 10px solid #fff; border-left: 10px solid transparent; }
+      .chat-thread.whatsapp-chat .chat-message-right::after { right: -8px; border-top: 10px solid #d9fdd3; border-right: 10px solid transparent; }
+      .chat-thread.whatsapp-chat .chat-message h2 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+             .chat-thread.whatsapp-chat .answer-input { display: block; width: 100%; min-height: 54px; height: 54px; padding: 4px 2px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #111b21; font-size: .92rem; line-height: 1.4; resize: vertical; }
+       .chat-thread.whatsapp-chat .answer-input::placeholder { color: #667781; opacity: 1; }
+       .chat-thread.whatsapp-chat .answer-input:focus-visible { outline: 2px solid #128c7e; outline-offset: 2px; }
+       .chat-thread.whatsapp-chat .answer-input:disabled, .chat-thread.whatsapp-chat .answer-input[readonly] { background: transparent; color: #475569; }
+      .chat-thread.whatsapp-chat .assignment-status,
+      .dialogue-slide > .assignment-status { display: none; }
+      .chat-thread.whatsapp-chat .submit-answer { display: grid; place-items: center; width: 28px; min-height: 28px; margin: 2px 0 0 auto; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #128c7e; font-size: 0; cursor: pointer; }
+      .chat-thread.whatsapp-chat .submit-answer::after { content: "➤"; font-size: 16px; line-height: 1; }
+      .chat-thread.whatsapp-chat .submit-answer:hover:not(:disabled) { background: rgba(18, 140, 126, .12); }
+      .chat-thread.whatsapp-chat .submit-answer:focus-visible { outline: 2px solid #128c7e; outline-offset: 2px; }
+      .chat-thread.whatsapp-chat .submit-answer:disabled { opacity: .35; }
+      .chat-thread.whatsapp-chat .contributions { width: 100%; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(7, 94, 84, .12); }
+      .chat-thread.whatsapp-chat .contributions h3 { font-size: .78rem; }
+      .chat-thread.whatsapp-chat .contribution { padding: 7px 9px; border-color: #d7e4d5; border-radius: 9px; }
+      .chat-thread.whatsapp-chat .contribution-meta { margin-bottom: 3px; font-size: .72rem; }
+      .chat-thread.whatsapp-chat .empty-message { font-size: .76rem; }
+             @media (max-width: 520px) { .chat-thread.whatsapp-chat .chat-message { width: calc(94% - 64px); } }
+
+    .answer-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .answer-panel { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: #f8faf6; }
+    .answer-panel h2 { margin: 0 0 9px; color: var(--primary-dark); font-size: 1rem; }
+    .answer-input { width: 100%; min-height: 100px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); font: inherit; line-height: 1.5; resize: vertical; }
+    .answer-input:disabled, .answer-input[readonly] { background: #f1f4f0; color: #475569; }
+    .accent-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .accent-toolbar button { min-width: 34px; min-height: 32px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .assignment-status { margin: 0 0 10px; padding: 9px 12px; border-radius: 9px; background: var(--primary-light); color: var(--primary-dark); font-size: .9rem; font-weight: 700; }
+    .submit-answer { min-height: 39px; margin: 9px 0 0 auto; padding: 8px 14px; border: 0; border-radius: 9px; background: var(--primary); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+    .submit-answer:disabled { opacity: .5; cursor: not-allowed; }
+    .contributions { display: grid; gap: 8px; margin-top: 13px; }
+    .contributions h3 { margin: 0; color: var(--primary-dark); font-size: .95rem; }
+    .contribution-list { display: grid; gap: 8px; }
+    .contribution { padding: 10px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .contribution-meta { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: .8rem; font-weight: 700; }
+    .contribution-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+    .empty-message { margin: 0; color: var(--text-muted); font-size: .88rem; }
+    .suggestion { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 14px; background: #fafcf9; }
+    .suggestion summary { color: var(--primary-dark); font-weight: 800; cursor: pointer; }
+    .suggestion p { margin: 8px 0 0; line-height: 1.5; }
+    .teacher-suggestion { border-left: 4px solid var(--accent); }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .slide-progress { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .slide-navigation button:disabled { opacity: .45; cursor: not-allowed; }
+    .save-status { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #e1f1e5; color: #17623c; font-size: .9rem; font-weight: 700; }
+    .save-status.error { background: #fde8e7; color: #991b1b; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 650px) { .answer-columns, .teacher-controls { grid-template-columns: 1fr; } .slide-navigation { flex-wrap: wrap; } .slide-navigation > * { flex: 1; text-align: center; } }
+  </style>
+</head>
+<body data-page-key="012_es_j">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 12 · Grammatica in contesto</span>
+      <h1>Ci vai da solo?</h1>
+      <p class="hero-subtitle">Esercizio J · Mini-dialoghi con <em>ci</em> e <em>venire</em></p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="instructions-title">
+      <h2 class="instruction-title" id="instructions-title">🗣️ Lavorate in tre a turni!</h2>
+      <div class="instruction-text">
+        <p>Lo Studente 1 annuncia dove va il personaggio; lo Studente 2 chiede se ci va da solo/a/i/e; lo Studente 3 completa il dialogo rispondendo a nome del personaggio. Poi passate alla situazione successiva e ruotate i ruoli.</p>
+        <p lang="ru">Работайте втроём по очереди! Студент 1 говорит, куда направляется герой; студент 2 спрашивает, идёт ли он туда один/одна или они идут одни; студент 3 завершает диалог, отвечая от имени героя. Затем переходите к следующей ситуации и меняйтесь ролями.</p>
+        <p><strong>Promemoria:</strong> <em>da solo</em> (один) · <em>da sola</em> (одна) · <em>da soli</em> (одни, муж. род или смешанная группа) · <em>da sole</em> (одни, жен. род). Con una persona: <em>viene anche Marco</em>; con più persone: <em>vengono anche Paolo e Marcello</em>.</p>
+        <p><strong>Esempio:</strong> Studente 1: <em>Io vado al cinema.</em> · Studente 2: <em>Ci vai da solo/a?</em> · Studente 3: <em>No, viene anche Marco.</em></p>
+        <p lang="ru">В примере <em>ci</em> заменяет уже названное место. Согласуйте <em>solo/a/i/e</em> с человеком или группой, о которых спрашиваете.</p>
+        <a class="grammar-link-button" href="venire.html">📘 Venire, andare e arrivare</a>
+      </div>
+    </section>
+
+    <section id="teacher-controls" class="teacher-controls" hidden aria-label="Assegnazione dei turni">
+      <label class="assignment-field" for="question-writer-select">🗣️ Turno dello Studente 1 · Annuncio
+        <select id="question-writer-select" class="assignment-select"><option value="">— Nessuno assegnato —</option></select>
+      </label>
+      <label class="assignment-field" for="answer-writer-select">💬 Turno dello Studente 2 · Domanda
+        <select id="answer-writer-select" class="assignment-select"><option value="">— Nessuno assegnato —</option></select>
+      </label>
+      <label class="assignment-field" for="third-writer-select">🗣️ Turno dello Studente 3 · Risposta
+        <select id="third-writer-select" class="assignment-select"><option value="">— Nessuno assegnato —</option></select>
+      </label>
+    </section>
+
+    <section class="card" aria-label="Mini-dialoghi con ci e venire">
+      <p class="progress-label">Situazioni · Seleziona una scheda:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona una situazione"></nav>
+      <div id="slides-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle situazioni">
+        <button id="previous-slide" type="button">← Precedente</button>
+        <span id="slide-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-slide" type="button">Successiva →</button>
+      </nav>
+      <p id="save-status" class="save-status" role="status" aria-live="polite" hidden></p>
+      <a class="next-exercise-link" href="012_es_i.html">← Torna all’esercizio I</a>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=5"></script>
+  <script src="012_unit-nav.js?v=2"></script>
+      <script src="../shared/s2s.js?v=3"></script>
+  <script>
+    ParloS2S.init({
+      unitNumber: 12,
+      exercisePath: "012_es_j",
+      assignmentLabels: ["🗣️ Studente 1 · Annuncio", "💬 Studente 2 · Domanda", "🗣️ Studente 3 · Risposta"],
+      firstPanelHeading: "🗣️ Studente 1 · Annuncio: dove va?",
+      secondPanelHeading: "💬 Studente 2 · Domanda con ci",
+             thirdPanelHeading: "🗣️ Studente 3 · Risposta: chi viene?",
+                               whatsappStyle: true,
+        chatAvatars: {
+          ans1: "img/profilo1.webp",
+          ans2: "img/profilo2.webp",
+          ans3: "img/profilo1.webp"
+        },
+  
+ 
+              firstPanelPlaceholder: "",
+       secondPanelPlaceholder: "",
+       thirdPanelPlaceholder: "",
+
+      studentHint: "Диалог состоит из трёх ходов: студент 1 сообщает место; студент 2 спрашивает, один/одна ли он или они идут; студент 3 отвечает, кто присоединится. Обрати внимание на согласование da solo/a/i/e и на то, один человек или несколько присоединяются.",
+      teacherHint: "Verificate la forma di andare nell’annuncio, la forma di andare nella domanda con ci (vai/va/vanno/andate) e l’accordo di da solo/a/i/e con il soggetto. Nella risposta fate distinguere viene anche (una persona) da vengono anche (più persone).",
+      cards: [
+        { id: "j1", name: "Io · al bar · Paolo" },
+        { id: "j2", name: "Io · in palestra · Marcello" },
+        { id: "j3", name: "Anna · al centro commerciale · sua madre" },
+        { id: "j4", name: "Loro · in biblioteca · i loro compagni" },
+        { id: "j5", name: "Massimiliano · a Parigi · Paolo e Marcello" },
+        { id: "j6", name: "Io · al mare · i miei amici" },
+        { id: "j7", name: "Noi · al parco · il nostro cane" },
+        { id: "j8", name: "Franca e Carla · a Roma · le loro amiche" },
+        { id: "j9", name: "Massimiliano · al concerto · mia sorella" },
+        { id: "j10", name: "I bambini · allo zoo · i loro genitori" },
+        { id: "j11", name: "Io · in libreria · Marcello" },
+        { id: "j12", name: "Noi · in montagna · i nostri amici" }
+      ]
+    });
+  </script>
+</body>
+</html>

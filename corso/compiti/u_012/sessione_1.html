@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unità 12 · Sessione 1</title>
+</head>
+<body>
+  <p>Caricamento del compito…</p>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
+
+      if (preview) {
+        params.set("preview", "1");
+        params.set("unit", "12");
+        params.set("title", "Unità 12 · Sessione 1");
+        params.set("description", "Sessione 1 · Comprensione, luoghi, presente indicativo, contrasto con il russo e produzione scritta");
+        params.set("exercises", JSON.stringify([
+          "u012_s1_es1_comprensione",
+          "u012_s1_es2_luoghi",
+          "u012_s1_es3_diario",
+          "u012_s1_es4_giulia",
+          "u012_s1_es5_caccia_errore",
+          "u012_s1_es6_settimana_tipo"
+        ]));
+      }
+
+      params.set("sessionPath", location.pathname);
+      location.replace(`../compito_dinamico.html?${params.toString()}`);
+    })();
+  </script>
+</body>
+</html>

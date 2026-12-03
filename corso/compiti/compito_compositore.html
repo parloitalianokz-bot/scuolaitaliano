@@ -1,179 +1,27 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Componi un compito · Italiano</title>
-  <style>
-    :root { font-family: system-ui, sans-serif; color: #263329; background: #f5f3ec; --green:#2f5739; --line:#d8e5d8; --paper:#fffefa; }
-    * { box-sizing: border-box; }
-    body { margin:0; padding:28px 14px 56px; }
-    main { width:min(100%,900px); margin:auto; }
-    .panel { margin:16px 0; padding:22px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:0 8px 24px #26332912; }
-    h1,h2 { color:var(--green); }
-    .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
-    label.field { display:grid; gap:6px; font-weight:650; }
-    input,select,textarea { width:100%; padding:10px; border:1px solid #b8c8b8; border-radius:9px; font:inherit; }
-    .exercise { display:flex; gap:12px; align-items:flex-start; padding:12px; border-bottom:1px solid var(--line); }
-    .exercise input { width:auto; margin-top:5px; }
-    .meta { color:#626b63; font-size:.88rem; }
-    button,.button { display:inline-block; padding:11px 16px; border:0; border-radius:9px; background:var(--green); color:#fff; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; }
-    button:disabled { opacity:.55; cursor:wait; }
-    #status { white-space:pre-wrap; }
-    @media(max-width:540px) { .panel { padding:16px; } }
-  </style>
-</head>
-<body>
-  <main>
-    <p><a href="../compiti.html">← Torna a Compiti / Назад к заданиям</a></p>
-    <h1>Componi un compito / Составь задание</h1>
-    <p>Seleziona gli esercizi del catalogo e assegnali al gruppo. / Выбери упражнения из каталога и назначь их группе.</p>
-    <section class="panel">
-      <div class="fields">
-        <label class="field">Gruppo / Группа<select id="group"></select></label>
-              <label class="field">Unità / Раздел<select id="unit"></select></label>
-      <label class="field">Sessione / Сессия<select id="session"></select></label>
-      <label class="field">Titolo / Название<input id="title" value="Compito personalizzato · Unità 1"></label>
-      </div>
-      <label class="field" style="margin-top:14px">Indicazioni aggiuntive / Дополнительные инструкции<textarea id="description" rows="3"></textarea></label>
-    </section>
-    <section class="panel">
-      <h2>Esercizi selezionabili / Упражнения для выбора</h2>
-      <div id="exercise-list"></div>
-      <p id="empty" hidden>Nessun esercizio per questa unità. / В этом разделе нет упражнений.</p>
-    </section>
-    <section class="panel">
-      <button id="publish" type="button">Assegna al gruppo / Назначить группе</button>
-      <p id="status" role="status" aria-live="polite"></p>
-    </section>
-  </main>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-     <script src="u_000/unit_000_exercises.js"></script>
-   <script src="u_001/unit_001_exercises.js"></script>
-       <script src="u_002/unit_002_exercises.js?v=2"></script>
-       <script src="u_011/unit_011_exercises.js"></script>
-         <script src="u_014/unit_014_exercises.js?v=4"></script>
-                       <script src="u_047/unit_047_exercises.js?v=5"></script>
+(() => {
+  "use strict";
 
-   <script>
-    const firebaseConfig = {
-      databaseURL: "https://esercizi-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "esercizi-parlo-italiano"
-    };
-    const teacherPins = { Antonio: "2202", Assel: "2109" };
-    const catalog = window.HOMEWORK_EXERCISES_CATALOG || {};
-    const groupSelect = document.getElementById("group");
-    const unitSelect = document.getElementById("unit");
-    const sessionSelect = document.getElementById("session");
-    const list = document.getElementById("exercise-list");
-    const status = document.getElementById("status");
-    let session = null;
-    let groups = {};
+  const load = src => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false;
+    document.head.appendChild(script);
+  };
 
-    function renderExercises() {
-      list.replaceChildren();
-      const unit = catalog[unitSelect.value];
-      const sessions = unit?.sessions || [];
-      const allExercises = unit?.exercises || [];
-      sessionSelect.replaceChildren(new Option("Tutte le sessioni / Все сессии", ""));
-      sessions.forEach(item => sessionSelect.add(new Option(item.title || `Sessione ${item.number}`, String(item.number))));
-      const exercises = sessionSelect.value
-        ? allExercises.filter(ex => String(ex.sessionNumber) === sessionSelect.value)
-        : allExercises;
-      const defaults = new Set(unit?.defaultExerciseIds || []);
-      document.getElementById("empty").hidden = exercises.length > 0;
-      exercises.forEach(ex => {
-        const row = document.createElement("label");
-        row.className = "exercise";
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.value = ex.id;
-        checkbox.checked = defaults.has(ex.id);
-        const info = document.createElement("span");
-        const title = document.createElement("strong");
-        title.textContent = ex.title;
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = `${ex.tierLabel} · ${ex.type}`;
-        info.append(title, meta);
-        row.append(checkbox, info);
-        list.appendChild(row);
-      });
-      const activeSession = sessions.find(item => String(item.number) === sessionSelect.value);
-      document.getElementById("title").value = activeSession
-        ? `${unit.unitTitle || `Unità ${unitSelect.value}`} · ${activeSession.title}`
-        : `Compito personalizzato · Unità ${unitSelect.value}`;
-    }
+  window.PARLO_UNIT_NAV = {
+    unitNumber: 12,
+    exercises: [
+      { value: "012_intro.html", label: "Introduzione · I fratelli gemelli" },
+      { value: "012_lettura.html", label: "Lettura · I fratelli gemelli" },
+      ..."abcdefghijkl".split("").map(letter => ({
+        value: `012_es_${letter}.html`,
+        label: letter === "a" ? "Es A · Comprensione del testo" : letter === "b" ? "Es B · Parlano i gemelli!" : letter === "c" ? "Es C · Chi racconta adesso?" : letter === "d" ? "Es D · Raccontiamo la storia" : letter === "e" ? "Es E · Raccontami una storia!" : letter === "f" ? "Es F · Che cosa stanno facendo adesso?" : letter === "g" ? "Es G · Quando, come, con chi, perché?" : letter === "h" ? "Es H · Il verbo venire" : letter === "i" ? "Es I · Andare o venire?" : letter === "j" ? "Es J · Ci vai da solo?" : letter === "k" ? "Es K · Completa il dialogo!" : letter === "l" ? "Es L · E tu, a chi assomigli di più?" : `Esercizio ${letter.toUpperCase()}`
+      }))
+    ],
+    grammar: [
+      { value: "venire.html", label: "Venire, andare e arrivare" }
+    ]
+  };
 
-    async function initialize() {
-      try { session = JSON.parse(localStorage.getItem("parlo_session") || "null"); } catch (_) {}
-      if (!session?.isTeacher || !teacherPins[session.teacher]) {
-        status.textContent = "Accedi come insegnante dalla pagina principale. / Войдите как преподаватель на главной странице.";
-        document.getElementById("publish").disabled = true;
-        return;
-      }
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        const snap = await firebase.database().ref("configurazioneScuola/gruppi").once("value");
-        groups = snap.val() || {};
-        Object.entries(groups).filter(([, group]) => group && group.attivo !== false)
-          .sort((a, b) => String(a[1].nome || a[0]).localeCompare(String(b[1].nome || b[0]), "it"))
-          .forEach(([id, group]) => groupSelect.add(new Option(`${group.nome || id} · ${id}`, id)));
-        if (!groupSelect.options.length) throw new Error("Nessun gruppo attivo. / Нет активных групп.");
-        Object.keys(catalog).sort((a, b) => Number(a) - Number(b)).forEach(key => {
-                  unitSelect.add(new Option(catalog[key].unitTitle || `Unità ${key}`, key));
-      });
-      unitSelect.value = "1" in catalog ? "1" : unitSelect.options[0]?.value;
-      renderExercises();
-      } catch (error) {
-        status.textContent = error.message || "Impossibile caricare gruppi e cataloghi. / Не удалось загрузить группы и каталог.";
-        document.getElementById("publish").disabled = true;
-      }
-    }
-
-    unitSelect.addEventListener("change", () => {
-      sessionSelect.value = "";
-      renderExercises();
-    });
-    sessionSelect.addEventListener("change", renderExercises);
-    document.getElementById("publish").addEventListener("click", async event => {
-      const selectedExerciseIds = Array.from(list.querySelectorAll("input:checked"), input => input.value);
-      if (!selectedExerciseIds.length) {
-        status.textContent = "Seleziona almeno un esercizio. / Выбери хотя бы одно упражнение.";
-        return;
-      }
-      const button = event.currentTarget;
-      button.disabled = true;
-      status.textContent = "Pubblicazione in corso… / Публикация…";
-      try {
-        const unitNumber = Number(unitSelect.value);
-        const ref = firebase.database().ref(`compiti/gruppi/${groupSelect.value}/assegnazioni`).push();
-        await ref.set({
-          unitNumber,
-          title: document.getElementById("title").value.trim() || `Compito personalizzato · Unità ${unitNumber}`,
-          description: document.getElementById("description").value.trim(),
-          taskPath: "compiti/compito_dinamico.html",
-          source: "automatic-composer",
-          selectedExerciseIds,
-          selectedExercises: (catalog[String(unitNumber)]?.exercises || [])
-            .filter(exercise => selectedExerciseIds.includes(String(exercise.id)))
-            .map(exercise => ({
-              ...JSON.parse(JSON.stringify(exercise)),
-              unitTitle: catalog[String(unitNumber)]?.unitTitle || `Unità ${unitNumber}`
-            })),
-          createdAt: Date.now(),
-          createdBy: session.teacher,
-          consegne: {}
-        });
-        status.textContent = `Compito assegnato al gruppo ${groups[groupSelect.value].nome || groupSelect.value}. / Задание назначено группе.`;
-      } catch (_) {
-        status.textContent = "Impossibile assegnare il compito. Verifica le regole Firebase. / Не удалось назначить задание. Проверь правила Firebase.";
-      } finally {
-        button.disabled = false;
-      }
-    });
-    initialize();
-  </script>
-</body>
-</html>
+  load("../shared/unit-navigation.js?v=1");
+})();

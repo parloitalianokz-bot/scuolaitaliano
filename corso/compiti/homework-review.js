@@ -46,7 +46,8 @@
     try {
       const expectedPath = new URL(taskPath, location.origin).pathname.replace(/\/+$/, "");
       const currentPath = location.pathname.replace(/\/+$/, "");
-      return currentPath === expectedPath || currentPath.endsWith(expectedPath);
+      const sessionPath = new URLSearchParams(location.search).get("sessionPath")?.replace(/\/+$/, "");
+      return currentPath === expectedPath || currentPath.endsWith(expectedPath) || sessionPath === expectedPath;
     } catch (_) { return false; }
   }
 

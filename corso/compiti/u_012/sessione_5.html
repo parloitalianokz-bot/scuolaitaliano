@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unità 12 · Consolidamento 2</title>
+</head>
+<body>
+  <p>Caricamento del compito…</p>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
+
+      if (preview) {
+        params.set("preview", "1");
+        params.set("unit", "12");
+        params.set("title", "🧭 Consolidamento 2 · Inviti, messaggi e punti di vista");
+        params.set("description", "Focus: andare vs venire, particella ci, stare + gerundio e da solo/a/i/e in situazioni reali");
+        params.set("exercises", JSON.stringify([
+          "u012_c2_es1_prospettiva",
+          "u012_c2_es2_messaggi",
+          "u012_c2_es3_dialogo"
+        ]));
+      }
+
+      params.set("sessionPath", location.pathname);
+      location.replace(`../compito_dinamico.html?${params.toString()}`);
+    })();
+  </script>
+</body>
+</html>
