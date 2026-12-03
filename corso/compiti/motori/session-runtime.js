@@ -23,6 +23,8 @@
   let answers = {};
   let aiCorrections = {};
   let aiCorrectionGrades = {};
+  const pendingAnswerTimers = new Map();
+  const pendingAnswerWrites = new Set();
   let isTeacher = false;
   let isPreview = false;
   let activeSectionIndex = 0;
@@ -143,6 +145,42 @@
     }
   }
 
+  function scheduleAnswerSave(sectionId, itemId, value, immediate = false) {
+    const key = `${sectionId}::${itemId}`;
+    let pending = pendingAnswerTimers.get(key);
+    if (!pending) pending = { sectionId, itemId };
+    pending.value = value;
+    if (pending.timer) clearTimeout(pending.timer);
+
+    const save = () => {
+      pendingAnswerTimers.delete(key);
+      pending.timer = null;
+      const write = persistAnswer(sectionId, itemId, pending.value);
+      pendingAnswerWrites.add(write);
+      write.finally(() => pendingAnswerWrites.delete(write));
+      return write;
+    };
+
+    if (immediate) {
+      pendingAnswerTimers.delete(key);
+      return save();
+    }
+    pending.timer = setTimeout(save, 350);
+    pendingAnswerTimers.set(key, pending);
+    return Promise.resolve(true);
+  }
+
+  async function flushAnswerSaves() {
+    const pending = Array.from(pendingAnswerTimers.values());
+    pending.forEach(entry => {
+      if (entry.timer) clearTimeout(entry.timer);
+      scheduleAnswerSave(entry.sectionId, entry.itemId, entry.value, true);
+    });
+    while (pendingAnswerWrites.size) {
+      await Promise.all(Array.from(pendingAnswerWrites));
+    }
+  }
+
   async function persistAICorrection(sectionId, itemId, answer, correction, grade) {
     const sectionKey = safeFirebaseKey(sectionId);
     const itemKey = safeFirebaseKey(itemId);
@@ -260,8 +298,8 @@
         textarea.maxLength = 3000;
         textarea.disabled = !canStudentEdit();
         textarea.setAttribute("aria-label", item.prompt);
-        textarea.addEventListener("change", () => persistAnswer(section.id, item.id, textarea.value));
-        textarea.addEventListener("blur", () => persistAnswer(section.id, item.id, textarea.value));
+                 textarea.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, textarea.value));
+         textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
         card.appendChild(textarea);
         if (section.aiCorrection) {
           textarea.classList.add("session-ai-answer");
@@ -289,8 +327,13 @@
               return;
             }
             checkButton.disabled = true;
+            textarea.disabled = true;
             checkButton.textContent = "Analisi in corso...";
             result.textContent = "⏳ Il correttore IA sta leggendo la tua risposta...";
+            await flushAnswerSaves();
+            if (!await persistAnswer(section.id, item.id, testo)) {
+              throw new Error("La risposta non è stata salvata. Controlla la connessione e riprova.");
+            }
             const expected = item.answer ? ` Risposta attesa: ${item.answer}` : "";
             try {
               const response = await fetch("https://correttore-italiano.parloitaliano-kz.workers.dev", {
@@ -309,9 +352,6 @@
               catch { throw new Error(`Risposta non valida (HTTP ${response.status}).`); }
               if (!response.ok) throw new Error(data?.error || `Errore HTTP ${response.status}`);
               const correction = data?.correzione || "Nessuna correzione generata.";
-              if (!await persistAnswer(section.id, item.id, testo)) {
-                throw new Error("Il compito è stato inviato all’insegnante e non può essere modificato.");
-              }
               const grade = /текст правильный[\s\S]*ошибок нет/i.test(correction.trim()) ? "approved" : "rejected";
               if (!isPreview && submissionRef) {
                 const saved = await persistAICorrection(section.id, item.id, testo, correction, grade);
@@ -336,6 +376,7 @@
             } catch (error) {
               result.textContent = `❌ ${error?.message || "Errore sconosciuto"} Controlla la connessione.`;
             } finally {
+              textarea.disabled = !canStudentEdit();
               checkButton.disabled = !canStudentEdit();
               checkButton.textContent = "Verifica con IA";
             }
@@ -351,6 +392,11 @@
       card.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Da rivedere"));
     }
     return card;
+  }
+
+  function resizeCommentField(comment) {
+    comment.style.height = "auto";
+    comment.style.height = `${comment.scrollHeight}px`;
   }
 
   function renderTeacherItem(section, item, index) {
@@ -391,7 +437,13 @@
     comment.className = "session-comment";
     comment.maxLength = 1000;
     comment.placeholder = "Commento per questa risposta (facoltativo)";
+    comment.rows = 1;
+    comment.style.minHeight = "0";
+    comment.style.overflowY = "hidden";
+    comment.style.resize = "none";
     comment.value = review.comment || "";
+    comment.addEventListener("input", () => resizeCommentField(comment));
+    resizeCommentField(comment);
     comment.setAttribute("aria-label", `Commento per ${item.prompt}`);
 
     const controls = element("div", "session-review-controls");
@@ -452,10 +504,12 @@
         tab.setAttribute("aria-controls", `session-section-${index}`);
         tab.setAttribute("aria-current", index === activeSectionIndex ? "step" : "false");
         tab.classList.toggle("is-active", index === activeSectionIndex);
-        tab.addEventListener("click", () => {
-          activeSectionIndex = index;
-          render();
-        });
+                 tab.addEventListener("click", async () => {
+           tab.disabled = true;
+           await flushAnswerSaves();
+           activeSectionIndex = index;
+           render();
+         });
         navigation.appendChild(tab);
       });
       root.appendChild(navigation);
@@ -514,10 +568,11 @@
       : "Puoi inviare il compito anche se incompleto."));
     const submit = element("button", "", "Invia il compito all’insegnante");
     submit.type = "button";
-    submit.addEventListener("click", async () => {
-      submit.disabled = true;
-      try {
-        const result = await submissionRef.transaction(current => {
+         submit.addEventListener("click", async () => {
+       submit.disabled = true;
+       try {
+         await flushAnswerSaves();
+         const result = await submissionRef.transaction(current => {
           current = current || { studentName: session.name, answers: {} };
           if (["pending", "reviewed"].includes(current.status)) return;
           current.studentName = session.name;
