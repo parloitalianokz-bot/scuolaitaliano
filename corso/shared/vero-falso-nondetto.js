@@ -94,24 +94,22 @@
       }
     }
 
-    function renderResult(index) {
+    function renderResult(index, selectedChoice) {
       const item = items[index];
       const card = ui[index];
       const answer = answerFor(index);
-      const choice = answer.choice || "";
-      card.result.hidden = !isChecked(index);
+      const choice = selectedChoice ?? answer.choice ?? "";
+      const correct = Boolean(choice) && choice === item.answer;
+      card.result.hidden = !choice;
       Object.entries(card.labels).forEach(([value, label]) => {
-        label.classList.toggle("correct", Boolean(choice) && value === item.answer);
-        label.classList.toggle("incorrect", value === choice && choice !== item.answer);
+        label.classList.toggle("correct", correct && value === choice);
+        label.classList.toggle("incorrect", Boolean(choice) && !correct && value === choice);
       });
-      if (card.result.hidden) return;
-      card.modelText.textContent = item.model || "";
-      card.explanationText.textContent = item.explanation || "";
-      const correct = choice === item.answer;
-      card.feedback.className = `vf-feedback ${correct ? "success" : ""}`.trim();
-      card.feedback.textContent = choice
-        ? `Scelta ${correct ? "corretta" : "da rivedere"}. ${choice === item.answer ? "" : `Risposta corretta: ${item.answer}.`}`
-        : "Scegli V, F o ND per completare la scheda.";
+      if (!choice) return;
+      card.autoFeedback.className = `vf-feedback ${correct ? "success" : "hint"}`;
+      card.autoFeedback.textContent = correct
+        ? "🇷🇺 Верно!\n🇮🇹 Esatto!"
+        : `🇷🇺 Подсказка: ${item.hintRu || "Перечитай текст и сравни его с утверждением."}\n🇮🇹 Indizio: ${item.hintIt || "Rileggi il testo e confrontalo con l’affermazione."}`;
     }
 
     function renderCard(index) {
@@ -136,7 +134,7 @@
       card.checkButton.disabled = !canWrite;
       card.checkButton.textContent = activityMode === "distance" && !isTeacher
         ? "Invia e verifica"
-        : "Verifica e vedi la spiegazione";
+        : "Conferma risposta";
       renderResult(index);
     }
 
@@ -217,7 +215,11 @@
         radio.name = `answer-${index}`;
         radio.value = value;
         radio.setAttribute("aria-label", value === "V" ? "Vero" : value === "F" ? "Falso" : "Non detto");
-        radio.addEventListener("change", () => scheduleSave(index));
+        radio.addEventListener("change", () => {
+          scheduleSave(index);
+          renderResult(index, value);
+          updateNavigation();
+        });
         const text = document.createElement("span");
         text.textContent = value;
         label.append(radio, text);
@@ -241,24 +243,16 @@
       result.className = "vf-result";
       result.hidden = true;
       result.setAttribute("aria-live", "polite");
-      const model = document.createElement("p");
-      const modelTitle = document.createElement("strong");
-      modelTitle.textContent = "Modello IT: ";
-      const modelText = document.createElement("span");
-      model.append(modelTitle, modelText);
-      const explanation = document.createElement("p");
-      const explanationTitle = document.createElement("strong");
-      explanationTitle.textContent = "Объяснение: ";
-      const explanationText = document.createElement("span");
-      explanationText.lang = "ru";
-      explanation.append(explanationTitle, explanationText);
-      result.append(model, explanation);
+      const autoFeedback = document.createElement("p");
+      autoFeedback.className = "vf-feedback";
+      autoFeedback.setAttribute("role", "status");
+      result.appendChild(autoFeedback);
 
       const actions = document.createElement("div");
       actions.className = "vf-actions";
       const checkButton = document.createElement("button");
       checkButton.type = "button";
-      checkButton.textContent = "Verifica e vedi la spiegazione";
+      checkButton.textContent = "Conferma risposta";
       const feedback = document.createElement("p");
       feedback.className = "vf-feedback";
       feedback.setAttribute("aria-live", "polite");
@@ -293,7 +287,7 @@
 
       box.append(header, assignmentBar, options, responseLabel, response, result, actions);
       container.appendChild(box);
-      ui.push({ box, turn, assignmentBar, assignSelect, choiceInputs, labels, response, result, modelText, explanationText, checkButton, feedback,
+      ui.push({ box, turn, assignmentBar, assignSelect, choiceInputs, labels, response, result, autoFeedback, checkButton, feedback,
         choice: () => box.querySelector(`input[name="answer-${index}"]:checked`)?.value || "" });
 
       const step = document.createElement("button");
