@@ -31,36 +31,151 @@ window.HOMEWORK_EXERCISES_CATALOG["12"] = {
   ],
   defaultExerciseIds: ["u012_c1_es1_identikit", "u012_c1_es2_weekend", "u012_c1_es3_ritratto"],
   exercises: [
-    createSessionExercise(
-      "u012_s1_es1_comprensione", 1, "1. Comprensione: i fratelli gemelli",
-      "Rispondi alle domande sul racconto dei tre fratelli.",
-      "Chi sono Paolo, Marcello e Massimiliano? Dove abitano e che cosa fanno? Descrivi le differenze tra loro e racconta che cosa succede alla fine."
-    ),
-    createSessionExercise(
-      "u012_s1_es2_luoghi", 1, "2. I luoghi della storia",
-      "Ripercorri gli spostamenti e i luoghi frequentati dai tre fratelli.",
-      "Scrivi almeno cinque frasi usando luoghi ed espressioni come all’università, in pizzeria, in discoteca, in piscina, in palestra, in biblioteca e a casa."
-    ),
-    createSessionExercise(
-      "u012_s1_es3_diario", 1, "3. Una giornata nel diario",
-      "Racconta una giornata di uno dei tre fratelli al presente indicativo.",
-      "Scegli Paolo, Marcello o Massimiliano e scrivi un breve diario: che cosa fa durante la settimana e che cosa fa nel tempo libero?"
-    ),
-    createSessionExercise(
-      "u012_s1_es4_giulia", 1, "4. Giulia racconta i fratelli",
-      "Immagina che Giulia presenti i tre fratelli a un’amica.",
-      "Scrivi un breve testo in prima persona come se fossi Giulia. Usa il presente indicativo e descrivi almeno due attività di ciascun fratello."
-    ),
-    createSessionExercise(
-      "u012_s1_es5_caccia_errore", 1, "5. Caccia all’errore",
-      "Correggi le frasi sul racconto, facendo attenzione alla persona del verbo e alle informazioni.",
-      "Scrivi tre frasi sul racconto: inserisci in ciascuna un errore intenzionale. Poi riscrivi le tre frasi nella forma corretta."
-    ),
-    createSessionExercise(
-      "u012_s1_es6_settimana_tipo", 1, "6. La mia settimana tipo",
-      "Descrivi le tue abitudini usando il presente indicativo e i luoghi dell’unità.",
-      "Scrivi 5–6 frasi sulla tua settimana: dove vai, che cosa fai dopo il lavoro o lo studio e che cosa fai nel weekend?"
-    ),
+    {
+      id: "u012_s1_es1_comprensione",
+      unitNumber: 12,
+      sessionNumber: 1,
+      tier: "Sessione",
+      tierLabel: "Sessione 1 · Comprensione del testo",
+      type: "matching",
+      title: "1. Vero, Falso o Non si dice?",
+      instructions: "🇮🇹 Rileggi (o riascolta) il racconto «I fratelli gemelli» e decidi se le frasi qui sotto sono Vere, False o non si dicono nel testo. Attenzione: alcune frasi cambiano le parole del racconto originale!\n\n🇷🇺 Перечитайте (или переслушайте) рассказ «I fratelli gemelli» и определите, какие утверждения ниже верные (Vero), неверные (Falso) или об этом в тексте не говорится (Non si dice). Будьте внимательны: в некоторых фразах слова оригинала заменены синонимами!",
+      emptyOptionLabel: "— scegli —",
+      options: [
+        { value: "vero", label: "Vero" },
+        { value: "falso", label: "Falso" },
+        { value: "non_si_dice", label: "Non si dice" }
+      ],
+      items: [
+        { id: "statement1", prompt: "Paolo, Marcello e Massimiliano frequentano la stessa università, ma non hanno gli stessi gusti.", answers: "vero" },
+        { id: "statement2", prompt: "Durante la settimana, Paolo cena spesso a casa con i suoi fratelli.", answers: "falso" },
+        { id: "statement3", prompt: "Il venerdì sera Paolo va a ballare in discoteca con i suoi compagni.", answers: "falso" },
+        { id: "statement4", prompt: "Marcello fa sport sei giorni alla settimana, dal lunedì al sabato.", answers: "vero" },
+        { id: "statement5", prompt: "Anche Marcello ha una fidanzata che nuota e scia con lui.", answers: "non_si_dice" },
+        { id: "statement6", prompt: "Massimiliano non esce mai di casa la sera.", answers: "falso" },
+        { id: "statement7", prompt: "La domenica Massimiliano preferisce andare al museo invece di andare in discoteca.", answers: "vero" },
+        { id: "statement8", prompt: "Quando Paolo e Marcello rientrano a casa la sera, Massimiliano non è da solo in salotto.", answers: "vero" }
+      ]
+    },
+    {
+      id: "u012_s1_es2_luoghi",
+      unitNumber: 12,
+      sessionNumber: 1,
+      tier: "Sessione",
+      tierLabel: "Sessione 1 · Luoghi e preposizioni",
+      type: "matching",
+      title: "2. Dove andiamo? (in, a, al, allo, all’)",
+      instructions: "🇮🇹 Scegli dal menu a tendina la preposizione giusta per ciascuno dei 14 luoghi (Dove sei? Dove vai?).\n\n🇷🇺 Выберите из выпадающего списка правильный предлог для каждого из 14 мест (Где ты? Куда ты идёшь?).\n\n💡 Scorciatoia utile / Полезная подсказка:\nLe parole in -ia (in pizzeria, in trattoria, in libreria) quasi sempre usano in: memorizzale come espressioni fisse! Слова на -ia почти всегда требуют предлог in: запоминайте их готовыми сочетаниями!\nCon teatro e casa si usa la preposizione semplice a (a teatro, a casa). Со словами teatro и casa используется простой предлог a.",
+      inlineText: true,
+      preserveOptionOrder: true,
+      emptyOptionLabel: "— scegli —",
+      options: [
+        { value: "in", label: "in" },
+        { value: "a", label: "a" },
+        { value: "al", label: "al" },
+        { value: "allo", label: "allo" },
+        { value: "all’", label: "all’" }
+      ],
+      items: [
+        { id: "place1", before: "1. ", after: " pizzeria", answers: "in" },
+        { id: "place2", lineBreakBefore: true, before: "2. ", after: " cinema", answers: "al" },
+        { id: "place3", lineBreakBefore: true, before: "3. ", after: " università", answers: "all’" },
+        { id: "place4", lineBreakBefore: true, before: "4. ", after: " palestra", answers: "in" },
+        { id: "place5", lineBreakBefore: true, before: "5. ", after: " teatro", answers: "a" },
+        { id: "place6", lineBreakBefore: true, before: "6. ", after: " libreria", answers: "in" },
+        { id: "place7", lineBreakBefore: true, before: "7. ", after: " stadio", answers: "allo" },
+        { id: "place8", lineBreakBefore: true, before: "8. ", after: " piscina", answers: "in" },
+        { id: "place9", lineBreakBefore: true, before: "9. ", after: " museo", answers: "al" },
+        { id: "place10", lineBreakBefore: true, before: "10. ", after: " discoteca", answers: "in" },
+        { id: "place11", lineBreakBefore: true, before: "11. ", after: " concerto", answers: "al" },
+        { id: "place12", lineBreakBefore: true, before: "12. ", after: " trattoria", answers: "in" },
+        { id: "place13", lineBreakBefore: true, before: "13. ", after: " casa", answers: "a" },
+        { id: "place14", lineBreakBefore: true, before: "14. ", after: " biblioteca", answers: "in" }
+      ]
+    },
+    {
+      id: "u012_s1_es3_diario",
+      unitNumber: 12,
+      sessionNumber: 1,
+      tier: "Sessione",
+      tierLabel: "Sessione 1 · Presente indicativo",
+      type: "gap_fill",
+      title: "3. Il diario di Paolo e Marcello",
+      instructions: "🇮🇹 Paolo racconta la settimana sua e di suo fratello Marcello. Completa il testo coniugando i verbi tra parentesi al presente indicativo (attenzione a chi parla: io oppure noi!).\n\n🇷🇺 Паоло рассказывает о своей неделе и о неделе своего брата Марчелло. Дополните текст, поставив глаголы в скобках в настоящее время (presente indicativo) (следите за подлежащим: io или noi!).",
+      inlineText: true,
+      items: [
+        { id: "verb1", before: "Ciao a tutti, sono Paolo! Io e mio fratello Marcello (1. abitare) ", after: " insieme e ", answers: "abitiamo" },
+        { id: "verb2", before: "(2. studiare) ", after: " nella stessa università, però abbiamo abitudini molto diverse.\n\nDurante la settimana, quando io (3. uscire) ", answers: "studiamo" },
+        { id: "verb3", before: "(3. uscire) ", after: " dall’università, non (4. tornare) ", answers: "esco" },
+        { id: "verb4", before: "(4. tornare) ", after: " mai subito a casa: di solito (5. mangiare) ", answers: "torno" },
+        { id: "verb5", before: "(5. mangiare) ", after: " in pizzeria o in trattoria. Nel weekend io e i miei amici (6. andare) ", answers: "mangio" },
+        { id: "verb6", before: "(6. andare) ", after: " in discoteca: lì (7. bere) ", answers: "andiamo" },
+        { id: "verb7", before: "(7. bere) ", after: " qualcosa e (8. divertirsi) ", answers: "beviamo" },
+        { id: "verb8", before: "(8. divertirsi) ", after: " moltissimo!\n\nMarcello invece è un vero sportivo: il sabato mattina spesso io e lui (9. giocare) ", answers: "ci divertiamo" },
+        { id: "verb9", before: "(9. giocare) ", after: " a tennis insieme, ma a me non (10. piacere) ", answers: "giochiamo" },
+        { id: "verb10", before: "(10. piacere) ", after: " molto correre, quindi dopo la partita io vado al bar e lui va in palestra!", answers: "piace" }
+      ]
+    },
+    {
+      id: "u012_s1_es4_giulia",
+      unitNumber: 12,
+      sessionNumber: 1,
+      tier: "Sessione",
+      tierLabel: "Sessione 1 · Preposizioni e parole-ponte",
+      type: "matching",
+      title: "4. La domenica di Giulia a Milano",
+      instructions: "🇮🇹 Giulia è la cugina dei tre gemelli e abita a Milano. Completa il racconto della sua domenica scegliendo la preposizione o la parola-ponte giusta per ogni spazio.\n\n🇷🇺 Джулия — двоюродная сестра трёх близнецов, она живёт в Милане. Дополните рассказ о её воскресенье, выбрав подходящий предлог или слово-связку для каждого пропуска.",
+      inlineText: true,
+      preserveOptionOrder: true,
+      emptyOptionLabel: "— scegli —",
+      items: [
+        { id: "giulia1", before: "La domenica mattina Giulia non va (1) ", after: " università e non va nemmeno (2) ", options: [{ value: "all’", label: "all’" }, { value: "in", label: "in" }, { value: "dall’", label: "dall’" }], answers: "all’" },
+        { id: "giulia2", before: "", after: " ufficio: resta (3) ", options: [{ value: "al", label: "al" }, { value: "in", label: "in" }, { value: "a", label: "a" }], answers: "in" },
+        { id: "giulia3", before: "", after: " casa fino alle dieci e fa colazione con calma.\n\n(4) ", options: [{ value: "a", label: "a" }, { value: "in", label: "in" }, { value: "al", label: "al" }], answers: "a" },
+        { id: "giulia4", before: "", after: " esce di casa, incontra la sua amica Chiara e vanno insieme (5) ", options: [{ value: "Quando", label: "Quando" }, { value: "Perché", label: "Perché" }, { value: "Invece", label: "Invece" }], answers: "Quando" },
+        { id: "giulia5", before: "", after: " centro. Le due ragazze non vanno mai (6) ", options: [{ value: "al", label: "al" }, { value: "in", label: "in" }, { value: "a", label: "a" }], answers: "in" },
+        { id: "giulia6", before: "", after: " palestra la domenica: (7) ", options: [{ value: "in", label: "in" }, { value: "alla", label: "alla" }, { value: "a", label: "a" }], answers: "in" },
+        { id: "giulia7", before: "", after: ", preferiscono fare una passeggiata e poi pranzare (8) ", options: [{ value: "perché", label: "perché" }, { value: "invece", label: "invece" }, { value: "quando", label: "quando" }], answers: "invece" },
+        { id: "giulia8", before: "", after: " trattoria.\n\nNel pomeriggio Chiara torna (9) ", options: [{ value: "in", label: "in" }, { value: "alla", label: "alla" }, { value: "al", label: "al" }], answers: "in" },
+        { id: "giulia9", before: "", after: " casa per studiare, (10) ", options: [{ value: "a", label: "a" }, { value: "in", label: "in" }, { value: "da", label: "da" }], answers: "a" },
+        { id: "giulia10", before: "", after: " Giulia va al museo o a teatro con il suo ragazzo!", options: [{ value: "perché", label: "perché" }, { value: "mentre", label: "mentre" }, { value: "invece", label: "invece" }], answers: ["mentre", "invece"] }
+      ]
+    },
+    {
+      id: "u012_s1_es5_caccia_errore",
+      unitNumber: 12,
+      sessionNumber: 1,
+      tier: "Sessione",
+      tierLabel: "Sessione 1 · Contrasto con il russo",
+      type: "open_response",
+      title: "5. Caccia all’errore!",
+      instructions: "🇮🇹 Uno studente ha scritto queste 6 frasi, ma in ogni frase c’è un errore (spesso causato dalla traduzione letterale dal russo!). Trova l’errore e riscrivi la frase corretta nella casella.\n\n🇷🇺 Один студент написал эти 6 предложений, но в каждом предложении есть одна ошибка (часто из-за дословного перевода с русского языка!). Найдите ошибку и напишите правильный вариант предложения.",
+      items: [
+        { id: "correction1", title: "1. Correggi la frase", errorSentence: "Il venerdì sera Paolo va in cinema con i suoi amici." },
+        { id: "correction2", title: "2. Correggi la frase", errorSentence: "Io piace molto andare in piscina il lunedì mattina." },
+        { id: "correction3", title: "3. Correggi la frase", errorSentence: "Stasera andiamo sul concerto di musica rock!" },
+        { id: "correction4", title: "4. Correggi la frase", errorSentence: "Domani sera Massimiliano e la sua ragazza vanno nel teatro." },
+        { id: "correction5", title: "5. Correggi la frase", errorSentence: "A Massimiliano non piace le discoteche perché c’è troppa gente." },
+        { id: "correction6", title: "6. Correggi la frase", errorSentence: "Ogni sabato pomeriggio i ragazzi giocano in tennis al parco." }
+      ]
+    },
+    {
+      id: "u012_s1_es6_settimana_tipo",
+      unitNumber: 12,
+      sessionNumber: 1,
+      tier: "Sessione",
+      tierLabel: "Sessione 1 · Produzione scritta",
+      type: "open_response",
+      title: "6. La mia settimana tipo",
+      instructions: "🇮🇹 Ora racconta la tua settimana! Rispondi alle 4 domande qui sotto: scrivi almeno una frase per ogni domanda; puoi aggiungerne una quinta (4–5 frasi in totale). Usa i verbi al presente, le preposizioni giuste (in, a, al, allo, all’) e gli avverbi di frequenza (sempre, di solito, spesso, qualche volta, raramente, non... mai). L’insegnante leggerà e correggerà il tuo testo!\n\n🇷🇺 Теперь расскажите о своей обычной неделе! Ответьте на 4 вопроса ниже: напишите минимум одно предложение на каждый вопрос; можно добавить пятое (всего 4–5 предложений). Используйте настоящее время, правильные предлоги и наречия частотности. Преподаватель проверит ваш текст!\n\n💡 Parole utili: andare · uscire · tornare · restare · lavorare · studiare · giocare a... · fare sport · leggere · guardare un film · di solito · invece · però · perché · insieme a · da solo / da sola",
+      items: [
+        { id: "week1", title: "1. Lavoro o studio", prompt: "Dal lunedì al venerdì, dove vai di solito per lavoro o per studiare (in ufficio, all’università...), e a che ora torni a casa?" },
+        { id: "week2", title: "2. Sport e tempo libero", prompt: "Nel tempo libero, fai sport? Dove vai (in palestra, in piscina, allo stadio, al parco...), quando e con chi?" },
+        { id: "week3", title: "3. La sera", prompt: "La sera, esci spesso o preferisci restare a casa? Dove vai quando esci (al ristorante, in pizzeria, al cinema, a teatro...)?" },
+        { id: "week4", title: "4. Il fine settimana", prompt: "Il fine settimana (sabato e domenica), che cosa fai di solito e che cosa non fai mai?" },
+        { id: "week5", title: "5. Facoltativa", prompt: "Aggiungi una quinta frase sulla tua settimana, se vuoi." }
+      ]
+    },
     createSessionExercise(
       "u012_s2_es1_chat", 2, "1. Una chat: che cosa stai facendo?",
       "Rispondi a un amico usando stare + gerundio.",

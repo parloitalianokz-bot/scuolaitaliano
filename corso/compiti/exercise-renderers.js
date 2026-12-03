@@ -186,7 +186,11 @@
             onChangeItem(item.id, select.value);
             updateFeedback(select.value);
           });
-          destination.append(select, feedback);
+          const reviewItem = document.createElement("span");
+          reviewItem.className = "matching-inline-review-item";
+          reviewItem.dataset.reviewItem = item.id;
+          reviewItem.append(select, feedback);
+          destination.appendChild(reviewItem);
           if (item.after) destination.appendChild(document.createTextNode(item.after));
         });
         wrap.appendChild(paragraph);

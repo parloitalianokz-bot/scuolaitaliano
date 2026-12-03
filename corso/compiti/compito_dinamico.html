@@ -461,7 +461,7 @@
          <script src="u_014/unit_014_exercises.js?v=9"></script>
            <script>document.write('<script src="u_047/unit_047_exercises.js?t=' + Math.floor(Date.now() / 30000) + '"><\/script>');</script>
            <script src="u_053/unit_053_exercises.js"></script>
-                           <script src="u_012/unit_012_exercises.js?v=4"></script>
+                           <script src="u_012/unit_012_exercises.js?v=5"></script>
 
 
   <script>
@@ -912,38 +912,9 @@
       const disabled = submissionStatus === "reviewed";
       if (disabled && !unit14InlineMode) renderReviewSummary();
 
-      if (sessionNavigation && resolvedExercises.length > 1) {
-        activeExerciseIndex = Math.max(0, Math.min(activeExerciseIndex, resolvedExercises.length - 1));
-        const nav = document.createElement("nav");
-        nav.className = "session-exercise-nav";
-        nav.setAttribute("aria-label", "Navigazione tra gli esercizi della sessione");
-        nav.setAttribute("role", "tablist");
-        resolvedExercises.forEach((exercise, index) => {
-          const tab = document.createElement("button");
-          tab.type = "button";
-          tab.className = "session-exercise-tab";
-          tab.setAttribute("role", "tab");
-          tab.setAttribute("aria-selected", String(index === activeExerciseIndex));
-          tab.setAttribute("aria-controls", "session-exercise-panel");
-          tab.setAttribute("aria-label", `Esercizio ${index + 1}: ${String(exercise.title || "").replace(/^\\s*\\d+\\.\\s*/, "")}`);
-          tab.textContent = `Es. ${index + 1}`;
-          tab.addEventListener("click", () => {
-            activeExerciseIndex = index;
-            renderExercises();
-          });
-          nav.appendChild(tab);
-        });
-        container.appendChild(nav);
-      }
-
       resolvedExercises.forEach((ex, exIdx) => {
-        if (sessionNavigation && resolvedExercises.length > 1 && exIdx !== activeExerciseIndex) return;
         const card = document.createElement("article");
         card.className = "ex-card";
-        if (sessionNavigation && resolvedExercises.length > 1) {
-          card.id = "session-exercise-panel";
-          card.setAttribute("role", "tabpanel");
-        }
 
         const badge = document.createElement("span");
         badge.className = "tier-badge";
@@ -1211,7 +1182,7 @@
            const description = params.get("description") || "Esercizi selezionati dal docente per il tuo gruppo.";
            document.getElementById("task-subtitle").textContent = description;
            resolvedExercises = findExercisesByIds(ids);
-           unit14InlineMode = [14, 47].includes(Number(params.get("unit"))) || resolvedExercises.some(ex => [14, 47].includes(Number(ex.unitNumber)));
+           unit14InlineMode = [12, 14, 47].includes(Number(params.get("unit"))) || resolvedExercises.some(ex => [12, 14, 47].includes(Number(ex.unitNumber)));
            if (!resolvedExercises.length) throw new Error("Gli esercizi selezionati non sono disponibili nel catalogo.");
                        try {
               const previewSession = JSON.parse(localStorage.getItem("parlo_session") || "null");
@@ -1275,7 +1246,7 @@
             ? assignment.selectedExercises
             : (exercisesFromIds.length ? exercisesFromIds : exercisesFromSession)
         );
-        unit14InlineMode = [14, 47].includes(Number(assignment.unitNumber)) || resolvedExercises.some(ex => [14, 47].includes(Number(ex.unitNumber)));
+        unit14InlineMode = [12, 14, 47].includes(Number(assignment.unitNumber)) || resolvedExercises.some(ex => [12, 14, 47].includes(Number(ex.unitNumber)));
         if (!resolvedExercises.length) {
           throw new Error("Nessun esercizio del catalogo corrisponde agli ID selezionati. Verifica che i file unit_XXX_exercises.js siano caricati.");
         }
