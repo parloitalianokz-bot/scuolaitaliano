@@ -359,8 +359,9 @@
      const composerJson = document.getElementById("composer-json");
      const composerSessionField = document.getElementById("composer-session-field");
      const composerSessionSelect = document.getElementById("composer-session-select");
-     const CUSTOM_TASK_PATH = "compiti/compito_dinamico.html";
-     let selectedCustomExerciseIds = [];
+           const CUSTOM_TASK_PATH = "compiti/compito_dinamico.html";
+      const CUSTOM_COMPOSER_ENABLED = false;
+      let selectedCustomExerciseIds = [];
      let selectedComposerSession = "";
     const taskInfoButton = document.getElementById("task-info-button");
     const taskDescriptionDialog = document.getElementById("task-description-dialog");
@@ -473,9 +474,10 @@
           const numberB = Number(b.label.match(/\d+/)?.[0] || 0);
           return numberA - numberB || a.label.localeCompare(b.label, "it");
         });
-      const selectedUnitCatalog = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(assignmentUnit.value)];
-      const hasCustomCatalog = selectedUnitCatalog?.customComposerEnabled !== false
-        && unitCatalogExercises(assignmentUnit.value).length > 0;
+             const selectedUnitCatalog = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(assignmentUnit.value)];
+       const hasCustomCatalog = CUSTOM_COMPOSER_ENABLED
+         && selectedUnitCatalog?.customComposerEnabled !== false
+         && unitCatalogExercises(assignmentUnit.value).length > 0;
       assignmentTask.replaceChildren();
       if (!tasks.length && !hasCustomCatalog) {
         assignmentTask.add(new Option("Nessun compito disponibile", ""));
@@ -588,8 +590,9 @@
          const title = assignmentTitle.value.trim() || assignmentTask.options[assignmentTask.selectedIndex]?.text || "Compito";
          let previewUrl;
 
-         if (selectedPath === CUSTOM_TASK_PATH) {
-           if (!selectedCustomExerciseIds.length) throw new Error("Seleziona almeno un esercizio per visualizzare l’anteprima.");
+                   if (selectedPath === CUSTOM_TASK_PATH) {
+            if (!CUSTOM_COMPOSER_ENABLED) throw new Error("La composizione personalizzata dei compiti è disattivata. Seleziona un compito pubblicato nel catalogo.");
+            if (!selectedCustomExerciseIds.length) throw new Error("Seleziona almeno un esercizio per visualizzare l’anteprima.");
            const params = new URLSearchParams({
              preview: "1",
              title,
@@ -1104,8 +1107,12 @@
           showMessage("Non ci sono compiti disponibili per l’unità selezionata.");
           return;
         }
-        const isCustomComposer = assignmentTask.value === CUSTOM_TASK_PATH;
-        if (isCustomComposer && !selectedCustomExerciseIds.length) {
+                 const isCustomComposer = assignmentTask.value === CUSTOM_TASK_PATH;
+         if (isCustomComposer && !CUSTOM_COMPOSER_ENABLED) {
+           showMessage("La composizione personalizzata dei compiti è disattivata. Seleziona un compito pubblicato nel catalogo.");
+           return;
+         }
+         if (isCustomComposer && !selectedCustomExerciseIds.length) {
           showMessage("Seleziona almeno un esercizio per il compito personalizzato.");
           return;
         }
