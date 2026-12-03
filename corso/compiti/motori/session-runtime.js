@@ -89,6 +89,23 @@
     return `🇮🇹 Non ancora. La risposta attesa è «${answer}». ${preposition ? "Con questo luogo si usa questa preposizione." : "Controlla il soggetto: io o noi."}\n🇷🇺 Пока неверно. Правильный ответ: «${answer}». ${preposition ? "С этим местом используется этот предлог." : "Проверь подлежащее: io или noi."}`;
   }
 
+  function aiCorrectionInstructions(section, item) {
+    if (section.id === "settimana") {
+      const weeklyInstructions = {
+        week1: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «Dal lunedì al venerdì, dove vai di solito per lavoro o per studiare, e a che ora torni a casa?». Verifica che siano indicati sia un luogo sia l’orario di rientro. Per errori su preposizioni di luogo (in ufficio, all’università, a casa; attenzione a «nel ufficio» e a «in casa» quando significa andare a casa) usa [PREP], senza dare subito la forma corretta; per l’orario usa [PREP] se manca o è errata la costruzione «alle + numero»; per il presente indicativo (vado, lavoro, studio, torno, esco) usa [VERB]. Usa «→ ...» solo per parole mancanti ([X]) o lessico di professioni/luoghi fuori dal programma A1.",
+        week2: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «Nel tempo libero, fai sport? Dove vai, quando e con chi?». Verifica se fa sport e, se sì, che indichi luogo, momento e compagnia. Per preposizioni dei luoghi (in palestra, in piscina, allo stadio, al parco; attenzione a «al stadio») e per «giocare a tennis/calcio» usa [PREP], senza dare subito la forma corretta; per l’accordo «da solo/da sola» usa [ACC]; per il presente indicativo usa [VERB]. Usa «→ ...» solo per parole mancanti ([X]) o nomi di sport complessi fuori dal livello A1.",
+        week3: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «La sera, esci spesso o preferisci restare a casa? Dove vai quando esci?». Verifica che dica se esce o resta a casa e indichi almeno un luogo serale. Per «uscire» (esco, non «usco») e «preferisco + infinito» senza preposizione usa [VERB]; per i luoghi (restare a casa, al ristorante, in pizzeria, al cinema, a teatro, al concerto, in discoteca; attenzione a «in cinema», «nel teatro», «sul concerto») usa [PREP]; per la doppia negazione «non ... mai» usa [SINT]. Usa «→ ...» solo per lessico nuovo fuori dal livello A1 o parole mancanti ([X]).",
+        week4: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «Il fine settimana (sabato e domenica), che cosa fai di solito e che cosa non fai mai?». Verifica che contrasti un’abitudine del weekend con un’attività che non fa mai. Per la posizione di «non ... mai» e l’uso di connettivi come «invece», «però», «perché» usa [SINT]; per preposizioni di luogo usa [PREP]; per il presente indicativo e «piacere» (mi piace/mi piacciono; attenzione al calco «io piace») usa [VERB]. Usa «→ ...» solo se manca un connettivo essenziale ([X]) o per lessico fuori programma A1."
+      };
+      const specificInstructions = weeklyInstructions[item.id];
+      if (specificInstructions) {
+        return `${specificInstructions} Scrivi un feedback breve, incoraggiante e rivolto direttamente allo studente, in russo, massimo 3–4 righe. Se ci sono errori nelle regole studiate, indica soltanto i codici e invita lo studente ad autocorreggersi, senza svelare la forma esatta. Per parole mancanti o lessico fuori livello, indica la soluzione con «→». Se la risposta è completa e corretta, scrivi esclusivamente: Текст правильный. Ошибок нет. Non rivolgerti all’insegnante e non riscrivere tutta la risposta.`;
+      }
+    }
+
+    return "Rispondi direttamente allo studente e correggi soltanto la risposta relativa alla consegna di questo esercizio. Usa esclusivamente il titolo, le istruzioni e la domanda forniti qui sopra: non dedurre il compito dal numero dell’esercizio e non applicare istruzioni o soluzioni di altri esercizi. Rispetta il tipo di attività: correggi o riformula una frase mantenendone il significato; per una domanda o una produzione libera, valuta pertinenza, contenuto e grammatica senza imporre una risposta modello. Accetta formulazioni equivalenti corrette. Se la risposta è corretta, scrivi esclusivamente: Текст правильный. Ошибок нет. Se è errata, fornisci soltanto la risposta completa corretta per questo esercizio in italiano e una spiegazione molto breve e semplice in russo, adatta a uno studente A1 a metà percorso. Non rivolgerti all’insegnante, non descrivere o valutare lo studente e non aggiungere informazioni, errori, saluti, introduzioni, titoli, elenchi, complimenti, consigli o domande.";
+  }
+
   function reviewFor(sectionId, itemId) {
     return teacherReview.items?.[safeFirebaseKey(sectionId)]?.[safeFirebaseKey(itemId)] || {};
   }
@@ -356,7 +373,7 @@
                   testo,
                   consegna,
                   livello: "A1 - metà percorso",
-                  istruzioni: "Sei un correttore, non un interlocutore. Valuta la risposta usando esclusivamente il contesto e la consegna qui sopra: non dedurre il criterio dal numero dell’esercizio e non applicare istruzioni di altri esercizi. Segui il tipo di attività richiesto: se si chiede di correggere o riformulare una frase, correggila mantenendone il significato; se si chiede di rispondere a una domanda o di produrre un testo, valuta pertinenza, contenuto e grammatica secondo la consegna, senza imporre una risposta modello. Considera corrette formulazioni equivalenti. Se contenuto e grammatica sono corretti, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, scrivi una versione completa e corretta in italiano e aggiungi una spiegazione molto breve e semplice in russo, adatta a uno studente A1 a metà percorso. Non inventare errori o informazioni mancanti. Non aggiungere saluti, introduzioni, titoli, elenchi, complimenti, consigli o domande."
+                  istruzioni: aiCorrectionInstructions(section, item)
                 })
               });
               const responseText = await response.text();
