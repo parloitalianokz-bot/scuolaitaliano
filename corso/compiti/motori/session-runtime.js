@@ -25,6 +25,7 @@
   let aiCorrectionGrades = {};
   const pendingAnswerTimers = new Map();
   const pendingAnswerWrites = new Set();
+  const draftAnswers = new Map();
   let isTeacher = false;
   let isPreview = false;
   let activeSectionIndex = 0;
@@ -67,8 +68,17 @@
     aiCorrectionGrades = submission.aiCorrectionGrades || {};
   }
 
+  function answerDraftKey(sectionId, itemId) {
+    return `${sectionId}::${itemId}`;
+  }
+
+  function setAnswerDraft(sectionId, itemId, value) {
+    draftAnswers.set(answerDraftKey(sectionId, itemId), value);
+  }
+
   function savedAnswer(sectionId, itemId) {
-    return answers?.[sectionId]?.[itemId]?.answer ?? "";
+    const key = answerDraftKey(sectionId, itemId);
+    return draftAnswers.has(key) ? draftAnswers.get(key) : answers?.[sectionId]?.[itemId]?.answer ?? "";
   }
 
   function normalizeAnswer(value) {
@@ -111,7 +121,9 @@
   }
 
   async function persistAnswer(sectionId, itemId, value) {
-    const previous = savedAnswer(sectionId, itemId);
+    const draftKey = answerDraftKey(sectionId, itemId);
+    setAnswerDraft(sectionId, itemId, value);
+    const previous = answers?.[sectionId]?.[itemId]?.answer ?? "";
     if (isPreview || !submissionRef) {
       answers[sectionId] = { ...(answers[sectionId] || {}), [itemId]: { answer: value } };
       return true;
@@ -148,6 +160,7 @@
         return current;
       });
       updateSubmissionFromSnapshot(result.snapshot);
+      if (result.committed && draftAnswers.get(draftKey) === value) draftAnswers.delete(draftKey);
       if (!result.committed) {
         if (["pending", "reviewed"].includes(submission.status)) {
           say("Il compito è già stato inviato e non può essere modificato.", "error");
@@ -259,6 +272,7 @@
       input.spellcheck = false;
       input.disabled = !canStudentEdit();
       input.setAttribute("aria-label", isStory ? `Forma verbale per ${item.id}` : `Preposizione per ${item.place || item.id}`);
+      input.addEventListener("input", () => setAnswerDraft(section.id, item.id, input.value));
       input.addEventListener("change", () => persistAnswer(section.id, item.id, input.value.trim()));
       sentence.append(input, document.createTextNode(parts.slice(1).join("___")));
       row.appendChild(sentence);
@@ -305,7 +319,10 @@
           item,
           current,
           disabled: !canStudentEdit(),
-          onAnswer: value => persistAnswer(section.id, item.id, value)
+          onAnswer: value => {
+            setAnswerDraft(section.id, item.id, value);
+            return persistAnswer(section.id, item.id, value);
+          }
         });
       } else if (item.type === "choice" || (item.options && item.options.length)) {
         const choices = element("div", "session-options");
@@ -317,7 +334,10 @@
           input.value = String(option.value ?? optionIndex);
           input.checked = String(current) === input.value;
           input.disabled = !canStudentEdit();
-          input.addEventListener("change", () => persistAnswer(section.id, item.id, input.value));
+          input.addEventListener("change", () => {
+            setAnswerDraft(section.id, item.id, input.value);
+            persistAnswer(section.id, item.id, input.value);
+          });
           label.append(input, document.createTextNode(option.label ?? option));
           choices.appendChild(label);
         });
@@ -328,7 +348,8 @@
         textarea.maxLength = 3000;
         textarea.disabled = !canStudentEdit();
         textarea.setAttribute("aria-label", item.prompt);
-                textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
+        textarea.addEventListener("input", () => setAnswerDraft(section.id, item.id, textarea.value));
+        textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
         card.appendChild(textarea);
         if (section.aiCorrection) {
           textarea.classList.add("session-ai-answer");
