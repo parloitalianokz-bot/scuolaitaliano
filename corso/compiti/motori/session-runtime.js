@@ -21,6 +21,7 @@
   let submission = {};
   let teacherReview = {};
   let answers = {};
+  let aiCorrections = {};
   let isTeacher = false;
   let isPreview = false;
   let activeSectionIndex = 0;
@@ -59,6 +60,19 @@
       .replace(/[’‘`]/g, "'").replace(/\s+/g, " ");
   }
 
+  function autoAnswerIsCorrect(section, item, value) {
+    const accepted = (item.answers || [item.answer]).filter(Boolean).map(normalizeAnswer);
+    return accepted.includes(normalizeAnswer(value));
+  }
+
+  function autoFeedbackText(section, answer, correct) {
+    const preposition = section.autoCorrection === "preposition";
+    if (correct) {
+      return `🇮🇹 Esatto: «${answer}». ${preposition ? "Con questo luogo si usa questa preposizione." : "Hai scelto la forma corretta per il soggetto."}\n🇷🇺 Верно: «${answer}». ${preposition ? "С этим местом используется этот предлог." : "Это правильная форма для данного подлежащего."}`;
+    }
+    return `🇮🇹 Non ancora. La risposta attesa è «${answer}». ${preposition ? "Con questo luogo si usa questa preposizione." : "Controlla il soggetto: io o noi."}\n🇷🇺 Пока неверно. Правильный ответ: «${answer}». ${preposition ? "С этим местом используется этот предлог." : "Проверь подлежащее: io или noi."}`;
+  }
+
   function reviewFor(sectionId, itemId) {
     return teacherReview.items?.[safeFirebaseKey(sectionId)]?.[safeFirebaseKey(itemId)] || {};
   }
@@ -68,7 +82,7 @@
     if (isPreview || !submissionRef || !canStudentEdit()) return;
     const nextStatus = "in-progress";
     submission.status = nextStatus;
-    submissionRef.update({
+    return submissionRef.update({
       [`answers/${sectionId}/${itemId}`]: { answer: value },
       studentName: session.name,
       status: nextStatus,
@@ -185,7 +199,9 @@
           const result = element("p", "session-ai-result");
           result.setAttribute("role", "status");
           result.setAttribute("aria-live", "polite");
-          result.hidden = true;
+          const savedAiCorrection = aiCorrections?.[safeFirebaseKey(section.id)]?.[safeFirebaseKey(item.id)];
+          if (savedAiCorrection) result.textContent = savedAiCorrection;
+          result.hidden = !savedAiCorrection;
           checkButton.addEventListener("click", async () => {
             const testo = textarea.value.trim();
             result.hidden = false;
@@ -214,7 +230,19 @@
               try { data = responseText ? JSON.parse(responseText) : {}; }
               catch { throw new Error(`Risposta non valida (HTTP ${response.status}).`); }
               if (!response.ok) throw new Error(data?.error || `Errore HTTP ${response.status}`);
-              result.textContent = data?.correzione || "Nessuna correzione generata.";
+              const correction = data?.correzione || "Nessuna correzione generata.";
+              await persistAnswer(section.id, item.id, testo);
+              aiCorrections = {
+                ...(aiCorrections || {}),
+                [safeFirebaseKey(section.id)]: {
+                  ...(aiCorrections?.[safeFirebaseKey(section.id)] || {}),
+                  [safeFirebaseKey(item.id)]: correction
+                }
+              };
+              if (!isPreview && submissionRef) {
+                await submissionRef.child(`aiCorrections/${safeFirebaseKey(section.id)}/${safeFirebaseKey(item.id)}`).set(correction);
+              }
+              result.textContent = correction;
             } catch (error) {
               result.textContent = `❌ ${error?.message || "Errore sconosciuto"} Controlla la connessione.`;
             } finally {
@@ -238,7 +266,8 @@
   function renderTeacherItem(section, item, index) {
     const card = element("div", "session-item");
     card.appendChild(element("p", "session-prompt", `${index + 1}. ${item.prompt}`));
-    let answer = savedAnswer(section.id, item.id);
+    const saved = savedAnswer(section.id, item.id);
+    let answer = saved;
     if ((section.type === "true_false" || item.type === "true_false") && answer !== "") {
       answer = window.CompitiVeroFalsoND.formatAnswer(section, item, answer);
     } else if ((item.options || section.options) && answer !== "") {
@@ -246,9 +275,26 @@
       const option = options.find((entry, optionIndex) => String(entry.value ?? optionIndex) === String(answer));
       answer = option?.label ?? answer;
     }
-    card.appendChild(element("div", "session-answer", answer || "Nessuna risposta registrata."));
-
+    const answerNode = element("div", "session-answer", answer || "Nessuna risposta registrata.");
     const review = reviewFor(section.id, item.id);
+    const autoCorrect = section.autoCorrection && saved !== "" ? autoAnswerIsCorrect(section, item, saved) : null;
+    const displayedCorrect = review.grade === "approved" ? true
+      : review.grade === "rejected" ? false
+        : autoCorrect;
+    if (displayedCorrect !== null) answerNode.classList.add(displayedCorrect ? "is-correct" : "is-incorrect");
+    card.appendChild(answerNode);
+    if (section.autoCorrection && saved !== "") {
+      const expected = item.answer || (item.answers || [])[0] || "";
+      card.appendChild(element("p", `session-auto-feedback ${autoCorrect ? "is-correct" : "is-incorrect"}`, autoFeedbackText(section, expected, autoCorrect)));
+    }
+    if (review.grade) {
+      card.appendChild(element("p", `session-feedback ${review.grade === "approved" ? "is-correct" : "is-incorrect"}`, `Esito dell’insegnante: ${review.grade === "approved" ? "approvata" : "non approvata"}.`));
+    }
+    const savedAiCorrection = aiCorrections?.[safeFirebaseKey(section.id)]?.[safeFirebaseKey(item.id)];
+    if (section.aiCorrection && savedAiCorrection) {
+      card.appendChild(element("p", "session-ai-result", `Correzione IA: ${savedAiCorrection}`));
+    }
+
     const comment = document.createElement("textarea");
     comment.className = "session-comment";
     comment.maxLength = 1000;
@@ -257,7 +303,7 @@
     comment.setAttribute("aria-label", `Commento per ${item.prompt}`);
 
     const controls = element("div", "session-review-controls");
-    [["approved", "Approva"], ["rejected", "Chiedi una modifica"]].forEach(([grade, label]) => {
+          [["approved", "Approva"], ["rejected", "Non approvare"]].forEach(([grade, label]) => {
       const button = element("button", grade === "rejected" ? "secondary" : "", label);
       button.type = "button";
       button.setAttribute("aria-pressed", String(review.grade === grade));
@@ -350,8 +396,10 @@
       root.appendChild(sectionNode);
     });
 
-    if (isTeacher) renderTeacherActions(data);
-    else renderStudentActions(data);
+    if (sections.length && activeSectionIndex === sections.length - 1) {
+      if (isTeacher) renderTeacherActions(data);
+      else renderStudentActions(data);
+    }
   }
 
   function renderStudentActions(data) {
@@ -384,8 +432,7 @@
           submittedAt: Date.now()
         });
         submission.status = "pending";
-        say("Compito inviato: l’insegnante lo vedrà in attesa di correzione.", "success");
-        render();
+        location.replace(new URL("../../compiti.html", location.href).href);
       } catch (_) {
         say("Impossibile inviare il compito. Controlla la connessione e riprova.", "error");
         submit.disabled = false;
@@ -462,6 +509,7 @@
       submission = submissionSnapshot.val() || {};
       answers = submission.answers || {};
       teacherReview = submission.teacherReview || {};
+      aiCorrections = submission.aiCorrections || {};
       if (isTeacher && !submissionSnapshot.exists()) throw new Error("Lo studente non ha ancora una consegna da revisionare.");
       if (!isTeacher) submission.status = submission.status || "in-progress";
       if (isTeacher) session.studentName = submission.studentName || params.get("student");

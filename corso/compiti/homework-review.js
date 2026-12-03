@@ -233,9 +233,10 @@
         const reviewKey = String(row.id ?? rowIndex).replace(/[.#$\/\[\]]/g, "_");
         const rowRef = submissionRef.child(`teacherReview/answers/${safeSectionId}/${reviewKey}`);
         const prior = savedReview[section.id]?.[reviewKey] || {};
-        const card = document.createElement("article");
-        card.className = "review-row";
-        card.dataset.grade = prior.grade || "";
+                 const card = document.createElement("article");
+         card.className = "review-row";
+         const autoGrade = row.autoGrade === "approved" || row.autoGrade === "rejected" ? row.autoGrade : "";
+         card.dataset.grade = prior.grade || autoGrade;
         const label = document.createElement("p");
         label.className = "review-label";
         label.textContent = row.prompt || `Risposta ${rowIndex + 1}`;
@@ -249,8 +250,14 @@
            context.textContent = row.context;
            card.appendChild(context);
          }
-         card.appendChild(response);
-         if (row.expected !== undefined && row.expected !== null && row.expected !== "") {
+                   card.appendChild(response);
+          if (!prior.grade && autoGrade) {
+            const automatic = document.createElement("p");
+            automatic.className = "review-model";
+            automatic.textContent = autoGrade === "approved" ? "Correzione automatica: risposta corretta." : "Correzione automatica: risposta da correggere.";
+            card.appendChild(automatic);
+          }
+          if (row.expected !== undefined && row.expected !== null && row.expected !== "") {
           const model = document.createElement("p");
           model.className = "review-model";
           model.textContent = `Risposta attesa: ${formatValue(row.expected)}`;
@@ -287,7 +294,7 @@
         [
           { action: "approved", grade: "approved", retry: false, text: "✓ Approva", className: "" },
           { action: "rejected", grade: "rejected", retry: false, text: "✕ Non approva", className: "reject" },
-          { action: "retry", grade: "rejected", retry: true, text: "↻ Rimanda per modifiche", className: "reject" }
+          { action: "retry", grade: "rejected", retry: true, text: "↻ Segna da correggere", className: "reject" }
         ].forEach(({ action, grade, retry, text, className }) => {
           const button = document.createElement("button");
           button.type = "button";
@@ -302,8 +309,8 @@
               actions.querySelectorAll("button").forEach(item => item.classList.toggle("selected", item === button));
               status.className = "review-status";
               status.textContent = retry
-                ? "Punto segnato da rifare. Invia la correzione quando hai concluso."
-                : "Esito salvato. Puoi continuare la correzione o inviarla allo studente.";
+                ? "Punto segnato da correggere. La revisione verrà inviata solo dal pulsante in fondo alla pagina."
+                : "Esito salvato. Puoi continuare la correzione; l’invio allo studente è disponibile in fondo alla pagina.";
             } catch (_) {
               status.className = "review-status error";
               status.textContent = "Impossibile salvare l’esito. Controlla la connessione e riprova.";
