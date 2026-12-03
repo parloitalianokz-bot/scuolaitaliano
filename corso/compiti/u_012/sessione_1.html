@@ -3,33 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sessione 1: comprensione, luoghi e presente indicativo">
   <title>Unità 12 · Sessione 1</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; color: #292d28; background: #f5f3ec; --green: #2f5739; --light: #edf4ed; --line: #d8e5d8; --muted: #6b7069; --accent: #bd694d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 14px 48px; background: linear-gradient(rgba(250,248,241,.86),rgba(250,248,241,.93)), url("../../u_012/img/sfondo.webp") center / cover fixed, #e9e3d6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 42px; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1e3d27; } button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    textarea:disabled { background: #f0f3ed; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 16px; padding: clamp(18px,4vw,28px); border: 1px solid var(--line); border-radius: 18px; background: #fffefa; box-shadow: 0 6px 22px rgba(43,69,46,.07); }
+    .session-heading { border-top: 4px solid var(--green); } h1, h2 { margin-top: 0; color: var(--green); } h1 { margin-bottom: 8px; font-size: clamp(1.7rem,5vw,2.4rem); } h2 { margin-bottom: 8px; font-size: 1.2rem; }
+    .session-eyebrow { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: var(--muted); line-height: 1.6; white-space: pre-line; }
+    .session-item { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcf8; }
+    .session-prompt { margin: 0 0 10px; font-weight: 700; line-height: 1.5; white-space: pre-line; }
+    .session-options { display: grid; gap: 7px; }
+    .session-option { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 8px; background: white; }
+    .session-option input { margin-top: 4px; accent-color: var(--green); }
+    .session-answer { padding: 12px; border-radius: 9px; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-feedback { padding: 11px; border-left: 4px solid var(--accent); background: #fff8f2; white-space: pre-wrap; }
+    .session-review-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .session-review-controls .secondary { border: 1px solid #a51d1d; background: #fff; color: #a51d1d; }
+    .session-grade { display: inline-block; margin-top: 9px; padding: 4px 9px; border-radius: 20px; font-size: .84rem; font-weight: 800; }
+    .session-grade.approved { background: #e1f1e5; color: #17623c; } .session-grade.rejected { background: #fde8e7; color: #a51d1d; }
+    .session-submit { display: grid; gap: 12px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[hidden] { display: none; } #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; } #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    @media (max-width: 520px) { body { padding: 14px 10px 30px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-review-controls button { flex: 1; } }
+  </style>
 </head>
 <body>
-  <p>Caricamento del compito…</p>
-  <script>
-    (() => {
-      const params = new URLSearchParams(location.search);
-      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
 
-      if (preview) {
-        params.set("preview", "1");
-        params.set("unit", "12");
-        params.set("title", "Unità 12 · Sessione 1");
-        params.set("description", "Sessione 1 · Comprensione, luoghi, presente indicativo, contrasto con il russo e produzione scritta");
-        params.set("exercises", JSON.stringify([
-          "u012_s1_es1_comprensione",
-          "u012_s1_es2_luoghi",
-          "u012_s1_es3_diario",
-          "u012_s1_es4_giulia",
-          "u012_s1_es5_caccia_errore",
-          "u012_s1_es6_settimana_tipo"
-        ]));
+  <script id="session-data" type="application/json">
+  {
+    "id": "u012_s1",
+    "title": "Unità 12 · Sessione 1",
+    "eyebrow": "Compito a casa · Unità 12",
+    "instructions": "Comprensione, luoghi, presente indicativo, contrasto con il russo e produzione scritta.",
+    "sections": [
+      {
+        "id": "comprensione",
+        "title": "1. Vero, Falso o Non si dice?",
+        "instructions": "Rileggi (o riascolta) «I fratelli gemelli» e scegli Vero, Falso o Non si dice.",
+        "options": [{"value":"vero","label":"Vero"},{"value":"falso","label":"Falso"},{"value":"non_si_dice","label":"Non si dice"}],
+        "items": [
+          {"id":"statement1","type":"choice","prompt":"Paolo, Marcello e Massimiliano frequentano la stessa università, ma non hanno gli stessi gusti.","answer":"vero"},
+          {"id":"statement2","type":"choice","prompt":"Durante la settimana, Paolo cena spesso a casa con i suoi fratelli.","answer":"falso"},
+          {"id":"statement3","type":"choice","prompt":"Il venerdì sera Paolo va a ballare in discoteca con i suoi compagni.","answer":"falso"},
+          {"id":"statement4","type":"choice","prompt":"Marcello fa sport sei giorni alla settimana, dal lunedì al sabato.","answer":"vero"},
+          {"id":"statement5","type":"choice","prompt":"Anche Marcello ha una fidanzata che nuota e scia con lui.","answer":"non_si_dice"},
+          {"id":"statement6","type":"choice","prompt":"Massimiliano non esce mai di casa la sera.","answer":"falso"},
+          {"id":"statement7","type":"choice","prompt":"La domenica Massimiliano preferisce andare al museo invece di andare in discoteca.","answer":"vero"},
+          {"id":"statement8","type":"choice","prompt":"Quando Paolo e Marcello rientrano a casa la sera, Massimiliano non è da solo in salotto.","answer":"vero"}
+        ]
+      },
+      {
+        "id": "luoghi",
+        "title": "2. Dove andiamo?",
+        "instructions": "Completa con la preposizione adatta: in, a, al, allo oppure all’.",
+        "items": [
+          {"id":"place1","prompt":"Vado ___ pizzeria.","answer":"in"},{"id":"place2","prompt":"Vado ___ cinema.","answer":"al"},
+          {"id":"place3","prompt":"Vado ___ università.","answer":"all’"},{"id":"place4","prompt":"Vado ___ palestra.","answer":"in"},
+          {"id":"place5","prompt":"Vado ___ teatro.","answer":"a"},{"id":"place6","prompt":"Vado ___ libreria.","answer":"in"},
+          {"id":"place7","prompt":"Vado ___ stadio.","answer":"allo"},{"id":"place8","prompt":"Vado ___ piscina.","answer":"in"},
+          {"id":"place9","prompt":"Vado ___ museo.","answer":"al"},{"id":"place10","prompt":"Vado ___ discoteca.","answer":"in"},
+          {"id":"place11","prompt":"Vado ___ concerto.","answer":"al"},{"id":"place12","prompt":"Vado ___ trattoria.","answer":"in"},
+          {"id":"place13","prompt":"Vado ___ casa.","answer":"a"},{"id":"place14","prompt":"Vado ___ biblioteca.","answer":"in"}
+        ]
+      },
+      {
+        "id": "diario",
+        "title": "3. Il diario di Paolo e Marcello",
+        "instructions": "Completa con il presente indicativo. Attenzione al soggetto: io oppure noi.",
+        "items": [
+          {"id":"verb1","prompt":"Io e mio fratello Marcello (abitare) ___ insieme.","answer":"abitiamo"},
+          {"id":"verb2","prompt":"(Studiare) ___ nella stessa università.","answer":"studiamo"},
+          {"id":"verb3","prompt":"Quando io (uscire) ___ dall’università.","answer":"esco"},
+          {"id":"verb4","prompt":"Non (tornare) ___ mai subito a casa.","answer":"torno"},
+          {"id":"verb5","prompt":"Di solito (mangiare) ___ in pizzeria.","answer":"mangio"},
+          {"id":"verb6","prompt":"Nel weekend io e i miei amici (andare) ___ in discoteca.","answer":"andiamo"},
+          {"id":"verb7","prompt":"Lì (bere) ___ qualcosa.","answer":"beviamo"},
+          {"id":"verb8","prompt":"E (divertirsi) ___ moltissimo!","answer":"ci divertiamo"},
+          {"id":"verb9","prompt":"Il sabato io e Marcello (giocare) ___ a tennis.","answer":"giochiamo"},
+          {"id":"verb10","prompt":"A me non (piacere) ___ molto correre.","answer":"piace"}
+        ]
+      },
+      {
+        "id": "caccia_errori",
+        "title": "4. Caccia all’errore!",
+        "instructions": "Ogni frase contiene un errore. Riscrivila correttamente.",
+        "items": [
+          {"id":"correction1","prompt":"Il venerdì sera Paolo va in cinema con i suoi amici."},
+          {"id":"correction2","prompt":"Io piace molto andare in piscina il lunedì mattina."},
+          {"id":"correction3","prompt":"Stasera andiamo sul concerto di musica rock!"},
+          {"id":"correction4","prompt":"Domani sera Massimiliano e la sua ragazza vanno nel teatro."},
+          {"id":"correction5","prompt":"A Massimiliano non piace le discoteche perché c’è troppa gente."},
+          {"id":"correction6","prompt":"Ogni sabato pomeriggio i ragazzi giocano in tennis al parco."}
+        ]
+      },
+      {
+        "id": "settimana",
+        "title": "5. La mia settimana tipo",
+        "instructions": "Scrivi almeno una frase per domanda. Usa il presente, le preposizioni e gli avverbi di frequenza.",
+        "items": [
+          {"id":"week1","prompt":"Dal lunedì al venerdì, dove vai per lavoro o per studiare e a che ora torni a casa?"},
+          {"id":"week2","prompt":"Nel tempo libero fai sport? Dove vai, quando e con chi?"},
+          {"id":"week3","prompt":"La sera esci spesso o preferisci restare a casa? Dove vai quando esci?"},
+          {"id":"week4","prompt":"Che cosa fai di solito nel fine settimana e che cosa non fai mai?"},
+          {"id":"week5","prompt":"Facoltativo: aggiungi un’altra frase sulla tua settimana."}
+        ]
       }
-
-      params.set("sessionPath", location.pathname);
-      location.replace(`../compito_dinamico.html?${params.toString()}`);
-    })();
+    ]
+  }
   </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
 </body>
 </html>

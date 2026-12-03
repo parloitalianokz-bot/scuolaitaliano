@@ -231,26 +231,7 @@
               </div>
             </div>
           </div>
-          <div id="custom-composer-box" class="composer-box hidden">
-            <div class="toolbar" style="justify-content:space-between;align-items:center">
-              <strong style="color:var(--green)">Componi compito personalizzato (esercizi selezionabili)</strong>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button id="composer-select-all" type="button" class="secondary" style="min-height:34px;padding:4px 10px;font-size:.85rem">Seleziona tutti</button>
-                <button id="composer-clear-all" type="button" class="secondary" style="min-height:34px;padding:4px 10px;font-size:.85rem">Deseleziona</button>
-              </div>
-            </div>
-            <div class="field" id="composer-session-field" style="margin-top:12px">
-              <label for="composer-session-select">Sessione da assegnare / Занятие для назначения</label>
-              <select id="composer-session-select"></select>
-            </div>
-            <div id="composer-exercise-list" class="composer-grid"></div>
-            <details style="margin-top:10px">
-              <summary style="cursor:pointer;color:var(--green);font-weight:700;font-size:.88rem">Anteprima / incolla JSON esercizi (opzionale)</summary>
-              <textarea id="composer-json" style="margin-top:8px;min-height:85px;font-family:monospace;font-size:.82rem" placeholder='{"selectedExerciseIds":["u000_es1_c_sort","u000_es1_g_sort"]}'></textarea>
-              <button id="composer-apply-json" type="button" class="secondary" style="margin-top:6px;min-height:34px;padding:4px 12px;font-size:.85rem">Applica JSON</button>
-            </details>
-          </div>
-          <div class="field" style="margin-top:12px">
+              <div class="field" style="margin-top:12px">
             <label for="assignment-title">Titolo (facoltativo)</label>
             <input id="assignment-title" type="text" maxlength="120" placeholder="Es. Completa gli esercizi">
           </div>
@@ -297,14 +278,7 @@
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-     <script src="compiti/u_000/unit_000_exercises.js"></script>
-   <script src="compiti/u_001/unit_001_exercises.js"></script>
-       <script src="compiti/u_002/unit_002_exercises.js?v=2"></script>
-     <script src="compiti/u_011/unit_011_exercises.js"></script>
-     <script src="compiti/u_012/unit_012_exercises.js"></script>
-       <script src="compiti/u_014/unit_014_exercises.js?v=9"></script>
-         <script>document.write('<script src="compiti/u_047/unit_047_exercises.js?t=' + Math.floor(Date.now() / 30000) + '"><\/script>');</script>
-    <script src="compiti/u_053/unit_053_exercises.js"></script>
+     
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
@@ -354,15 +328,7 @@
     const assignmentGroup = document.getElementById("assignment-group");
     const assignmentUnit = document.getElementById("assignment-unit");
     const assignmentTask = document.getElementById("assignment-task");
-    const customComposerBox = document.getElementById("custom-composer-box");
-         const composerExerciseList = document.getElementById("composer-exercise-list");
-     const composerJson = document.getElementById("composer-json");
-     const composerSessionField = document.getElementById("composer-session-field");
-     const composerSessionSelect = document.getElementById("composer-session-select");
-           const CUSTOM_TASK_PATH = "compiti/compito_dinamico.html";
-      const CUSTOM_COMPOSER_ENABLED = false;
-      let selectedCustomExerciseIds = [];
-     let selectedComposerSession = "";
+    
     const taskInfoButton = document.getElementById("task-info-button");
     const taskDescriptionDialog = document.getElementById("task-description-dialog");
     const taskDescriptionText = document.getElementById("task-description-text");
@@ -402,69 +368,7 @@
       return element;
     }
     function groupLabel(id) { return `${groupData[id]?.nome || id} · ${id}`; }
-         function unitCatalogExercises(unitNum) {
-       const unitObj = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(unitNum)];
-       return Array.isArray(unitObj?.exercises) ? unitObj.exercises : [];
-     }
-     function composerExercisesForCurrentSession() {
-       const exercises = unitCatalogExercises(assignmentUnit.value);
-       return selectedComposerSession
-         ? exercises.filter(ex => String(ex.sessionNumber) === selectedComposerSession)
-         : exercises;
-     }
-     function updateComposerSessionOptions(unitObj) {
-       const sessions = Array.isArray(unitObj?.sessions) ? unitObj.sessions : [];
-       composerSessionField.classList.toggle("hidden", sessions.length === 0);
-       composerSessionSelect.replaceChildren(new Option("Tutti gli esercizi", ""));
-       sessions.forEach(item => {
-         composerSessionSelect.add(new Option(item.title || `Sessione ${item.number}`, String(item.number)));
-       });
-       selectedComposerSession = sessions.length ? String(sessions[0].number) : "";
-       composerSessionSelect.value = selectedComposerSession;
-     }
-
-     function syncComposerJsonPreview() {
-      if (!composerJson) return;
-      composerJson.value = JSON.stringify({
-        assignmentTitle: assignmentTitle.value.trim() || `Compito personalizzato · Unità ${assignmentUnit.value}`,
-        selectedExerciseIds: selectedCustomExerciseIds,
-        createdAt: new Date().toISOString()
-      }, null, 2);
-    }
-
-    function renderComposerExercises() {
-      const unitExercises = unitCatalogExercises(assignmentUnit.value);
-      const validIds = new Set(unitExercises.map(ex => ex.id));
-      selectedCustomExerciseIds = selectedCustomExerciseIds.filter(id => validIds.has(id));
-             composerExerciseList.replaceChildren();
-       const visibleExercises = selectedComposerSession
-         ? unitExercises.filter(ex => String(ex.sessionNumber) === selectedComposerSession)
-         : unitExercises;
-       visibleExercises.forEach(ex => {
-         const isChecked = selectedCustomExerciseIds.includes(ex.id);
-        const row = makeElement("label", `composer-item${isChecked ? " checked" : ""}`);
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = isChecked;
-        cb.addEventListener("change", () => {
-          if (cb.checked) {
-            if (!selectedCustomExerciseIds.includes(ex.id)) selectedCustomExerciseIds.push(ex.id);
-          } else {
-            selectedCustomExerciseIds = selectedCustomExerciseIds.filter(id => id !== ex.id);
-          }
-          renderComposerExercises();
-          syncComposerJsonPreview();
-        });
-        const info = document.createElement("div");
-        info.append(
-          makeElement("div", "", ex.title),
-          makeElement("div", "composer-item-meta", `${ex.tierLabel || ex.type} · ID: ${ex.id}`)
-        );
-        row.append(cb, info);
-        composerExerciseList.appendChild(row);
-      });
-      syncComposerJsonPreview();
-    }
+         
 
     function refreshTaskChoices() {
       const tasks = (TASK_CATALOG[String(assignmentUnit.value)] || [])
@@ -474,27 +378,19 @@
           const numberB = Number(b.label.match(/\d+/)?.[0] || 0);
           return numberA - numberB || a.label.localeCompare(b.label, "it");
         });
-             const selectedUnitCatalog = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(assignmentUnit.value)];
-       const hasCustomCatalog = CUSTOM_COMPOSER_ENABLED
-         && selectedUnitCatalog?.customComposerEnabled !== false
-         && unitCatalogExercises(assignmentUnit.value).length > 0;
       assignmentTask.replaceChildren();
-      if (!tasks.length && !hasCustomCatalog) {
+      if (!tasks.length) {
         assignmentTask.add(new Option("Nessun compito disponibile", ""));
         assignmentTask.disabled = true;
       } else {
         tasks.forEach(task => assignmentTask.add(new Option(task.label, task.path)));
-        if (hasCustomCatalog) {
-          assignmentTask.add(new Option("✨ Compito personalizzato (scegli esercizi)", CUSTOM_TASK_PATH));
-        }
         assignmentTask.disabled = false;
-        assignmentTask.selectedIndex = assignmentTask.options.length - 1;
+        assignmentTask.selectedIndex = 0;
       }
       assignmentTitle.value = "";
       assignmentDescription.value = "";
       if (assignmentTask.value) assignmentTask.dispatchEvent(new Event("change"));
       else {
-        customComposerBox.classList.add("hidden");
         taskDescriptionText.textContent = "";
         taskInfoButton.disabled = true;
       }
@@ -590,21 +486,8 @@
          const title = assignmentTitle.value.trim() || assignmentTask.options[assignmentTask.selectedIndex]?.text || "Compito";
          let previewUrl;
 
-                   if (selectedPath === CUSTOM_TASK_PATH) {
-            if (!CUSTOM_COMPOSER_ENABLED) throw new Error("La composizione personalizzata dei compiti è disattivata. Seleziona un compito pubblicato nel catalogo.");
-            if (!selectedCustomExerciseIds.length) throw new Error("Seleziona almeno un esercizio per visualizzare l’anteprima.");
-           const params = new URLSearchParams({
-             preview: "1",
-             title,
-             description: assignmentDescription.value.trim(),
-             unit: assignmentUnit.value,
-                           exercises: JSON.stringify(selectedCustomExerciseIds),
-              teacherPreview: "1"
-            });
-           previewUrl = `${CUSTOM_TASK_PATH}?${params.toString()}`;
-         } else {
-           previewUrl = new URL(selectedPath, new URL(".", location.href)).href;
-         }
+                             previewUrl = new URL(selectedPath, new URL(".", location.href)).href;
+
 
                    window.open(previewUrl, "_blank", "noopener");
        } catch (error) {
@@ -1003,32 +886,9 @@
       for (let unit = 0; unit <= 77; unit++) assignmentUnit.add(new Option(unitOptionLabel(unit), unit));
       assignmentUnit.addEventListener("change", refreshTaskChoices);
       assignmentGroup.addEventListener("change", selectLatestGroupUnit);
-      assignmentTask.addEventListener("change", async () => {
-        if (assignmentTask.value === CUSTOM_TASK_PATH) {
-          customComposerBox.classList.remove("hidden");
-                     const unitObj = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(assignmentUnit.value)];
-           const desc = unitObj?.description || "Compito personalizzato composto dagli esercizi selezionati.";
-           taskDescriptionText.textContent = desc;
-           taskInfoButton.disabled = false;
-                       assignmentTitle.value = `Compito personalizzato · ${unitOptionLabel(Number(assignmentUnit.value))}`;
-            assignmentDescription.value = "";
-           updateComposerSessionOptions(unitObj);
-           const exercises = unitCatalogExercises(assignmentUnit.value);
-           const visibleExercises = composerExercisesForCurrentSession();
-           const validIds = new Set(exercises.map(ex => ex.id));
-           const preferred = unitObj?.defaultExerciseIds;
-           selectedCustomExerciseIds = selectedComposerSession
-             ? visibleExercises.map(ex => ex.id)
-             : (Array.isArray(preferred) && preferred.length
-               ? preferred.filter(id => validIds.has(id))
-               : exercises.map(ex => ex.id));
-           const activeSession = unitObj?.sessions?.find(item => String(item.number) === selectedComposerSession);
-                       if (activeSession) assignmentTitle.value = `${unitOptionLabel(Number(assignmentUnit.value))} · ${activeSession.title}`;
-           renderComposerExercises();
-           return;
-        }
-        customComposerBox.classList.add("hidden");
-        const selectedTask = (TASK_CATALOG[String(assignmentUnit.value)] || [])
+             assignmentTask.addEventListener("change", async () => {
+         const selectedTask = (TASK_CATALOG[String(assignmentUnit.value)] || [])
+
           .find(task => task.path === assignmentTask.value);
         taskDescriptionText.textContent = selectedTask?.description || "Descrizione non disponibile per questo compito.";
         taskInfoButton.disabled = !selectedTask?.description;
@@ -1050,40 +910,7 @@
           }
         }
       });
-             composerSessionSelect.addEventListener("change", () => {
-         selectedComposerSession = composerSessionSelect.value;
-         const exercises = composerExercisesForCurrentSession();
-         selectedCustomExerciseIds = exercises.map(ex => ex.id);
-         const unitObj = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(assignmentUnit.value)];
-         const activeSession = unitObj?.sessions?.find(item => String(item.number) === selectedComposerSession);
-                   assignmentTitle.value = activeSession
-            ? `${unitOptionLabel(Number(assignmentUnit.value))} · ${activeSession.title}`
-            : `Compito personalizzato · ${unitOptionLabel(Number(assignmentUnit.value))}`;
-         renderComposerExercises();
-       });
-       document.getElementById("composer-select-all").addEventListener("click", () => {
-         selectedCustomExerciseIds = composerExercisesForCurrentSession().map(ex => ex.id);
-         renderComposerExercises();
-       });
-       document.getElementById("composer-clear-all").addEventListener("click", () => {
-        selectedCustomExerciseIds = [];
-        renderComposerExercises();
-      });
-      document.getElementById("composer-apply-json").addEventListener("click", () => {
-        try {
-          const parsed = JSON.parse(composerJson.value);
-          if (!Array.isArray(parsed.selectedExerciseIds)) throw new Error("selectedExerciseIds mancante");
-          selectedCustomExerciseIds = [...new Set(parsed.selectedExerciseIds.map(String))];
-          if (parsed.assignmentTitle) assignmentTitle.value = parsed.assignmentTitle;
-          renderComposerExercises();
-          showMessage("JSON applicato alla selezione esercizi.", "success");
-        } catch (err) {
-          showMessage(`JSON non valido: ${err.message}`);
-        }
-      });
-      assignmentTitle.addEventListener("input", () => {
-        if (assignmentTask.value === CUSTOM_TASK_PATH) syncComposerJsonPreview();
-      });
+             
       taskInfoButton.addEventListener("click", () => {
         if (!taskInfoButton.disabled) taskDescriptionDialog.showModal();
       });
@@ -1115,15 +942,7 @@
           showMessage("Non ci sono compiti disponibili per l’unità selezionata.");
           return;
         }
-                 const isCustomComposer = assignmentTask.value === CUSTOM_TASK_PATH;
-         if (isCustomComposer && !CUSTOM_COMPOSER_ENABLED) {
-           showMessage("La composizione personalizzata dei compiti è disattivata. Seleziona un compito pubblicato nel catalogo.");
-           return;
-         }
-         if (isCustomComposer && !selectedCustomExerciseIds.length) {
-          showMessage("Seleziona almeno un esercizio per il compito personalizzato.");
-          return;
-        }
+                 
         const button = assignmentForm.querySelector('button[type="submit"]');
         button.disabled = true;
         try {
@@ -1137,16 +956,6 @@
             createdBy: session.teacher,
             consegne: {}
           };
-          if (isCustomComposer) {
-            payload.selectedExerciseIds = [...new Set(selectedCustomExerciseIds)];
-            const unitCatalog = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(unitNumber)];
-            payload.selectedExercises = unitCatalogExercises(unitNumber)
-              .filter(exercise => selectedCustomExerciseIds.includes(String(exercise.id)))
-              .map(exercise => ({
-                ...JSON.parse(JSON.stringify(exercise)),
-                unitTitle: unitCatalog?.unitTitle || unitOptionLabel(unitNumber)
-              }));
-          }
           await newAssignment.set(payload);
           assignmentTitle.value = "";
           assignmentDescription.value = "";
