@@ -473,7 +473,9 @@
           const numberB = Number(b.label.match(/\d+/)?.[0] || 0);
           return numberA - numberB || a.label.localeCompare(b.label, "it");
         });
-      const hasCustomCatalog = unitCatalogExercises(assignmentUnit.value).length > 0;
+      const selectedUnitCatalog = (window.HOMEWORK_EXERCISES_CATALOG || {})[String(assignmentUnit.value)];
+      const hasCustomCatalog = selectedUnitCatalog?.customComposerEnabled !== false
+        && unitCatalogExercises(assignmentUnit.value).length > 0;
       assignmentTask.replaceChildren();
       if (!tasks.length && !hasCustomCatalog) {
         assignmentTask.add(new Option("Nessun compito disponibile", ""));

@@ -1,17 +1,126 @@
-// Catalogo esercizi — Unità 12 · Consolidamento 1 e 2
+// Catalogo esercizi — Unità 12
 window.HOMEWORK_EXERCISES_CATALOG = window.HOMEWORK_EXERCISES_CATALOG || {};
+
+function createSessionExercise(id, sessionNumber, title, instructions, prompt) {
+  return {
+    id,
+    unitNumber: 12,
+    sessionNumber,
+    tier: "Sessione",
+    tierLabel: `Sessione ${sessionNumber} · Esercizio guidato`,
+    type: "open_response",
+    title,
+    instructions: `${instructions}\n\nRisposta aperta: revisione dell’insegnante.`,
+    items: [{ id: "answer", title, prompt }]
+  };
+}
+
 window.HOMEWORK_EXERCISES_CATALOG["12"] = {
   unitNumber: 12,
   unitSlug: "u_012",
-  unitTitle: "Unità 12 · Consolidamento 1",
+  unitTitle: "Unità 12 · I fratelli gemelli",
   level: "A1.1",
-  description: "Scheda di consolidamento: luoghi, abitudini e creatività. Preposizioni di luogo, presente indicativo, piacere e vita personale. / Повторение: места, привычки и творчество. Предлоги места, настоящее время, глагол piacere и личная жизнь.",
+  customComposerEnabled: false,
+  description: "I fratelli gemelli: comprensione, luoghi, presente indicativo, andare e venire.",
   sessions: [
+    { number: 1, title: "Sessione 1 · I fratelli gemelli" },
+    { number: 2, title: "Sessione 2 · Stare + gerundio e ci" },
+    { number: 3, title: "Sessione 3 · Venire, andare e da solo/a" },
     { number: 4, title: "Consolidamento 1 · Luoghi, abitudini e creatività" },
     { number: 5, title: "Consolidamento 2 · Inviti, messaggi e punti di vista" }
   ],
   defaultExerciseIds: ["u012_c1_es1_identikit", "u012_c1_es2_weekend", "u012_c1_es3_ritratto"],
   exercises: [
+    createSessionExercise(
+      "u012_s1_es1_comprensione", 1, "1. Comprensione: i fratelli gemelli",
+      "Rispondi alle domande sul racconto dei tre fratelli.",
+      "Chi sono Paolo, Marcello e Massimiliano? Dove abitano e che cosa fanno? Descrivi le differenze tra loro e racconta che cosa succede alla fine."
+    ),
+    createSessionExercise(
+      "u012_s1_es2_luoghi", 1, "2. I luoghi della storia",
+      "Ripercorri gli spostamenti e i luoghi frequentati dai tre fratelli.",
+      "Scrivi almeno cinque frasi usando luoghi ed espressioni come all’università, in pizzeria, in discoteca, in piscina, in palestra, in biblioteca e a casa."
+    ),
+    createSessionExercise(
+      "u012_s1_es3_diario", 1, "3. Una giornata nel diario",
+      "Racconta una giornata di uno dei tre fratelli al presente indicativo.",
+      "Scegli Paolo, Marcello o Massimiliano e scrivi un breve diario: che cosa fa durante la settimana e che cosa fa nel tempo libero?"
+    ),
+    createSessionExercise(
+      "u012_s1_es4_giulia", 1, "4. Giulia racconta i fratelli",
+      "Immagina che Giulia presenti i tre fratelli a un’amica.",
+      "Scrivi un breve testo in prima persona come se fossi Giulia. Usa il presente indicativo e descrivi almeno due attività di ciascun fratello."
+    ),
+    createSessionExercise(
+      "u012_s1_es5_caccia_errore", 1, "5. Caccia all’errore",
+      "Correggi le frasi sul racconto, facendo attenzione alla persona del verbo e alle informazioni.",
+      "Scrivi tre frasi sul racconto: inserisci in ciascuna un errore intenzionale. Poi riscrivi le tre frasi nella forma corretta."
+    ),
+    createSessionExercise(
+      "u012_s1_es6_settimana_tipo", 1, "6. La mia settimana tipo",
+      "Descrivi le tue abitudini usando il presente indicativo e i luoghi dell’unità.",
+      "Scrivi 5–6 frasi sulla tua settimana: dove vai, che cosa fai dopo il lavoro o lo studio e che cosa fai nel weekend?"
+    ),
+    createSessionExercise(
+      "u012_s2_es1_chat", 2, "1. Una chat: che cosa stai facendo?",
+      "Rispondi a un amico usando stare + gerundio.",
+      "Scrivi una breve chat: saluta, dì dove sei e che cosa stai facendo. Aggiungi una domanda per sapere che cosa sta facendo il tuo amico."
+    ),
+    createSessionExercise(
+      "u012_s2_es2_domande", 2, "2. Domande sulle attività",
+      "Formula domande con gli interrogativi adatti e rispondi con frasi complete.",
+      "Scrivi quattro coppie domanda-risposta usando: dove, quando, come e con chi. In almeno due risposte usa andare."
+    ),
+    createSessionExercise(
+      "u012_s2_es3_ci", 2, "3. Ci = in quel luogo",
+      "Usa la particella ci per non ripetere il luogo già nominato.",
+      "Scrivi quattro coppie di frasi: nomina prima un luogo (per esempio la piscina o il cinema), poi rispondi usando ci e una forma di andare."
+    ),
+    createSessionExercise(
+      "u012_s2_es4_gerundio_andare", 2, "4. Stare + gerundio e andare",
+      "Descrivi un movimento in corso usando stare + gerundio di andare.",
+      "Completa con frasi tue: io sto andando…, tu stai andando…, lui/lei sta andando…, noi stiamo andando…, voi state andando…, loro stanno andando…"
+    ),
+    createSessionExercise(
+      "u012_s2_es5_caccia_errore", 2, "5. Caccia all’errore: azioni in corso",
+      "Individua e correggi gli errori nell’uso di stare + gerundio, andare e ci.",
+      "Scrivi tre frasi con un errore intenzionale sui temi della sessione e poi riportale corrette. Spiega brevemente una delle correzioni."
+    ),
+    createSessionExercise(
+      "u012_s2_es6_dialogo", 2, "6. Dialogo tra amici",
+      "Scrivi un breve dialogo usando stare + gerundio, andare e ci.",
+      "Crea un dialogo di sei battute: due amici si chiedono che cosa stanno facendo e decidono dove andare. Usa ci almeno una volta."
+    ),
+    createSessionExercise(
+      "u012_s3_es1_chat", 3, "1. Chat: programmi per il fine settimana",
+      "Organizza un’uscita con un amico usando andare e venire.",
+      "Scrivi una chat di almeno quattro battute per organizzare un’uscita. Invita l’amico e rispondi usando correttamente andare o venire."
+    ),
+    createSessionExercise(
+      "u012_s3_es2_reazioni", 3, "2. Reazioni e inviti",
+      "Rispondi a inviti e proposte con frasi naturali.",
+      "Scrivi tre risposte: accetta un invito, rifiutalo spiegando il motivo e proponi un’altra attività. Usa venire o andare."
+    ),
+    createSessionExercise(
+      "u012_s3_es3_da_solo", 3, "3. Da solo o in compagnia?",
+      "Parla delle attività che fai da solo/a e di quelle che fai con altre persone.",
+      "Scrivi cinque frasi sul tuo tempo libero usando da solo/a almeno una volta e indicando con chi vai nei luoghi che frequenti."
+    ),
+    createSessionExercise(
+      "u012_s3_es4_ordine_chat", 3, "4. Metti in ordine il dialogo",
+      "Ricostruisci un dialogo coerente tra due amici che organizzano un’uscita.",
+      "Scrivi un dialogo di sei battute nell’ordine corretto: saluto, proposta, invito, risposta, accordo sul luogo e saluto finale. Usa andare e venire."
+    ),
+    createSessionExercise(
+      "u012_s3_es5_deittici", 3, "5. Da qui o da lì?",
+      "Scegli andare o venire in base al punto di vista di chi parla.",
+      "Scrivi quattro coppie di frasi sulla stessa destinazione: in una la persona parla da un luogo diverso, nell’altra parla dal luogo verso cui si dirige l’interlocutore."
+    ),
+    createSessionExercise(
+      "u012_s3_es6_produzione", 3, "6. Racconto personale",
+      "Racconta i tuoi programmi e le tue abitudini usando i verbi di movimento.",
+      "Scrivi 5–6 frasi su dove vai nel tempo libero, con chi ci vai e quando preferisci restare a casa. Usa andare, venire e da solo/a."
+    ),
     {
       id: "u012_c1_es1_identikit",
       unitNumber: 12,
