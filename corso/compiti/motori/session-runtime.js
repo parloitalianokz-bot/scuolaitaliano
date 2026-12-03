@@ -23,6 +23,7 @@
   let answers = {};
   let isTeacher = false;
   let isPreview = false;
+  let activeSectionIndex = 0;
 
   function say(text, kind = "info") {
     message.textContent = text;
@@ -71,35 +72,76 @@
   }
 
   function renderStudentItem(section, item, index) {
-    const card = element("div", "session-item");
-    const prompt = element("p", "session-prompt", `${index + 1}. ${item.prompt}`);
-    card.appendChild(prompt);
+    const isStory = section.type === "inline_story";
+    const card = element(isStory ? "span" : "div", isStory ? "session-blog-gap" : "session-item");
     const current = savedAnswer(section.id, item.id);
 
-    if (item.type === "choice" || (item.options && item.options.length)) {
-      const choices = element("div", "session-options");
-      (item.options || section.options || []).forEach((option, optionIndex) => {
-        const label = element("label", "session-option");
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = `${section.id}-${item.id}`;
-        input.value = String(option.value ?? optionIndex);
-        input.checked = String(current) === input.value;
-        input.disabled = !canStudentEdit();
-        input.addEventListener("change", () => persistAnswer(section.id, item.id, input.value));
-        label.append(input, document.createTextNode(option.label ?? option));
-        choices.appendChild(label);
-      });
-      card.appendChild(choices);
+    if (section.type === "inline_gap_fill" || isStory) {
+      const row = isStory ? card : element("div", "session-inline-row");
+      if (!isStory) row.appendChild(element("span", "session-inline-number", `${index + 1}.`));
+      if (item.image) {
+        const image = document.createElement("img");
+        image.className = "session-place-image";
+        image.src = item.image;
+        image.alt = `Illustrazione: ${item.place || "luogo"}`;
+        image.loading = "lazy";
+        row.appendChild(image);
+      }
+
+      const sentence = element(isStory ? "span" : "p", isStory ? "" : "session-inline-sentence");
+      const parts = String(item.prompt || "").split("___");
+      sentence.appendChild(document.createTextNode(parts[0]));
+      const input = document.createElement("input");
+      input.className = "session-gap-input";
+      input.type = "text";
+      input.value = current;
+      input.maxLength = isStory ? 24 : 8;
+      input.autocomplete = "off";
+      input.autocapitalize = "off";
+      input.spellcheck = false;
+      input.disabled = !canStudentEdit();
+      input.setAttribute("aria-label", `Preposizione per ${item.place || item.id}`);
+      input.addEventListener("change", () => persistAnswer(section.id, item.id, input.value.trim()));
+      sentence.append(input, document.createTextNode(parts.slice(1).join("___")));
+      row.appendChild(sentence);
+      if (!isStory) card.appendChild(row);
     } else {
-      const textarea = document.createElement("textarea");
-      textarea.value = current;
-      textarea.maxLength = 3000;
-      textarea.disabled = !canStudentEdit();
-      textarea.setAttribute("aria-label", item.prompt);
-      textarea.addEventListener("change", () => persistAnswer(section.id, item.id, textarea.value));
-      textarea.addEventListener("blur", () => persistAnswer(section.id, item.id, textarea.value));
-      card.appendChild(textarea);
+      const prompt = element("p", "session-prompt", `${index + 1}. ${item.prompt}`);
+      card.appendChild(prompt);
+
+      if (section.type === "true_false" || item.type === "true_false") {
+        window.CompitiVeroFalsoND.renderStudent(card, {
+          section,
+          item,
+          current,
+          disabled: !canStudentEdit(),
+          onAnswer: value => persistAnswer(section.id, item.id, value)
+        });
+      } else if (item.type === "choice" || (item.options && item.options.length)) {
+        const choices = element("div", "session-options");
+        (item.options || section.options || []).forEach((option, optionIndex) => {
+          const label = element("label", "session-option");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `${section.id}-${item.id}`;
+          input.value = String(option.value ?? optionIndex);
+          input.checked = String(current) === input.value;
+          input.disabled = !canStudentEdit();
+          input.addEventListener("change", () => persistAnswer(section.id, item.id, input.value));
+          label.append(input, document.createTextNode(option.label ?? option));
+          choices.appendChild(label);
+        });
+        card.appendChild(choices);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = current;
+        textarea.maxLength = 3000;
+        textarea.disabled = !canStudentEdit();
+        textarea.setAttribute("aria-label", item.prompt);
+        textarea.addEventListener("change", () => persistAnswer(section.id, item.id, textarea.value));
+        textarea.addEventListener("blur", () => persistAnswer(section.id, item.id, textarea.value));
+        card.appendChild(textarea);
+      }
     }
 
     const review = reviewFor(section.id, item.id);
@@ -114,8 +156,11 @@
     const card = element("div", "session-item");
     card.appendChild(element("p", "session-prompt", `${index + 1}. ${item.prompt}`));
     let answer = savedAnswer(section.id, item.id);
-    if (item.options && answer !== "") {
-      const option = item.options.find((entry, optionIndex) => String(entry.value ?? optionIndex) === String(answer));
+    if ((section.type === "true_false" || item.type === "true_false") && answer !== "") {
+      answer = window.CompitiVeroFalsoND.formatAnswer(section, item, answer);
+    } else if ((item.options || section.options) && answer !== "") {
+      const options = item.options || section.options;
+      const option = options.find((entry, optionIndex) => String(entry.value ?? optionIndex) === String(answer));
       answer = option?.label ?? answer;
     }
     card.appendChild(element("div", "session-answer", answer || "Nessuna risposta registrata."));
@@ -174,12 +219,48 @@
     if (data.instructions) heading.append(element("p", "session-intro", data.instructions));
     root.appendChild(heading);
 
-    (data.sections || []).forEach(section => {
+    const sections = data.sections || [];
+    if (sections.length) {
+      const navigation = element("nav", "session-navigation");
+      navigation.setAttribute("aria-label", "Navigazione esercizi");
+      sections.forEach((section, index) => {
+        const titleNumber = section.title.match(/^\s*(\d+)\s*[.)]/)?.[1] || String(index + 1);
+        const tab = element("button", "session-nav-tab", titleNumber);
+        tab.type = "button";
+        tab.setAttribute("aria-label", section.title);
+        tab.setAttribute("aria-controls", `session-section-${index}`);
+        tab.setAttribute("aria-current", index === activeSectionIndex ? "step" : "false");
+        tab.classList.toggle("is-active", index === activeSectionIndex);
+        tab.addEventListener("click", () => {
+          activeSectionIndex = index;
+          render();
+        });
+        navigation.appendChild(tab);
+      });
+      root.appendChild(navigation);
+    }
+
+    sections.forEach((section, sectionIndex) => {
       const sectionNode = element("section", "session-section");
+      sectionNode.id = `session-section-${sectionIndex}`;
+      sectionNode.hidden = sectionIndex !== activeSectionIndex;
       sectionNode.append(element("h2", "", section.title));
       if (section.instructions) sectionNode.append(element("p", "session-instructions", section.instructions));
+      let itemContainer = sectionNode;
+      if (section.type === "inline_story" && !isTeacher) {
+        const post = element("article", "session-blog-post");
+        const postHeader = element("header", "session-blog-header");
+        postHeader.append(element("p", "session-blog-meta", section.postMeta || "Dal diario personale"));
+        postHeader.append(element("h3", "session-blog-title", section.postTitle || section.title));
+        const postBody = element("div", "session-blog-body");
+        const story = element("p", "session-blog-story");
+        postBody.appendChild(story);
+        post.append(postHeader, postBody);
+        sectionNode.appendChild(post);
+        itemContainer = story;
+      }
       (section.items || []).forEach((item, index) => {
-        sectionNode.appendChild(isTeacher
+        itemContainer.appendChild(isTeacher
           ? renderTeacherItem(section, item, index)
           : renderStudentItem(section, item, index));
       });

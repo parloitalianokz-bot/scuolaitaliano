@@ -6,24 +6,73 @@
   <meta name="description" content="Sessione 1: comprensione, luoghi e presente indicativo">
   <title>Unità 12 · Sessione 1</title>
   <style>
-    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; color: #292d28; background: #f5f3ec; --green: #2f5739; --light: #edf4ed; --line: #d8e5d8; --muted: #6b7069; --accent: #bd694d; }
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --light: #edf4ed; --line: #d8e3d5; --muted: #555f56; --accent: #ad6048; }
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 24px 14px 48px; background: linear-gradient(rgba(250,248,241,.86),rgba(250,248,241,.93)), url("../../u_012/img/sfondo.webp") center / cover fixed, #e9e3d6; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250,248,241,.9),rgba(250,248,241,.94)), url("../../u_012/img/sfondo.webp") center / cover fixed, #e9e3d6; line-height: 1.6; }
     main { width: min(100%, 900px); margin: auto; }
-    button { min-height: 42px; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
-    button:hover { background: #1e3d27; } button:disabled { opacity: .55; cursor: not-allowed; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+    button:hover { background: #1e3d27; box-shadow: 0 3px 9px rgba(31,61,39,.18); transform: translateY(-1px); } button:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
     textarea { display: block; width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
     textarea:disabled { background: #f0f3ed; }
     :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
-    .session-heading, .session-section, .session-submit { margin-bottom: 16px; padding: clamp(18px,4vw,28px); border: 1px solid var(--line); border-radius: 18px; background: #fffefa; box-shadow: 0 6px 22px rgba(43,69,46,.07); }
-    .session-heading { border-top: 4px solid var(--green); } h1, h2 { margin-top: 0; color: var(--green); } h1 { margin-bottom: 8px; font-size: clamp(1.7rem,5vw,2.4rem); } h2 { margin-bottom: 8px; font-size: 1.2rem; }
-    .session-eyebrow { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .session-intro, .session-instructions { color: var(--muted); line-height: 1.6; white-space: pre-line; }
-    .session-item { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcf8; }
-    .session-prompt { margin: 0 0 10px; font-weight: 700; line-height: 1.5; white-space: pre-line; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; } h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); } h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; scrollbar-color: #b9ccb9 transparent; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; box-shadow: 0 2px 6px rgba(43,69,46,.05); }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { border-color: var(--green); background: var(--green); color: white; }
+    .session-section[hidden] { display: none; }
+    .session-section#session-section-1:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+    .session-section#session-section-1 > h2, .session-section#session-section-1 > .session-instructions { grid-column: 1 / -1; }
+    .session-section#session-section-3:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+    .session-section#session-section-3 > h2, .session-section#session-section-3 > .session-instructions { grid-column: 1 / -1; }
+    .session-section#session-section-3 .session-item { margin-top: 8px; padding: 11px; }
+    .session-section#session-section-3 .session-item > textarea:not(.session-comment) { height: 3.4em; min-height: 3.4em; max-height: 3.4em; resize: none; }
+    .session-section#session-section-1 .session-inline-row { flex-direction: column; align-items: center; gap: 7px; }
+    .session-section#session-section-1 .session-inline-number { align-self: flex-start; }
+    .session-section#session-section-1 .session-inline-sentence { justify-content: center; text-align: center; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-intro { font-size: 1.04rem; }
+    .session-instructions { position: relative; margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: linear-gradient(110deg, #fffaf2, #f7f8f1); box-shadow: 0 3px 10px rgba(63,76,65,.06); font-size: 1rem; font-weight: 550; }
+    .session-instructions::first-line { font-weight: 700; color: #344b39; }
+         .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+     .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+     .session-inline-row { display: flex; align-items: center; gap: 12px; }
+     .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+     .session-place-image { flex: 0 0 auto; width: 330px; height: 267px; max-width: 100%; border-radius: 9px; object-fit: cover; }
+     .session-blog-post { margin-top: 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: #fffefa; box-shadow: 0 4px 14px rgba(43,69,46,.06); }
+     .session-blog-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); background: linear-gradient(120deg,#f1f6ed,#fffaf2); }
+     .session-blog-meta { margin: 0 0 4px; color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+     .session-blog-title { margin: 0; color: var(--green); font-size: 1.35rem; }
+     .session-blog-body { padding: 18px 20px; color: #344238; font-size: 1.08rem; line-height: 2.15; }
+     .session-blog-story { margin: 0; }
+     .session-blog-gap { display: inline; }
+     .session-blog-gap .session-gap-input { width: 7.8rem; min-height: 36px; margin: 0 3px; vertical-align: baseline; }
+     .session-blog-gap .session-feedback, .session-blog-gap .session-grade { display: block; }
+     .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+     .session-gap-input { width: 5.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+     @media (max-width: 520px) { .session-item { padding: 12px; } .session-inline-row { gap: 8px; } .session-place-image { width: 270px; height: 219px; } .session-gap-input { width: 4.8rem; } }
     .session-options { display: grid; gap: 7px; }
     .session-option { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 8px; background: white; }
     .session-option input { margin-top: 4px; accent-color: var(--green); }
+    .session-true-false-item { padding: 10px 12px; }
+    .session-true-false-item .session-prompt { margin-bottom: 8px; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 7px; }
+    .session-true-false-option { position: relative; display: flex; flex: 1 1 5rem; align-items: center; justify-content: center; min-height: 40px; padding: 8px 11px; border: 1px solid #cbdacb; border-radius: 10px; background: #fffefa; color: var(--green); font-weight: 700; text-align: center; cursor: pointer; transition: background-color .16s ease, color .16s ease, border-color .16s ease; }
+    .session-true-false-option:hover { border-color: var(--green); background: #edf4ed; }
+    .session-true-false-option.is-selected { border-color: var(--green); background: var(--green); color: white; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-true-false-option.is-answer { border-color: #267346; box-shadow: inset 0 0 0 2px #267346; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback[hidden] { display: none; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-true-false-option:focus-within { outline: 3px solid rgba(189,105,77,.5); outline-offset: 2px; }
+    .session-true-false-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .session-true-false-option:has(input:disabled) { cursor: not-allowed; opacity: .7; }
     .session-answer { padding: 12px; border-radius: 9px; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
     .session-feedback { padding: 11px; border-left: 4px solid var(--accent); background: #fff8f2; white-space: pre-wrap; }
     .session-review-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -33,7 +82,8 @@
     .session-submit { display: grid; gap: 12px; }
     #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
     #session-message[hidden] { display: none; } #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; } #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
-    @media (max-width: 520px) { body { padding: 14px 10px 30px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-review-controls button { flex: 1; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-review-controls button { flex: 1; } .session-section#session-section-1:not([hidden]), .session-section#session-section-3:not([hidden]) { display: block; } }
   </style>
 </head>
 <body>
@@ -51,49 +101,61 @@
     "sections": [
       {
         "id": "comprensione",
-        "title": "1. Vero, Falso o Non si dice?",
-        "instructions": "Rileggi (o riascolta) «I fratelli gemelli» e scegli Vero, Falso o Non si dice.",
-        "options": [{"value":"vero","label":"Vero"},{"value":"falso","label":"Falso"},{"value":"non_si_dice","label":"Non si dice"}],
+        "type": "true_false",
+        "title": "1. Vero, Falso o Non detto?",
+        "instructions": "🇮🇹 Rileggi (o riascolta) «I fratelli gemelli» e scegli Vero, Falso o Non detto.\n🇷🇺 Перечитай (или прослушай ещё раз) текст «Братья-близнецы» и выбери: верно, неверно или не сказано.",
+        "options": [{"value":"vero","label":"Vero"},{"value":"falso","label":"Falso"},{"value":"non_si_dice","label":"Non detto"}],
         "items": [
-          {"id":"statement1","type":"choice","prompt":"Paolo, Marcello e Massimiliano frequentano la stessa università, ma non hanno gli stessi gusti.","answer":"vero"},
-          {"id":"statement2","type":"choice","prompt":"Durante la settimana, Paolo cena spesso a casa con i suoi fratelli.","answer":"falso"},
-          {"id":"statement3","type":"choice","prompt":"Il venerdì sera Paolo va a ballare in discoteca con i suoi compagni.","answer":"falso"},
-          {"id":"statement4","type":"choice","prompt":"Marcello fa sport sei giorni alla settimana, dal lunedì al sabato.","answer":"vero"},
-          {"id":"statement5","type":"choice","prompt":"Anche Marcello ha una fidanzata che nuota e scia con lui.","answer":"non_si_dice"},
-          {"id":"statement6","type":"choice","prompt":"Massimiliano non esce mai di casa la sera.","answer":"falso"},
-          {"id":"statement7","type":"choice","prompt":"La domenica Massimiliano preferisce andare al museo invece di andare in discoteca.","answer":"vero"},
-          {"id":"statement8","type":"choice","prompt":"Quando Paolo e Marcello rientrano a casa la sera, Massimiliano non è da solo in salotto.","answer":"vero"}
+          {"id":"statement1","type":"choice","prompt":"Paolo, Marcello e Massimiliano frequentano la stessa università, ma non hanno gli stessi gusti.","answer":"vero","hintRu":"В тексте говорится об их увлечениях и характерах. Можно ли понять, похожи ли они друг на друга?","hintIt":"Nel testo si parla dei loro hobby e del loro carattere: possiamo dedurre se sono simili?"},
+          {"id":"statement2","type":"choice","prompt":"Durante la settimana, Paolo cena spesso a casa con i suoi fratelli.","answer":"falso","hintRu":"Перечитай фрагмент о том, как Паоло проводит вечера в течение недели. Где и как он обычно ужинает?","hintIt":"Rileggi il passaggio su come Paolo trascorre le serate durante la settimana. Dove e come cena di solito?"},
+          {"id":"statement3","type":"choice","prompt":"Il venerdì sera Paolo va al museo con i suoi compagni.","answer":"falso","hintRu":"Сравни, куда Паоло ходит по пятницам и чем занимается в музее Массимилиано по воскресеньям.","hintIt":"Confronta dove va Paolo il venerdì e che cosa fa Massimiliano al museo la domenica."},
+          {"id":"statement4","type":"choice","prompt":"Marcello fa sport sei giorni alla settimana, dal lunedì al sabato.","answer":"vero","hintRu":"Посчитай, сколько раз Марчелло ходит в бассейн и сколько — в спортзал. В какие дни он занимается?","hintIt":"Conta quante volte Marcello va in piscina e quante in palestra. In quali giorni si allena?"},
+          {"id":"statement5","type":"choice","prompt":"Anche Marcello ha una fidanzata che nuota e scia con lui.","answer":"non_si_dice","hintRu":"Найди в тексте сведения о людях, с которыми общается Марчелло. Упоминается ли там девушка?","hintIt":"Cerca nel testo le informazioni sulle persone che frequentano Marcello. Si parla di una fidanzata?"},
+          {"id":"statement6","type":"choice","prompt":"Massimiliano non esce mai di casa la sera.","answer":"falso","hintRu":"Обрати внимание на слово «mai» («никогда»). Описан ли в тексте хотя бы один вечерний выход Массимилиано?","hintIt":"Fai attenzione alla parola «mai». Nel testo è descritta almeno un’uscita serale di Massimiliano?"},
+          {"id":"statement7","type":"choice","prompt":"La domenica Massimiliano preferisce andare al museo invece di andare in discoteca.","answer":"vero","hintRu":"Перечитай, чем Массимилиано занимается по воскресеньям, и сравни это с тем, что ему не нравится.","hintIt":"Rileggi che cosa fa Massimiliano la domenica e confrontalo con ciò che non gli piace."},
+          {"id":"statement8","type":"choice","prompt":"Quando Paolo e Marcello rientrano a casa la sera, Massimiliano non è da solo in salotto.","answer":"vero","hintRu":"В конце текста обрати внимание, где находится Массимилиано и есть ли рядом с ним кто-нибудь.","hintIt":"Alla fine del testo, osserva dove si trova Massimiliano e se c’è qualcuno con lui."}
         ]
       },
       {
         "id": "luoghi",
+        "type": "inline_gap_fill",
         "title": "2. Dove andiamo?",
         "instructions": "Completa con la preposizione adatta: in, a, al, allo oppure all’.",
         "items": [
-          {"id":"place1","prompt":"Vado ___ pizzeria.","answer":"in"},{"id":"place2","prompt":"Vado ___ cinema.","answer":"al"},
-          {"id":"place3","prompt":"Vado ___ università.","answer":"all’"},{"id":"place4","prompt":"Vado ___ palestra.","answer":"in"},
-          {"id":"place5","prompt":"Vado ___ teatro.","answer":"a"},{"id":"place6","prompt":"Vado ___ libreria.","answer":"in"},
-          {"id":"place7","prompt":"Vado ___ stadio.","answer":"allo"},{"id":"place8","prompt":"Vado ___ piscina.","answer":"in"},
-          {"id":"place9","prompt":"Vado ___ museo.","answer":"al"},{"id":"place10","prompt":"Vado ___ discoteca.","answer":"in"},
-          {"id":"place11","prompt":"Vado ___ concerto.","answer":"al"},{"id":"place12","prompt":"Vado ___ trattoria.","answer":"in"},
-          {"id":"place13","prompt":"Vado ___ casa.","answer":"a"},{"id":"place14","prompt":"Vado ___ biblioteca.","answer":"in"}
+          {"id":"place1","place":"pizzeria","image":"img/pizzeria.webp","prompt":"Vado ___ pizzeria.","answer":"in","answers":["in","alla"]},
+          {"id":"place2","place":"cinema","image":"img/cinema.webp","prompt":"Stasera andiamo ___ cinema.","answer":"al","answers":["al"]},
+          {"id":"place3","place":"università","image":"img/uni.webp","prompt":"Paolo va ___ università.","answer":"all’","answers":["all’","all'","in"]},
+          {"id":"place4","place":"palestra","image":"img/palestra.webp","prompt":"Vai ___ palestra il lunedì?","answer":"in","answers":["in","alla"]},
+          {"id":"place5","place":"teatro","image":"img/teatro.webp","prompt":"Andate ___ teatro stasera?","answer":"a","answers":["a","al"]},
+          {"id":"place6","place":"libreria","image":"img/libreria.webp","prompt":"I miei amici vanno ___ libreria.","answer":"in","answers":["in","alla"]},
+          {"id":"place7","place":"stadio","image":"img/stadio.webp","prompt":"Marcello va sempre ___ stadio.","answer":"allo","answers":["allo"]},
+          {"id":"place8","place":"piscina","image":"img/piscina.webp","prompt":"Dopo la scuola, andiamo ___ piscina.","answer":"in","answers":["in","alla"]},
+          {"id":"place9","place":"museo","image":"img/museo.webp","prompt":"La domenica Massimiliano va ___ museo.","answer":"al","answers":["al"]},
+          {"id":"place10","place":"discoteca","image":"img/disco.webp","prompt":"Stasera le mie amiche vanno ___ discoteca.","answer":"in","answers":["in","alla"]},
+          {"id":"place11","place":"concerto","image":"img/concerto.webp","prompt":"Venite ___ concerto con noi?","answer":"al","answers":["al"]},
+          {"id":"place12","place":"trattoria","image":"img/trattoria.webp","prompt":"Paolo e Marcello cenano ___ trattoria.","answer":"in","answers":["in","alla"]},
+          {"id":"place13","place":"casa","image":"img/casa.webp","prompt":"A che ora torni ___ casa?","answer":"a","answers":["a","in"]},
+          {"id":"place14","place":"biblioteca","image":"img/biblioteca.webp","prompt":"Studio ___ biblioteca quando preparo un esame.","answer":"in","answers":["in","alla"]}
         ]
       },
       {
         "id": "diario",
+        "type": "inline_story",
         "title": "3. Il diario di Paolo e Marcello",
-        "instructions": "Completa con il presente indicativo. Attenzione al soggetto: io oppure noi.",
+        "postTitle": "Una settimana con Marcello",
+        "postMeta": "Dal diario di Paolo · Vita quotidiana",
+        "instructions": "Completa il post con il presente indicativo. Attenzione al soggetto: io oppure noi.",
         "items": [
-          {"id":"verb1","prompt":"Io e mio fratello Marcello (abitare) ___ insieme.","answer":"abitiamo"},
-          {"id":"verb2","prompt":"(Studiare) ___ nella stessa università.","answer":"studiamo"},
-          {"id":"verb3","prompt":"Quando io (uscire) ___ dall’università.","answer":"esco"},
-          {"id":"verb4","prompt":"Non (tornare) ___ mai subito a casa.","answer":"torno"},
-          {"id":"verb5","prompt":"Di solito (mangiare) ___ in pizzeria.","answer":"mangio"},
-          {"id":"verb6","prompt":"Nel weekend io e i miei amici (andare) ___ in discoteca.","answer":"andiamo"},
-          {"id":"verb7","prompt":"Lì (bere) ___ qualcosa.","answer":"beviamo"},
-          {"id":"verb8","prompt":"E (divertirsi) ___ moltissimo!","answer":"ci divertiamo"},
-          {"id":"verb9","prompt":"Il sabato io e Marcello (giocare) ___ a tennis.","answer":"giochiamo"},
-          {"id":"verb10","prompt":"A me non (piacere) ___ molto correre.","answer":"piace"}
+          {"id":"verb1","prompt":"Ciao! Io e mio fratello Marcello (abitare) ___ insieme e","answer":"abitiamo"},
+          {"id":"verb2","prompt":" (studiare) ___ nella stessa università. Quando io","answer":"studiamo"},
+          {"id":"verb3","prompt":" (uscire) ___ dall’università,","answer":"esco"},
+          {"id":"verb4","prompt":" non (tornare) ___ mai subito a casa: di solito","answer":"torno"},
+          {"id":"verb5","prompt":" (mangiare) ___ in pizzeria. Nel weekend io e i miei amici","answer":"mangio"},
+          {"id":"verb6","prompt":" (andare) ___ in discoteca.","answer":"andiamo"},
+          {"id":"verb7","prompt":" Lì (bere) ___ qualcosa","answer":"beviamo"},
+          {"id":"verb8","prompt":" e (divertirsi) ___ moltissimo!","answer":"ci divertiamo"},
+          {"id":"verb9","prompt":" Il sabato io e Marcello (giocare) ___ a tennis.","answer":"giochiamo"},
+          {"id":"verb10","prompt":" A me non (piacere) ___ molto correre.","answer":"piace"}
         ]
       },
       {
@@ -130,6 +192,7 @@
       document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
     }
   </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
   <script src="../motori/session-runtime.js"></script>
 </body>
 </html>
