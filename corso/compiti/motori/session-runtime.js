@@ -186,8 +186,12 @@
     const itemKey = safeFirebaseKey(itemId);
     const result = await submissionRef.transaction(current => {
       if (!current || ["pending", "reviewed"].includes(current.status)) return;
-      const saved = current.answers?.[sectionId]?.[itemId]?.answer ?? "";
-      if (normalizeAnswer(saved) !== normalizeAnswer(answer)) return;
+      const currentAnswers = current.answers || {};
+      const currentSection = currentAnswers[sectionId] || {};
+      current.answers = {
+        ...currentAnswers,
+        [sectionId]: { ...currentSection, [itemId]: { answer } }
+      };
       current.aiCorrections = current.aiCorrections || {};
       current.aiCorrectionGrades = current.aiCorrectionGrades || {};
       current.aiCorrections[sectionKey] = { ...(current.aiCorrections[sectionKey] || {}), [itemKey]: correction };
