@@ -54,6 +54,11 @@
     return answers?.[sectionId]?.[itemId]?.answer ?? "";
   }
 
+  function normalizeAnswer(value) {
+    return String(value || "").trim().toLocaleLowerCase("it")
+      .replace(/[’‘`]/g, "'").replace(/\s+/g, " ");
+  }
+
   function reviewFor(sectionId, itemId) {
     return teacherReview.items?.[safeFirebaseKey(sectionId)]?.[safeFirebaseKey(itemId)] || {};
   }
@@ -100,10 +105,42 @@
       input.autocapitalize = "off";
       input.spellcheck = false;
       input.disabled = !canStudentEdit();
-      input.setAttribute("aria-label", `Preposizione per ${item.place || item.id}`);
+      input.setAttribute("aria-label", isStory ? `Forma verbale per ${item.id}` : `Preposizione per ${item.place || item.id}`);
       input.addEventListener("change", () => persistAnswer(section.id, item.id, input.value.trim()));
       sentence.append(input, document.createTextNode(parts.slice(1).join("___")));
       row.appendChild(sentence);
+      if (section.autoCorrection) {
+        const feedback = element("p", "session-auto-feedback");
+        feedback.setAttribute("role", "status");
+        feedback.setAttribute("aria-live", "polite");
+        feedback.hidden = true;
+        const check = () => {
+          const value = normalizeAnswer(input.value);
+          if (!value) {
+            input.classList.remove("is-correct", "is-incorrect");
+            feedback.hidden = true;
+            return;
+          }
+          const accepted = (item.answers || [item.answer]).filter(Boolean).map(normalizeAnswer);
+          const correct = accepted.includes(value);
+          input.classList.toggle("is-correct", correct);
+          input.classList.toggle("is-incorrect", !correct);
+          feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+          const answer = item.answer || (item.answers || [])[0] || "";
+          feedback.textContent = correct
+            ? `🇮🇹 Esatto: «${answer}». ${section.autoCorrection === "preposition" ? "Con questo luogo si usa questa preposizione." : "Hai scelto la forma corretta per il soggetto."}\n🇷🇺 Верно: «${answer}». ${section.autoCorrection === "preposition" ? "С этим местом используется этот предлог." : "Это правильная форма для данного подлежащего."}`
+            : `🇮🇹 Non ancora. La risposta attesa è «${answer}». ${section.autoCorrection === "preposition" ? "Con questo luogo si usa questa preposizione." : "Controlla il soggetto: io o noi."}\n🇷🇺 Пока неверно. Правильный ответ: «${answer}». ${section.autoCorrection === "preposition" ? "С этим местом используется этот предлог." : "Проверь подлежащее: io или noi."}`;
+          feedback.hidden = false;
+        };
+        input.addEventListener("change", check);
+        input.addEventListener("blur", check);
+        input.addEventListener("input", () => {
+          input.classList.remove("is-correct", "is-incorrect");
+          feedback.hidden = true;
+        });
+        card.appendChild(feedback);
+        if (current) check();
+      }
       if (!isStory) card.appendChild(row);
     } else {
       const prompt = element("p", "session-prompt", `${index + 1}. ${item.prompt}`);
@@ -141,6 +178,52 @@
         textarea.addEventListener("change", () => persistAnswer(section.id, item.id, textarea.value));
         textarea.addEventListener("blur", () => persistAnswer(section.id, item.id, textarea.value));
         card.appendChild(textarea);
+        if (section.aiCorrection) {
+          const checkButton = element("button", "session-ai-check", "Verifica con IA");
+          checkButton.type = "button";
+          checkButton.disabled = !canStudentEdit();
+          const result = element("p", "session-ai-result");
+          result.setAttribute("role", "status");
+          result.setAttribute("aria-live", "polite");
+          result.hidden = true;
+          checkButton.addEventListener("click", async () => {
+            const testo = textarea.value.trim();
+            result.hidden = false;
+            if (!testo) {
+              result.textContent = "Scrivi prima la tua risposta.";
+              textarea.focus();
+              return;
+            }
+            checkButton.disabled = true;
+            checkButton.textContent = "Analisi in corso...";
+            result.textContent = "⏳ Il correttore IA sta leggendo la tua risposta...";
+            const expected = item.answer ? ` Risposta attesa: ${item.answer}` : "";
+            try {
+              const response = await fetch("https://correttore-italiano.parloitaliano-kz.workers.dev", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  testo,
+                  consegna: `${item.prompt || section.title}${expected}`,
+                  livello: "A1 - metà percorso",
+                  istruzioni: "Sei un correttore, non un interlocutore. Valuta solo la risposta dello studente rispetto alla consegna. Considera corrette formulazioni equivalenti. Se contenuto e grammatica sono corretti, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, scrivi una versione completa e corretta in italiano e aggiungi una spiegazione molto breve e semplice in russo, adatta a uno studente A1 a metà percorso. Per l’esercizio 4 correggi la frase mantenendone il significato; per l’esercizio 5 valuta la risposta rispetto alla domanda. Non inventare errori o informazioni mancanti. Non aggiungere saluti, introduzioni, titoli, elenchi, complimenti, consigli o domande."
+                })
+              });
+              const responseText = await response.text();
+              let data;
+              try { data = responseText ? JSON.parse(responseText) : {}; }
+              catch { throw new Error(`Risposta non valida (HTTP ${response.status}).`); }
+              if (!response.ok) throw new Error(data?.error || `Errore HTTP ${response.status}`);
+              result.textContent = data?.correzione || "Nessuna correzione generata.";
+            } catch (error) {
+              result.textContent = `❌ ${error?.message || "Errore sconosciuto"} Controlla la connessione.`;
+            } finally {
+              checkButton.disabled = !canStudentEdit();
+              checkButton.textContent = "Verifica con IA";
+            }
+          });
+          card.append(checkButton, result);
+        }
       }
     }
 
