@@ -184,14 +184,23 @@
   async function persistAICorrection(sectionId, itemId, answer, correction, grade) {
     const sectionKey = safeFirebaseKey(sectionId);
     const itemKey = safeFirebaseKey(itemId);
+    let blockedStatus = null;
     const result = await submissionRef.transaction(current => {
-      if (!current || ["pending", "reviewed"].includes(current.status)) return;
+      blockedStatus = null;
+      current = current || { studentName: session.name, status: "in-progress", answers: {} };
+      if (["pending", "reviewed"].includes(current.status)) {
+        blockedStatus = current.status;
+        return;
+      }
       const currentAnswers = current.answers || {};
       const currentSection = currentAnswers[sectionId] || {};
       current.answers = {
         ...currentAnswers,
         [sectionId]: { ...currentSection, [itemId]: { answer } }
       };
+      current.studentName = session.name;
+      current.status = current.status || "in-progress";
+      current.updatedAt = Date.now();
       current.aiCorrections = current.aiCorrections || {};
       current.aiCorrectionGrades = current.aiCorrectionGrades || {};
       current.aiCorrections[sectionKey] = { ...(current.aiCorrections[sectionKey] || {}), [itemKey]: correction };
@@ -199,7 +208,7 @@
       return current;
     });
     updateSubmissionFromSnapshot(result.snapshot);
-    return result.committed;
+    return { committed: result.committed, blockedStatus };
   }
 
   function renderStudentItem(section, item, index) {
@@ -302,8 +311,7 @@
         textarea.maxLength = 3000;
         textarea.disabled = !canStudentEdit();
         textarea.setAttribute("aria-label", item.prompt);
-                 textarea.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, textarea.value));
-         textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
+                textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
         card.appendChild(textarea);
         if (section.aiCorrection) {
           textarea.classList.add("session-ai-answer");
@@ -360,7 +368,10 @@
               const grade = /текст правильный[\s\S]*ошибок нет/i.test(correction.trim()) ? "approved" : "rejected";
               if (!isPreview && submissionRef) {
                 const saved = await persistAICorrection(section.id, item.id, testo, correction, grade);
-                if (!saved) throw new Error("La risposta è cambiata o il compito è stato inviato; riprova se necessario.");
+                if (!saved.committed) {
+                  if (saved.blockedStatus) throw new Error("Il compito è già stato inviato all’insegnante e non può essere modificato.");
+                  throw new Error("La consegna non è più disponibile. Ricarica il compito e riprova.");
+                }
               }
               aiCorrections = {
                 ...(aiCorrections || {}),
