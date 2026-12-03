@@ -42,20 +42,6 @@
     document.head.appendChild(style);
   }
 
-  function taskPathMatches(taskPath) {
-    try {
-      const normalize = path => {
-        try { return decodeURIComponent(path || "").replace(/\\/g, "/").replace(/\/+$/, ""); }
-        catch (_) { return String(path || "").replace(/\/+$/, ""); }
-      };
-      const expectedPath = normalize(new URL(taskPath, location.origin).pathname);
-      const currentPath = normalize(location.pathname);
-      const sessionPath = normalize(new URLSearchParams(location.search).get("sessionPath"));
-      const matches = path => path === expectedPath || path.endsWith(expectedPath);
-      return matches(currentPath) || matches(sessionPath);
-    } catch (_) { return false; }
-  }
-
   function formatValue(value) {
     if (value === null || value === undefined || value === "") return "Nessuna risposta registrata.";
     if (Array.isArray(value)) return value.map(item => item == null || item === "" ? "—" : String(item)).join(" · ");
@@ -83,14 +69,10 @@
     });
 
     const assignmentRef = firebase.database().ref(`compiti/gruppi/${groupId}/assegnazioni/${assignmentId}`);
-    const [assignmentSnapshot, groupSnapshot] = await Promise.all([
-      assignmentRef.once("value"),
-      firebase.database().ref(`configurazioneScuola/gruppi/${groupId}`).once("value")
-    ]);
+    const assignmentSnapshot = await assignmentRef.once("value");
     const assignment = assignmentSnapshot.val();
-    const group = groupSnapshot.val();
-    if (!group || !assignment || !assignment.taskPath || !taskPathMatches(assignment.taskPath)) {
-      throw new Error("Compito non disponibile per questo gruppo o percorso.");
+    if (!assignment || !assignment.taskPath) {
+      throw new Error("Assegnazione non trovata per questo gruppo. Riapri il compito dalla gestione compiti.");
     }
 
     const submissionRef = assignmentRef.child(`consegne/${studentKey}`);
@@ -180,14 +162,10 @@
     });
 
     const assignmentRef = firebase.database().ref(`compiti/gruppi/${groupId}/assegnazioni/${assignmentId}`);
-    const [assignmentSnapshot, groupSnapshot] = await Promise.all([
-      assignmentRef.once("value"),
-      firebase.database().ref(`configurazioneScuola/gruppi/${groupId}`).once("value")
-    ]);
+    const assignmentSnapshot = await assignmentRef.once("value");
     const assignment = assignmentSnapshot.val();
-    const group = groupSnapshot.val();
-    if (!group || !assignment || !assignment.taskPath || !taskPathMatches(assignment.taskPath)) {
-      throw new Error("Compito non disponibile per questo gruppo o percorso.");
+    if (!assignment || !assignment.taskPath) {
+      throw new Error("Assegnazione non trovata per questo gruppo. Riapri il compito dalla gestione compiti.");
     }
 
     const submissionRef = assignmentRef.child(`consegne/${studentKey}`);
