@@ -58,7 +58,7 @@
       Object.entries(items || {}).forEach(([itemId, record]) => {
         const localTime = Number(record?.savedAt || draft.updatedAt) || 0;
         const remoteRecord = answers?.[sectionId]?.[itemId];
-        if (!remoteRecord || (localTime > cloudUpdatedAt && !["pending", "reviewed"].includes(submission.status))) {
+        if (!remoteRecord || (localTime > cloudUpdatedAt && !["pending", "reviewed", "revision-needed"].includes(submission.status))) {
           answers[sectionId] = {
             ...(answers[sectionId] || {}),
             [itemId]: { answer: record?.answer ?? "" }
@@ -90,7 +90,7 @@
   }
 
   function canStudentEdit() {
-    return !isTeacher && (isPreview || !["pending", "reviewed"].includes(submission.status));
+    return !isTeacher && (isPreview || !["pending", "reviewed", "revision-needed"].includes(submission.status));
   }
 
   function applyAIGrade(input, grade) {
@@ -135,11 +135,40 @@
   }
 
   function reviewFor(sectionId, itemId) {
-    return teacherReview.items?.[safeFirebaseKey(sectionId)]?.[safeFirebaseKey(itemId)] || {};
+    const sectionKey = safeFirebaseKey(sectionId);
+    const itemKey = safeFirebaseKey(itemId);
+    return teacherReview.items?.[sectionKey]?.[itemKey]
+      || teacherReview.answers?.[sectionKey]?.[itemKey]
+      || teacherReview.answers?.[sectionId]?.[itemKey]
+      || {};
+  }
+
+  function appendStudentReviewFeedback(parent, section, item) {
+    if (!["reviewed", "revision-needed"].includes(submission.status)) return;
+    const review = reviewFor(section.id, item.id);
+    if (review.comment) parent.appendChild(element("p", "session-feedback", `Commento dell’insegnante: ${review.comment}`));
+    if (review.grade) {
+      parent.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Da rivedere"));
+    }
+  }
+
+  function appendStudentSectionFeedback(parent, section) {
+    if (isTeacher || !["reviewed", "revision-needed"].includes(submission.status)) return;
+    const key = safeFirebaseKey(section.id);
+    const comment = teacherReview.exerciseComments?.[key]?.comment
+      || teacherReview.exercises?.[key]?.comment
+      || "";
+    if (comment) parent.appendChild(element("p", "session-feedback", `Commento dell’insegnante per l’esercizio: ${comment}`));
+  }
+
+  function appendStudentFinalFeedback(parent) {
+    if (isTeacher || !["reviewed", "revision-needed"].includes(submission.status) || !teacherReview.finalComment) return;
+    parent.appendChild(element("p", "session-feedback", `Giudizio dell’insegnante: ${teacherReview.finalComment}`));
   }
 
   async function persistAnswer(sectionId, itemId, value) {
     const previous = savedAnswer(sectionId, itemId);
+    if (!isPreview && !canStudentEdit()) return false;
     saveLocalAnswer(sectionId, itemId, value);
     if (isPreview || !submissionRef) {
       answers[sectionId] = { ...(answers[sectionId] || {}), [itemId]: { answer: value } };
@@ -150,7 +179,7 @@
     try {
       const result = await submissionRef.transaction(current => {
         current = current || { studentName: session.name, status: "in-progress", answers: {} };
-        if (["pending", "reviewed"].includes(current.status)) return;
+        if (["pending", "reviewed", "revision-needed"].includes(current.status)) return;
         const currentAnswers = current.answers || {};
         const currentSection = currentAnswers[sectionId] || {};
         const priorValue = currentSection[itemId]?.answer ?? "";
@@ -505,11 +534,7 @@
       }
     }
 
-    const review = reviewFor(section.id, item.id);
-    if (!isTeacher && review.comment) card.appendChild(element("p", "session-feedback", `Commento dell’insegnante: ${review.comment}`));
-    if (!isTeacher && review.grade) {
-      card.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Da rivedere"));
-    }
+    if (!isTeacher) appendStudentReviewFeedback(card, section, item);
     return card;
   }
 
@@ -628,7 +653,6 @@
 
     const list = element("div", "session-sortable-dialogue");
     list.setAttribute("aria-label", "Battute da riordinare");
-    let checked = false;
     const targetOrder = String(section.items?.find(entry => entry.id === itemId)?.answer || "").split(",").filter(Boolean);
     const result = section.verifyOrder ? element("p", "session-sortable-result") : null;
     if (result) {
@@ -641,7 +665,8 @@
       order.forEach((id, index) => {
         const turn = turns.find(entry => entry.id === id);
         if (!turn) return;
-        const row = element("article", `session-sortable-turn${checked ? (id === targetOrder[index] ? " is-correct" : " is-incorrect") : ""}`);
+                 const row = element("article", "session-sortable-turn");
+
         const text = element("p", "session-sortable-turn-text", turn.text);
         const controls = element("div", "session-sortable-controls");
         const up = element("button", "", "↑");
@@ -656,7 +681,6 @@
           const nextIndex = index + offset;
           if (nextIndex < 0 || nextIndex >= order.length || !canStudentEdit()) return;
           [order[index], order[nextIndex]] = [order[nextIndex], order[index]];
-          checked = false;
           if (result) {
             result.hidden = true;
             result.className = "session-sortable-result";
@@ -677,18 +701,22 @@
       const verify = element("button", "session-sortable-check", "Verifica / Проверить");
       verify.type = "button";
       verify.disabled = !canStudentEdit();
-      verify.addEventListener("click", async () => {
-        checked = true;
-        const correct = targetOrder.length === order.length && targetOrder.every((id, index) => id === order[index]);
-        renderTurns();
-        result.className = `session-sortable-result ${correct ? "is-correct" : "is-incorrect"}`;
-        result.textContent = correct
-          ? "Ordine corretto! Отлично, порядок правильный!"
-          : `L’ordine non è ancora corretto. Sequenza giusta: ${targetOrder.map(id => turns.find(turn => turn.id === id)?.text || "").join(" → ")}\nПорядок неверный. Правильная последовательность показана выше.`;
+             verify.addEventListener("click", async () => {
+         const correct = targetOrder.length === order.length && targetOrder.every((id, index) => id === order[index]);
+         result.className = `session-sortable-result ${correct ? "is-correct" : "is-incorrect"}`;
+
+                 result.textContent = correct
+           ? "Ordine corretto! Отлично, порядок правильный!"
+           : "L’ordine non è ancora corretto. Riordina le battute e verifica di nuovo.\nПорядок пока неверный. Измени порядок реплик и проверь ещё раз.";
+
         result.hidden = false;
         await flushAnswerSaves();
       });
       container.append(verify, result);
+    }
+    if (!isTeacher) {
+      const item = section.items?.find(entry => entry.id === itemId);
+      if (item) appendStudentReviewFeedback(container, section, item);
     }
   }
 
@@ -748,9 +776,11 @@
       select.value = savedAnswer(section.id, answerItem.id);
       answerText.append(select, document.createTextNode(answerFragments.slice(1).join("___")));
       answerBubble.appendChild(answerText);
-      chat.append(firstBubble, questionBubble, answerBubble);
+             chat.append(firstBubble, questionBubble, answerBubble);
+       appendStudentReviewFeedback(questionBubble, section, questionItem);
+       appendStudentReviewFeedback(answerBubble, section, answerItem);
 
-      const checkInput = () => {
+       const checkInput = () => {
         const value = normalizedForComparison(section, input.value);
         const correct = value !== "" && autoAnswerIsCorrect(section, questionItem, input.value);
         input.classList.toggle("is-correct", correct);
@@ -883,16 +913,18 @@
                 textarea.setAttribute("aria-label", item.prompt);
                 textarea.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, textarea.value));
                 textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
-                if (isInterview) {
-                  const answer = element("p", "session-interview-answer");
-                  answer.append(element("label", "", entry.name || "La mia risposta"), textarea);
-                  (currentInterviewBlock || chat).appendChild(answer);
-                } else {
-                  const bubble = element("article", "session-chat-message is-self");
-                  bubble.appendChild(element("span", "session-chat-author", entry.name || "Tu"));
-                  bubble.appendChild(textarea);
-                  chat.appendChild(bubble);
-                }
+                                 if (isInterview) {
+                   const answer = element("p", "session-interview-answer");
+                   answer.append(element("label", "", entry.name || "La mia risposta"), textarea);
+                   appendStudentReviewFeedback(answer, section, item);
+                   (currentInterviewBlock || chat).appendChild(answer);
+                 } else {
+                   const bubble = element("article", "session-chat-message is-self");
+                   bubble.appendChild(element("span", "session-chat-author", entry.name || "Tu"));
+                   bubble.appendChild(textarea);
+                   appendStudentReviewFeedback(bubble, section, item);
+                   chat.appendChild(bubble);
+                 }
               }
             } else if (isInterview) {
               currentInterviewBlock = element("section", "session-interview-qa");
@@ -987,10 +1019,18 @@
        root.appendChild(sectionNode);
     });
 
-    if (sections.length && activeSectionIndex === sections.length - 1) {
-      if (isTeacher) renderTeacherActions(data);
-      else renderStudentActions(data);
-    }
+           if (!isTeacher && ["reviewed", "revision-needed"].includes(submission.status)) {
+       sections.forEach((section, index) => {
+         const sectionNode = document.getElementById(`session-section-${index}`);
+         if (sectionNode) appendStudentSectionFeedback(sectionNode, section);
+       });
+     }
+
+     if (sections.length && activeSectionIndex === sections.length - 1) {
+       if (isTeacher) renderTeacherActions(data);
+       else renderStudentActions(data);
+     }
+
   }
 
   function renderStudentActions(data) {
@@ -1000,17 +1040,19 @@
       root.appendChild(box);
       return;
     }
-    if (["pending", "reviewed"].includes(submission.status)) {
-      box.append(element("p", "", submission.status === "pending"
+    if (["pending", "reviewed", "revision-needed"].includes(submission.status)) {
+      const statusText = submission.status === "pending"
         ? "Compito inviato: è in attesa di correzione."
-        : "Compito revisionato dall’insegnante."));
-      if (teacherReview.finalComment) box.append(element("p", "session-feedback", `Giudizio dell’insegnante: ${teacherReview.finalComment}`));
+        : submission.status === "revision-needed"
+          ? "Revisione dell’insegnante ricevuta. Le risposte non sono più modificabili."
+          : "Compito revisionato dall’insegnante. Le risposte non sono più modificabili.";
+      box.append(element("p", "", statusText));
+             appendStudentFinalFeedback(box);
+
       root.appendChild(box);
       return;
     }
-    box.append(element("p", "", submission.status === "revision-needed"
-      ? "Il compito è stato restituito. Modifica le risposte indicate e invialo di nuovo."
-      : "Puoi inviare il compito anche se incompleto."));
+    box.append(element("p", "", "Puoi inviare il compito anche se incompleto."));
     const submit = element("button", "", "Invia il compito all’insegnante");
     submit.type = "button";
          submit.addEventListener("click", async () => {
@@ -1019,7 +1061,7 @@
          await flushAnswerSaves();
          const result = await submissionRef.transaction(current => {
           current = current || { studentName: session.name, answers: {} };
-          if (["pending", "reviewed"].includes(current.status)) return;
+          if (["pending", "reviewed", "revision-needed"].includes(current.status)) return;
           current.studentName = session.name;
           current.status = "pending";
           current.answers = answers;
@@ -1120,15 +1162,18 @@
       if (!isTeacher) submission.status = submission.status || "in-progress";
       if (isTeacher) session.studentName = submission.studentName || params.get("student");
       if (assignment.description) data.instructions = assignment.description;
-      if (!isTeacher) {
-        submissionRef.child("status").on("value", snapshot => {
-          const nextStatus = snapshot.val();
-          if (nextStatus && nextStatus !== submission.status) {
-            submission.status = nextStatus;
-            render();
-          }
-        });
-      }
+             if (!isTeacher) {
+         submissionRef.on("value", snapshot => {
+           const latest = snapshot.val();
+           if (!latest) return;
+           const changed = latest.status !== submission.status
+             || JSON.stringify(latest.teacherReview || {}) !== JSON.stringify(teacherReview);
+           if (!changed) return;
+           updateSubmissionFromSnapshot(snapshot);
+           render();
+         });
+       }
+
       render();
     } catch (error) {
       say(error.message || "Impossibile caricare la sessione.", "error");
