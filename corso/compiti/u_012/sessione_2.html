@@ -3,33 +3,241 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sessione 2: stare + gerundio, andare, domande e particella ci">
   <title>Unità 12 · Sessione 2</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --light: #edf4ed; --line: #d8e3d5; --muted: #555f56; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250,248,241,.9),rgba(250,248,241,.94)), url("../../u_012/img/sfondo.webp") center / cover fixed, #e9e3d6; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+    button:hover { background: #1e3d27; box-shadow: 0 3px 9px rgba(31,61,39,.18); transform: translateY(-1px); }
+    button:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+    textarea { display: block; width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    textarea:disabled { background: #f0f3ed; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; scrollbar-color: #b9ccb9 transparent; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; box-shadow: 0 2px 6px rgba(43,69,46,.05); }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { border-color: var(--green); background: var(--green); color: white; }
+    .session-section[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-intro { font-size: 1.04rem; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: linear-gradient(110deg,#fffaf2,#f7f8f1); box-shadow: 0 3px 10px rgba(63,76,65,.06); font-size: 1rem; font-weight: 550; }
+    .session-instructions::first-line { font-weight: 700; color: #344b39; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 7px; }
+    .session-option { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 8px; background: white; }
+    .session-option input { margin-top: 4px; accent-color: var(--green); }
+    .session-true-false-item { padding: 10px 12px; }
+    .session-true-false-item .session-prompt { margin-bottom: 8px; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 7px; }
+    .session-true-false-option { position: relative; display: flex; flex: 1 1 5rem; align-items: center; justify-content: center; min-height: 40px; padding: 8px 11px; border: 1px solid #cbdacb; border-radius: 10px; background: #fffefa; color: var(--green); font-weight: 700; text-align: center; cursor: pointer; transition: background-color .16s ease,color .16s ease,border-color .16s ease; }
+    .session-true-false-option:hover { border-color: var(--green); background: #edf4ed; }
+    .session-true-false-option.is-selected { border-color: var(--green); background: var(--green); color: white; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-true-false-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .session-true-false-option:has(input:disabled) { cursor: not-allowed; opacity: .7; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback[hidden] { display: none; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-chat { max-width: 690px; margin: 18px auto; padding: 14px; border: 1px solid #c9d9c6; border-radius: 18px; background: #e9f0e5; box-shadow: inset 0 0 30px rgba(255,255,255,.45); }
+    .session-chat-header { margin: -14px -14px 12px; padding: 12px 16px; border-radius: 17px 17px 0 0; background: #f8fff5; border-bottom: 1px solid #d4e0d1; }
+    .session-chat-title { display: block; color: #263f2d; font-weight: 800; }
+    .session-chat-meta { display: block; color: #69766a; font-size: .84rem; }
+    .session-chat-message { width: fit-content; max-width: 88%; margin: 8px 0; padding: 8px 12px; border: 1px solid rgba(0,0,0,.04); border-radius: 5px 15px 15px 15px; background: white; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .session-chat-message.is-self { margin-left: auto; border-radius: 15px 5px 15px 15px; background: #d8f4c8; }
+    .session-chat-author { display: block; margin-bottom: 2px; color: #54805a; font-size: .82rem; font-weight: 800; }
+    .session-chat-text { margin: 0; white-space: pre-line; }
+    .session-chat-message textarea { min-height: 4.2em; margin-top: 6px; background: rgba(255,255,255,.9); }
+    .session-match-select { width: 100%; min-height: 46px; padding: 9px 36px 9px 11px; border: 1px solid #a9bda9; border-radius: 9px; background: #fffefa; color: #28342c; font: inherit; }
+    .session-match-select.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-inline-row { display: flex; align-items: center; gap: 12px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(22rem,100%); text-align: left; }
+         .session-gap-input.is-correct, .session-section textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+     .session-gap-input.is-incorrect, .session-section textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-ai-check { min-height: 40px; margin-top: 10px; padding: 8px 13px; font-size: .92rem; }
+    .session-ai-result { margin: 10px 0 0; padding: 11px 13px; border-left: 4px solid var(--accent); border-radius: 8px; background: #fff8f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-ai-result[hidden] { display: none; }
+    .session-answer { padding: 12px; border-radius: 9px; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-answer.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-answer.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-feedback { padding: 11px; border-left: 4px solid var(--accent); background: #fff8f2; white-space: pre-wrap; }
+    .session-review-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .session-review-controls .secondary { border: 1px solid #a51d1d; background: #fff; color: #a51d1d; }
+    .session-grade { display: inline-block; margin-top: 9px; padding: 4px 9px; border-radius: 20px; font-size: .84rem; font-weight: 800; }
+    .session-grade.approved { background: #e1f1e5; color: #17623c; }
+    .session-grade.rejected { background: #fde8e7; color: #a51d1d; }
+    .session-submit { display: grid; gap: 12px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[hidden] { display: none; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-section#session-section-2 .session-item > textarea, .session-section#session-section-4 .session-item > textarea { height: 3.4em; min-height: 3.4em; max-height: 3.4em; resize: none; }
+    .session-section#session-section-3 .session-inline-row { overflow-x: auto; }
+    .session-section#session-section-3 .session-inline-sentence { flex-wrap: nowrap; white-space: nowrap; }
+    .session-section#session-section-3 .session-gap-input.long-answer { flex: 0 0 14rem; width: 14rem; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-review-controls button { flex: 1; } .session-item { padding: 12px; } .session-chat-message { max-width: 95%; } .session-inline-row { gap: 8px; } .session-gap-input:not(.long-answer) { width: 6rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
 </head>
 <body>
-  <p>Caricamento del compito…</p>
-  <script>
-    (() => {
-      const params = new URLSearchParams(location.search);
-      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
 
-      if (preview) {
-        params.set("preview", "1");
-        params.set("unit", "12");
-        params.set("title", "Unità 12 · Sessione 2");
-        params.set("description", "Sessione 2 · Stare + gerundio, andare, interrogativi e particella locativa ci");
-        params.set("exercises", JSON.stringify([
-          "u012_s2_es1_chat",
-          "u012_s2_es2_domande",
-          "u012_s2_es3_ci",
-          "u012_s2_es4_gerundio_andare",
-          "u012_s2_es5_caccia_errore",
-          "u012_s2_es6_dialogo"
-        ]));
+  <script id="session-data" type="application/json">
+  {
+    "id": "u012_s2",
+    "title": "Unità 12 · Sessione 2",
+    "eyebrow": "Compito a casa · Unità 12 · Lezione 2",
+    "instructions": "Focus: stare + gerundio, andare, le domande Quando? Come? Con chi? Perché? e la particella locativa ci.\nФокус: stare + gerundio, глагол andare, вопросы Quando? Come? Con chi? Perché? и частица ci.",
+    "sections": [
+      {
+        "id": "chat_comprensione",
+        "type": "true_false",
+        "title": "1. Che cosa stanno facendo?",
+        "instructions": "🇮🇹 Leggi i messaggi nel gruppo WhatsApp dei tre fratelli e della loro cugina Giulia, poi scegli la risposta corretta per ciascuna delle 6 domande.\n🇷🇺 Прочитай сообщения в группе WhatsApp трёх братьев и их двоюродной сестры Джулии, затем выбери правильный ответ на каждый из 6 вопросов.",
+        "chatTitle": "Gruppo WhatsApp: «I gemelli + Giulia»",
+        "chatMeta": "Venerdì · ore 18:15",
+        "chat": [
+          {"name":"Paolo","text":"Ciao ragazzi! Io sto uscendo dall’università. Stasera vado in pizzeria con Marco e Luca: chi viene con noi?","side":"self"},
+          {"name":"Marcello","text":"Io non posso, sono già in autobus: sto andando in piscina. Ci vado tutti i venerdì alle sei e mezzo!"},
+          {"name":"Giulia","text":"Io invece sto tornando a casa dal lavoro in bicicletta. Stasera sono molto stanca, resto a casa e guardo un film."},
+          {"name":"Massimiliano","text":"Nemmeno io esco stasera, Paolo: sto studiando con Anna per l’esame di lunedì. Domani però io e lei andiamo al museo!"},
+          {"name":"Paolo","text":"Va bene, allora ci vediamo domani a pranzo!","side":"self"}
+        ],
+        "items": [
+          {"id":"chat1","type":"choice","prompt":"Dove è Paolo alle 18:15?","answer":"b","options":[{"value":"a","label":"È già in pizzeria con Marco e Luca."},{"value":"b","label":"Sta uscendo dall’università."},{"value":"c","label":"È a casa con Massimiliano."}],"hintIt":"Leggi il primo messaggio: Paolo dice da dove sta uscendo.","hintRu":"Прочитай первое сообщение: Паоло говорит, откуда он выходит."},
+          {"id":"chat2","type":"choice","prompt":"Con chi va in pizzeria Paolo stasera?","answer":"c","options":[{"value":"a","label":"Con Marcello e Giulia."},{"value":"b","label":"Da solo."},{"value":"c","label":"Con due suoi amici."}],"hintIt":"Paolo nomina Marco e Luca: sono due amici.","hintRu":"Паоло называет Марко и Луку: это двое его друзей."},
+          {"id":"chat3","type":"choice","prompt":"Perché Marcello non va in pizzeria?","answer":"a","options":[{"value":"a","label":"Perché sta andando in piscina."},{"value":"b","label":"Perché deve studiare con Anna."},{"value":"c","label":"Perché è stanco dopo il lavoro."}],"hintIt":"Marcello scrive che è già sull’autobus e sta andando in un altro posto.","hintRu":"Марчелло пишет, что он уже в автобусе и направляется в другое место."},
+          {"id":"chat4","type":"choice","prompt":"Come sta tornando a casa Giulia?","answer":"c","options":[{"value":"a","label":"In autobus."},{"value":"b","label":"A piedi."},{"value":"c","label":"In bicicletta."}],"hintIt":"Cerca nel messaggio di Giulia la parola che indica il mezzo di trasporto.","hintRu":"Найди в сообщении Джулии слово, обозначающее транспорт."},
+          {"id":"chat5","type":"choice","prompt":"Che cosa sta facendo Massimiliano in questo momento?","answer":"b","options":[{"value":"a","label":"Sta guardando un film con Giulia."},{"value":"b","label":"Sta studiando insieme ad Anna."},{"value":"c","label":"Sta andando al museo."}],"hintIt":"Il museo è il programma di domani; adesso Massimiliano prepara l’esame.","hintRu":"Музей запланирован на завтра; сейчас Массимилиано готовится к экзамену."},
+          {"id":"chat6","type":"choice","prompt":"Quando vanno al museo Massimiliano e Anna?","answer":"b","options":[{"value":"a","label":"Venerdì sera."},{"value":"b","label":"Sabato."},{"value":"c","label":"Lunedì."}],"hintIt":"La chat è di venerdì e Massimiliano dice «domani».","hintRu":"Переписка происходит в пятницу, а Массимилиано говорит «завтра»."}
+        ]
+      },
+      {
+        "id":"domanda_risposta",
+        "type":"select_match",
+        "title":"2. La domanda giusta!",
+        "instructions":"🇮🇹 Abbina ogni domanda alla risposta corretta. Fai attenzione alla parola interrogativa (Quando, Come, Con chi, Perché, Quante volte...) e al verbo!\n🇷🇺 Соотнеси каждый вопрос с правильным ответом. Обращай внимание на вопросительное слово (Quando, Come, Con chi, Perché, Quante volte...) и на форму глагола!",
+        "items":[
+          {"id":"match1","prompt":"Quando vai in palestra?","answer":"f","explanationIt":"«Quando?» chiede il momento: «il martedì e il giovedì» indica i giorni. «Ci» sostituisce il luogo e precede «vado»."},
+           {"id":"match2","prompt":"Con chi andate al cinema stasera?","answer":"g","explanationIt":"«Con chi?» chiede le persone che partecipano. «Andate» è rivolto a «voi»; «andiamo» include chi parla, mentre «ci» sostituisce il luogo."},
+           {"id":"match3","prompt":"Come vai all’università la mattina?","answer":"a","explanationIt":"«Come?» chiede il mezzo o il modo: «in autobus o in metropolitana». Il soggetto «io» richiede «vado»; «ci» sostituisce il luogo."},
+           {"id":"match4","prompt":"Perché non vai mai in discoteca?","answer":"b","explanationIt":"«Perché?» chiede il motivo. La risposta introduce la causa con «perché»; «non mi piace» è alla prima persona singolare."},
+           {"id":"match5","prompt":"Con chi va a teatro Massimiliano?","answer":"d","explanationIt":"Massimiliano è una sola persona: perciò si usa «va». «Ci» sostituisce «a teatro» e «con la sua ragazza» risponde a «con chi?»"},
+           {"id":"match6","prompt":"Quante volte alla settimana andate in piscina?","answer":"c","explanationIt":"«Quante volte?» chiede la frequenza. «Andate» si riferisce a «voi»; «andiamo» comprende chi parla e le persone a cui si rivolge. «Ci» sostituisce il luogo."},
+           {"id":"match7","prompt":"Come tornano a casa Paolo e Marco la notte?","answer":"h","explanationIt":"Paolo e Marco sono più persone: si usa «tornano». «Ci» riprende il luogo (a casa), mentre «in taxi» indica il mezzo."},
+           {"id":"match8","prompt":"Quando vanno allo stadio i tuoi amici?","answer":"e","explanationIt":"«I tuoi amici» è un soggetto plurale, quindi si usa «vanno». «Una volta al mese» esprime la frequenza; «ci» sostituisce «allo stadio»."}
+        ],
+        "options":[
+          {"value":"a","label":"Ci vado in autobus o in metropolitana."},
+          {"value":"b","label":"Perché non mi piace ballare e c’è troppa gente!"},
+          {"value":"c","label":"Ci andiamo tre volte alla settimana: lunedì, mercoledì e venerdì."},
+          {"value":"d","label":"Ci va con la sua ragazza, Anna."},
+          {"value":"e","label":"Ci vanno solo una volta al mese."},
+          {"value":"f","label":"Ci vado il martedì e il giovedì dopo le lezioni."},
+          {"value":"g","label":"Ci andiamo insieme a Giulia e Chiara."},
+          {"value":"h","label":"Ci tornano in taxi."}
+        ]
+      },
+      {
+        "id":"risposte_con_ci",
+        "autoCorrection":"exact",
+        "tolerateFinalPeriod":true,
+        "title":"3. Rispondi usando ci!",
+        "instructions":"🇮🇹 Riscrivi le risposte sostituendo l’espressione di luogo sottolineata con la particella ci davanti al verbo. Guarda l’esempio!\nEsempio: — Vai in libreria oggi pomeriggio? — Sì, vado in libreria alle cinque. → Sì, ci vado alle cinque.\n🇷🇺 Перепиши ответы, заменив подчёркнутое обозначение места частицей ci перед глаголом. Посмотри на пример!",
+        "items":[
+          {"id":"ci1","prompt":"— Quando andate in montagna?\n— Andiamo in montagna questo weekend.","answer":"Ci andiamo questo weekend.","hintIt":"Individua il luogo da sostituire e colloca la particella prima del verbo.","hintRu":"Найди обозначение места для замены и поставь частицу перед глаголом."},
+          {"id":"ci2","prompt":"— Vai in piscina il lunedì?\n— Sì, vado in piscina il lunedì.","answer":"Sì, ci vado il lunedì.","hintIt":"Controlla chi compie l’azione e mantieni l’indicazione del giorno.","hintRu":"Определи, кто выполняет действие, и сохрани указание дня."},
+          {"id":"ci3","prompt":"— Andate al cinema con Giulia?\n— Sì, andiamo al cinema con Giulia.","answer":"Sì, ci andiamo con Giulia.","hintIt":"Sostituisci il luogo senza modificare l’informazione su chi viene con voi.","hintRu":"Замени обозначение места, не меняя информацию о том, кто идёт с вами."},
+          {"id":"ci4","prompt":"— Paolo va in biblioteca dopo pranzo?\n— Sì, Paolo va in biblioteca dopo pranzo.","answer":"Sì, ci va dopo pranzo.","hintIt":"Riprendi il soggetto della domanda con la forma verbale adatta e sostituisci il luogo.","hintRu":"Используй подходящую форму глагола для подлежащего из вопроса и замени обозначение места."},
+          {"id":"ci5","prompt":"— Torni in palestra in autobus?\n— No, torno in palestra a piedi.","answer":"No, ci torno a piedi.","hintIt":"Conserva il modo in cui ti sposti e sostituisci soltanto il luogo.","hintRu":"Сохрани способ передвижения и замени только обозначение места."},
+          {"id":"ci6","prompt":"— Vanno allo stadio domenica?\n— Sì, vanno allo stadio domenica.","answer":"Sì, ci vanno domenica.","hintIt":"Controlla il soggetto e conserva l’indicazione temporale.","hintRu":"Проверь подлежащее и сохрани указание времени."},
+          {"id":"ci7","prompt":"— Quando venite in Italia?\n— Veniamo in Italia ad agosto.","answer":"Ci veniamo ad agosto.","hintIt":"Sostituisci il luogo e fai attenzione alla forma verbale richiesta dal soggetto.","hintRu":"Замени обозначение места и обрати внимание на форму глагола, соответствующую подлежащему."},
+          {"id":"ci8","prompt":"— Vai all’università ogni giorno?\n— Sì, vado all’università dal lunedì al venerdì.","answer":"Sì, ci vado dal lunedì al venerdì.","hintIt":"Mantieni l’intervallo di giorni e individua quale parte della risposta indica il luogo.","hintRu":"Сохрани период дней и определи, какая часть ответа обозначает место."}
+        ]
+      },
+      {
+        "id":"stare_andare",
+        "type":"inline_gap_fill",
+        "autoCorrection":"conjugation",
+        "title":"4. Sto andando!",
+        "instructions":"Completa con la forma corretta di stare + andando.\n🇷🇺 Вставь правильную форму stare + andando.",
+        "items":[
+          {"id":"andando1","prompt":"Io ___ al lavoro.","answer":"sto andando","maxLength":32},
+          {"id":"andando2","prompt":"Tu ___ in palestra.","answer":"stai andando","maxLength":32},
+          {"id":"andando3","prompt":"Lui ___ all’università.","answer":"sta andando","maxLength":32},
+          {"id":"andando4","prompt":"Noi ___ al cinema.","answer":"stiamo andando","maxLength":32},
+          {"id":"andando5","prompt":"Voi ___ in piscina.","answer":"state andando","maxLength":32},
+          {"id":"andando6","prompt":"Loro ___ a teatro.","answer":"stanno andando","maxLength":32}
+        ]
+      },
+      {
+        "id":"caccia_errore",
+        "autoCorrection":"exact",
+        "tolerateFinalPeriod":true,
+        "title":"5. Caccia all’errore: azioni in corso",
+        "instructions":"🇮🇹 Correggi le frasi. Una frase è già corretta: individua quale.\n🇷🇺 Исправь предложения. Одно предложение уже правильное: найди его.",
+        "items":[
+          {"id":"error1","prompt":"Paolo sta esce dall’università.","answer":"Paolo sta uscendo dall’università.","hintIt":"Dopo stare serve una forma verbale che esprima un’azione in corso.","hintRu":"После stare нужна форма глагола, обозначающая действие в процессе."},
+          {"id":"error2","prompt":"Marcello sta andando in piscina ogni venerdì alle sei e mezzo.","answer":"Marcello va in piscina ogni venerdì alle sei e mezzo.","hintIt":"L’azione è abituale, non sta accadendo in questo momento: usa il presente semplice.","hintRu":"Это регулярное действие, а не действие в данный момент: используй простое настоящее время."},
+          {"id":"error3","prompt":"Come vai in palestra? — Ci vado tre volte alla settimana.","answer":"La frase è corretta: Come vai in palestra? — Ci vado tre volte alla settimana.","hintIt":"Rifletti su quale informazione richiede la domanda e su quale informazione dà la risposta.","hintRu":"Подумай, какую информацию запрашивает вопрос и какую информацию даёт ответ."},
+          {"id":"error4","prompt":"Con chi vai al cinema? — Perché mi piace il film.","answer":"Con chi vai al cinema? — Ci vado con i miei amici.","hintIt":"«Con chi?» chiede le persone: rispondi con «con…».","hintRu":"«Con chi?» спрашивает о людях: ответь, используя «con…»."},
+          {"id":"error5","prompt":"Giulia sta tornando a casa a bicicletta.","answer":"Giulia sta tornando a casa in bicicletta.","hintIt":"Controlla la preposizione che si usa normalmente con questo mezzo di trasporto.","hintRu":"Проверь предлог, который обычно используется с этим видом транспорта."},
+          {"id":"error6","prompt":"Massimiliano e Anna stanno studiando: domani ci vanno al museo.","answer":"Massimiliano e Anna stanno studiando: domani vanno al museo.","hintIt":"Valuta se la particella ci può accompagnare questa espressione di luogo con articolo.","hintRu":"Подумай, может ли частица ci использоваться вместе с этим обозначением места с артиклем."}
+        ]
+      },
+      {
+        "id":"dialogo_finale",
+        "type":"chat_dialogue",
+        "title":"6. Una chat tra amici",
+        "instructions":"🇮🇹 Completa la chat rispondendo alle quattro domande dell’amico. Usa stare + gerundio e la particella ci dove serve.\n🇷🇺 Ответь на четыре вопроса друга. Используй stare + gerundio и частицу ci, где это уместно.",
+        "chatTitle":"Chat con un amico",
+        "chatMeta":"Completa le nuvolette verdi «Tu»",
+        "aiCorrection":true,
+        "items":[
+          {"id":"dialogo1","prompt":"Rispondi: che cosa stai facendo adesso?"},
+          {"id":"dialogo2","prompt":"Rispondi: dove vai stasera e con chi oppure quando?"},
+          {"id":"dialogo3","prompt":"Rispondi: come ci vai?"},
+          {"id":"dialogo4","prompt":"Rispondi: che cosa fai domani pomeriggio?"}
+        ],
+        "dialogue":[
+          {"name":"Amico","text":"Ciao! Che cosa stai facendo adesso?"},
+          {"itemId":"dialogo1","name":"Tu (1)","placeholder":"Напиши, что ты сейчас делаешь."},
+          {"name":"Amico","text":"Capisco! E stasera dove vai? Vai al cinema?"},
+          {"itemId":"dialogo2","name":"Tu (2)","placeholder":"Ответь, используя ci и объясни, с кем ты идёшь или когда ты туда идёшь."},
+          {"name":"Amico","text":"Bello! E come ci vai, in macchina o in autobus?"},
+          {"itemId":"dialogo3","name":"Tu (3)","placeholder":"Напиши, как ты туда добираешься."},
+          {"name":"Amico","text":"E domani pomeriggio che cosa fai? Vai in palestra o resti a casa?"},
+          {"itemId":"dialogo4","name":"Tu (4)","placeholder":"Напиши, что ты будешь делать завтра днём."}
+        ]
       }
-
-      params.set("sessionPath", location.pathname);
-      location.replace(`../compito_dinamico.html?${params.toString()}`);
-    })();
+    ]
+  }
   </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
 </body>
 </html>

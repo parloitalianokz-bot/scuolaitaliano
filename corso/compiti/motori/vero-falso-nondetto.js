@@ -33,18 +33,14 @@
         label.classList.toggle("is-correct", input.checked && isCorrect);
         label.classList.toggle("is-incorrect", input.checked && !isCorrect);
       });
-      feedback.hidden = selected === "";
+            feedback.hidden = selected === "" || isCorrect;
       feedback.classList.toggle("is-correct", isCorrect);
       feedback.classList.toggle("is-incorrect", !isCorrect);
-             if (selected !== "") {
-         const russianMessage = isCorrect
-           ? "Верно!"
-           : `Попробуй ещё раз. Подсказка: ${item.hintRu || "Внимательно перечитай текст и сравни его с утверждением."}`;
-         const italianMessage = isCorrect
-           ? "Esatto!"
-           : `Riprova. Indizio: ${item.hintIt || "Rileggi attentamente il testo e confrontalo con l’affermazione."}`;
-         feedback.textContent = `🇷🇺 ${russianMessage}\n🇮🇹 ${italianMessage}`;
-       }
+      if (selected !== "" && !isCorrect) {
+        const russianMessage = `Подсказка: ${item.hintRu || "Внимательно перечитай текст и сравни его с утверждением."}`;
+        const italianMessage = `Indizio: ${item.hintIt || "Rileggi attentamente il testo e confrontalo con l’affermazione."}`;
+        feedback.textContent = `🇷🇺 ${russianMessage}\n🇮🇹 ${italianMessage}`;
+      }
     }
 
     optionsFor(section, item).forEach((option, index) => {
