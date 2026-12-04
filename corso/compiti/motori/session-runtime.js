@@ -52,7 +52,7 @@
   }
 
   function canStudentEdit() {
-    return !isTeacher && (isPreview || !["pending", "reviewed"].includes(submission.status));
+    return !isTeacher && (isPreview || !["pending", "reviewed", "revision-needed"].includes(submission.status));
   }
 
   function applyAIGrade(input, grade) {
@@ -145,7 +145,7 @@
     try {
       const result = await submissionRef.transaction(current => {
         current = current || { studentName: session.name, status: "in-progress", answers: {} };
-        if (["pending", "reviewed"].includes(current.status)) return;
+        if (["pending", "reviewed", "revision-needed"].includes(current.status)) return;
         const currentAnswers = current.answers || {};
         const currentSection = currentAnswers[sectionId] || {};
         const priorValue = currentSection[itemId]?.answer ?? "";
@@ -230,7 +230,7 @@
     const result = await submissionRef.transaction(current => {
       blockedStatus = null;
       current = current || { studentName: session.name, status: "in-progress", answers: {} };
-      if (["pending", "reviewed"].includes(current.status)) {
+      if (["pending", "reviewed", "revision-needed"].includes(current.status)) {
         blockedStatus = current.status;
         return;
       }
@@ -517,21 +517,22 @@
       card.appendChild(element("p", "session-ai-result", `Correzione IA: ${savedAiCorrection}`));
     }
 
-    const comment = document.createElement("textarea");
-    comment.className = "session-comment";
-    comment.maxLength = 1000;
-    comment.placeholder = "Commento per questa risposta (facoltativo)";
-    comment.rows = 1;
-    comment.style.minHeight = "0";
-    comment.style.overflowY = "hidden";
-    comment.style.resize = "none";
-    comment.value = review.comment || "";
-    comment.addEventListener("input", () => resizeCommentField(comment));
-    resizeCommentField(comment);
-    comment.setAttribute("aria-label", `Commento per ${item.prompt}`);
+    if (submission.status === "pending") {
+      const comment = document.createElement("textarea");
+      comment.className = "session-comment";
+      comment.maxLength = 1000;
+      comment.placeholder = "Commento per questa risposta (facoltativo)";
+      comment.rows = 1;
+      comment.style.minHeight = "0";
+      comment.style.overflowY = "hidden";
+      comment.style.resize = "none";
+      comment.value = review.comment || "";
+      comment.addEventListener("input", () => resizeCommentField(comment));
+      resizeCommentField(comment);
+      comment.setAttribute("aria-label", `Commento per ${item.prompt}`);
 
-    const controls = element("div", "session-review-controls");
-          [["approved", "Approva"], ["rejected", "Non approvare"]].forEach(([grade, label]) => {
+      const controls = element("div", "session-review-controls");
+      [["approved", "Approva"], ["rejected", "Non approvare"]].forEach(([grade, label]) => {
       const button = element("button", grade === "rejected" ? "secondary" : "", label);
       button.type = "button";
       button.setAttribute("aria-pressed", String(review.grade === grade));
@@ -560,10 +561,11 @@
           button.disabled = false;
         }
       });
-      controls.appendChild(button);
-    });
-    card.append(comment, controls);
-    if (review.grade) card.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Da rivedere"));
+        controls.appendChild(button);
+      });
+      card.append(comment, controls);
+    }
+    if (review.grade) card.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Non approvata"));
     return card;
   }
 
@@ -627,8 +629,8 @@
     });
 
     if (sections.length && activeSectionIndex === sections.length - 1) {
-      if (isTeacher) renderTeacherActions(data);
-      else renderStudentActions(data);
+      if (isTeacher && submission.status === "pending") renderTeacherActions(data);
+      else if (!isTeacher) renderStudentActions(data);
     }
   }
 
@@ -639,10 +641,10 @@
       root.appendChild(box);
       return;
     }
-    if (["pending", "reviewed"].includes(submission.status)) {
+    if (["pending", "reviewed", "revision-needed"].includes(submission.status)) {
       box.append(element("p", "", submission.status === "pending"
-        ? "Compito inviato: è in attesa di correzione."
-        : "Compito revisionato dall’insegnante."));
+        ? "Compito inviato: è in attesa di correzione. Non puoi più modificare le risposte."
+        : "Compito revisionato dall’insegnante. Il percorso è concluso."));
       if (teacherReview.finalComment) box.append(element("p", "session-feedback", `Giudizio dell’insegnante: ${teacherReview.finalComment}`));
       root.appendChild(box);
       return;
@@ -658,7 +660,7 @@
          await flushAnswerSaves();
          const result = await submissionRef.transaction(current => {
           current = current || { studentName: session.name, answers: {} };
-          if (["pending", "reviewed"].includes(current.status)) return;
+          if (["pending", "reviewed", "revision-needed"].includes(current.status)) return;
           current.studentName = session.name;
           current.status = "pending";
           current.answers = answers;
@@ -693,23 +695,20 @@
     finish.type = "button";
     finish.addEventListener("click", async () => {
       finish.disabled = true;
-      const hasRejections = Object.values(teacherReview.items || {}).some(section =>
-        Object.values(section || {}).some(item => item?.grade === "rejected"));
-      const nextStatus = hasRejections ? "revision-needed" : "reviewed";
       const now = Date.now();
       teacherReview.finalComment = finalComment.value.trim();
       teacherReview.finalCommentBy = session.teacher;
       teacherReview.finalCommentUpdatedAt = now;
       try {
         await submissionRef.update({
-          status: nextStatus,
+          status: "reviewed",
           reviewedAt: now,
           reviewedBy: session.teacher,
           teacherReview
         });
-        submission.status = nextStatus;
-        say(hasRejections ? "Compito restituito allo studente per le modifiche." : "Revisione inviata allo studente.", "success");
-        finish.textContent = hasRejections ? "In attesa delle modifiche" : "Revisione inviata";
+        submission.status = "reviewed";
+        say("Revisione inviata allo studente. Il compito è archiviato e non può essere modificato.", "success");
+        render();
       } catch (_) {
         say("Errore durante l’invio della revisione.", "error");
         finish.disabled = false;
