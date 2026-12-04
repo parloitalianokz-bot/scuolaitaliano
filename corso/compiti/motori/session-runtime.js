@@ -230,7 +230,8 @@
     const sectionKey = safeFirebaseKey(sectionId);
     const itemKey = safeFirebaseKey(itemId);
     const result = await submissionRef.transaction(current => {
-      if (!current || ["pending", "reviewed"].includes(current.status)) return;
+      current = current || { studentName: session.name, status: "in-progress", answers: {} };
+      if (["pending", "reviewed"].includes(current.status)) return;
       const currentAnswers = current.answers || {};
       const currentSection = currentAnswers[sectionId] || {};
       current.answers = {
@@ -241,6 +242,8 @@
       current.aiCorrectionGrades = current.aiCorrectionGrades || {};
       current.aiCorrections[sectionKey] = { ...(current.aiCorrections[sectionKey] || {}), [itemKey]: correction };
       current.aiCorrectionGrades[sectionKey] = { ...(current.aiCorrectionGrades[sectionKey] || {}), [itemKey]: grade };
+      current.studentName = current.studentName || session.name;
+      current.updatedAt = Date.now();
       return current;
     });
     updateSubmissionFromSnapshot(result.snapshot);
