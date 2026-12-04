@@ -3,30 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unità 12 · Consolidamento 2: inviti, messaggi e punti di vista">
   <title>Unità 12 · Consolidamento 2</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250,248,241,.9),rgba(250,248,241,.94)), url("../../u_012/img/sfondo.webp") center / cover fixed, #e9e3d6; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea, select { width: 100%; min-height: 46px; padding: 9px 11px; border: 1px solid #a9bda9; border-radius: 9px; background: white; color: inherit; font: inherit; }
+    textarea { min-height: 100px; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: linear-gradient(110deg,#fffaf2,#f7f8f1); }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-item-context { margin: 0 0 8px; color: #45634b; font-size: .92rem; font-weight: 700; line-height: 1.45; }
+         .session-match-select { margin-top: 4px; }
+     .session-match-select.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+     .session-match-select.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+     .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+     .session-auto-feedback[hidden] { display: none; }
+     .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+
+    .session-feedback { margin: 12px 0 0; padding: 11px; border-left: 4px solid var(--accent); border-radius: 8px; background: #fff8f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-review-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .session-review-controls .secondary { border: 1px solid #a51d1d; background: white; color: #a51d1d; }
+    .session-grade { display: inline-block; margin-top: 9px; padding: 4px 9px; border-radius: 20px; font-size: .84rem; font-weight: 800; }
+    .session-grade.approved { background: #e1f1e5; color: #17623c; }
+         .session-grade.rejected { background: #fde8e7; color: #a51d1d; }
+     .session-chat { max-width: 690px; margin: 18px auto; padding: 14px; border: 1px solid #c9d9c6; border-radius: 18px; background: #e9f0e5; }
+     .session-chat-header { margin: -14px -14px 12px; padding: 12px 16px; border-radius: 17px 17px 0 0; background: #f8fff5; border-bottom: 1px solid #d4e0d1; }
+     .session-chat-title { display: block; color: #263f2d; font-weight: 800; }
+     .session-chat-meta { display: block; color: #69766a; font-size: .84rem; }
+           .session-chat-message { width: fit-content; max-width: 88%; margin: 8px 0; padding: 8px 12px; border-radius: 5px 15px 15px 15px; background: white; box-shadow: 0 1px 2px #0002; }
+      .session-chat-wide-bubbles .session-chat-message { width: 100%; max-width: 100%; }
+      .session-chat-message.is-self { margin-left: auto; border-radius: 15px 5px 15px 15px; background: #d8f4c8; }
+     .session-chat-author { display: block; margin-bottom: 3px; color: #54805a; font-size: .82rem; font-weight: 800; }
+     .session-chat-text { margin: 0; white-space: pre-line; }
+     .session-chat-message textarea { min-height: 4.2em; margin-top: 6px; background: rgba(255,255,255,.9); }
+     .session-chat-message .session-item { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+     .session-chat-message .session-prompt { margin-bottom: 6px; }
+     .session-chat-message .session-ai-section-tools { max-width: 690px; margin: 18px auto; }
+     .session-submit { display: grid; gap: 12px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[hidden] { display: none; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-review-controls button { flex: 1; } }
+  </style>
 </head>
 <body>
-  <p>Caricamento del compito…</p>
-  <script>
-    (() => {
-      const params = new URLSearchParams(location.search);
-      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u012_s5",
+    "title": "Unità 12 · Consolidamento 2",
+    "eyebrow": "Compito a casa · Unità 12 · Consolidamento 2",
+    "instructions": "Focus: andare e venire, particella ci, stare + gerundio e da solo/a/i/e.\nФокус: andare и venire, частица ci, stare + gerundio и da solo/a/i/e.",
+    "sections": [
+      {
+        "id":"andare_venire_prospettiva",
+                 "type":"select_match",
+         "title":"1. Andare o venire? Scegli la forma giusta",
+         "instructions":"🇮🇹 Leggi ogni situazione e scegli la forma giusta tra andare e venire, in base a con chi parli e alla direzione del movimento.\n🇷🇺 Прочитай каждую ситуацию и выбери правильную форму andare или venire с учётом собеседника и направления движения.",
+                                       "autoCorrection":"color-correct-feedback",
+         "items":[
+           {"id":"perspective1a","context":"1. Il mare in estate · Parli a Milano con un tuo collega che non viene in vacanza con te.","prompt":"«Ogni anno ad agosto io e la mia famiglia ___ al mare in Puglia». ","options":[{"value":"andiamo","label":"andiamo"},{"value":"veniamo","label":"veniamo"}],"answer":"andiamo","correctFeedback":"Отлично! Здесь выбираем andiamo, потому что направление — в третье место, в Пулью, где нет ни говорящего, ни собеседника. Когда движение направлено не к одному из участников разговора, употребляем andare."},
+           {"id":"perspective1b","context":"1. Il mare in estate · Parli con il bagnino della spiaggia in Puglia dove fai le vacanze.","prompt":"«Ogni anno ad agosto io e la mia famiglia ___ qui al mare!»","options":[{"value":"andiamo","label":"andiamo"},{"value":"veniamo","label":"veniamo"}],"answer":"veniamo","correctFeedback":"Отлично! Здесь выбираем veniamo, потому что говорящий едет в Пулью, где находится его собеседник — спасатель. Когда движение направлено к слушателю, используем venire."},
+           {"id":"perspective2a","context":"2. La festa di compleanno · Inviti un tuo compagno di corso alla festa a casa tua.","prompt":"«Sabato sera faccio una festa a casa mia: ___ anche tu?»","options":[{"value":"vai","label":"vai"},{"value":"vieni","label":"vieni"}],"answer":"vieni","correctFeedback":"Отлично! Здесь выбираем vieni, потому что мы приглашаем собеседника к себе, на место, где будет говорящий. Движение к одному из участников разговора выражаем глаголом venire."},
+           {"id":"perspective2b","context":"2. La festa di compleanno · Racconti a tuo fratello che Marco non partecipa alla festa a casa di Luca.","prompt":"«Sabato Luca fa una festa a casa sua, ma Marco non ___, perché lavora e io non so cosa fare». ","options":[{"value":"va","label":"va"},{"value":"viene","label":"viene"}],"answer":"va","correctFeedback":"Отлично! Здесь выбираем va, потому что Марко не идет на вечеринку к Луке, а ни говорящий, ни собеседник не находятся там. Движение к третьему месту выражаем глаголом andare."},
+           {"id":"perspective3a","context":"3. La pizzeria venerdì sera · Racconti a un amico le tue abitudini, senza invitarlo.","prompt":"«Di solito il venerdì sera io e Paolo ___ in pizzeria in centro». ","options":[{"value":"andiamo","label":"andiamo"},{"value":"veniamo","label":"veniamo"}],"answer":"andiamo","correctFeedback":"Отлично! Здесь выбираем andiamo, потому что говорящий и Паоло идут в пиццерию — третье место, где нет собеседника. Для движения не к участникам разговора используем andare."},
+           {"id":"perspective3b","context":"3. La pizzeria venerdì sera · Telefoni a Giulia per invitarla a uscire con voi.","prompt":"«Stasera io e Paolo usciamo: ___ in pizzeria con noi?»","options":[{"value":"vai","label":"vai"},{"value":"vieni","label":"vieni"}],"answer":"vieni","correctFeedback":"Отлично! Здесь выбираем vieni, потому что мы зовем Джулию присоединиться к нам. В итальянском приглашение прийти вместе с говорящим выражается глаголом venire."},
+           {"id":"perspective4a","context":"4. L’ufficio · Sei a casa e parli con tua sorella della tua collega Anna.","prompt":"«Oggi Anna non ___ in ufficio, perché ha mal di testa». ","options":[{"value":"va","label":"va"},{"value":"viene","label":"viene"}],"answer":"va","correctFeedback":"Отлично! Здесь выбираем va, потому что Анна не направляется в офис, а ни говорящий, ни собеседник не находятся там. Это движение к третьему месту, поэтому используем andare."},
+           {"id":"perspective4b","context":"4. L’ufficio · Sei in ufficio e telefoni a un cliente che deve passare da te.","prompt":"«Buongiorno signor Rossi, oggi ___ nel nostro ufficio alle tre?»","options":[{"value":"va","label":"va"},{"value":"viene","label":"viene"}],"answer":"viene","correctFeedback":"Отлично! Здесь выбираем viene, потому что клиент должен прийти в офис, где находится говорящий. Движение к говорящему выражаем глаголом venire."},
+           {"id":"perspective5a","context":"5. Il viaggio a Roma · Scrivi un messaggio a un tuo amico che abita a Roma.","prompt":"«Ciao Luca! Il mese prossimo io e mia moglie ___ a Roma per tre giorni!»","options":[{"value":"andiamo","label":"andiamo"},{"value":"veniamo","label":"veniamo"}],"answer":"veniamo","correctFeedback":"Отлично! Здесь выбираем veniamo, потому что автор сообщения направляется в Рим, где живет собеседник Лука. Движение к собеседнику выражаем глаголом venire."},
+           {"id":"perspective5b","context":"5. Il viaggio a Roma · Parli con il tuo vicino di casa ad Almaty del tuo prossimo viaggio.","prompt":"«Il mese prossimo io e mia moglie ___ a Roma per tre giorni!»","options":[{"value":"andiamo","label":"andiamo"},{"value":"veniamo","label":"veniamo"}],"answer":"andiamo","correctFeedback":"Отлично! Здесь выбираем andiamo, потому что говорящий с женой едет в Рим — третье место, где нет ни говорящего, ни собеседника. Для движения к третьему месту используем andare."}
 
-      if (preview) {
-        params.set("preview", "1");
-        params.set("unit", "12");
-        params.set("title", "🧭 Consolidamento 2 · Inviti, messaggi e punti di vista");
-        params.set("description", "Focus: andare vs venire, particella ci, stare + gerundio e da solo/a/i/e in situazioni reali");
-        params.set("exercises", JSON.stringify([
-          "u012_c2_es1_prospettiva",
-          "u012_c2_es2_messaggi",
-          "u012_c2_es3_dialogo"
-        ]));
+        ]
+      },
+      {
+                 "id":"messaggi_personali",
+         "type":"open_response",
+         "presentation":"whatsapp",
+         "chatTitle":"Chat privata · Messaggi vocali al volo!",
+         "chatMeta":"Oggi",
+         "aiCorrectionMode":"section",
+         "aiConsegna":"Valuta insieme tutte e quattro le risposte ai messaggi. Verifica che siano pertinenti e naturali, comprensibili e corrette a livello A1. Controlla che nel complesso siano usati stare + gerundio, ci e da solo/da sola almeno una volta. Accetta formulazioni personali equivalenti.",
+         "aiInstructions":"Sei un tutor di italiano per uno studente A1. Valuta tutte e quattro le risposte insieme, senza imporre risposte modello. Se sono pertinenti, comprensibili, grammaticalmente corrette e rispettano la consegna, scrivi esclusivamente: Текст правильный. Ошибок нет. Se trovi errori, indica in russo semplice indizi brevi e specifici; non riscrivere tutte le risposte. Segnala se manca una delle strutture richieste: stare + gerundio, ci, da solo/da sola. Non aggiungere saluti o introduzioni.",
+         "title":"2. Messaggi vocali al volo!",
+        "instructions":"🇮🇹 Rispondi a questi 4 messaggi in modo personale e naturale. Usa almeno una volta stare + gerundio, una volta ci e una volta da solo/da sola.\n🇷🇺 Ответь на эти четыре сообщения естественно и от своего лица. Используй хотя бы один раз stare + gerundio, ci и da solo/da sola.",
+        "items":[
+          {"id":"message1","context":"Messaggio di un amico","prompt":"«Ciao! Dove sei e che cosa stai facendo in questo momento?»"},
+          {"id":"message2","context":"Messaggio di un amico","prompt":"«Stasera andiamo al cinema in centro: vieni con noi o vai da qualche altra parte?»"},
+          {"id":"message3","context":"Messaggio di un amico","prompt":"«Tu vai spesso in palestra o in piscina? Con chi ci vai di solito?»"},
+          {"id":"message4","context":"Messaggio di un amico","prompt":"«Domani pomeriggio sono libero: andiamo a prendere un caffè insieme?»"}
+        ]
+      },
+      {
+                           "id":"dialogo_weekend",
+          "type":"open_response",
+          "presentation":"whatsapp",
+          "hideStudentAuthor":true,
+          "chatTitle":"Chat WhatsApp · Programmi per il weekend",
+         "chatMeta":"Organizziamo il fine settimana",
+         "aiCorrectionMode":"section",
+         "aiConsegna":"Valuta insieme tutte e cinque le battute del dialogo. Controlla che il dialogo sia coerente e naturale, che ci siano tre battute dello studente e due dell’amico, e che siano usati correttamente andare, venire, ci e le preposizioni adatte. Accetta formulazioni equivalenti e valuta la grammatica a livello A1.",
+         "aiInstructions":"Sei un tutor di italiano per uno studente A1. Valuta insieme tutte e cinque le battute, senza imporre un dialogo modello. Se la conversazione è coerente, comprensibile, grammaticalmente corretta e rispetta la consegna, scrivi esclusivamente: Текст правильный. Ошибок нет. Se trovi errori, indica in russo semplice indizi brevi e specifici per aiutare a correggere il dialogo; non riscriverlo tutto. Segnala brevemente se manca una struttura richiesta. Non aggiungere saluti o introduzioni.",
+         "title":"3. Invita un amico italiano per il fine settimana!",
+        "instructions":"🇮🇹 Un tuo amico italiano viene nella tua città per il weekend. Completa il dialogo con 5 battute (3 tue e 2 dell’amico) per organizzare dove andare sabato sera e domenica pomeriggio. Usa venire, andare, ci e le preposizioni giuste.\n🇷🇺 Твой итальянский друг приезжает в твой город на выходные. Продолжи диалог пятью репликами (три твои и две друга), чтобы договориться, куда пойти в субботу вечером и в воскресенье днём. Используй venire, andare, ci и правильные предлоги.",
+        "items":[
+                     {"id":"dialogue1","context":"Tu · Rispondi all’amico","author":"Tu","side":"self","prompt":"Ciao! Cosa facciamo nel weekend?","placeholder":"Предложи план на субботу вечером и спроси друга, хочет ли он пойти с тобой."},
+           {"id":"dialogue2","context":"Amico · Seconda battuta","author":"Amico","side":"incoming","prompt":"","placeholder":"Ответь от имени друга: согласись или предложи другой план на субботу вечером."},
+           {"id":"dialogue3","context":"Tu · Terza battuta","author":"Tu","side":"self","prompt":"","placeholder":"Ответь от своего имени: отреагируй на предложение и предложи план на воскресенье днём."},
+           {"id":"dialogue4","context":"Amico · Quarta battuta","author":"Amico","side":"incoming","prompt":"","placeholder":"Ответь от имени друга: согласись или предложи, чем заняться в воскресенье днём."},
+           {"id":"dialogue5","context":"Tu · Battuta finale","author":"Tu","side":"self","prompt":"","placeholder":"Заверши разговор от своего имени и договорись о времени или месте."}
+        ]
       }
-
-      params.set("sessionPath", location.pathname);
-      location.replace(`../compito_dinamico.html?${params.toString()}`);
-    })();
+    ]
+  }
   </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
 </body>
 </html>

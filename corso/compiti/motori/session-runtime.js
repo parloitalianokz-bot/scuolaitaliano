@@ -350,7 +350,7 @@
       const promptText = /^\s*\d+[.)]\s/.test(item.prompt)
         ? item.prompt
         : `${index + 1}. ${item.prompt}`;
-      const prompt = element("p", "session-prompt", promptText);
+      const prompt = element("p", `session-prompt${section.presentation === "blog" ? " session-blog-prompt" : ""}`, promptText);
       card.appendChild(prompt);
 
       if (section.type === "select_match" || item.type === "select_match") {
@@ -373,17 +373,23 @@
         feedback.setAttribute("role", "status");
         feedback.setAttribute("aria-live", "polite");
         feedback.hidden = true;
-        const updateMatchFeedback = () => {
-          const value = select.value;
-          const correct = value !== "" && value === String(item.answer ?? "");
-          select.classList.toggle("is-correct", correct);
-          select.classList.toggle("is-incorrect", value !== "" && !correct);
-          feedback.hidden = value === "" || correct;
-          if (value !== "" && !correct) {
-            feedback.className = "session-auto-feedback is-incorrect";
-            feedback.textContent = `🇮🇹 Non ancora. ${item.hintIt || "Rileggi la domanda e cerca la parola interrogativa."}\n🇷🇺 Пока неверно. ${item.hintRu || "Перечитай вопрос и обрати внимание на вопросительное слово."}`;
-          }
-        };
+                           const colorOnly = section.autoCorrection === "color";
+          const correctOnlyFeedback = section.autoCorrection === "color-correct-feedback";
+          const updateMatchFeedback = () => {
+            const value = select.value;
+            const correct = value !== "" && value === String(item.answer ?? "");
+            select.classList.toggle("is-correct", correct);
+            select.classList.toggle("is-incorrect", value !== "" && !correct);
+            feedback.hidden = colorOnly || value === "" || (correctOnlyFeedback ? !correct : section.autoCorrection === "color-feedback" ? !correct : correct);
+            if (correct && (section.autoCorrection === "color-feedback" || correctOnlyFeedback)) {
+              feedback.className = "session-auto-feedback is-correct";
+              feedback.textContent = item.correctFeedback || section.correctFeedback || "✓ Risposta corretta!";
+            } else if (!correct && value !== "" && !colorOnly && !correctOnlyFeedback) {
+              feedback.className = "session-auto-feedback is-incorrect";
+              feedback.textContent = `🇮🇹 Non ancora. ${item.hintIt || "Rileggi la domanda e cerca la parola interrogativa."}\n🇷🇺 Пока неверно. ${item.hintRu || "Перечитай вопрос и обрати внимание на вопросительное слово."}`;
+            }
+          };
+
         select.addEventListener("change", () => {
           updateMatchFeedback();
           persistAnswer(section.id, item.id, select.value);
@@ -419,6 +425,8 @@
         textarea.maxLength = 3000;
         textarea.disabled = !canStudentEdit();
         textarea.setAttribute("aria-label", item.prompt);
+        if (section.aiCorrectionMode === "section") textarea.dataset.aiCorrectionItem = String(item.id);
+        if (section.presentation === "blog") textarea.classList.add("session-blog-answer");
         textarea.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, textarea.value));
         textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
         card.appendChild(textarea);
@@ -538,7 +546,94 @@
     return card;
   }
 
-  function resizeCommentField(comment) {
+      async function persistSectionAICorrection(sectionId, correction, grade) {
+      if (!submissionRef) return false;
+      const sectionKey = safeFirebaseKey(sectionId);
+      const result = await submissionRef.transaction(current => {
+        current = current || { studentName: session.name, status: "in-progress", answers: {} };
+        if (["pending", "reviewed", "revision-needed"].includes(current.status)) return;
+        current.aiCorrections = current.aiCorrections || {};
+        current.aiCorrectionGrades = current.aiCorrectionGrades || {};
+        current.aiCorrections[sectionKey] = { ...(current.aiCorrections[sectionKey] || {}), __section__: correction };
+        current.aiCorrectionGrades[sectionKey] = { ...(current.aiCorrectionGrades[sectionKey] || {}), __section__: grade };
+        current.studentName = current.studentName || session.name;
+        current.updatedAt = Date.now();
+        return current;
+      });
+      updateSubmissionFromSnapshot(result.snapshot);
+      return result.committed;
+    }
+
+    function renderSectionAICorrection(section, sectionNode, itemContainer) {
+      const sectionKey = safeFirebaseKey(section.id);
+      const savedCorrection = aiCorrections?.[sectionKey]?.__section__;
+      const savedGrade = aiCorrectionGrades?.[sectionKey]?.__section__;
+      if (isTeacher) {
+        if (savedCorrection) sectionNode.appendChild(element("p", `session-ai-result${savedGrade === "approved" ? " is-correct" : " is-incorrect"}`, `Valutazione IA complessiva: ${savedCorrection}`));
+        return;
+      }
+      const tools = element("div", "session-ai-section-tools");
+      const button = element("button", "session-ai-check", "Verifica tutti i campi con IA");
+      button.type = "button";
+      button.disabled = !canStudentEdit();
+      const result = element("p", "session-ai-result");
+      result.setAttribute("role", "status");
+      result.setAttribute("aria-live", "polite");
+      if (savedCorrection) result.textContent = savedCorrection;
+      result.hidden = !savedCorrection;
+      button.addEventListener("click", async () => {
+        const fields = (section.items || []).map(item => ({
+          item,
+          field: [...itemContainer.querySelectorAll("[data-ai-correction-item]")].find(input => input.dataset.aiCorrectionItem === String(item.id))
+        }));
+        if (fields.some(entry => !entry.field?.value.trim())) {
+          result.hidden = false;
+          result.textContent = "Completa tutti i campi prima della verifica.";
+          return;
+        }
+        const transcript = fields.map(({ item, field }, index) => `${index + 1}. ${item.prompt}\n${field.value.trim()}`).join("\n\n");
+        button.disabled = true;
+        button.textContent = "Analisi in corso...";
+        result.hidden = false;
+        result.textContent = "⏳ L’IA sta valutando tutte le risposte...";
+        try {
+          await flushAnswerSaves();
+          const response = await fetch("https://correttore-italiano.parloitaliano-kz.workers.dev", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              testo: transcript,
+              consegna: section.aiConsegna || `${section.title}\n${section.instructions}`,
+              livello: "A1 - metà percorso",
+              istruzioni: section.aiInstructions || "Sei un correttore di italiano. Valuta insieme tutte le risposte. Se sono corrette, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, fornisci un breve indizio in russo. Non aggiungere saluti o introduzioni."
+            })
+          });
+          const responseText = await response.text();
+          let data;
+          try { data = responseText ? JSON.parse(responseText) : {}; }
+          catch { throw new Error(`Risposta non valida (HTTP ${response.status}).`); }
+          if (!response.ok) throw new Error(data?.error || `Errore HTTP ${response.status}`);
+          const correction = data?.correzione || "Nessuna valutazione generata.";
+          const grade = /текст правильный[\\s\\S]*ошибок нет/i.test(correction.trim()) ? "approved" : "rejected";
+          if (!isPreview && submissionRef && !await persistSectionAICorrection(section.id, correction, grade)) {
+            throw new Error("La valutazione non è stata salvata; il compito potrebbe essere già stato inviato.");
+          }
+          aiCorrections = { ...(aiCorrections || {}), [sectionKey]: { ...(aiCorrections?.[sectionKey] || {}), __section__: correction } };
+          aiCorrectionGrades = { ...(aiCorrectionGrades || {}), [sectionKey]: { ...(aiCorrectionGrades?.[sectionKey] || {}), __section__: grade } };
+          result.textContent = correction;
+        } catch (error) {
+          result.textContent = `❌ ${error?.message || "Errore sconosciuto"} Controlla la connessione.`;
+        } finally {
+          button.disabled = !canStudentEdit();
+          button.textContent = "Verifica tutti i campi con IA";
+        }
+      });
+             tools.append(button, result);
+       (section.presentation === "whatsapp" ? sectionNode : itemContainer).appendChild(tools);
+     }
+
+
+    function resizeCommentField(comment) {
     comment.style.height = "auto";
     comment.style.height = `${comment.scrollHeight}px`;
   }
@@ -720,7 +815,50 @@
     }
   }
 
-  function renderWhatsAppCompletion(section, container) {
+     function renderWhatsAppResponses(section, sectionNode) {
+           const chat = element("div", "session-chat");
+      if (section.id === "dialogo_weekend") chat.classList.add("session-chat-wide-bubbles");
+      chat.setAttribute("aria-label", section.chatTitle || "Chat WhatsApp");
+      const header = element("header", "session-chat-header");
+     header.appendChild(element("span", "session-chat-title", section.chatTitle || "Chat WhatsApp"));
+     if (section.chatMeta) header.appendChild(element("span", "session-chat-meta", section.chatMeta));
+     chat.appendChild(header);
+
+           (section.items || []).forEach(item => {
+        if (item.prompt) {
+          const promptBubble = element("article", "session-chat-message");
+          const promptAuthor = item.promptAuthor || (item.side === "incoming" ? "Tu" : "Amico");
+          if (!(section.hideStudentAuthor && promptAuthor === "Tu")) {
+            promptBubble.appendChild(element("span", "session-chat-author", promptAuthor));
+          }
+          promptBubble.appendChild(element("p", "session-chat-text", item.prompt));
+          chat.appendChild(promptBubble);
+        }
+ 
+        const answerBubble = element("article", `session-chat-message${item.side === "incoming" ? "" : " is-self"}`);
+               const author = item.author || (item.side === "incoming" ? "Amico" : "Tu");
+        if (!(section.hideStudentAuthor && author === "Tu")) {
+          answerBubble.appendChild(element("span", "session-chat-author", author));
+        }
+       const textarea = document.createElement("textarea");
+       textarea.value = savedAnswer(section.id, item.id);
+               textarea.maxLength = 3000;
+        textarea.placeholder = item.placeholder || "Scrivi la tua risposta…";
+        textarea.disabled = !canStudentEdit();
+        textarea.setAttribute("aria-label", item.prompt || item.placeholder || author);
+       if (section.aiCorrectionMode === "section") textarea.dataset.aiCorrectionItem = String(item.id);
+       textarea.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, textarea.value));
+       textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
+       answerBubble.appendChild(textarea);
+       appendStudentReviewFeedback(answerBubble, section, item);
+       chat.appendChild(answerBubble);
+     });
+     sectionNode.appendChild(chat);
+     return chat;
+   }
+
+   function renderWhatsAppCompletion(section, container) {
+
     const items = section.items || [];
     for (let index = 0; index < items.length; index += 2) {
       const questionItem = items[index];
@@ -826,10 +964,11 @@
       const navigation = element("nav", "session-navigation");
       navigation.setAttribute("aria-label", "Navigazione esercizi");
       sections.forEach((section, index) => {
-        const titleNumber = section.title.match(/^\s*(\d+)\s*[.)]/)?.[1] || String(index + 1);
+        const sectionTitle = String(section.title || `Esercizio ${index + 1}`);
+        const titleNumber = sectionTitle.match(/^\s*(\d+)\s*[.)]/)?.[1] || String(index + 1);
         const tab = element("button", "session-nav-tab", titleNumber);
         tab.type = "button";
-        tab.setAttribute("aria-label", section.title);
+        tab.setAttribute("aria-label", sectionTitle);
         tab.setAttribute("aria-controls", `session-section-${index}`);
         tab.setAttribute("aria-current", index === activeSectionIndex ? "step" : "false");
         tab.classList.toggle("is-active", index === activeSectionIndex);
@@ -866,6 +1005,17 @@
         sectionNode.appendChild(chat);
       }
       let itemContainer = sectionNode;
+      if (section.presentation === "blog" && !isTeacher) {
+        const post = element("article", "session-blog-post");
+        post.appendChild(element("p", "session-blog-kicker", section.blogKicker || "Diario personale"));
+        post.appendChild(element("h3", "session-blog-title", section.blogTitle || section.title));
+        if (section.blogSubtitle) post.appendChild(element("p", "session-blog-subtitle", section.blogSubtitle));
+        if (section.blogByline) post.appendChild(element("p", "session-blog-byline", section.blogByline));
+        const body = element("div", "session-blog-body");
+        post.appendChild(body);
+        sectionNode.appendChild(post);
+        itemContainer = body;
+      }
       if (section.type === "inline_story" && !isTeacher) {
         const post = element("article", "session-blog-post");
         const postHeader = element("header", "session-blog-header");
@@ -1007,15 +1157,19 @@
             });
             chat.after(checkButton, result);
           }
-                 } else if (section.type === "whatsapp_completion" && !isTeacher) {
-           renderWhatsAppCompletion(section, sectionNode);
-        } else {
-          (section.items || []).forEach((item, index) => {
-           itemContainer.appendChild(isTeacher
-             ? renderTeacherItem(section, item, index)
-             : renderStudentItem(section, item, index));
+                                   } else if (section.type === "whatsapp_completion" && !isTeacher) {
+            renderWhatsAppCompletion(section, sectionNode);
+         } else if (section.presentation === "whatsapp" && !isTeacher) {
+           itemContainer = renderWhatsAppResponses(section, sectionNode);
+         } else {
+                      (section.items || []).forEach((item, index) => {
+
+            itemContainer.appendChild(isTeacher
+              ? renderTeacherItem(section, item, index)
+              : renderStudentItem(section, item, index));
          });
        }
+       if (section.aiCorrectionMode === "section") renderSectionAICorrection(section, sectionNode, itemContainer);
        root.appendChild(sectionNode);
     });
 

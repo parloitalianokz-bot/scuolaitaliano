@@ -3,30 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unità 12 · Consolidamento 1: luoghi, abitudini e creatività">
   <title>Unità 12 · Consolidamento 1</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250,248,241,.9),rgba(250,248,241,.94)), url("../../u_012/img/sfondo.webp") center / cover fixed, #e9e3d6; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea, select { width: 100%; min-height: 46px; padding: 9px 11px; border: 1px solid #a9bda9; border-radius: 9px; background: white; color: inherit; font: inherit; }
+    textarea { min-height: 100px; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: linear-gradient(110deg,#fffaf2,#f7f8f1); }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-item-context { margin: 0 0 8px; color: #45634b; font-size: .92rem; font-weight: 700; line-height: 1.45; }
+    .session-match-select { margin-top: 4px; }
+    .session-match-select.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-feedback { margin: 12px 0 0; padding: 11px; border-left: 4px solid var(--accent); border-radius: 8px; background: #fff8f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-blog-post { max-width: 720px; margin: 20px auto; padding: clamp(24px, 6vw, 50px); border-top: 4px solid #222; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,.06); color: #25231f; font-family: Georgia, 'Times New Roman', serif; line-height: 1.75; }
+    .session-blog-kicker { margin: 0 0 8px; color: #a52a2a; font: 800 .76rem/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .session-blog-title { margin: 0 0 10px; color: #161616; font: 900 clamp(1.8rem, 5vw, 2.5rem)/1.15 Georgia, 'Times New Roman', serif; }
+    .session-blog-subtitle { margin: 0 0 16px; color: #4c4c4c; font-size: 1.08rem; font-style: italic; }
+    .session-blog-byline { margin: 0 0 22px; padding: 9px 0; border-block: 1px solid #ddd; color: #666; font: .8rem/1.5 system-ui, sans-serif; }
+    .session-blog-post .session-item { border: 0; border-top: 1px solid #e5e1d9; border-radius: 0; background: transparent; padding: 18px 0; }
+    .session-blog-post .session-prompt { color: #202020; font-family: Georgia, 'Times New Roman', serif; font-size: 1.08rem; }
+    .session-blog-post textarea { font-family: 'Segoe UI', Inter, system-ui, sans-serif; }
+    .session-ai-section-tools { display: grid; gap: 10px; margin-top: 18px; }
+    .session-ai-section-tools .session-ai-result { margin: 0; }
+    .session-review-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .session-review-controls .secondary { border: 1px solid #a51d1d; background: white; color: #a51d1d; }
+    .session-grade { display: inline-block; margin-top: 9px; padding: 4px 9px; border-radius: 20px; font-size: .84rem; font-weight: 800; }
+    .session-grade.approved { background: #e1f1e5; color: #17623c; }
+    .session-grade.rejected { background: #fde8e7; color: #a51d1d; }
+    .session-submit { display: grid; gap: 12px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[hidden] { display: none; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-review-controls button { flex: 1; } }
+  </style>
 </head>
 <body>
-  <p>Caricamento del compito…</p>
-  <script>
-    (() => {
-      const params = new URLSearchParams(location.search);
-      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
-
-      if (preview) {
-        params.set("preview", "1");
-        params.set("unit", "12");
-        params.set("title", "🛠️ Consolidamento 1 · Luoghi, abitudini e creatività");
-        params.set("description", "Focus: preposizioni di luogo in / a / al / allo / all’, presente indicativo, piacere e vita personale");
-        params.set("exercises", JSON.stringify([
-          "u012_c1_es1_identikit",
-          "u012_c1_es2_weekend",
-          "u012_c1_es3_ritratto"
-        ]));
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u012_s4",
+    "title": "Unità 12 · Consolidamento 1",
+    "eyebrow": "Compito a casa · Unità 12 · Consolidamento 1",
+    "instructions": "Focus: preposizioni di luogo, presente indicativo, piacere e vita personale.\nФокус: предлоги места, настоящее время, piacere и личный рассказ.",
+    "sections": [
+      {
+        "id": "identikit_gemelli",
+        "type": "select_match",
+        "title": "1. Identikit misterioso: chi dei tre gemelli parla?",
+        "instructions": "🇮🇹 Leggi i 6 brevi pensieri e abbina ciascuno al gemello che parla: Paolo, Marcello o Massimiliano.\n🇷🇺 Прочитай 6 коротких мыслей и определи, кто из братьев говорит: Паоло, Марчелло или Массимилиано.",
+        "autoCorrection": "color",
+        "options": [{"value":"paolo","label":"Paolo"},{"value":"marcello","label":"Marcello"},{"value":"massimiliano","label":"Massimiliano"}],
+        "items": [
+          {"id":"thought1","prompt":"«Stasera non torno a casa a cena: c’è una nuova pizzeria in centro e dopo vado a ballare con i miei amici!»","answer":"paolo"},
+          {"id":"thought2","prompt":"«Finalmente domani è domenica! Niente piscina e niente palestra: resto a casa a riposare». ","answer":"marcello"},
+          {"id":"thought3","prompt":"«A me piace molto l’arte: oggi pomeriggio vado al museo e stasera vado a teatro». ","answer":"massimiliano"},
+          {"id":"thought4","prompt":"«La mattina vado all’università come i miei fratelli, ma il pomeriggio corro al parco o nuoto». ","answer":"marcello"},
+          {"id":"thought5","prompt":"«In discoteca c’è troppa musica alta: io preferisco leggere in salotto insieme alla mia ragazza». ","answer":"massimiliano"},
+          {"id":"thought6","prompt":"«Il venerdì sera non vado allo stadio e non studio: vado al cinema con la mia compagnia!»","answer":"paolo"}
+        ]
+      },
+      {
+        "id":"weekend_creativo",
+        "type":"open_response",
+        "presentation":"blog",
+        "blogKicker":"Diario · Tempo libero",
+        "blogTitle":"Il weekend perfetto... e quello disastroso!",
+        "blogSubtitle":"Quattro programmi, una scelta personale: racconta come preferisci passare il tuo tempo libero.",
+        "blogByline":"Il tuo diario · Un racconto in prima persona",
+        "aiCorrectionMode":"section",
+        "aiConsegna":"Valuta insieme tutte e quattro le risposte dello studente. Per ogni programma deve scegliere un’attività e motivare la scelta con una frase personale. Valuta pertinenza, comprensibilità e grammatica di livello A1; verifica l’uso di invece o però in almeno due frasi. Considera corrette formulazioni equivalenti.",
+        "aiInstructions":"Sei un tutor di italiano per uno studente A1. Valuta insieme tutte le risposte, senza proporre una soluzione modello. Se le risposte sono pertinenti, comprensibili e grammaticalmente corrette, e rispettano la consegna, scrivi esclusivamente: Текст правильный. Ошибок нет. Se trovi errori, indica in russo semplice uno o due indizi brevi e specifici per aiutare lo studente a correggerli; non riscrivere tutte le risposte. Segnala brevemente se manca l’uso di invece o però in almeno due frasi. Non aggiungere saluti o introduzioni.",
+        "instructions":"🇮🇹 Per ogni coppia scegli l’attività che preferisci e scrivi una risposta personale. Poi usa invece o però in almeno due frasi. Completa tutti e quattro i campi e, alla fine, verifica insieme le risposte con l’IA.\n🇷🇺 Для каждой пары выбери занятие, которое тебе больше нравится, и напиши свой ответ. Используй invece или però минимум в двух предложениях. Заполни все четыре поля и в конце проверь ответы вместе с ИИ.",
+        "items": [
+          {"id":"choice1","prompt":"Programma 1 — Scegli un’attività: in pizzeria con gli amici oppure a casa a cucinare da solo/a. Scrivi la tua scelta."},
+          {"id":"choice2","prompt":"Programma 2 — Scegli un’attività: al cinema o a teatro oppure allo stadio o in palestra. Scrivi la tua scelta."},
+          {"id":"choice3","prompt":"Programma 3 — Scegli un’attività: in libreria o al museo oppure in discoteca fino a tardi. Scrivi la tua scelta."},
+          {"id":"choice4","prompt":"Programma 4 — Scegli un’attività: in montagna o al parco oppure in centro a fare shopping. Scrivi la tua scelta."}
+        ]
+      },
+      {
+        "id":"ritratto_personale",
+        "type":"open_response",
+        "aiCorrection":true,
+        "title":"3. Una persona che conosco bene",
+        "instructions":"🇮🇹 Pensa a un amico, un familiare o un collega molto diverso da te. Scrivi 4 o 5 frasi (40–50 parole) per raccontare dove va nel tempo libero e che cosa gli/le piace fare. Segui le domande guida, una per riga, e verifica il testo con l’IA.\n🇷🇺 Подумай о друге, родственнике или коллеге, который сильно отличается от тебя. Напиши 4–5 предложений (40–50 слов) о том, куда он/она ходит в свободное время и что любит делать. Ответь на вопросы-подсказки, каждый с новой строки, и проверь текст с помощью ИИ.",
+        "items": [
+          {"id":"portrait","prompt":"Domande guida:\n• Come si chiama?\n• Che cosa fa durante la settimana (lavora in ufficio, studia all’università…)?\n• Dove va nel weekend (in palestra, in piscina, al ristorante, al cinema, a teatro…)?\n• Ci va da solo/a o con qualcuno?\n• Che cosa non fa mai?"}
+        ]
       }
-
-      params.set("sessionPath", location.pathname);
-      location.replace(`../compito_dinamico.html?${params.toString()}`);
-    })();
+    ]
+  }
   </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
 </body>
 </html>
