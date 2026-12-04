@@ -3,189 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Spiegazione dei verbi servili italiani: volere, potere e dovere." />
+  <meta name="description" content="Scheda grammaticale interattiva sui verbi servili italiani: volere, potere e dovere." />
   <title>Unità 13 — I verbi servili</title>
   <style>
     :root {
       color-scheme: light;
       font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-      --primary: #477755;
-      --primary-light: #edf4ed;
-      --primary-dark: #2f5739;
-      --accent: #bd694d;
-      --bg-main: #f5f1e7;
-      --card-bg: #fffefa;
-      --text: #292d28;
-      --text-muted: #6b7069;
-      --border: #e7e5dc;
+      --primary:#477755; --primary-light:#edf4ed; --primary-dark:#2f5739;
+      --accent:#bd694d; --bg-main:#f5f1e7; --card-bg:#fffefa;
+      --text:#292d28; --text-muted:#6b7069; --border:#e7e5dc;
     }
-    * { box-sizing: border-box; }
-    :focus-visible { outline: 3px solid rgba(189,105,77,.55); outline-offset: 3px; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 32px 16px;
-      color: var(--text);
-      background:
-        linear-gradient(rgba(250,248,241,.78),rgba(250,248,241,.78)),
-        url("img/sfondo.jpeg") center calc(50% - var(--background-offset,0px)) / cover fixed,
-        radial-gradient(ellipse at 50% -12%,rgba(111,151,116,.18),transparent 42%), var(--bg-main);
-    }
-    .container { width: min(100%, 880px); margin: 0 auto; }
-    .home-navigation, .exercise-navigation { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
-    .exercise-navigation { justify-content: flex-end; margin: 24px 0 0; }
-    .home-navigation a, .exercise-navigation a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 42px;
-      padding: 8px 16px;
-      border: 1px solid #d8e5d8;
-      border-radius: 10px;
-      background: rgba(255,254,250,.94);
-      color: var(--primary-dark);
-      font-weight: 700;
-      text-decoration: none;
-      transition: background .2s, border-color .2s, transform .2s;
-    }
-    .home-navigation a:hover, .exercise-navigation a:hover { background: var(--primary-light); border-color: var(--primary); transform: translateY(-1px); }
-    .hero {
-      margin: 8px 0 22px;
-      padding: 28px 20px 26px;
-      text-align: center;
-      border: 1px solid rgba(71,119,85,.13);
-      border-radius: 24px;
-      background: linear-gradient(135deg,rgba(255,254,250,.94),rgba(242,247,239,.91));
-      box-shadow: 0 12px 32px rgba(43,69,46,.07);
-    }
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 8px 15px;
-      border-radius: 20px;
-      background: #eaf1e8;
-      color: var(--primary-dark);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 4px 0; color: var(--primary-dark); font-size: clamp(1.9rem,5vw,2.65rem); letter-spacing: -.04em; line-height: 1.12; }
-    .hero-subtitle { margin: 8px 0 0; color: var(--text-muted); font-size: .98rem; }
-    .content-card {
-      margin-bottom: 22px;
-      padding: clamp(20px,4vw,32px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      background: var(--card-bg);
-      box-shadow: 0 18px 48px rgba(43,69,46,.09);
-    }
-    .content-card h2 { margin: 0 0 12px; color: var(--primary-dark); font-size: 1.25rem; }
-    .content-card h3 { margin: 24px 0 12px; color: var(--primary-dark); font-size: 1.08rem; }
-    .content-card p { margin: 0 0 14px; line-height: 1.65; }
-    .content-card p:last-child { margin-bottom: 0; }
-    .story-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 14px; margin: 18px 0 22px; }
-    .story-item { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: #fbfaff; text-align: center; }
-    .story-item .emoji { display: block; margin-bottom: 8px; font-size: 2.3rem; }
-    .story-item .phrase { margin-bottom: 5px; color: var(--primary-dark); font-size: 1.02rem; font-weight: 800; }
-    .story-item .trans { color: var(--text-muted); font-size: .9rem; }
-    .rule-box { margin-top: 18px; padding: 18px 20px; border: 1px solid #d8e5d8; border-left: 5px solid var(--accent); border-radius: 16px; background: #fff; line-height: 1.65; }
-    .rule-title { margin-bottom: 8px; color: var(--primary-dark); font-weight: 800; }
-    .it-highlight { color: var(--primary-dark); font-weight: 800; }
-    .grammar-highlight { display: inline-block; padding: 2px 7px; border-radius: 7px; background: var(--primary-light); color: var(--primary-dark); font-weight: 800; }
-    .conjugation-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-    .conjugation-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .95rem; }
-    .conjugation-table th, .conjugation-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
-    .conjugation-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 800; }
-    .conjugation-table tr:last-child td { border-bottom: 0; }
-    .conjugation-table td:first-child { font-weight: 800; }
-    .conjugation-table td:not(:first-child) { color: var(--primary-dark); font-weight: 700; }
-    .modal-example { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 10px; margin: 12px 0 0; }
-    .modal-example div { padding: 12px 14px; border-radius: 12px; background: var(--primary-light); line-height: 1.5; }
-    @media (max-width: 600px) {
-      body { padding: 16px 8px; }
-      .content-card { padding: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    * { box-sizing:border-box; }
+    :focus-visible { outline:3px solid rgba(189,105,77,.55); outline-offset:3px; }
+    body { min-height:100vh; margin:0; padding:32px 16px; color:var(--text); background:linear-gradient(rgba(250,248,241,.78),rgba(250,248,241,.78)),url("img/sfondo.jpeg") center calc(50% - var(--background-offset,0px))/cover fixed,radial-gradient(ellipse at 50% -12%,rgba(111,151,116,.18),transparent 42%),var(--bg-main); }
+    .container { width:min(100%,880px); margin:0 auto; }
+    .top-exercises .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .home-navigation,.exercise-navigation { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 12px; }
+    .home-navigation a,.exercise-navigation a,.slide-navigation button,.slide-navigation a { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:8px 15px; border:1px solid #d8e5d8; border-radius:10px; background:rgba(255,254,250,.94); color:var(--primary-dark); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; transition:background .2s,border-color .2s,transform .2s; }
+    .home-navigation a:hover,.exercise-navigation a:hover,.slide-navigation button:hover:not(:disabled),.slide-navigation a:hover { background:var(--primary-light); border-color:var(--primary); transform:translateY(-1px); }
+    .hero { margin:8px 0 22px; padding:28px 20px 26px; text-align:center; border:1px solid rgba(71,119,85,.13); border-radius:24px; background:linear-gradient(135deg,rgba(255,254,250,.94),rgba(242,247,239,.91)); box-shadow:0 12px 32px rgba(43,69,46,.07); }
+    .eyebrow { display:inline-block; margin-bottom:10px; padding:8px 15px; border-radius:20px; background:#eaf1e8; color:var(--primary-dark); font-size:.78rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    h1 { margin:4px 0; color:var(--primary-dark); font-size:clamp(1.9rem,5vw,2.65rem); letter-spacing:-.04em; line-height:1.12; }
+    .hero-subtitle { margin:8px 0 0; color:var(--text-muted); font-size:.98rem; }
+    .card { margin-bottom:20px; padding:clamp(20px,4vw,32px); border:1px solid var(--border); border-radius:24px; background:var(--card-bg); box-shadow:0 18px 48px rgba(43,69,46,.09); }
+    .progress-label { margin:0 0 9px; color:var(--primary-dark); font-size:.9rem; font-weight:800; }
+    .slide-progress { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 20px; }
+    .progress-step { min-height:42px; padding:7px 10px; border:1px solid #d8e5d8; border-radius:10px; background:#fff; color:var(--primary-dark); font:inherit; font-weight:700; cursor:pointer; }
+    .progress-step:hover,.progress-step[aria-current="step"] { border-color:var(--primary); background:var(--primary-light); }
+    .slide { min-height:350px; padding:clamp(18px,4vw,28px); border:1px solid var(--border); border-radius:20px; background:linear-gradient(145deg,#fffefa,#f2f7ef); }
+    .slide[hidden] { display:none; }
+    .slide h2 { margin:0 0 7px; color:var(--primary-dark); font-size:clamp(1.25rem,3vw,1.55rem); }
+    .slide-subtitle { margin:0 0 20px; color:var(--text-muted); font-weight:700; }
+    .slide p { line-height:1.65; }
+    .intro { margin:12px 0 18px; }
+    .quote-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin:18px 0; }
+    .quote { padding:13px 15px; border:1px solid var(--border); border-radius:12px; background:#fff; color:var(--primary-dark); font-weight:700; line-height:1.55; }
+    .rule-box,.usage-box { margin-top:16px; padding:16px 18px; border:1px solid #d8e5d8; border-left:5px solid var(--accent); border-radius:14px; background:#fff; line-height:1.65; }
+    .rule-box h3,.usage-box h3 { margin:0 0 8px; color:var(--primary-dark); font-size:1rem; }
+    .rule-box p,.usage-box p { margin:8px 0; }
+    .rule-box p:last-child,.usage-box p:last-child { margin-bottom:0; }
+    .ru { color:var(--text-muted); }
+    .observation-list { display:grid; gap:14px; margin:18px 0 0; padding:0; list-style:none; counter-reset:question; }
+    .observation-list li { counter-increment:question; padding:16px; border:1px solid var(--border); border-radius:13px; background:#fff; line-height:1.6; }
+    .observation-list li::before { content:counter(question); display:inline-grid; place-items:center; width:28px; height:28px; margin-right:9px; border-radius:50%; background:var(--primary-light); color:var(--primary-dark); font-weight:800; }
+    .observation-list .ru { display:block; margin:6px 0 0 38px; font-size:.92rem; }
+    .tables-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px; }
+    .table-card { overflow:hidden; border:1px solid var(--border); border-radius:14px; background:#fff; }
+    .table-card h3 { margin:0; padding:12px 15px; background:var(--primary-light); color:var(--primary-dark); font-size:1.08rem; }
+    .table-card h3 span { display:block; margin-top:3px; color:var(--text-muted); font-size:.82rem; font-weight:600; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { padding:9px 13px; border-bottom:1px solid var(--border); text-align:left; }
+    th { color:var(--text-muted); font-size:.84rem; }
+    tbody tr:last-child td { border-bottom:0; }
+    td:first-child { width:48%; font-weight:700; }
+    td:last-child { color:var(--primary-dark); font-weight:800; }
+    .usage-box { margin:0 0 13px; border-left-color:var(--primary); }
+    .usage-box:last-child { margin-bottom:0; }
+    .slide-navigation { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:17px; padding-top:14px; border-top:1px solid var(--border); }
+    .slide-navigation button:disabled { cursor:not-allowed; opacity:.45; }
+    .slide-counter { color:var(--primary-dark); font-weight:800; text-align:center; }
+    .exercise-navigation { justify-content:flex-end; margin:8px 0 24px; }
+    @media(max-width:600px) { body { padding:16px 8px; } .slide-progress { gap:5px; } .progress-step { padding:6px 4px; font-size:.82rem; } .slide-navigation { flex-wrap:wrap; } .slide-navigation>* { flex:1; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
-</head>
-<body>
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <script src="../shared/access-guard.js?v=3"></script>
+ </head>
+<body data-page-key="013_verbi_servili">
   <main class="container">
     <nav class="home-navigation" aria-label="Navigazione principale">
       <a href="index.html">← Torna all’inizio</a>
       <a href="es_f.html">← Esercizio F</a>
     </nav>
-
     <header class="hero">
       <span class="eyebrow">Unità 13 · Grammatica</span>
       <h1>I verbi servili</h1>
       <p class="hero-subtitle">Volere, potere e dovere accompagnano un altro verbo all’infinito.</p>
     </header>
-
-    <section class="content-card" aria-labelledby="observe-title">
-      <h2 id="observe-title">💡 Osserva e capisci</h2>
-      <p>I verbi servili esprimono volontà, possibilità o necessità di compiere un’azione.</p>
-      <div class="story-grid">
-        <div class="story-item">
-          <span class="emoji" aria-hidden="true">🍕</span>
-          <div class="phrase">Voglio <strong>mangiare</strong> una pizza.</div>
-          <div class="trans">Я хочу съесть пиццу.</div>
-        </div>
-        <div class="story-item">
-          <span class="emoji" aria-hidden="true">🚪</span>
-          <div class="phrase">Posso <strong>entrare</strong>?</div>
-          <div class="trans">Я могу войти?</div>
-        </div>
-        <div class="story-item">
-          <span class="emoji" aria-hidden="true">⏰</span>
-          <div class="phrase">Devo <strong>andare</strong> a casa.</div>
-          <div class="trans">Я должен идти домой.</div>
-        </div>
+    <section class="card" aria-label="Schede sui verbi servili">
+      <p class="progress-label">Schede · Seleziona una scheda:</p>
+      <nav id="slide-progress" class="slide-progress" aria-label="Avanzamento delle schede"></nav>
+      <div id="slides-container">
+        <article class="slide" data-title="Dal racconto alla regola" aria-labelledby="slide-title-1">
+          <h2 id="slide-title-1">Scheda 1 · Dal racconto alla regola</h2>
+          <p class="intro">Leggi queste frasi tratte dalla storia di Riccardo Ricchi:</p>
+          <div class="quote-list">
+            <div class="quote">«Oggi è un grande giorno: <strong>devo cominciare</strong> un nuovo romanzo...»</div>
+            <div class="quote">«...così <strong>posso scrivere</strong> in pace...»</div>
+            <div class="quote">«...<strong>vuole fare</strong> una passeggiata...»</div>
+            <div class="quote">«...perché <strong>vogliono andare</strong> al cinema...»</div>
+          </div>
+          <div class="rule-box">
+            <h3>Come funzionano</h3>
+            <p>In italiano, <strong>dovere, potere e volere</strong> sono verbi modali (o servili): di solito si uniscono direttamente a un verbo all’infinito (<em>scrivere, mangiare, fare, andare</em>).</p>
+            <p>La prima forma cambia persona (<em>devo, posso, vuole, vogliono</em>), mentre l’infinito rimane invariato e indica l’azione.</p>
+            <p class="ru" lang="ru">В итальянском языке dovere, potere и volere обычно стоят перед инфинитивом (scrivere, mangiare, fare, andare). Изменяется по лицам первый глагол, а инфинитив остаётся без изменений и называет само действие.</p>
+          </div>
+        </article>
+        <article class="slide" data-title="Osserva e rispondi" aria-labelledby="slide-title-2" hidden>
+          <h2 id="slide-title-2">Scheda 2 · Osserva e rispondi</h2>
+          <p class="slide-subtitle" lang="ru">Понаблюдайте и ответьте на вопросы</p>
+          <p>Prova a rispondere a queste domande di osservazione prima di guardare la tabella completa:</p>
+          <ol class="observation-list">
+            <li>In «Io non posso mangiare, devo scrivere» e «Dante vuole fare una passeggiata», che forma hanno <em>mangiare, scrivere</em> e <em>fare</em>?<span class="ru" lang="ru">В какой форме стоят глаголы mangiare, scrivere и fare — в начальной (инфинитиве) или в личной форме?</span></li>
+            <li>In russo dopo «мне нужно», «я могу», «я хочу», che forma ha il verbo? Anche in italiano è così?<span class="ru" lang="ru">В русском языке после «мне нужно», «я могу», «я хочу» в какой форме стоит следующий глагол? В итальянском это устроено так же?</span></li>
+            <li>In «Gli amici vogliono andare al cinema» quale verbo cambia rispetto a «Dante vuole passeggiare»?<span class="ru" lang="ru">Какой глагол меняется во фразе «Gli amici vogliono andare al cinema» по сравнению с «Dante vuole passeggiare»?</span></li>
+          </ol>
+        </article>
+        <article class="slide" data-title="Le 6 forme al presente" aria-labelledby="slide-title-3" hidden>
+          <h2 id="slide-title-3">Scheda 3 · Le 6 forme al presente</h2>
+          <p class="slide-subtitle" lang="ru">6 форм настоящего времени</p>
+          <div class="tables-grid">
+            <section class="table-card" aria-label="Coniugazione di dovere">
+              <h3>DOVERE <span>быть должным / нужно</span></h3>
+              <table><thead><tr><th>Persona</th><th>Presente</th></tr></thead><tbody>
+                <tr><td>io</td><td>devo</td></tr><tr><td>tu</td><td>devi</td></tr><tr><td>lui / lei / Lei</td><td>deve</td></tr><tr><td>noi</td><td>dobbiamo</td></tr><tr><td>voi</td><td>dovete</td></tr><tr><td>loro</td><td>devono</td></tr>
+              </tbody></table>
+            </section>
+            <section class="table-card" aria-label="Coniugazione di potere">
+              <h3>POTERE <span>мочь / иметь возможность</span></h3>
+              <table><thead><tr><th>Persona</th><th>Presente</th></tr></thead><tbody>
+                <tr><td>io</td><td>posso</td></tr><tr><td>tu</td><td>puoi</td></tr><tr><td>lui / lei / Lei</td><td>può</td></tr><tr><td>noi</td><td>possiamo</td></tr><tr><td>voi</td><td>potete</td></tr><tr><td>loro</td><td>possono</td></tr>
+              </tbody></table>
+            </section>
+            <section class="table-card" aria-label="Coniugazione di volere">
+              <h3>VOLERE <span>хотеть</span></h3>
+              <table><thead><tr><th>Persona</th><th>Presente</th></tr></thead><tbody>
+                <tr><td>io</td><td>voglio</td></tr><tr><td>tu</td><td>vuoi</td></tr><tr><td>lui / lei / Lei</td><td>vuole</td></tr><tr><td>noi</td><td>vogliamo</td></tr><tr><td>voi</td><td>volete</td></tr><tr><td>loro</td><td>vogliono</td></tr>
+              </tbody></table>
+            </section>
+          </div>
+        </article>
+        <article class="slide" data-title="Uso reale e cultura" aria-labelledby="slide-title-4" hidden>
+          <h2 id="slide-title-4">Scheda 4 · Nella vita reale: sfumature d’uso</h2>
+          <p class="slide-subtitle" lang="ru">В реальной речи: оттенки смысла</p>
+          <section class="usage-box">
+            <h3>Dovere · necessità e impegno</h3>
+            <p><strong>Dovere</strong> indica un obbligo, una necessità o un impegno (anche personale, come Riccardo che sente il bisogno di scrivere il suo romanzo). Nel parlato, per un’esigenza impersonale generica, spesso si usa anche <strong>bisogna + infinito</strong>: <em>Bisogna studiare.</em></p>
+            <p class="ru" lang="ru"><strong>Dovere</strong> выражает обязанность, необходимость или обязательство (в том числе личное, как у Риккардо, который чувствует потребность написать свой роман). В разговорной речи для выражения общей безличной необходимости часто используют также <strong>bisogna + инфинитив</strong>: <em>Bisogna studiare.</em> («Нужно заниматься»)</p>
+          </section>
+          <section class="usage-box">
+            <h3>Potere · possibilità e permesso</h3>
+            <p><strong>Potere</strong> indica la possibilità concreta o il permesso in un dato momento: <em>Non posso uscire, devo scrivere</em> (= non ho tempo o non posso adesso). Per chiedere gentilmente un permesso, <em>Posso...?</em> è una formula quotidiana naturalissima: <em>Posso aprire la finestra?</em></p>
+            <p class="ru" lang="ru"><strong>Potere</strong> выражает реальную возможность или разрешение в данный момент: <em>Non posso uscire, devo scrivere</em> («Я не могу выйти, мне нужно писать» — у меня нет времени или я не могу сейчас). Чтобы вежливо попросить разрешения, можно использовать естественную в повседневной речи формулу <em>Posso...?</em>: <em>Posso aprire la finestra?</em> («Можно открыть окно?»)</p>
+          </section>
+          <section class="usage-box">
+            <h3>Volere · desiderio e cortesia</h3>
+            <p><strong>Volere</strong> indica desiderio, intenzione o volontà: <em>Vogliono andare al cinema.</em> Nella vita quotidiana, quando ordini al bar o in negozio, <em>Vorrei...</em> è più gentile e cortese rispetto a <em>Voglio...</em></p>
+            <p class="ru" lang="ru"><strong>Volere</strong> выражает желание, намерение или волю: <em>Vogliono andare al cinema.</em> («Они хотят пойти в кино»). В повседневной жизни, когда заказываешь что-то в баре или магазине, <em>Vorrei...</em> («Я бы хотел(а)...») звучит вежливее, чем <em>Voglio...</em> («Я хочу...»).</p>
+          </section>
+        </article>
       </div>
-
-      <div class="rule-box">
-        <div class="rule-title">💡 Основное правило (La regola fondamentale)</div>
-        <p>Модальные глаголы (<em>verbi servili / modali</em>) употребляются непосредственно перед инфинитивом другого глагола и дополняют его смысл. Они выражают желание, возможность или необходимость. Между модальным глаголом и инфинитивом предлог не ставится — ни <em>a</em>, ни <em>di</em>.</p>
-        <p><strong>Три основных модальных глагола:</strong></p>
-        <ul>
-          <li><strong>Volere</strong> (желание, хотение) → <em>Voglio mangiare.</em> (Я хочу есть.)</li>
-          <li><strong>Potere</strong> (возможность, разрешение) → <em>Posso entrare?</em> (Можно мне войти? / Я могу войти?)</li>
-          <li><strong>Dovere</strong> (долг, необходимость, обязанность) → <em>Devo andare.</em> (Мне нужно идти / Я должен идти.)</li>
-        </ul>
-      </div>
-
-      <h3>Спряжение основных модальных глаголов в presente</h3>
-      <div class="conjugation-wrap" role="region" aria-label="Таблица спряжения, прокручиваемая по горизонтали" tabindex="0">
-        <table class="conjugation-table">
-          <thead>
-            <tr><th>Лицо</th><th>Volere (хотеть)</th><th>Potere (мочь)</th><th>Dovere (быть должным)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Io</td><td>voglio</td><td>posso</td><td>devo</td></tr>
-            <tr><td>Tu</td><td>vuoi</td><td>puoi</td><td>devi</td></tr>
-            <tr><td>Lui / Lei</td><td>vuole</td><td>può</td><td>deve</td></tr>
-            <tr><td>Noi</td><td>vogliamo</td><td>possiamo</td><td>dobbiamo</td></tr>
-            <tr><td>Voi</td><td>volete</td><td>potete</td><td>dovete</td></tr>
-            <tr><td>Loro</td><td>vogliono</td><td>possono</td><td>devono</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <nav class="slide-navigation" aria-label="Navigazione delle schede">
+        <button id="previous-slide" type="button">← Precedente</button>
+        <span id="slide-counter" class="slide-counter" aria-live="polite"></span>
+        <button id="next-slide" type="button">Successiva →</button>
+      </nav>
     </section>
-
-    <section class="content-card" aria-labelledby="sapere-title">
-      <h2 id="sapere-title">📌 Особый случай: sapere</h2>
-      <p>Глагол <span class="it-highlight">sapere</span> также может использоваться как модальный, когда означает «уметь», то есть обладать навыком что-то делать.</p>
-      <div class="modal-example">
-        <div><em>Sai nuotare?</em><br>Ты умеешь плавать?</div>
-        <div><em>So parlare italiano.</em><br>Я умею говорить по-итальянски.</div>
-      </div>
-      <p style="margin-top:14px;">Формы в presente: <span class="grammar-highlight">so, sai, sa, sappiamo, sapete, sanno</span>.</p>
-    </section>
-
-    <nav class="exercise-navigation" aria-label="Torna all’esercizio">
-      <a href="es_f.html">Torna all’esercizio F →</a>
-    </nav>
+    <nav class="exercise-navigation" aria-label="Torna all’esercizio"><a href="es_f.html">Torna all’esercizio F →</a></nav>
   </main>
   <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const progress = document.getElementById("slide-progress");
+    const counter = document.getElementById("slide-counter");
+    const previousButton = document.getElementById("previous-slide");
+    const nextButton = document.getElementById("next-slide");
+    let activeSlide = 0;
+
+    function showSlide(index) {
+      activeSlide = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== activeSlide; });
+      [...progress.children].forEach((button, buttonIndex) => button.setAttribute("aria-current", buttonIndex === activeSlide ? "step" : "false"));
+      counter.textContent = `Scheda ${activeSlide + 1} di ${slides.length}`;
+      previousButton.disabled = activeSlide === 0;
+      nextButton.disabled = activeSlide === slides.length - 1;
+    }
+
+    slides.forEach((slide, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "progress-step";
+      button.textContent = `Scheda ${index + 1}`;
+      button.setAttribute("aria-label", `Vai alla scheda ${index + 1}: ${slide.dataset.title}`);
+      button.addEventListener("click", () => showSlide(index));
+      progress.appendChild(button);
+    });
+    previousButton.addEventListener("click", () => showSlide(activeSlide - 1));
+    nextButton.addEventListener("click", () => showSlide(activeSlide + 1));
+    document.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,textarea,select,button,a,[tabindex]")) return;
+      if (event.key === "ArrowRight") showSlide(activeSlide + 1);
+      else if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
+    });
+    showSlide(activeSlide);
+
     let backgroundUpdatePending = false;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     function updateBackgroundParallax() {
@@ -201,5 +212,6 @@
     updateBackgroundParallax();
   </script>
   <script src="firebase-group-scope.js"></script>
+  <script src="013_unit-nav.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Introduzione bilingue all’Unità 13: attività di osservazione, sondaggio e lessico per la storia Il grande scrittore." />
+  <title>Unità 13 — Un grande scrittore... o un grande sognatore?</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/reading.css?v=1" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+  <style>
+    main { width: min(100%, 900px); }
+    .page-heading { margin-top: 8px; }
+    .page-heading.intro-heading {
+      margin: 8px auto 20px;
+      padding: clamp(18px, 4vw, 30px);
+      border: 1px solid #d8e5d8;
+      border-radius: 22px;
+      background: rgba(255, 254, 250, .96);
+      box-shadow: 0 10px 30px rgba(43, 69, 46, .12);
+    }
+    .page-heading h1 { max-width: 800px; margin-inline: auto; }
+    .page-heading .subtitle { line-height: 1.55; }
+    .intro-card {
+      margin: 0 auto 20px;
+      padding: clamp(18px, 4vw, 30px);
+      border: 1px solid #d8e5d8;
+      border-radius: 22px;
+      background: rgba(255, 254, 250, .96);
+      box-shadow: 0 10px 30px rgba(43, 69, 46, .12);
+    }
+    .intro-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+    .intro-tab, .slide-control {
+      min-height: 44px; padding: 8px 12px; border: 1px solid #d8e5d8; border-radius: 11px;
+      background: #fffefa; color: var(--primary-dark); font: inherit; font-weight: 800; cursor: pointer;
+    }
+    .intro-tab[aria-selected="true"] { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .intro-tab:hover:not([aria-selected="true"]), .slide-control:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .slide-panel[hidden] { display: none; }
+    .slide-title { margin: 0 0 8px; color: var(--primary-dark); font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.35; }
+    .slide-lead { margin: 0 0 20px; color: var(--text-muted); line-height: 1.6; }
+    .slide-lead span { display: block; margin-top: 5px; }
+    .hero-figure { margin: 0 0 20px; }
+    .hero-figure img { display: block; width: 100%; max-height: 500px; aspect-ratio: 16 / 9; border-radius: 15px; object-fit: cover; background: #edf4ed; }
+    .discussion-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: prompts; }
+    .discussion-list > li { position: relative; margin: 0; padding: 14px 16px 14px 54px; border: 1px solid #e6e9df; border-radius: 15px; background: linear-gradient(135deg, #fff, #f8faf5); line-height: 1.6; counter-increment: prompts; }
+    .discussion-list > li::before { content: counter(prompts); position: absolute; top: 13px; left: 14px; display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; background: var(--primary-dark); color: #fff; font-size: .85rem; font-weight: 800; }
+    .translation { display: block; margin-top: 5px; color: var(--text-muted); font-size: .94em; }
+    .poll-question { margin: 0 0 18px; padding: 16px; border: 1px solid #e2e9df; border-radius: 15px; background: linear-gradient(135deg, #fff, #f8faf5); }
+    .poll-question h3 { margin: 0 0 12px; color: var(--primary-dark); font-size: 1.04rem; line-height: 1.5; }
+    .poll-options { display: grid; gap: 8px; }
+    .poll-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 10px 12px 10px 15px; border: 1px solid var(--primary-dark); border-radius: 13px; background: var(--primary-dark); color: #fff; font: inherit; font-weight: 700; text-align: left; cursor: pointer; transition: background .16s, border-color .16s, transform .16s; }
+    .poll-option:hover:not(:disabled) { transform: translateY(-1px); border-color: #1e3d27; background: #1e3d27; }
+    .poll-option:disabled { opacity: .58; cursor: not-allowed; }
+    .poll-option.is-voted { border-color: var(--accent); background: #356b45; box-shadow: 0 0 0 3px rgba(71, 119, 85, .18); }
+    .poll-count { display: inline-grid; flex: 0 0 auto; min-width: 30px; height: 30px; place-items: center; padding: 0 7px; border-radius: 9px; background: rgba(255,255,255,.18); font-size: .88rem; font-variant-numeric: tabular-nums; }
+    .poll-status, .match-status { min-height: 1.4em; margin: 10px 0 0; color: var(--text-muted); font-size: .88rem; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 18px; }
+    .word-chip { min-height: 42px; padding: 9px 13px; border: 1px solid #b8cfba; border-radius: 12px; background: #edf4ed; color: var(--primary-dark); font: inherit; font-weight: 750; cursor: pointer; }
+    .word-chip:hover, .word-chip[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .word-chip.is-used { opacity: .55; }
+    .matching-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .match-card { min-width: 0; overflow: hidden; border: 1px solid #dce7dc; border-radius: 15px; background: #fff; }
+    .match-image-button { display: block; width: 100%; padding: 0; border: 0; background: #f1f5ee; cursor: pointer; }
+    .match-image-button:focus-visible { outline-offset: -4px; }
+    .match-image-button img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .match-drop { display: block; width: calc(100% - 20px); min-height: 52px; margin: 10px; padding: 9px 10px; border: 1px dashed #8eaa91; border-radius: 10px; background: #f7faf5; color: var(--primary-dark); font: inherit; font-size: .9rem; line-height: 1.45; text-align: center; cursor: pointer; }
+    .match-drop:hover, .match-drop:focus-visible { border-color: var(--primary); background: var(--primary-light); }
+    .match-drop.is-filled { border-style: solid; font-weight: 750; }
+    .match-statistics { display: grid; gap: 5px; padding: 0 10px 11px; }
+    .match-statistics strong { margin-bottom: 2px; color: var(--primary-dark); font-size: .78rem; }
+    .match-stat-row { display: flex; justify-content: space-between; gap: 6px; color: var(--text-muted); font-size: .74rem; line-height: 1.35; }
+    .match-stat-row span:last-child { font-variant-numeric: tabular-nums; font-weight: 800; }
+    .match-card[aria-busy="true"] { opacity: .7; }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #e6e9df; }
+    .slide-counter { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .slide-control:disabled { opacity: .45; cursor: not-allowed; }
+    .intro-cta-row { display: flex; justify-content: flex-end; margin: 0 auto 28px; }
+    .intro-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 22px; border-radius: 13px; background: var(--primary-dark); color: #fff; font-weight: 800; text-align: center; text-decoration: none; box-shadow: 0 7px 18px rgba(43, 69, 46, .18); }
+    .intro-cta:hover { background: #1e3d27; }
+    @media (max-width: 650px) {
+      .intro-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .matching-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .match-drop { margin: 7px; padding: 8px 6px; font-size: .82rem; }
+      .match-statistics { padding: 0 7px 8px; }
+      .slide-navigation { flex-wrap: wrap; }
+      .slide-control { flex: 1; }
+      .slide-counter { order: -1; flex-basis: 100%; }
+      .intro-cta-row { justify-content: stretch; }
+      .intro-cta { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+  <script src="../shared/access-guard.js?v=3"></script>
+ </head>
+<body data-page-key="013_intro">
+  <main>
+    <div id="unit-navigation"></div>
+
+    <header class="page-heading intro-heading">
+      <span class="eyebrow">Introduzione · Unità 13</span>
+      <h1>Un grande scrittore... o un grande sognatore?</h1>
+      <p class="subtitle" lang="ru">Великий писатель... или великий мечтатель?</p>
+    </header>
+
+    <section class="intro-card" aria-label="Attività introduttive dell’Unità 13">
+      <div class="intro-tabs" role="tablist" aria-label="Schede dell’introduzione">
+        <button class="intro-tab" id="tab-1" type="button" role="tab" aria-selected="true" aria-controls="panel-1">1 · Immaginiamo</button>
+        <button class="intro-tab" id="tab-2" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">2 · Sondaggio</button>
+        <button class="intro-tab" id="tab-3" type="button" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">3 · Parole</button>
+        <button class="intro-tab" id="tab-4" type="button" role="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1">4 · Il titolo</button>
+      </div>
+
+      <section class="slide-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+        <h2 class="slide-title">Scheda 1. Osserviamo e immaginiamo!</h2>
+        <p class="slide-lead">Guarda l’immagine di questa unità e rispondi insieme all’insegnante e ai compagni. Non ci sono risposte giuste o sbagliate: usa la fantasia!<span lang="ru">Посмотрите на иллюстрацию к этому разделу и ответьте на вопросы вместе с преподавателем и группой. Здесь нет правильных или неправильных ответов — пофантазируйте!</span></p>
+        <figure class="hero-figure">
+          <img src="img/scrittore.webp" alt="Un uomo scrive a macchina di notte, alla luce di una lampada." fetchpriority="high" />
+        </figure>
+        <ol class="discussion-list">
+          <li>Chi è quest’uomo secondo te? Che lavoro fa? (È uno studente? Un giornalista? Uno scrittore? Un impiegato?)<span class="translation" lang="ru">Кто этот человек, по-вашему? Кем он работает? (Он студент? Журналист? Писатель? Офисный работник?)</span></li>
+          <li>Che ore sono secondo te? È mattina presto o notte fonda? (Perché c’è una lampada accesa? Come sembra l’uomo: riposato o molto stanco?)<span class="translation" lang="ru">Который сейчас час, по-вашему? Раннее утро или глубокая ночь? (Почему горит лампа? Как выглядит мужчина: отдохнувшим или очень усталым?)</span></li>
+          <li>Dove abita secondo te? (In un piccolo appartamento in centro, in una casa in campagna o in un posto molto speciale e isolato?)<span class="translation" lang="ru">Где он живёт, по-вашему? (В маленькой квартире в центре, в загородном доме или в каком-то особенном уединённом месте?)</span></li>
+          <li>Che cosa sta scrivendo sulla macchina da scrivere? (Una lettera d’amore, un articolo di giornale, la lista della spesa o un grande romanzo?)<span class="translation" lang="ru">Что он печатает на пишущей машинке? (Любовное письмо, газетную статью, список покупок или великий роман?)</span></li>
+        </ol>
+      </section>
+
+      <section class="slide-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <h2 class="slide-title">Scheda 2. Piccolo sondaggio lampo: Tu come lavori o studi?</h2>
+        <p class="slide-lead">Prima di conoscere il protagonista della nostra storia, parla un po’ di te! Scegli la risposta più vera per te e confrontati con il gruppo.<span lang="ru">Прежде чем познакомиться с героем нашей истории, расскажите немного о себе! Выберите самый подходящий для вас вариант и обсудите в группе.</span></p>
+        <div id="survey-polls">
+          <section class="poll-question" data-poll="survey-q1">
+            <h3>1. Quando devi fare un lavoro importante o studiare:<span class="translation" lang="ru">Когда вам нужно сделать важную работу или позаниматься:</span></h3>
+            <div class="poll-options">
+              <button class="poll-option" type="button" data-option="alone"><span>🎧 Preferisco stare da solo/a in silenzio e in pace.<span class="translation" lang="ru">Я предпочитаю быть один/одна в тишине и покое.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+              <button class="poll-option" type="button" data-option="cafe"><span>☕ Preferisco lavorare al bar o con un po’ di musica.<span class="translation" lang="ru">Я предпочитаю работать в кафе или под лёгкую музыку.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+              <button class="poll-option" type="button" data-option="together"><span>👥 Preferisco studiare o lavorare insieme ad altre persone.<span class="translation" lang="ru">Я предпочитаю учиться или работать вместе с другими людьми.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+            </div>
+          </section>
+          <section class="poll-question" data-poll="survey-q2">
+            <h3>2. Quando sei molto concentrato/a su un progetto:<span class="translation" lang="ru">Когда вы сильно сосредоточены на каком-то деле:</span></h3>
+            <div class="poll-options">
+              <button class="poll-option" type="button" data-option="break"><span>🍽️ Ti fermi sempre per mangiare e riposare.<span class="translation" lang="ru">Вы всегда делаете перерыв, чтобы поесть и отдохнуть.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+              <button class="poll-option" type="button" data-option="snack"><span>🥪 Mangi qualcosa di veloce e continui subito a lavorare.<span class="translation" lang="ru">Вы быстро перекусываете и сразу продолжаете работать.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+              <button class="poll-option" type="button" data-option="time"><span>⏰ Dimentichi l’ora e non vuoi parlare con nessuno!<span class="translation" lang="ru">Вы забываете о времени и ни с кем не хотите разговаривать!</span></span><span class="poll-count" aria-live="polite">…</span></button>
+            </div>
+          </section>
+          <section class="poll-question" data-poll="survey-q3">
+            <h3>3. Secondo te, chi ha più fantasia e organizzazione nella vita quotidiana?<span class="translation" lang="ru">Как вы думаете, у кого больше фантазии и организованности в повседневной жизни?</span></h3>
+            <div class="poll-options">
+              <button class="poll-option" type="button" data-option="writer"><span>✍️ Uno scrittore famoso.<span class="translation" lang="ru">У известного писателя.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+              <button class="poll-option" type="button" data-option="artist"><span>🎨 Un pittore o un musicista.<span class="translation" lang="ru">У художника или музыканта.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+              <button class="poll-option" type="button" data-option="organizer"><span>🏠 Una persona che organizza bene tutta la casa e la giornata.<span class="translation" lang="ru">У человека, который отлично организует весь дом и свой день.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+            </div>
+          </section>
+        </div>
+        <p class="poll-status" id="survey-status" role="status" aria-live="polite">Caricamento delle statistiche… / Загрузка статистики…</p>
+      </section>
+
+      <section class="slide-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+        <h2 class="slide-title">Scheda 3. Parole per entrare nella storia</h2>
+        <p class="slide-lead">Nella storia di oggi incontriamo un personaggio molto originale e le persone (e gli animali!) che vivono intorno a lui. Abbina ogni parola o espressione all’immagine!<span lang="ru">В сегодняшней истории мы познакомимся с очень необычным персонажем и теми, кто живёт рядом с ним. Соотнесите каждое итальянское слово или выражение с картинкой!</span></p>
+        <p class="poll-intro">Seleziona una parola e poi l’immagine corrispondente. Puoi cambiare la tua associazione.<span class="translation" lang="ru">Выберите слово, а затем соответствующую картинку. Вы можете изменить свой ответ.</span></p>
+        <div id="word-bank" class="word-bank" aria-label="Parole da abbinare"></div>
+        <div id="matching-grid" class="matching-grid" aria-label="Immagini da abbinare"></div>
+        <p class="match-status" id="match-status" role="status" aria-live="polite">Seleziona una parola e un’immagine. / Выберите слово и картинку.</p>
+      </section>
+
+      <section class="slide-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+        <h2 class="slide-title">Scheda 4. Ipotesi sul titolo</h2>
+        <p class="slide-lead">Il titolo della lettura è «Il grande scrittore». Secondo te, perché il protagonista si definisce così?<span lang="ru">Текст называется «Il grande scrittore» («Великий писатель»). Как вы думаете, почему главный герой так себя называет?</span></p>
+        <section class="poll-question" data-poll="title-poll">
+          <div class="poll-options">
+            <button class="poll-option" type="button" data-option="famous"><span>a) Perché i suoi libri sono famosi in tutto il mondo.<span class="translation" lang="ru">Потому что его книги известны во всём мире.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+            <button class="poll-option" type="button" data-option="dreams"><span>b) Perché sogna di scrivere un capolavoro (un grande romanzo) e pensa solo a quello.<span class="translation" lang="ru">Потому что он мечтает написать шедевр (великий роман) и думает только об этом.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+            <button class="poll-option" type="button" data-option="teacher"><span>c) Perché insegna letteratura italiana all’università.<span class="translation" lang="ru">Потому что он преподаёт итальянскую литературу в университете.</span></span><span class="poll-count" aria-live="polite">…</span></button>
+          </div>
+        </section>
+        <p class="poll-status" id="title-status" role="status" aria-live="polite">Caricamento delle statistiche… / Загрузка статистики…</p>
+      </section>
+
+      <nav class="slide-navigation" aria-label="Navigazione delle schede">
+        <button class="slide-control" id="previous-slide" type="button" disabled>← Precedente</button>
+        <span class="slide-counter" id="slide-counter" aria-live="polite">Scheda 1 di 4</span>
+        <button class="slide-control" id="next-slide" type="button">Successiva →</button>
+      </nav>
+    </section>
+
+    <div class="intro-cta-row">
+      <a class="intro-cta" href="013_lettura.html">Guarda il video e leggi il testo / Смотреть видео и читать текст →</a>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="013_unit-nav.js?v=1"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const tabs = Array.from(document.querySelectorAll(".intro-tab"));
+      const panels = Array.from(document.querySelectorAll(".slide-panel"));
+      const previous = document.getElementById("previous-slide");
+      const next = document.getElementById("next-slide");
+      const counter = document.getElementById("slide-counter");
+      let activeSlide = 0;
+
+      function showSlide(index, focusTab = false) {
+        activeSlide = Math.max(0, Math.min(index, tabs.length - 1));
+        tabs.forEach((tab, i) => {
+          const selected = i === activeSlide;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+        previous.disabled = activeSlide === 0;
+        next.disabled = activeSlide === tabs.length - 1;
+        counter.textContent = `Scheda ${activeSlide + 1} di ${tabs.length}`;
+        if (focusTab) tabs[activeSlide].focus();
+      }
+      tabs.forEach((tab, index) => tab.addEventListener("click", () => showSlide(index)));
+      tabs.forEach((tab, index) => tab.addEventListener("keydown", event => {
+        if (event.key === "ArrowRight") { event.preventDefault(); showSlide((index + 1) % tabs.length, true); }
+        if (event.key === "ArrowLeft") { event.preventDefault(); showSlide((index - 1 + tabs.length) % tabs.length, true); }
+        if (event.key === "Home") { event.preventDefault(); showSlide(0, true); }
+        if (event.key === "End") { event.preventDefault(); showSlide(tabs.length - 1, true); }
+      }));
+      previous.addEventListener("click", () => showSlide(activeSlide - 1));
+      next.addEventListener("click", () => showSlide(activeSlide + 1));
+
+      const terms = [
+        { id: "peace", text: "scrivere in pace", ru: "писать в тишине и покое" },
+        { id: "castle", text: "un vecchio castello in cima a una montagna", ru: "старый замок на вершине горы" },
+        { id: "service", text: "la donna di servizio", ru: "домработница" },
+        { id: "dishes", text: "preparare il pranzo / lavare i piatti", ru: "готовить обед / мыть посуду" },
+        { id: "dog", text: "abbaiare", ru: "лаять" },
+        { id: "fire", text: "accendere il fuoco nel caminetto", ru: "разжечь огонь в камине" }
+      ];
+      const images = [
+        { id: "dishes", src: "piatti.webp", alt: "Preparare il pranzo e lavare i piatti" },
+        { id: "castle", src: "castello.webp", alt: "Un vecchio castello in cima a una montagna" },
+        { id: "dog", src: "bau.webp", alt: "Un cane che abbaia" },
+        { id: "peace", src: "inpace.webp", alt: "Scrivere in pace" },
+        { id: "fire", src: "fuoco.webp", alt: "Accendere il fuoco nel caminetto" },
+        { id: "service", src: "donnaservizio.webp", alt: "La donna di servizio" }
+      ];
+      const bank = document.getElementById("word-bank");
+      const grid = document.getElementById("matching-grid");
+      const matchStatus = document.getElementById("match-status");
+      const matchCounts = {};
+      let selectedTerm = "";
+      let selectedImage = "";
+      const localKey = "parlo:u013:intro:matches";
+      let localMatches = {};
+      try { localMatches = JSON.parse(localStorage.getItem(localKey) || "{}"); } catch (_) { localMatches = {}; }
+
+      terms.forEach(term => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "word-chip";
+        button.textContent = term.text;
+        button.title = term.ru;
+        button.dataset.term = term.id;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+          selectedTerm = selectedTerm === term.id ? "" : term.id;
+          if (selectedTerm && selectedImage) {
+            assignTerm(selectedImage);
+            return;
+          }
+          renderMatching();
+          matchStatus.textContent = selectedTerm
+            ? `Parola selezionata: ${term.text}. Ora scegli un’immagine. / Выбрано слово: ${term.text}. Теперь выберите картинку.`
+            : "Seleziona una parola e un’immagine. / Выберите слово и картинку.";
+        });
+        bank.appendChild(button);
+      });
+
+      images.forEach(image => {
+        const article = document.createElement("article");
+        article.className = "match-card";
+        article.dataset.image = image.id;
+        const imageButton = document.createElement("button");
+        imageButton.type = "button";
+        imageButton.className = "match-image-button";
+        imageButton.setAttribute("aria-label", `Abbina una parola all’immagine: ${image.alt}`);
+        const img = document.createElement("img");
+        img.src = `img/${image.src}`;
+        img.alt = image.alt;
+        img.loading = "lazy";
+        imageButton.appendChild(img);
+        imageButton.addEventListener("click", () => chooseImage(image.id));
+        const drop = document.createElement("button");
+        drop.type = "button";
+        drop.className = "match-drop";
+        drop.setAttribute("aria-live", "polite");
+        drop.addEventListener("click", () => {
+          if (localMatches[image.id]) removeTerm(image.id);
+          else chooseImage(image.id);
+        });
+        const statistics = document.createElement("div");
+        statistics.className = "match-statistics";
+        const statsHeading = document.createElement("strong");
+        statsHeading.textContent = "Risposte anonime / Анонимные ответы";
+        statistics.appendChild(statsHeading);
+        terms.forEach(term => {
+          const row = document.createElement("div");
+          row.className = "match-stat-row";
+          const label = document.createElement("span");
+          label.textContent = term.text;
+          label.title = term.ru;
+          const count = document.createElement("span");
+          count.dataset.statTerm = term.id;
+          count.textContent = "0";
+          row.append(label, count);
+          statistics.appendChild(row);
+        });
+        article.append(imageButton, drop, statistics);
+        grid.appendChild(article);
+      });
+
+      function renderMatching() {
+        bank.querySelectorAll(".word-chip").forEach(button => {
+          const chosen = button.dataset.term === selectedTerm;
+          const isUsed = Object.values(localMatches).includes(button.dataset.term);
+          button.hidden = isUsed;
+          button.setAttribute("aria-pressed", String(chosen));
+          button.title = terms.find(item => item.id === button.dataset.term)?.ru || "";
+        });
+        grid.querySelectorAll(".match-card").forEach(card => {
+          const termId = localMatches[card.dataset.image];
+          const term = terms.find(item => item.id === termId);
+          const drop = card.querySelector(".match-drop");
+          drop.textContent = term ? term.text : "Fai clic qui dopo aver scelto una parola";
+          drop.title = term ? term.ru : "";
+          drop.setAttribute("aria-label", term ? `Riporta «${term.text}» nel word bank` : `Seleziona l’immagine: ${card.querySelector("img").alt}`);
+          drop.classList.toggle("is-filled", Boolean(term));
+          card.querySelectorAll("[data-stat-term]").forEach(count => {
+            count.textContent = String(Math.max(0, Number(matchCounts[card.dataset.image]?.[count.dataset.statTerm]) || 0));
+          });
+        });
+      }
+
+      function transactionCount(ref, change) {
+        return ref.transaction(current => Math.max(0, (Number(current) || 0) + change));
+      }
+      function chooseImage(imageId) {
+        if (selectedTerm) {
+          assignTerm(imageId);
+          return;
+        }
+        selectedImage = selectedImage === imageId ? "" : imageId;
+        renderMatching();
+        matchStatus.textContent = selectedImage
+          ? "Immagine selezionata. Ora scegli una parola. / Изображение выбрано. Теперь выберите слово."
+          : "Seleziona una parola e un’immagine. / Выберите слово и картинку.";
+      }
+
+      async function assignTerm(imageId) {
+        if (!selectedTerm) {
+          selectedImage = imageId;
+          matchStatus.textContent = "Immagine selezionata. Ora scegli una parola. / Изображение выбрано. Теперь выберите слово.";
+          return;
+        }
+        const newTerm = selectedTerm;
+        const oldTerm = localMatches[imageId];
+        if (oldTerm === newTerm) {
+          matchStatus.textContent = "Questa associazione è già selezionata. / Это слово уже выбрано для картинки.";
+          return;
+        }
+        localMatches[imageId] = newTerm;
+        selectedTerm = "";
+        selectedImage = "";
+        try { localStorage.setItem(localKey, JSON.stringify(localMatches)); } catch (_) {}
+        renderMatching();
+        const selected = terms.find(item => item.id === newTerm);
+        matchStatus.textContent = `Associazione salvata: ${selected.text}. / Ответ сохранён: ${selected.text}.`;
+        if (matchingRef) {
+          try {
+            if (oldTerm) await transactionCount(matchingRef.child(`${imageId}/${oldTerm}`), -1);
+            await transactionCount(matchingRef.child(`${imageId}/${newTerm}`), 1);
+          } catch (_) {
+            matchStatus.textContent = "Associazione salvata sul dispositivo; statistiche non aggiornate. / Ответ сохранён на устройстве; статистика не обновлена.";
+          }
+        }
+      }
+
+      async function removeTerm(imageId) {
+        const termId = localMatches[imageId];
+        if (!termId) return;
+        delete localMatches[imageId];
+        if (selectedTerm === termId) selectedTerm = "";
+        if (selectedImage === imageId) selectedImage = "";
+        try { localStorage.setItem(localKey, JSON.stringify(localMatches)); } catch (_) {}
+        renderMatching();
+        const term = terms.find(item => item.id === termId);
+        matchStatus.textContent = `«${term?.text || "Parola"}» è tornata nel word bank. / Слово возвращено в список.`;
+        if (matchingRef) {
+          try {
+            await transactionCount(matchingRef.child(`${imageId}/${termId}`), -1);
+          } catch (_) {
+            matchStatus.textContent = "Parola rimessa nel word bank sul dispositivo; statistiche non aggiornate. / Слово возвращено в список на устройстве; статистика не обновлена.";
+          }
+        }
+      }
+
+      const pollDefinitions = {
+        "survey-q1": ["alone", "cafe", "together"],
+        "survey-q2": ["break", "snack", "time"],
+        "survey-q3": ["writer", "artist", "organizer"],
+        "title-poll": ["famous", "dreams", "teacher"]
+      };
+      const storageKey = "parlo:u013:intro:votes";
+      let localVotes = {};
+      try { localVotes = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (_) { localVotes = {}; }
+      let pollsRef = null;
+      let matchingRef = null;
+      let firebaseReady = false;
+
+      function renderPolls(polls = {}) {
+        document.querySelectorAll(".poll-question[data-poll]").forEach(question => {
+          const pollId = question.dataset.poll;
+          const counts = polls[pollId] || {};
+          question.querySelectorAll(".poll-option").forEach(button => {
+            const option = button.dataset.option;
+            const count = Math.max(0, Number(counts[option]) || 0);
+            button.querySelector(".poll-count").textContent = String(count);
+            const chosen = localVotes[pollId] === option;
+            button.classList.toggle("is-voted", chosen);
+            button.setAttribute("aria-pressed", String(chosen));
+            button.disabled = !firebaseReady;
+          });
+        });
+      }
+
+      async function castVote(pollId, option) {
+        const options = pollDefinitions[pollId];
+        if (!firebaseReady || !options?.includes(option)) return;
+        const previousOption = localVotes[pollId];
+        if (previousOption === option) return;
+        const buttons = document.querySelectorAll(`[data-poll="${pollId}"] .poll-option`);
+        buttons.forEach(button => { button.disabled = true; });
+        try {
+          const ref = pollsRef.child(pollId);
+          if (previousOption && options.includes(previousOption)) await transactionCount(ref.child(previousOption), -1);
+          await transactionCount(ref.child(option), 1);
+          localVotes[pollId] = option;
+          try { localStorage.setItem(storageKey, JSON.stringify(localVotes)); } catch (_) {}
+          renderPolls((await pollsRef.once("value")).val() || {});
+          const status = pollId === "title-poll" ? document.getElementById("title-status") : document.getElementById("survey-status");
+          status.textContent = "La tua risposta è stata registrata; i risultati del gruppo sono anonimi. / Ваш ответ учтён; результаты группы анонимны.";
+        } catch (_) {
+          buttons.forEach(button => { button.disabled = false; });
+          const status = pollId === "title-poll" ? document.getElementById("title-status") : document.getElementById("survey-status");
+          status.textContent = "Voto non riuscito: controlla la connessione e riprova. / Не удалось учесть голос: проверьте подключение и попробуйте ещё раз.";
+        }
+      }
+      document.querySelectorAll(".poll-question[data-poll]").forEach(question => {
+        question.querySelectorAll(".poll-option").forEach(button => {
+          button.addEventListener("click", () => castVote(question.dataset.poll, button.dataset.option));
+        });
+      });
+
+      try {
+        const config = {
+          apiKey: "AIzaSyBbOOnXPeSgqV_oT7uXdAEioU4Ha9nkbSY",
+          authDomain: "esercizi-parlo-italiano.firebaseapp.com",
+          databaseURL: "https://esercizi-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
+          projectId: "esercizi-parlo-italiano",
+          appId: "1:499443551452:web:0e05cb85de9f9ade897819"
+        };
+        if (!window.firebase) throw new Error("Firebase non disponibile");
+        if (!firebase.apps.length) firebase.initializeApp(config);
+        const session = window.ParloSession || {};
+        const rawGroup = String(session.group || new URLSearchParams(location.search).get("gruppo") || "sconosciuto");
+        const groupKey = rawGroup.trim().replace(/[.#$\/\[\]]/g, "_");
+        if (!groupKey || groupKey === "sconosciuto") throw new Error("Gruppo non disponibile");
+        const introRef = firebase.database().ref(`u_013/intro/${groupKey}`);
+        pollsRef = introRef.child("polls");
+        matchingRef = introRef.child("matching");
+        pollsRef.on("value", snapshot => {
+          firebaseReady = true;
+          renderPolls(snapshot.val() || {});
+          document.getElementById("survey-status").textContent = "Statistiche anonime del gruppo, aggiornate in tempo reale. / Анонимная статистика группы обновляется в реальном времени.";
+          document.getElementById("title-status").textContent = "Statistiche anonime del gruppo, aggiornate in tempo reale. / Анонимная статистика группы обновляется в реальном времени.";
+        }, () => {
+          firebaseReady = false;
+          renderPolls();
+          document.getElementById("survey-status").textContent = "Statistiche non disponibili. Verifica la connessione. / Статистика недоступна. Проверьте подключение.";
+          document.getElementById("title-status").textContent = "Statistiche non disponibili. Verifica la connessione. / Статистика недоступна. Проверьте подключение.";
+        });
+        matchingRef.on("value", snapshot => {
+          Object.keys(matchCounts).forEach(key => delete matchCounts[key]);
+          Object.assign(matchCounts, snapshot.val() || {});
+          renderMatching();
+        }, () => {
+          matchStatus.textContent = "Statistiche non disponibili; puoi comunque fare le associazioni. / Статистика недоступна, но вы можете выполнять задания.";
+        });
+      } catch (_) {
+        document.getElementById("survey-status").textContent = "Statistiche disponibili quando la pagina è aperta dal gruppo assegnato. / Статистика доступна при открытии страницы из назначенной группы.";
+        document.getElementById("title-status").textContent = "Statistiche disponibili quando la pagina è aperta dal gruppo assegnato. / Статистика доступна при открытии страницы из назначенной группы.";
+        matchStatus.textContent = "Puoi associare le parole; le statistiche di gruppo richiedono una connessione e il gruppo. / Вы можете сопоставлять слова; для групповой статистики нужны подключение и группа.";
+      }
+      renderPolls();
+      renderMatching();
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>

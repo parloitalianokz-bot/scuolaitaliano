@@ -40,7 +40,10 @@
     .story-starter { margin: 12px 0; padding: 11px 14px; border-left: 4px solid var(--accent); border-radius: 8px; background: #fff; color: var(--primary-dark); font-family: Georgia,'Times New Roman',serif; font-size: 1.05rem; font-weight: 700; }
     .speech-prompts-viewport { max-height: 230px; overflow-y: auto; padding-right: 6px; }
     .speech-prompts ol { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; list-style: none; counter-reset: prompt; }
-    .speech-prompts li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1px solid rgba(71,119,85,.14); border-radius: 12px; background: rgba(255,255,255,.9); font-size: .94rem; font-weight: 600; line-height: 1.4; counter-increment: prompt; }
+    .speech-prompts li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px 10px; padding: 9px 12px; border: 1px solid rgba(71,119,85,.14); border-radius: 12px; background: rgba(255,255,255,.9); font-size: .94rem; font-weight: 600; line-height: 1.4; counter-increment: prompt; }
+    .speech-prompts .prompt-question { flex: 1 1 calc(100% - 40px); }
+    .speech-prompts .prompt-hint { flex: 1 1 100%; margin-left: 38px; color: var(--text-muted); font-size: .88rem; font-weight: 500; }
+    .speech-prompts .story-starter-translation { display: block; margin-top: 4px; color: var(--text-muted); font-family: inherit; font-size: .9rem; font-weight: 500; }
     .speech-prompts li::before { display: grid; flex: 0 0 28px; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: var(--primary-light); color: var(--primary-dark); font-size: .8rem; font-weight: 800; content: counter(prompt,decimal-leading-zero); }
     .didactic-hints { border: 1px solid #dce7dc; border-radius: 14px; background: #f9fbf8; overflow: hidden; }
     .didactic-hints summary { padding: 11px 15px; color: var(--primary-dark); font-size: .92rem; font-weight: 800; cursor: pointer; }
@@ -103,8 +106,10 @@
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
-</head>
-<body>
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <script src="../shared/access-guard.js?v=3"></script>
+ </head>
+<body data-page-key="013_es_p">
   <main class="container">
     <nav class="top-exercises" aria-label="Navigazione dell’Unità 13">
       <a id="home-link" class="home-link" href="../index.html" aria-label="Torna alla pagina iniziale" title="Home">
@@ -135,9 +140,10 @@
       <p class="hero-subtitle">Raccontate in italiano com’è una vostra giornata.</p>
     </header>
 
-    <div class="instruction-box" lang="ru">
-      <div class="instruction-title">💡 Задание · Esercizio P</div>
-      <div>👉 <strong>Расскажите о своём дне по-итальянски.</strong><br><span lang="it">Parlate della vostra giornata: potete usare il microfono oppure scrivere la risposta. Se il microfono non funziona, selezionate «Tastiera».</span></div>
+    <div class="instruction-box">
+      <div class="instruction-title">💡 Consegna · Задание</div>
+      <div lang="it">👉 <strong>Racconta in italiano com’è una tua giornata</strong> (una giornata tipica oppure quella di oggi), parlando in prima persona (io). Puoi usare il microfono oppure scrivere la risposta. Se puoi, inserisci anche qualche espressione di tempo (tutta la mattina, tutto il pomeriggio, tutto il giorno) o un verbo modale (volere, potere, dovere).</div>
+      <div lang="ru" style="margin-top: 8px">👉 <strong>Расскажите по-итальянски о своём дне</strong> (об обычном дне или о сегодняшнем), говоря от первого лица (io). Можно воспользоваться микрофоном или написать ответ. По возможности добавьте выражения времени (tutta la mattina, tutto il pomeriggio, tutto il giorno) или модальные глаголы (volere, potere, dovere).</div>
     </div>
 
     <section class="card" aria-label="Racconto orale della giornata">
@@ -178,15 +184,39 @@
       cards: [{
         key: "giornata",
         title: "💬 La mia giornata",
-        intro: "Raccontate in italiano com’è una vostra giornata. Potete parlare di una giornata tipica oppure di oggi.",
-        starter: "Di solito mi sveglio alle…",
+        intro: {
+          it: "Segui gli spunti e racconta la tua giornata in prima persona.",
+          ru: "Следуй подсказкам и расскажи о своём дне от первого лица."
+        },
+        starter: {
+          it: "Di solito mi sveglio alle… e la mattina…",
+          ru: "Обычно я просыпаюсь в… и утром…"
+        },
         prompts: [
-          "A che ora ti svegli e che cosa fai appena ti alzi?",
-          "Che cosa fai la mattina? Studi, lavori o vai a scuola?",
-          "Che cosa mangi a colazione e a pranzo?",
-          "Che cosa fai nel pomeriggio?",
-          "Che cosa fai la sera?",
-          "A che ora vai a dormire?"
+          {
+            question: "A che ora ti svegli e che cosa fai appena ti alzi? (Es. Mi sveglio alle… e poi…)",
+            hint: "Начни с времени пробуждения и первых действий утром. Если нужно, используй глагол dovere или volere (например, devo alzarmi subito / voglio restare ancora un po’ a letto)."
+          },
+          {
+            question: "Che cosa fai la mattina? Studi, lavori o esci? Per quanto tempo?",
+            hint: "Расскажи об основных делах утром и попробуй указать длительность с помощью tutta la mattina или dalle… alle…."
+          },
+          {
+            question: "Che cosa mangi a colazione e a pranzo? Hai tempo per mangiare con calma?",
+            hint: "Назови, что обычно ешь на завтрак и обед, и скажи, можешь ли ты пообедать спокойно или торопишься (posso / non posso)."
+          },
+          {
+            question: "Che cosa fai nel pomeriggio? Che cosa devi o vuoi fare?",
+            hint: "Опиши вторую половину дня: дела, занятия или отдых. Подойдут выражения вроде tutto il pomeriggio и модальные глаголы dovere / volere."
+          },
+          {
+            question: "Che cosa fai la sera? Esci, guardi la tv o riposi?",
+            hint: "Расскажи о вечере: чем занимаешься дома или вне дома, проводишь ли так tutta la sera."
+          },
+          {
+            question: "A che ora vai a dormire? Riesci a dormire abbastanza?",
+            hint: "Заверши рассказ временем отхода ко сну и скажи, удаётся ли тебе высыпаться (riuscire / potere)."
+          }
         ]
       }]
     });
@@ -257,5 +287,6 @@
     }
     unlockButton.hidden = !isTeacher;
   </script>
+  <script src="013_unit-nav.js?v=1"></script>
 </body>
 </html>

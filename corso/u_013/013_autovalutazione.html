@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Autovalutazione bilingue finale dell’Unità 13.">
+  <title>Unità 13 — Autovalutazione</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <link rel="stylesheet" href="../shared/self-assessment.css?v=1">
+  <link rel="stylesheet" href="../shared/next-unit-navigation.css?v=1">
+  <script src="../shared/access-guard.js?v=3"></script>
+ </head>
+<body data-page-key="013_autovalutazione">
+  <main class="container">
+    <header class="hero">
+      <span class="eyebrow">Unità 13 · Autovalutazione</span>
+      <h1>✅ Il tuo bilancio dell’Unità 13 <span class="title-translation" lang="ru">/ Твой результат</span></h1>
+      <p class="hero-subtitle assessment-subtitle">
+        <span>Come ti senti dopo questa unità? Scegli una faccina per ogni obiettivo.</span>
+        <span lang="ru">Как ты себя чувствуешь после этого урока? Выбери смайлик для каждой цели.</span>
+      </p>
+    </header>
+    <section class="card self-assessment" aria-label="Autovalutazione finale">
+      <p class="assessment-intro">
+        Non è un test e non ci sono risposte giuste o sbagliate: questa scheda ti aiuta a capire che cosa sai già fare e che cosa vuoi ripassare.
+        <span class="goal-translation" lang="ru">Это не контрольная, здесь нет правильных и неправильных ответов: анкета поможет понять, что ты уже умеешь и что хочешь повторить.</span>
+      </p>
+      <div id="assessment-form">
+        <div id="goal-list" class="goal-list"></div>
+        <button id="submit-assessment" class="assessment-submit" type="button" disabled>
+          <span class="submit-label">Invia il mio bilancio <span lang="ru">Отправить результат</span></span>
+        </button>
+      </div>
+      <div id="assessment-status" class="assessment-status" role="status" aria-live="polite" hidden></div>
+      <section id="assessment-results" class="assessment-feedback" aria-live="polite" hidden>
+        <h2>Il tuo prossimo passo / Твой следующий шаг</h2>
+        <p id="feedback-it"></p>
+        <p id="feedback-ru" lang="ru"></p>
+        <div id="targeted-recommendations" hidden>
+          <p><strong>Per ripassare / Что повторить:</strong></p>
+          <ul id="recommendations-it"></ul>
+          <ul id="recommendations-ru" lang="ru"></ul>
+        </div>
+        <p class="assessment-closing">Puoi ripassare qualsiasi esercizio dell’Unità 13 prima di passare all’Unità 14.</p>
+        <p class="assessment-closing" lang="ru">Перед переходом к Уроку 14 ты можешь повторить любое упражнение из Урока 13. У тебя всё получится!</p>
+      </section>
+      <section id="next-unit-navigation" class="next-unit-navigation" data-current-unit="13" data-next-unit="14" data-href="../u_014/014_lettura.html" aria-label="Unità successiva">
+        <a class="next-unit-link" aria-disabled="true" tabindex="-1">Vai all’Unità 14 / Перейти к разделу 14</a>
+        <button class="next-unit-enable" type="button" hidden>Abilita l’Unità 14 per il gruppo / Открыть группе раздел 14</button>
+        <p class="next-unit-status" role="status" aria-live="polite">Verifica dei permessi… / Проверка доступа…</p>
+      </section>
+    </section>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_SELF_ASSESSMENT = {
+      voteKey: "parlo_autovalutazione_unita_13_v2",
+      localStatsKey: "parlo_autovalutazione_unita_13_test_stats_v2",
+      statsPath: "statistiche/unita_13_autovalutazione_v2",
+      objectives: [
+        {
+          it: "So comprendere la storia Il grande scrittore e raccontarla usando i verbi al presente.",
+          ru: "Я умею понимать рассказ Il grande scrittore и пересказывать его, используя глаголы в настоящем времени.",
+          recommendationIt: "Rileggi la scheda Lettura «Il grande scrittore» e prova a raccontarla di nuovo al presente.",
+          recommendationRu: "Перечитай раздел Lettura «Il grande scrittore» и попробуй ещё раз пересказать эту историю в настоящем времени."
+        },
+        {
+          it: "So usare volere, potere e dovere con un altro verbo all’infinito.",
+          ru: "Я умею употреблять volere, potere и dovere с другим глаголом в инфинитиве.",
+          recommendationIt: "Ripassa la scheda «Verbi servili» e gli Esercizi K e N sui verbi modali.",
+          recommendationRu: "Повтори раздел «Verbi servili» и упражнения K и N на модальные глаголы."
+        },
+        {
+          it: "So usare la forma di cortesia Lei.",
+          ru: "Я умею использовать вежливую форму Lei.",
+          recommendationIt: "Ripassa l’Esercizio M sulla forma di cortesia Lei.",
+          recommendationRu: "Повтори упражнение M на вежливую форму Lei."
+        },
+        {
+          it: "So usare le espressioni di tempo con tutto e tutta.",
+          ru: "Я умею использовать выражения времени с tutto и tutta.",
+          recommendationIt: "Ripassa l’Esercizio L sulle espressioni di tempo con tutto e tutta.",
+          recommendationRu: "Повтори упражнение L на выражения времени с tutto и tutta."
+        },
+        {
+          it: "So parlare della mia giornata in italiano, al presente.",
+          ru: "Я умею рассказывать о своём дне по-итальянски, используя настоящее время.",
+          recommendationIt: "Ripassa l’Esercizio P e prova a raccontare la tua giornata al presente.",
+          recommendationRu: "Повтори упражнение P и попробуй рассказать о своём дне в настоящем времени."
+        }
+      ],
+      choices: [
+        { key: "happy", emoji: "😊", it: "Sì, senza problemi!", ru: "Да, легко!" },
+        { key: "neutral", emoji: "😐", it: "Così così, devo ripassare", ru: "Более-менее, нужно повторить" },
+        { key: "thinking", emoji: "🤔", it: "Non ancora", ru: "Пока нет" }
+      ]
+    };
+  </script>
+  <script src="../shared/self-assessment.js?v=1"></script>
+  <script src="../shared/next-unit-navigation.js?v=1"></script>
+  <script src="013_unit-nav.js?v=1"></script>
+</body>
+</html>
