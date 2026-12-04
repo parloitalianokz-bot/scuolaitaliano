@@ -3,33 +3,276 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sessione 3: venire, andare, arrivare e produzione personale">
   <title>Unità 12 · Sessione 3</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250,248,241,.9),rgba(250,248,241,.94)), url("../../u_012/img/sfondo.webp") center / cover fixed, #e9e3d6; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: linear-gradient(110deg,#fffaf2,#f7f8f1); }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+         .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+     .session-item-context { margin: 0 0 8px; color: #45634b; font-size: .92rem; font-weight: 700; line-height: 1.45; }
+
+    .session-chat { max-width: 690px; margin: 18px auto; padding: 14px; border: 1px solid #c9d9c6; border-radius: 18px; background: #e9f0e5; }
+    .session-chat-header { margin: -14px -14px 12px; padding: 12px 16px; border-radius: 17px 17px 0 0; background: #f8fff5; border-bottom: 1px solid #d4e0d1; }
+    .session-chat-message { width: fit-content; max-width: 88%; margin: 8px 0; padding: 8px 12px; border-radius: 5px 15px 15px 15px; background: white; box-shadow: 0 1px 2px #0002; }
+    .session-chat-message.is-self { margin-left: auto; border-radius: 15px 5px 15px 15px; background: #d8f4c8; }
+    .session-chat-author { display: block; color: #54805a; font-size: .82rem; font-weight: 800; }
+    .session-chat-text { margin: 0; white-space: pre-line; }
+    .session-chat-message textarea { min-height: 4.2em; margin-top: 6px; background: rgba(255,255,255,.9); }
+    .session-chat-message .session-gap-input { width: 8rem; min-height: 36px; margin: 0 4px; }
+    .session-chat-message .session-match-select { display: inline-block; width: auto; min-width: 8rem; min-height: 36px; margin: 0 4px; padding: 4px 28px 4px 8px; font-size: .95rem; }
+    .session-chat-triple { padding: 10px; border-radius: 14px; background: #e9f0e5; }
+         .session-chat-triple .session-chat-message { margin: 7px 0; }
+           .session-sortable-dialogue { display: grid; gap: 9px; }
+      .session-sortable-turn { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px; border: 1px solid #d8e3d5; border-radius: 12px; background: #fffefa; }
+      .session-sortable-turn-text { margin: 0; }
+      .session-sortable-turn.is-correct { border-color: #267346; background: #e7f4e9; }
+      .session-sortable-turn.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+      .session-sortable-controls { display: flex; gap: 5px; }
+      .session-sortable-controls button { min-width: 42px; min-height: 40px; padding: 6px 10px; }
+      .session-sortable-check { margin-top: 14px; }
+      .session-sortable-result { margin: 10px 0 0; padding: 11px 13px; border-radius: 9px; background: #fff8f2; white-space: pre-line; }
+      .session-sortable-result.is-correct { background: #e7f4e9; color: #185b35; }
+      .session-sortable-result.is-incorrect { background: #fff0ed; color: #842f29; }
+      .session-interview { max-width: 720px; margin: 22px auto; padding: clamp(24px,6vw,54px); border-top: 4px solid #111; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,.06); color: #1a1a1a; font-family: Georgia, 'Times New Roman', serif; line-height: 1.75; }
+      .session-interview-kicker { display: block; margin-bottom: 10px; color: #a52a2a; font: 800 .76rem/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+      .session-interview-title { margin: 0 0 12px; color: #111; font: 900 clamp(1.8rem,5vw,2.55rem)/1.15 Georgia, 'Times New Roman', serif; }
+      .session-interview-subtitle { margin: 0 0 20px; color: #444; font-size: 1.12rem; font-style: italic; }
+      .session-interview-byline { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 25px; padding: 10px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; color: #666; font: .82rem/1.5 system-ui, sans-serif; }
+      .session-interview-intro { margin: 0 0 28px; font-size: 1.05rem; }
+      .session-interview-qa { margin: 0 0 25px; }
+      .session-interview-question { margin: 0 0 8px; color: #111; font-size: 1.08rem; font-weight: 700; }
+      .session-interview-answer { margin: 0; color: #333; font-size: 1rem; }
+      .session-interview-answer label { display: block; margin-bottom: 5px; color: #555; font: 800 .76rem/1.4 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+      .session-interview-answer textarea { min-height: 76px; border-color: #d4d0c7; font: 1rem/1.6 Georgia, 'Times New Roman', serif; }
+      @media (max-width: 520px) { .session-sortable-turn { grid-template-columns: 1fr; } .session-sortable-controls { justify-content: flex-end; } .session-interview { padding: 26px 20px; } .session-interview-byline { flex-direction: column; gap: 2px; } }
+
+
+    .session-true-false-item { padding: 10px 12px; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 7px; }
+    .session-true-false-option { position: relative; display: flex; flex: 1 1 5rem; align-items: center; justify-content: center; min-height: 40px; padding: 8px 11px; border: 1px solid #cbdacb; border-radius: 10px; background: #fffefa; color: var(--green); font-weight: 700; cursor: pointer; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-true-false-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; white-space: pre-line; }
+    .session-auto-feedback[hidden], .session-ai-result[hidden] { display: none; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-match-select { width: 100%; min-height: 46px; padding: 9px 36px 9px 11px; border: 1px solid #a9bda9; border-radius: 9px; background: #fffefa; color: #28342c; font: inherit; }
+    .session-match-select.is-correct, .session-gap-input.is-correct, .session-section textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect, .session-gap-input.is-incorrect, .session-section textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-inline-row { display: flex; align-items: center; gap: 12px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-ai-check { min-height: 40px; margin-top: 10px; padding: 8px 13px; }
+    .session-ai-result { margin: 10px 0 0; padding: 11px 13px; border-left: 4px solid var(--accent); border-radius: 8px; background: #fff8f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-answer { padding: 12px; border-radius: 9px; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-answer.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-answer.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-feedback { padding: 11px; border-left: 4px solid var(--accent); background: #fff8f2; white-space: pre-wrap; }
+    .session-review-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .session-review-controls .secondary { border: 1px solid #a51d1d; background: white; color: #a51d1d; }
+    .session-grade { display: inline-block; margin-top: 9px; padding: 4px 9px; border-radius: 20px; font-size: .84rem; font-weight: 800; }
+    .session-grade.approved { background: #e1f1e5; color: #17623c; }
+    .session-grade.rejected { background: #fde8e7; color: #a51d1d; }
+    .session-submit { display: grid; gap: 12px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[hidden] { display: none; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-chat-message { max-width: 95%; } .session-review-controls button { flex: 1; } }
+  </style>
 </head>
 <body>
-  <p>Caricamento del compito…</p>
-  <script>
-    (() => {
-      const params = new URLSearchParams(location.search);
-      const preview = !params.has("assignment") && params.get("teacherReview") !== "1";
-
-      if (preview) {
-        params.set("preview", "1");
-        params.set("unit", "12");
-        params.set("title", "Unità 12 · Sessione 3");
-        params.set("description", "Sessione 3 · Dopo la Lezione 3 · Venire, andare, arrivare e da solo/a/i/e");
-        params.set("exercises", JSON.stringify([
-          "u012_s3_es1_chat",
-          "u012_s3_es2_reazioni",
-          "u012_s3_es3_da_solo",
-          "u012_s3_es4_ordine_chat",
-          "u012_s3_es5_deittici",
-          "u012_s3_es6_produzione"
-        ]));
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u012_s3",
+    "title": "Unità 12 · Sessione 3",
+    "eyebrow": "Compito a casa · Unità 12 · Lezione 3",
+    "instructions": "Focus: venire e andare, il punto di vista di chi parla, arrivare e l’accordo di da solo/a/i/e.\nФокус: venire и andare, точка зрения говорящего, arrivare и согласование da solo/a/i/e.",
+    "sections": [
+      {
+        "id": "chat_venire_andare",
+        "type": "true_false",
+        "title": "1. Chi viene e chi va?",
+        "instructions": "🇮🇹 Leggi la chat del gruppo WhatsApp e scegli Vero o Falso. Fai attenzione a dove si trovano i personaggi!\n🇷🇺 Прочитай переписку в группе WhatsApp и выбери «Верно» или «Неверно». Обращай внимание на то, где находятся герои!",
+        "chatTitle": "Gruppo WhatsApp: Paolo, Marcello, Massimiliano e Giulia",
+        "chatMeta": "Sabato · ore 17:30",
+        "chat": [
+          {"name":"Giulia","text":"Ciao ragazzi! Io sono già in centro, davanti al cinema Odeon. Chi viene qui da me? Il film inizia alle 18:30!"},
+          {"name":"Paolo","text":"Io vengo volentieri! Sto uscendo di casa adesso, arrivo tra venti minuti.","side":"self"},
+          {"name":"Marcello","text":"Io invece non vengo al cinema: oggi vado allo stadio con i miei compagni di squadra, la partita è alle 18:00!","side":"self"},
+          {"name":"Massimiliano","text":"Nemmeno io vengo con voi al cinema, Giulia. Stasera resto a casa con Anna: viene anche mia madre a cena da noi!","side":"self"},
+          {"name":"Giulia","text":"Va bene, allora al cinema andiamo io e Paolo!"}
+        ],
+        "options": [{"value":"vero","label":"Vero"},{"value":"falso","label":"Falso"}],
+        "items": [
+          {"id":"vero_falso1","type":"choice","prompt":"Giulia è già davanti al cinema quando scrive nel gruppo.","answer":"vero","hintIt":"Controlla il primo messaggio: dov’è Giulia?","hintRu":"Проверь первое сообщение: где находится Джулия?"},
+          {"id":"vero_falso2","type":"choice","prompt":"Paolo arriva al cinema tra venti minuti insieme a Marcello.","answer":"falso","hintIt":"Confronta il programma di Paolo con quello di Marcello.","hintRu":"Сравни планы Паоло и Марчелло."},
+          {"id":"vero_falso3","type":"choice","prompt":"Marcello va allo stadio da solo.","answer":"falso","hintIt":"Cerca con chi va Marcello allo stadio.","hintRu":"Посмотри, с кем Марчелло идёт на стадион."},
+          {"id":"vero_falso4","type":"choice","prompt":"Stasera la madre di Massimiliano cena a casa con lui e Anna.","answer":"vero","hintIt":"Rileggi che cosa dice Massimiliano sulla cena a casa.","hintRu":"Перечитай, что Массимилиано говорит об ужине дома."},
+          {"id":"vero_falso5","type":"choice","prompt":"Anna va al cinema insieme a Giulia e Paolo.","answer":"falso","hintIt":"Chi resta a casa con Anna? Chi dice che andrà al cinema?","hintRu":"Кто остаётся дома с Анной? Кто говорит, что пойдёт в кино?"},
+          {"id":"vero_falso6","type":"choice","prompt":"Alla fine al cinema vanno soltanto due persone.","answer":"vero","hintIt":"Conta le persone nominate nell’ultimo messaggio di Giulia.","hintRu":"Посчитай людей, названных в последнем сообщении Джулии."}
+        ]
+      },
+      {
+        "id":"reazione_naturale",
+        "type":"select_match",
+        "title":"2. La risposta più naturale!",
+        "instructions":"🇮🇹 Abbina ciascuna battuta alla reazione più logica e naturale.\n🇷🇺 Соотнеси каждую реплику с наиболее логичной и естественной реакцией.",
+        "options":[
+          {"value":"a","label":"No, ci vanno anche i suoi genitori."},
+          {"value":"b","label":"Arriva sempre alle nove."},
+          {"value":"c","label":"Sì, vengo subito! Arrivo tra dieci minuti."},
+          {"value":"d","label":"No, ci vado con mio fratello Marcello."},
+          {"value":"e","label":"Che bello! Veniamo anche noi con voi!"},
+          {"value":"f","label":"Vengono dal Kazakistan, sono di Almaty!"},
+          {"value":"g","label":"No, resta a casa a studiare."},
+          {"value":"h","label":"Sì, ci vanno da sole in treno."}
+        ],
+        "items":[
+          {"id":"naturale1","prompt":"1. Ciao Marco, io sono già al bar: vieni anche tu?","answer":"c","hintIt":"Scegli la risposta di una persona invitata a raggiungere chi parla.","hintRu":"Выбери ответ человека, которого приглашают присоединиться к говорящему."},
+          {"id":"naturale2","prompt":"2. Ragazzi, stasera andiamo in pizzeria!","answer":"e","hintIt":"Cerca una risposta che accetti l’invito e includa altre persone.","hintRu":"Найди ответ, в котором принимают приглашение и присоединяются к группе."},
+          {"id":"naturale3","prompt":"3. Paola va a Parigi da sola?","answer":"a","hintIt":"La domanda chiede se Paola è accompagnata.","hintRu":"Вопрос уточняет, сопровождает ли Паолу кто-нибудь."},
+          {"id":"naturale4","prompt":"4. A che ora arriva il treno da Roma?","answer":"b","hintIt":"La domanda chiede un orario.","hintRu":"Вопрос спрашивает о времени."},
+          {"id":"naturale5","prompt":"5. Da dove vengono i tuoi nuovi amici?","answer":"f","hintIt":"La domanda chiede la provenienza.","hintRu":"Вопрос спрашивает, откуда они родом."},
+          {"id":"naturale6","prompt":"6. Vai al concerto da solo stasera?","answer":"d","hintIt":"Cerca la risposta che dice con chi va la persona al concerto.","hintRu":"Найди ответ, который говорит, с кем человек идёт на концерт."},
+          {"id":"naturale7","prompt":"7. Franca e Carla vanno al mare da sole?","answer":"h","hintIt":"La risposta deve riferirsi a due donne e dire se sono accompagnate.","hintRu":"Ответ должен относиться к двум женщинам и сказать, идут ли они с кем-то."},
+          {"id":"naturale8","prompt":"8. Massimiliano viene a teatro con noi?","answer":"g","hintIt":"Cerca la risposta che dice che cosa fa Massimiliano invece.","hintRu":"Найди ответ о том, что Массимилиано будет делать вместо этого."}
+        ]
+      },
+      {
+        "id":"solo_e_venire",
+        "type":"whatsapp_completion",
+        "autoCorrection":"exact",
+        "tolerateFinalPeriod":true,
+        "title":"3. Ci vai da solo/a?",
+        "instructions":"🇮🇹 Completa ogni mini-dialogo: scrivi da solo/a/i/e (nel campo vedrai le varianti in russo) e scegli la forma corretta nel menu.\n🇷🇺 Дополни мини-диалоги: напиши da solo/a/i/e (в поле показаны русские варианты) и выбери правильную форму в меню.",
+        "items":[
+          {"id":"soli1","type":"inline_gap_fill","prompt":"1. — Paolo va al cinema stasera. — Ci va ___ (один / одна / одни)?","answer":"da solo","maxLength":10,"hintIt":"Guarda il genere e il numero del soggetto della domanda.","hintRu":"Обрати внимание на род и число подлежащего."},
+          {"id":"venire1","type":"select_match","prompt":"— No, ci ___ i suoi compagni di università.","answer":"vanno anche","options":[{"value":"vanno anche","label":"vanno anche"},{"value":"vengono anche","label":"vengono anche"}],"hintIt":"I compagni si dirigono al cinema: osserva il punto di vista della frase.","hintRu":"Однокурсники направляются в кино: обрати внимание на точку зрения в предложении."},
+          {"id":"soli2","type":"inline_gap_fill","prompt":"2. — Giulia va a teatro domenica pomeriggio. — Ci va ___ (один / одна / одни)?","answer":"da sola","maxLength":10,"hintIt":"Guarda il genere e il numero del soggetto della domanda.","hintRu":"Обрати внимание на род и число подлежащего."},
+          {"id":"venire2","type":"select_match","prompt":"— No, ci ___ la sua amica Chiara.","answer":"viene anche","options":[{"value":"va anche","label":"va anche"},{"value":"viene anche","label":"viene anche"}],"hintIt":"Chiara si unisce a Giulia: scegli il verbo dal punto di vista di chi parla.","hintRu":"Кьяра присоединяется к Джулии: выбери глагол с точки зрения говорящего."},
+          {"id":"soli3","type":"inline_gap_fill","prompt":"3. — Io e Marco andiamo in palestra più tardi. — Ci andate ___ (один / одна / одни)?","answer":"da soli","answers":["da soli","da sole"],"maxLength":10,"hintIt":"La domanda si rivolge a due persone: accorda l’espressione al plurale.","hintRu":"Вопрос обращён к двум людям: используй множественное число."},
+          {"id":"venire3","type":"select_match","prompt":"— No, ci ___ Marcello.","answer":"viene anche","options":[{"value":"va anche","label":"va anche"},{"value":"viene anche","label":"viene anche"}],"hintIt":"Marcello si aggiunge al gruppo che sta andando in palestra.","hintRu":"Марчелло присоединяется к группе, которая идёт в спортзал."},
+          {"id":"soli4","type":"inline_gap_fill","prompt":"4. — Franca e Anna vanno in libreria dopo le lezioni. — Ci vanno ___ (один / одна / одни)?","answer":"da sole","maxLength":10,"hintIt":"Il soggetto è un gruppo formato da due donne.","hintRu":"Подлежащее — группа из двух женщин."},
+          {"id":"venire4","type":"select_match","prompt":"— No, ci ___ la loro professoressa!","answer":"viene anche","options":[{"value":"va anche","label":"va anche"},{"value":"viene anche","label":"viene anche"}],"hintIt":"La professoressa si unisce alle studentesse.","hintRu":"Преподавательница присоединяется к студенткам."},
+          {"id":"soli5","type":"inline_gap_fill","prompt":"5. — (Parla una ragazza): «Oggi pomeriggio vado in piscina». — Ci vai ___ (один / одна / одни)?","answer":"da sola","maxLength":10,"hintIt":"Chi parla è una ragazza: fai attenzione all’accordo.","hintRu":"Говорит девушка: обрати внимание на согласование."},
+          {"id":"venire5","type":"select_match","prompt":"— No, ci ___ mia sorella e mia cugina.","answer":"vengono anche","options":[{"value":"vanno anche","label":"vanno anche"},{"value":"vengono anche","label":"vengono anche"}],"hintIt":"Il soggetto è plurale; le due persone si uniscono a chi parla.","hintRu":"Подлежащее во множественном числе; эти две персоны присоединяются к говорящему."},
+          {"id":"soli6","type":"inline_gap_fill","prompt":"6. — I miei genitori vanno in montagna questo weekend. — Ci vanno ___ (один / одна / одни)?","answer":"da soli","maxLength":10,"hintIt":"Il soggetto è plurale: controlla il genere e il numero.","hintRu":"Подлежащее во множественном числе: проверь род и число."},
+          {"id":"venire6","type":"select_match","prompt":"— No, ci ___ mio zio Antonio.","answer":"viene anche","options":[{"value":"va anche","label":"va anche"},{"value":"viene anche","label":"viene anche"}],"hintIt":"Lo zio si aggiunge al viaggio dei genitori.","hintRu":"Дядя присоединяется к поездке родителей."},
+          {"id":"soli7","type":"inline_gap_fill","prompt":"7. — (Parla un ragazzo): «Domani mattina vado al parco a correre». — Ci vai ___ (один / одна / одни)?","answer":"da solo","maxLength":10,"hintIt":"Chi parla è un ragazzo: fai attenzione all’accordo.","hintRu":"Говорит юноша: обрати внимание на согласование."},
+          {"id":"venire7","type":"select_match","prompt":"— No, ci ___ il mio cane!","answer":"viene anche","options":[{"value":"va anche","label":"va anche"},{"value":"viene anche","label":"viene anche"}],"hintIt":"Il cane accompagna chi parla: considera da dove si guarda il movimento.","hintRu":"Собака сопровождает говорящего: учитывай точку зрения на движение."},
+          {"id":"soli8","type":"inline_gap_fill","prompt":"8. — Noi ragazze andiamo in discoteca sabato sera. — Ci andate ___ (один / одна / одни)?","answer":"da sole","maxLength":10,"hintIt":"Il soggetto è un gruppo tutto femminile.","hintRu":"Подлежащее — группа, состоящая только из женщин."},
+          {"id":"venire8","type":"select_match","prompt":"— No, ci ___ Paolo e Luca!","answer":"vengono anche","options":[{"value":"vanno anche","label":"vanno anche"},{"value":"vengono anche","label":"vengono anche"}],"hintIt":"Paolo e Luca si uniscono alle ragazze.","hintRu":"Паоло и Лука присоединяются к девушкам."}
+        ]
+      },
+      {
+        "id":"riordina_dialogo",
+        "type":"sortable_dialogue",
+        "title":"4. Riordina il dialogo!",
+        "instructions":"🇮🇹 Rimetti nell’ordine giusto le 8 battute della telefonata, spostando i blocchi con le frecce su e giù.\n🇷🇺 Восстанови правильный порядок 8 реплик телефонного разговора, перемещая блоки стрелками вверх и вниз.",
+        "orderItemId":"dialogue_order",
+        "verifyOrder":true,
+        "turns":[
+          {"id":"A","text":"Volentieri! A che ora andate?"},
+          {"id":"B","text":"Ciao Massimiliano! Che fai stasera, resti a casa?"},
+          {"id":"C","text":"Alle otto e mezzo. Allora passo a prenderti io alle otto!"},
+          {"id":"D","text":"Ci vado con Giulia e con due miei amici. Perché non vieni con noi?"},
+          {"id":"E","text":"Sì, di solito il venerdì sera resto a casa a leggere. Tu invece dove vai?"},
+          {"id":"F","text":"Perfetto, grazie mille! A stasera!"},
+          {"id":"G","text":"Io esco, vado in una nuova pizzeria in centro."},
+          {"id":"H","text":"Bello! Ci vai da solo?"}
+        ],
+        "items":[{"id":"dialogue_order","prompt":"Ordine delle battute della telefonata","answer":"B,E,G,H,D,A,C,F"}] 
+      },
+      {
+        "id":"andare_venire_arrivare",
+        "type":"inline_gap_fill",
+        "autoCorrection":"conjugation",
+        "tolerateFinalPeriod":true,
+        "title":"5. Andare, venire o arrivare?",
+        "instructions":"🇮🇹 Leggi con attenzione dove si trova chi parla e completa coniugando al presente il verbo giusto tra andare, venire e arrivare. Ricorda: il russo приходить spesso in italiano è arrivare!\n🇷🇺 Внимательно прочитай, где находится говорящий, и поставь в настоящее время правильный глагол: andare, venire или arrivare. Помни: русский глагол приходить часто переводится на итальянский как arrivare!",
+        "items":[
+          {"id":"verbo1","context":"Sei a casa tua e telefoni a tua cugina","prompt":"«Ciao Giulia, stasera io e Paolo cuciniamo la pasta: ___ a cena da noi?»","answer":"vieni","maxLength":12,"hintIt":"L’invito è rivolto a Giulia perché raggiunga chi parla.","hintRu":"Джулию приглашают присоединиться к говорящему."},
+          {"id":"verbo2","context":"Giulia risponde al telefono","prompt":"«Volentieri! Finisco di lavorare alle sei e ___ subito da voi!»","answer":"vengo","maxLength":12,"hintIt":"Giulia accetta l’invito: scegli il verbo dal suo punto di vista.","hintRu":"Джулия принимает приглашение: выбери глагол с её точки зрения."},
+          {"id":"verbo3","context":"Parli dell’orario del professore di tuo figlio","prompt":"«La mattina il professore ___ sempre in aula alle 9:00 precise». ","answer":"arriva","maxLength":12,"hintIt":"Qui si indica l’ora in cui il professore raggiunge l’aula.","hintRu":"Здесь указано время, когда преподаватель прибывает в аудиторию."},
+          {"id":"verbo4","context":"Chiedi a un compagno di corso","prompt":"«Stasera io vado al concerto in centro: ___ con me?»","answer":"vieni","maxLength":12,"hintIt":"Inviti il compagno a unirsi a te.","hintRu":"Ты приглашаешь однокурсника пойти вместе с тобой."},
+          {"id":"verbo5","context":"Incontri due amici per strada con le valigie","prompt":"«Ciao ragazzi! Dove ___ con queste valigie?»","answer":"andate","maxLength":12,"hintIt":"Chiedi a due persone qual è la loro destinazione.","hintRu":"Ты спрашиваешь двух людей, куда они направляются."},
+          {"id":"verbo6","context":"Sei alla stazione e aspetti il treno di tuo fratello","prompt":"«Il treno da Milano ___ al binario 3 tra cinque minuti». ","answer":"arriva","maxLength":12,"hintIt":"Il treno raggiunge la stazione: pensa al verbo che indica l’arrivo.","hintRu":"Поезд прибывает на станцию: подумай о глаголе, обозначающем прибытие."},
+          {"id":"verbo7","context":"Parli delle abitudini di tuo padre","prompt":"«Mio padre non ___ mai al lavoro in autobus, prende sempre la macchina». ","answer":"va","maxLength":12,"hintIt":"Si parla di un’abitudine e del tragitto verso il lavoro.","hintRu":"Речь идёт о привычке и поездке на работу."},
+          {"id":"verbo8","context":"Inviti i tuoi amici a casa tua per domenica","prompt":"«Domenica pomeriggio a casa mia ___ anche Marco e Anna». ","answer":"vengono","maxLength":12,"hintIt":"Marco e Anna sono invitati a raggiungere chi parla a casa sua.","hintRu":"Марко и Анну приглашают прийти домой к говорящему."},
+          {"id":"verbo9","context":"Continua l’invito","prompt":"«Perché non ___ anche voi?»","answer":"venite","maxLength":12,"hintIt":"La domanda invita un gruppo di persone a unirsi a chi parla.","hintRu":"Вопрос приглашает группу присоединиться к говорящему."},
+          {"id":"verbo10","context":"Un tuo amico ti chiama: siete entrambi in ufficio","prompt":"«Io adesso ___ al bar a prendere un caffè: vuoi qualcosa?»","answer":"vado","maxLength":12,"hintIt":"Chi parla si sposta dall’ufficio verso il bar.","hintRu":"Говорящий направляется из офиса в бар."},
+          {"id":"verbo11","context":"Chiedi la provenienza a un nuovo collega","prompt":"«Scusa, tu di dove sei? Da quale città ___?»","answer":"vieni","maxLength":12,"hintIt":"Per chiedere la città d’origine si usa il verbo che indica provenienza.","hintRu":"Чтобы спросить о родном городе, используется глагол, обозначающий происхождение."}
+        ]
+      },
+      {
+        "id":"produzione_personale",
+        "type":"chat_dialogue",
+        "presentation":"interview",
+        "title":"6. E tu, a chi assomigli di più?",
+        "instructions":"🇮🇹 Scrivi un breve testo di 60–80 parole (circa 6–8 frasi) sulle tue abitudini nel tempo libero. Rispondi alle 4 domande, con almeno una frase per ciascuna. Usa andare, venire, uscire, restare, le preposizioni giuste e da solo/a o con…\n🇷🇺 Напиши небольшой текст из 60–80 слов (примерно 6–8 предложений) о том, как ты проводишь свободное время. Ответь на все 4 вопроса, минимум одним предложением на каждый. Используй andare, venire, uscire, restare, правильные предлоги и da solo/a или con…",
+        "interviewKicker":"Vita quotidiana · L’intervista",
+        "interviewTitle":"Il tempo libero, a modo mio",
+        "interviewSubtitle":"Una conversazione sulle abitudini, le uscite e i momenti a casa.",
+        "interviewByline":"Quattro domande · La tua voce",
+        "interviewIntro":"Racconta le tue abitudini personali nel tempo libero. Rispondi alle domande con frasi complete e collega le idee per creare una breve intervista autobiografica.",
+        "chatTitle":"La mia intervista",
+        "chatMeta":"Rispondi alle quattro domande e verifica il testo con IA.",
+        "aiCorrection":true,
+        "aiConsegna":"Valuta il testo personale dello studente, composto dalle risposte alle quattro domande guida. Richiedi 60–80 parole e circa 6–8 frasi. Considera pertinenza, comprensibilità, uso di andare, venire, uscire e restare, preposizioni e accordo di da solo/a/i/e. Accetta formulazioni personali equivalenti.",
+        "aiInstructions":"Sei un tutor di italiano per uno studente A1. Valuta il testo complessivo rispettando la consegna e valorizzando una produzione personale autentica. Se è corretto e soddisfa la consegna, scrivi esclusivamente: Текст правильный. Ошибок нет. Se noti errori, non riscrivere il testo corretto e non fornire la soluzione: indica soltanto uno o due indizi brevi e specifici, in russo semplice, che aiutino lo studente a rivedere le forme (scaffolding). Segnala con delicatezza se il testo è molto fuori dalla lunghezza richiesta. Non aggiungere saluti o introduzioni.",
+        "items":[
+          {"id":"testo1","prompt":"A quale dei tre fratelli gemelli assomigli di più (a Paolo, a Marcello o a Massimiliano) e perché?"},
+          {"id":"testo2","prompt":"Durante la settimana, che cosa fai dopo il lavoro o dopo le lezioni?"},
+          {"id":"testo3","prompt":"Quando esci la sera o nel weekend, dove vai di solito, con chi ci vai e come ci vai?"},
+          {"id":"testo4","prompt":"Quando invece resti a casa, che cosa ti piace fare e chi viene a trovarti (amici, parenti, colleghi)?"}
+        ],
+        "dialogue":[
+          {"name":"Domanda 1","text":"A quale dei tre fratelli gemelli assomigli di più (a Paolo, a Marcello o a Massimiliano) e perché?"},
+          {"itemId":"testo1","name":"La mia risposta","placeholder":"Scrivi almeno una frase…"},
+          {"name":"Domanda 2","text":"Durante la settimana, che cosa fai dopo il lavoro o dopo le lezioni?"},
+          {"itemId":"testo2","name":"La mia risposta","placeholder":"Scrivi almeno una frase…"},
+          {"name":"Domanda 3","text":"Quando esci la sera o nel weekend, dove vai di solito, con chi ci vai e come ci vai?"},
+          {"itemId":"testo3","name":"La mia risposta","placeholder":"Scrivi almeno una frase…"},
+          {"name":"Domanda 4","text":"Quando invece resti a casa, che cosa ti piace fare e chi viene a trovarti?"},
+          {"itemId":"testo4","name":"La mia risposta","placeholder":"Scrivi almeno una frase…"}
+        ]
       }
-
-      params.set("sessionPath", location.pathname);
-      location.replace(`../compito_dinamico.html?${params.toString()}`);
-    })();
+    ]
+  }
   </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
 </body>
 </html>

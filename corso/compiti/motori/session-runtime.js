@@ -254,8 +254,9 @@
     const isStory = section.type === "inline_story";
     const card = element(isStory ? "span" : "div", isStory ? "session-blog-gap" : "session-item");
     const current = savedAnswer(section.id, item.id);
+    if (item.context) card.appendChild(element("p", "session-item-context", item.context));
 
-    if (section.type === "inline_gap_fill" || isStory) {
+    if (section.type === "inline_gap_fill" || item.type === "inline_gap_fill" || isStory) {
       const row = isStory ? card : element("div", "session-inline-row");
       if (!isStory) row.appendChild(element("span", "session-inline-number", `${index + 1}.`));
               if (item.image) {
@@ -317,10 +318,13 @@
       }
       if (!isStory) card.appendChild(row);
     } else {
-      const prompt = element("p", "session-prompt", `${index + 1}. ${item.prompt}`);
+      const promptText = /^\s*\d+[.)]\s/.test(item.prompt)
+        ? item.prompt
+        : `${index + 1}. ${item.prompt}`;
+      const prompt = element("p", "session-prompt", promptText);
       card.appendChild(prompt);
 
-      if (section.type === "select_match") {
+      if (section.type === "select_match" || item.type === "select_match") {
         const select = document.createElement("select");
         select.className = "session-match-select";
         select.disabled = !canStudentEdit();
@@ -516,6 +520,7 @@
 
   function renderTeacherItem(section, item, index) {
     const card = element("div", "session-item");
+    if (item.context) card.appendChild(element("p", "session-item-context", item.context));
     card.appendChild(element("p", "session-prompt", `${index + 1}. ${item.prompt}`));
     const saved = savedAnswer(section.id, item.id);
     let answer = saved;
@@ -525,6 +530,12 @@
       const options = item.options || section.options;
       const option = options.find((entry, optionIndex) => String(entry.value ?? optionIndex) === String(answer));
       answer = option?.label ?? answer;
+    } else if (section.type === "sortable_dialogue" && answer !== "") {
+      const turnsById = new Map((section.turns || []).map(turn => [turn.id, turn]));
+      answer = String(answer).split(",").map(id => {
+        const turn = turnsById.get(id);
+        return turn ? turn.text : "";
+      }).filter(Boolean).join("\n");
     }
     const answerNode = element("div", "session-answer", answer || "Nessuna risposta registrata.");
     const review = reviewFor(section.id, item.id);
@@ -598,7 +609,180 @@
     return card;
   }
 
-  function render() {
+  function renderSortableDialogue(section, container) {
+    const turns = section.turns || [];
+    const itemId = section.orderItemId || section.items?.[0]?.id || "dialogue_order";
+    const savedOrder = String(savedAnswer(section.id, itemId) || "").split(",").filter(Boolean);
+    const availableIds = new Set(turns.map(turn => turn.id));
+    const order = [...savedOrder.filter(id => availableIds.has(id))];
+    turns.forEach(turn => { if (!order.includes(turn.id)) order.push(turn.id); });
+
+    if (isTeacher) {
+      const item = section.items?.find(entry => entry.id === itemId) || {
+        id: itemId,
+        prompt: "Ordine delle battute della telefonata"
+      };
+      container.appendChild(renderTeacherItem(section, item, 0));
+      return;
+    }
+
+    const list = element("div", "session-sortable-dialogue");
+    list.setAttribute("aria-label", "Battute da riordinare");
+    let checked = false;
+    const targetOrder = String(section.items?.find(entry => entry.id === itemId)?.answer || "").split(",").filter(Boolean);
+    const result = section.verifyOrder ? element("p", "session-sortable-result") : null;
+    if (result) {
+      result.hidden = true;
+      result.setAttribute("role", "status");
+      result.setAttribute("aria-live", "polite");
+    }
+    const renderTurns = () => {
+      list.replaceChildren();
+      order.forEach((id, index) => {
+        const turn = turns.find(entry => entry.id === id);
+        if (!turn) return;
+        const row = element("article", `session-sortable-turn${checked ? (id === targetOrder[index] ? " is-correct" : " is-incorrect") : ""}`);
+        const text = element("p", "session-sortable-turn-text", turn.text);
+        const controls = element("div", "session-sortable-controls");
+        const up = element("button", "", "↑");
+        up.type = "button";
+        up.disabled = !canStudentEdit() || index === 0;
+        up.setAttribute("aria-label", `Sposta la battuta ${turn.id} in alto`);
+        const down = element("button", "", "↓");
+        down.type = "button";
+        down.disabled = !canStudentEdit() || index === order.length - 1;
+        down.setAttribute("aria-label", `Sposta la battuta ${turn.id} in basso`);
+        const move = (offset) => {
+          const nextIndex = index + offset;
+          if (nextIndex < 0 || nextIndex >= order.length || !canStudentEdit()) return;
+          [order[index], order[nextIndex]] = [order[nextIndex], order[index]];
+          checked = false;
+          if (result) {
+            result.hidden = true;
+            result.className = "session-sortable-result";
+          }
+          renderTurns();
+          scheduleAnswerSave(section.id, itemId, order.join(","), true);
+        };
+        up.addEventListener("click", () => move(-1));
+        down.addEventListener("click", () => move(1));
+        controls.append(up, down);
+        row.append(text, controls);
+        list.appendChild(row);
+      });
+    };
+    renderTurns();
+    container.appendChild(list);
+    if (section.verifyOrder && result) {
+      const verify = element("button", "session-sortable-check", "Verifica / Проверить");
+      verify.type = "button";
+      verify.disabled = !canStudentEdit();
+      verify.addEventListener("click", async () => {
+        checked = true;
+        const correct = targetOrder.length === order.length && targetOrder.every((id, index) => id === order[index]);
+        renderTurns();
+        result.className = `session-sortable-result ${correct ? "is-correct" : "is-incorrect"}`;
+        result.textContent = correct
+          ? "Ordine corretto! Отлично, порядок правильный!"
+          : `L’ordine non è ancora corretto. Sequenza giusta: ${targetOrder.map(id => turns.find(turn => turn.id === id)?.text || "").join(" → ")}\nПорядок неверный. Правильная последовательность показана выше.`;
+        result.hidden = false;
+        await flushAnswerSaves();
+      });
+      container.append(verify, result);
+    }
+  }
+
+  function renderWhatsAppCompletion(section, container) {
+    const items = section.items || [];
+    for (let index = 0; index < items.length; index += 2) {
+      const questionItem = items[index];
+      const answerItem = items[index + 1];
+      if (!questionItem || !answerItem) continue;
+
+      const questionParts = String(questionItem.prompt || "")
+        .replace(/^\s*\d+[.)]\s*/, "")
+        .split(/\s+—\s+/);
+      const statement = (questionParts[0] || "").replace(/^\s*—\s*/, "");
+      const question = questionParts.slice(1).join(" — ");
+      const answerPrompt = String(answerItem.prompt || "").replace(/^\s*—\s*/, "");
+      const chat = element("div", "session-chat session-chat-triple");
+      chat.setAttribute("aria-label", `Mini-dialogo ${Math.floor(index / 2) + 1}`);
+
+      const firstBubble = element("article", "session-chat-message");
+      firstBubble.appendChild(element("p", "session-chat-text", statement));
+      const questionBubble = element("article", "session-chat-message is-self");
+      const questionText = element("p", "session-chat-text");
+      const questionFragments = question.split("___");
+      questionText.appendChild(document.createTextNode(questionFragments[0] || ""));
+      const input = document.createElement("input");
+      input.className = "session-gap-input";
+      input.type = "text";
+      input.value = savedAnswer(section.id, questionItem.id);
+      input.maxLength = questionItem.maxLength || 10;
+      input.autocomplete = "off";
+      input.autocapitalize = "off";
+      input.spellcheck = false;
+      input.disabled = !canStudentEdit();
+      input.setAttribute("aria-label", questionItem.prompt);
+      questionText.append(input, document.createTextNode(questionFragments.slice(1).join("___")));
+      questionBubble.appendChild(questionText);
+
+      const answerBubble = element("article", "session-chat-message");
+      const answerText = element("p", "session-chat-text");
+      const answerFragments = answerPrompt.split("___");
+      answerText.appendChild(document.createTextNode(answerFragments[0] || ""));
+      const select = document.createElement("select");
+      select.className = "session-match-select";
+      select.disabled = !canStudentEdit();
+      select.setAttribute("aria-label", answerItem.prompt);
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "— scegli —";
+      select.appendChild(placeholder);
+      (answerItem.options || []).forEach(option => {
+        const entry = document.createElement("option");
+        entry.value = String(option.value ?? option);
+        entry.textContent = option.label ?? option;
+        select.appendChild(entry);
+      });
+      select.value = savedAnswer(section.id, answerItem.id);
+      answerText.append(select, document.createTextNode(answerFragments.slice(1).join("___")));
+      answerBubble.appendChild(answerText);
+      chat.append(firstBubble, questionBubble, answerBubble);
+
+      const checkInput = () => {
+        const value = normalizedForComparison(section, input.value);
+        const correct = value !== "" && autoAnswerIsCorrect(section, questionItem, input.value);
+        input.classList.toggle("is-correct", correct);
+        input.classList.toggle("is-incorrect", value !== "" && !correct);
+      };
+      input.addEventListener("input", () => {
+        input.classList.remove("is-correct", "is-incorrect");
+        scheduleAnswerSave(section.id, questionItem.id, input.value.trim());
+      });
+      input.addEventListener("change", () => {
+        scheduleAnswerSave(section.id, questionItem.id, input.value.trim(), true);
+        checkInput();
+      });
+      input.addEventListener("blur", checkInput);
+      if (input.value) checkInput();
+
+      const checkSelect = () => {
+        const value = select.value;
+        const correct = value !== "" && value === String(answerItem.answer ?? "");
+        select.classList.toggle("is-correct", correct);
+        select.classList.toggle("is-incorrect", value !== "" && !correct);
+      };
+      select.addEventListener("change", () => {
+        checkSelect();
+        persistAnswer(section.id, answerItem.id, select.value);
+      });
+      if (select.value) checkSelect();
+             container.appendChild(chat);
+     }
+   }
+ 
+   function render() {
     root.replaceChildren();
     const data = JSON.parse(dataNode.textContent);
     const heading = element("header", "session-heading");
@@ -664,22 +848,32 @@
         sectionNode.appendChild(post);
         itemContainer = story;
       }
-             if (section.type === "chat_dialogue" && Array.isArray(section.dialogue)) {
-         const chat = element("div", "session-chat");
-         chat.setAttribute("aria-label", section.chatTitle || "Chat");
-         const header = element("header", "session-chat-header");
-         header.append(element("span", "session-chat-title", section.chatTitle || "Chat"));
-         if (section.chatMeta) header.append(element("span", "session-chat-meta", section.chatMeta));
-         chat.appendChild(header);
-         section.dialogue.forEach(entry => {
-           if (entry.itemId) {
-             const index = (section.items || []).findIndex(item => item.id === entry.itemId);
-             const item = section.items[index];
-                           if (isTeacher) {
-                chat.appendChild(renderTeacherItem(section, item, index));
+             if (section.type === "sortable_dialogue") {
+         renderSortableDialogue(section, sectionNode);
+               } else if (section.type === "chat_dialogue" && Array.isArray(section.dialogue)) {
+          const isInterview = section.presentation === "interview";
+          const chat = element(isInterview ? "article" : "div", isInterview ? "session-interview" : "session-chat");
+          chat.setAttribute("aria-label", section.chatTitle || (isInterview ? "Intervista" : "Chat"));
+          if (isInterview) {
+            chat.append(element("span", "session-interview-kicker", section.interviewKicker || "L’intervista"));
+            chat.append(element("h3", "session-interview-title", section.interviewTitle || section.title));
+            if (section.interviewSubtitle) chat.append(element("p", "session-interview-subtitle", section.interviewSubtitle));
+            if (section.interviewByline) chat.append(element("div", "session-interview-byline", section.interviewByline));
+            if (section.interviewIntro) chat.append(element("p", "session-interview-intro", section.interviewIntro));
+          } else {
+            const header = element("header", "session-chat-header");
+            header.append(element("span", "session-chat-title", section.chatTitle || "Chat"));
+            if (section.chatMeta) header.append(element("span", "session-chat-meta", section.chatMeta));
+            chat.appendChild(header);
+          }
+          let currentInterviewBlock = null;
+          section.dialogue.forEach(entry => {
+            if (entry.itemId) {
+              const index = (section.items || []).findIndex(item => item.id === entry.itemId);
+              const item = section.items[index];
+              if (isTeacher) {
+                (currentInterviewBlock || chat).appendChild(renderTeacherItem(section, item, index));
               } else {
-                const bubble = element("article", "session-chat-message is-self");
-                bubble.appendChild(element("span", "session-chat-author", entry.name || "Tu"));
                 const textarea = document.createElement("textarea");
                 textarea.value = savedAnswer(section.id, item.id);
                 textarea.maxLength = 1000;
@@ -689,17 +883,30 @@
                 textarea.setAttribute("aria-label", item.prompt);
                 textarea.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, textarea.value));
                 textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
-                bubble.appendChild(textarea);
-                chat.appendChild(bubble);
+                if (isInterview) {
+                  const answer = element("p", "session-interview-answer");
+                  answer.append(element("label", "", entry.name || "La mia risposta"), textarea);
+                  (currentInterviewBlock || chat).appendChild(answer);
+                } else {
+                  const bubble = element("article", "session-chat-message is-self");
+                  bubble.appendChild(element("span", "session-chat-author", entry.name || "Tu"));
+                  bubble.appendChild(textarea);
+                  chat.appendChild(bubble);
+                }
               }
-           } else {
-             const bubble = element("article", "session-chat-message");
-             bubble.append(element("span", "session-chat-author", entry.name || "Amico"));
-             bubble.append(element("p", "session-chat-text", entry.text || ""));
-             chat.appendChild(bubble);
-           }
-                   });
+            } else if (isInterview) {
+              currentInterviewBlock = element("section", "session-interview-qa");
+              currentInterviewBlock.appendChild(element("p", "session-interview-question", entry.text || ""));
+              chat.appendChild(currentInterviewBlock);
+            } else {
+              const bubble = element("article", "session-chat-message");
+              bubble.append(element("span", "session-chat-author", entry.name || "Amico"));
+              bubble.append(element("p", "session-chat-text", entry.text || ""));
+              chat.appendChild(bubble);
+            }
+          });
           sectionNode.appendChild(chat);
+
           const dialogueCorrectionKey = "dialogo_completo";
           const savedDialogueCorrection = aiCorrections?.[safeFirebaseKey(section.id)]?.[dialogueCorrectionKey];
           const savedDialogueGrade = aiCorrectionGrades?.[safeFirebaseKey(section.id)]?.[dialogueCorrectionKey];
@@ -740,9 +947,9 @@
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({
                     testo: transcript,
-                    consegna: `${section.title}\n${section.instructions}\nValuta complessivamente le quattro risposte dello studente in questo dialogo. Considera corrette le formulazioni equivalenti.`,
+                    consegna: section.aiConsegna || `${section.title}\n${section.instructions}\nValuta complessivamente le risposte dello studente in questo dialogo. Considera corrette le formulazioni equivalenti.`,
                     livello: "A1 - metà percorso",
-                    istruzioni: "Sei un correttore di italiano. Valuta insieme le risposte del dialogo: pertinenza, uso di stare + gerundio quando serve, uso corretto di ci e grammatica. Se tutto è corretto, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, fornisci le forme corrette e una spiegazione molto breve in russo. Non aggiungere saluti o introduzioni."
+                    istruzioni: section.aiInstructions || "Sei un correttore di italiano. Valuta insieme le risposte del dialogo. Se tutto è corretto, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, fornisci una spiegazione molto breve in russo senza saluti o introduzioni."
                   })
                 });
                 const responseText = await response.text();
@@ -768,6 +975,8 @@
             });
             chat.after(checkButton, result);
           }
+                 } else if (section.type === "whatsapp_completion" && !isTeacher) {
+           renderWhatsAppCompletion(section, sectionNode);
         } else {
           (section.items || []).forEach((item, index) => {
            itemContainer.appendChild(isTeacher
