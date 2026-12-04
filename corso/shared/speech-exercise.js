@@ -491,16 +491,37 @@
       if (card.intro || card.starter || (Array.isArray(card.prompts) && card.prompts.length)) {
         promptBlock = document.createElement("div");
         promptBlock.className = "speech-prompts";
-        if (card.intro) {
+                if (card.intro) {
           const introP = document.createElement("p");
           introP.className = "speech-prompts-intro";
-          introP.textContent = card.intro;
+          if (typeof card.intro === "string") {
+            introP.textContent = card.intro;
+          } else {
+            const introIt = document.createElement("span");
+            introIt.lang = "it";
+            introIt.textContent = card.intro.it || "";
+            const introRu = document.createElement("span");
+            introRu.lang = "ru";
+            introRu.textContent = card.intro.ru || "";
+            introP.append(introIt, document.createElement("br"), introRu);
+          }
           promptBlock.appendChild(introP);
         }
         if (card.starter) {
           const starterP = document.createElement("p");
           starterP.className = "story-starter";
-          starterP.textContent = card.starter;
+          if (typeof card.starter === "string") {
+            starterP.textContent = card.starter;
+          } else {
+            const starterIt = document.createElement("span");
+            starterIt.lang = "it";
+            starterIt.textContent = card.starter.it || "";
+            const starterRu = document.createElement("span");
+            starterRu.className = "story-starter-translation";
+            starterRu.lang = "ru";
+            starterRu.textContent = card.starter.ru || "";
+            starterP.append(starterIt, starterRu);
+          }
           promptBlock.appendChild(starterP);
         }
         if (Array.isArray(card.prompts) && card.prompts.length) {
@@ -509,11 +530,24 @@
           viewport.tabIndex = 0;
           viewport.setAttribute("aria-label", "Domande guida scorrevoli");
           const ol = document.createElement("ol");
-          card.prompts.forEach(pText => {
+          card.prompts.forEach(prompt => {
             const li = document.createElement("li");
-            li.textContent = pText;
+            if (typeof prompt === "string") {
+              li.textContent = prompt;
+            } else {
+              const question = document.createElement("span");
+              question.className = "prompt-question";
+              question.lang = "it";
+              question.textContent = prompt.question || "";
+              const hint = document.createElement("span");
+              hint.className = "prompt-hint";
+              hint.lang = "ru";
+              hint.textContent = `💡 ${prompt.hint || ""}`;
+              li.append(question, hint);
+            }
             ol.appendChild(li);
           });
+
           viewport.appendChild(ol);
           promptBlock.appendChild(viewport);
         }

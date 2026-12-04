@@ -153,7 +153,7 @@
 
       const subject = document.createElement("p");
       subject.className = "word-order-subject";
-      subject.textContent = sentence.subject || "";
+      subject.textContent = sentence.before ?? sentence.subject ?? "";
       const answerLabel = document.createElement("strong");
       answerLabel.className = "word-order-label";
       answerLabel.textContent = "La tua frase";
@@ -161,6 +161,15 @@
       answerBox.className = "word-order-answer";
       answerBox.setAttribute("aria-label", "Parole inserite nella frase");
       answerBox.setAttribute("aria-live", "polite");
+      const phraseLine = document.createElement("div");
+      phraseLine.className = "word-order-line";
+      const prefix = document.createElement("span");
+      prefix.className = "word-order-prefix";
+      prefix.textContent = sentence.before ?? sentence.subject ?? "";
+      const contextAfter = document.createElement("span");
+      contextAfter.className = "word-order-context";
+      contextAfter.textContent = sentence.after || "";
+      phraseLine.append(prefix, answerBox, contextAfter);
       const bankLabel = document.createElement("strong");
       bankLabel.className = "word-order-label";
       bankLabel.textContent = "Parole disponibili — clicca per inserirle:";
@@ -183,14 +192,26 @@
       const summary = document.createElement("p");
       summary.className = "automatic-score";
       summary.hidden = true;
+      const solution = document.createElement("div");
+      solution.className = "word-order-solution";
+      solution.hidden = true;
+      const solutionLabel = document.createElement("strong");
+      solutionLabel.textContent = "Soluzione corretta:";
+      const solutionText = document.createElement("p");
+      const explanationText = document.createElement("p");
+      solution.append(solutionLabel, solutionText, explanationText);
       actions.append(feedback, verifyButton);
-      worksheet.append(worksheetHeader, subject, answerLabel, answerBox, bankLabel, bank, hint, actions, summary);
+      if (config.inlineContext) {
+        worksheet.append(worksheetHeader, answerLabel, phraseLine, bankLabel, bank, hint, actions, summary, solution);
+      } else {
+        worksheet.append(worksheetHeader, subject, answerLabel, answerBox, bankLabel, bank, hint, actions, summary, solution);
+      }
       box.append(header);
       if (isTeacherView) box.append(assignmentBar);
       box.append(worksheet);
       questionsContainer.appendChild(box);
 
-      cardUI.push({ box, turnPill, assignmentBar, assignSelect, worksheet, turnHint, subject, answerBox, bank, feedback, verifyButton, summary });
+      cardUI.push({ box, turnPill, assignmentBar, assignSelect, worksheet, turnHint, subject, answerBox, phraseLine, prefix, contextAfter, bank, feedback, verifyButton, summary, solution, solutionText, explanationText });
     });
 
     sentences.forEach((sentence, index) => {
@@ -280,10 +301,17 @@
           : assignee ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}` : "In attesa di assegnazione";
 
       ui.answerBox.replaceChildren();
-      const fixedSubject = document.createElement("span");
-      fixedSubject.className = "word-order-fixed";
-      fixedSubject.textContent = sentence.subject || "";
-      ui.answerBox.appendChild(fixedSubject);
+      if (config.inlineContext) {
+        ui.prefix.textContent = sentence.before ?? sentence.subject ?? "";
+        ui.contextAfter.textContent = sentence.after || "";
+        ui.prefix.hidden = !ui.prefix.textContent;
+        ui.contextAfter.hidden = !ui.contextAfter.textContent;
+      } else if (sentence.before == null) {
+        const fixedSubject = document.createElement("span");
+        fixedSubject.className = "word-order-fixed";
+        fixedSubject.textContent = sentence.subject || "";
+        ui.answerBox.appendChild(fixedSubject);
+      }
       state.order.forEach((tokenIndex, position) => {
         const word = sentence.words[tokenIndex];
         const isCorrect = isVerified && correctOrder[position] === tokenIndex;
@@ -300,6 +328,12 @@
           saveState(index, { order: [...state.order, tokenIndex], verified: false });
         }, `Inserisci «${word}» nella frase`));
       });
+      if (sentence.after && !config.inlineContext) {
+        const contextAfter = document.createElement("span");
+        contextAfter.className = "word-order-context";
+        contextAfter.textContent = sentence.after;
+        ui.answerBox.appendChild(contextAfter);
+      }
       const complete = state.order.length === sentence.words.length;
       ui.verifyButton.textContent = locked ? "🔒 Frase inviata e fissata" : (config.submitLabel || "✅ Verifica la frase");
       ui.verifyButton.disabled = !canEdit || !complete;
@@ -315,10 +349,15 @@
       };
       if (isVerified) {
         ui.summary.textContent = `Correzione automatica: ${correctCount} di ${sentence.words.length} parole al posto giusto`;
-        ui.summary.hidden = false;
+        ui.summary.hidden = Boolean(config.personalFeedbackOnly && !isPersonalPractice);
       } else {
         ui.summary.hidden = true;
       }
+      const revealSolution = Boolean(isVerified && isPersonalPractice && config.showSolutionsInPersonalPractice);
+      ui.solutionText.textContent = correctOrder.map(tokenIndex => sentence.words[tokenIndex]).join(" ");
+      ui.explanationText.textContent = sentence.explanation || "";
+      ui.explanationText.hidden = !sentence.explanation;
+      ui.solution.hidden = !revealSolution;
     }
 
     function renderAllCards(onlineSet = new Set()) {

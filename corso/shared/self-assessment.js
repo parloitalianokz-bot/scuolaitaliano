@@ -122,10 +122,38 @@
     }
   }
 
+  function renderTargetedRecommendations(answers) {
+    const container = document.getElementById("targeted-recommendations");
+    const listIt = document.getElementById("recommendations-it");
+    const listRu = document.getElementById("recommendations-ru");
+    if (!container || !listIt || !listRu) return;
+
+    listIt.replaceChildren();
+    listRu.replaceChildren();
+    if (answers) {
+      answers.forEach((answer, index) => {
+        const objective = config.objectives[index];
+        if ((answer !== "neutral" && answer !== "thinking") || !objective) return;
+        if (objective.recommendationIt) {
+          const itemIt = document.createElement("li");
+          itemIt.textContent = objective.recommendationIt;
+          listIt.appendChild(itemIt);
+        }
+        if (objective.recommendationRu) {
+          const itemRu = document.createElement("li");
+          itemRu.textContent = objective.recommendationRu;
+          listRu.appendChild(itemRu);
+        }
+      });
+    }
+    container.hidden = !listIt.children.length && !listRu.children.length;
+  }
+
   function showFeedback(answers, previouslySubmitted = false) {
     form.querySelectorAll(".mood-options").forEach(options => { options.hidden = true; });
     submitButton.hidden = true;
     resultsBox.hidden = false;
+    renderTargetedRecommendations(previouslySubmitted ? null : answers);
     if (previouslySubmitted || !answers) {
       document.getElementById("feedback-it").textContent = "Grazie per aver completato il bilancio! Ogni passo, anche piccolo, fa parte del tuo apprendimento: scegli un obiettivo da riprendere e continua con fiducia.";
       document.getElementById("feedback-ru").textContent = "Спасибо, что заполнил(а) анкету! Каждый шаг, даже маленький, помогает учиться: выбери одну цель для повторения и продолжай уверенно.";

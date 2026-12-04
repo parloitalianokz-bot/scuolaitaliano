@@ -72,6 +72,7 @@
     const isTeacherView = !previewMode && Boolean(session.isTeacher);
     const isDistanceMode = !previewMode && session.activityMode === "distance";
     const isPersonalPractice = previewMode || (!isTeacherView && ["distance", "individual"].includes(session.activityMode));
+    const turnManagement = config.turnManagement !== false;
     const safeGroup = session.safeGroup || "sconosciuto";
     const currentAuthorName = isTeacherView
       ? String(session.teacherName || session.name || "Insegnante").trim()
@@ -209,12 +210,12 @@
       const turnPill = document.createElement("span");
       turnPill.className = "turn-pill";
       turnPill.textContent = "✍️ Turno: Nessuno";
-      turnPill.hidden = isPersonalPractice || isDistanceMode;
+      turnPill.hidden = !turnManagement || isPersonalPractice || isDistanceMode;
       header.append(title, turnPill);
 
       const assignmentBar = document.createElement("div");
       assignmentBar.className = "turn-assignment-bar";
-      assignmentBar.hidden = !isTeacherView || isPersonalPractice || isDistanceMode;
+      assignmentBar.hidden = !turnManagement || !isTeacherView || isPersonalPractice || isDistanceMode;
       const assignLabel = document.createElement("label");
       assignLabel.htmlFor = `assign-turn-${index}`;
       assignLabel.textContent = "✍️ Assegna turno di scrittura:";
@@ -317,7 +318,7 @@
       const turnHintTag = document.createElement("span");
       turnHintTag.className = "turn-hint-tag";
       turnHintTag.textContent = "In attesa di assegnazione";
-      turnHintTag.hidden = isPersonalPractice || isDistanceMode;
+      turnHintTag.hidden = !turnManagement || isPersonalPractice || isDistanceMode;
       answerHeader.append(answerLabel, turnHintTag);
 
       const answerInput = document.createElement("textarea");
@@ -477,8 +478,21 @@
       contributionsWrapper.append(contributionsTitle, contributionsEmpty, contributionsList);
       contributionsWrapper.hidden = isDistanceMode || Boolean(config.liveDraftOnly);
 
-      box.append(header);
-      if (question.image) {
+             box.append(header);
+       if (question.sourceText != null) {
+         const sourceMaterial = document.createElement("section");
+         sourceMaterial.className = "inbox-source-material";
+         const sourceLabel = document.createElement("h3");
+         sourceLabel.className = "inbox-source-label";
+         sourceLabel.textContent = String(question.sourceLabel || "Testo di partenza");
+         const sourceText = document.createElement("p");
+         sourceText.className = "inbox-source-text";
+         sourceText.lang = String(question.sourceLang || "it");
+         sourceText.textContent = String(question.sourceText);
+         sourceMaterial.append(sourceLabel, sourceText);
+         box.appendChild(sourceMaterial);
+       }
+       if (question.image) {
         const image = document.createElement("img");
         image.className = "inbox-question-image";
         image.src = String(question.image);
@@ -592,12 +606,14 @@
       const slotId = slots[index].id;
       const assignee = sync ? sync.assignmentFor(slotId) : null;
       const canEdit = previewMode || Boolean(sync && sync.canWrite(slotId));
-      ui.turnPill.textContent = `✍️ Turno: ${formatAssigneeLabel(assignee, onlineSet)}`;
-      ui.turnPill.classList.toggle("is-me", canEdit);
+      if (turnManagement) {
+        ui.turnPill.textContent = `✍️ Turno: ${formatAssigneeLabel(assignee, onlineSet)}`;
+        ui.turnPill.classList.toggle("is-me", canEdit);
+        ui.turnHintTag.textContent = canEdit
+          ? "È il tuo turno di scrivere"
+          : assignee ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}` : "In attesa di assegnazione";
+      }
       ui.answerCard.classList.toggle("active-turn", canEdit);
-      ui.turnHintTag.textContent = canEdit
-        ? "È il tuo turno di scrivere"
-        : assignee ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}` : "In attesa di assegnazione";
       const remoteDraft = (sync && sync.read("draft", slotId)) || "";
       if (!canEdit || document.activeElement !== ui.answerInput) {
         if (ui.answerInput.value !== remoteDraft) ui.answerInput.value = remoteDraft;
@@ -661,7 +677,7 @@
       }
       const exerciseRef = db.ref(`esercizi/gruppi/${safeGroup}/${exercisePath}`);
       sync = ParloModes.createSync({
-        mode: "multi-turn",
+        mode: turnManagement ? "multi-turn" : "open",
         ref: exerciseRef,
         database: db,
         session,
