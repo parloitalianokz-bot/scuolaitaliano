@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=1"></script>
+  <meta name="description" content="Autovalutazione bilingue finale dell'Unità 12: luoghi della città e del tempo libero, preposizioni in/a/al/allo/all', particella ci, andare e venire, da solo/a.">
+  <title>Unità 12 — Il tuo bilancio</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <link rel="stylesheet" href="../shared/self-assessment.css?v=1">
+  <link rel="stylesheet" href="../shared/next-unit-navigation.css?v=1">
+</head>
+<body data-page-key="012_autovalutazione">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <script src="./012_unit-nav.js?v=2"></script>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 12 · Autovalutazione</span>
+      <h1>✅ Il tuo bilancio dell'Unità 12 <span class="title-translation" lang="ru">/ Твой результат</span></h1>
+      <p class="hero-subtitle assessment-subtitle">
+        <span>Come ti senti dopo questa unità? Scegli una faccina per ogni obiettivo.</span>
+        <span lang="ru">Как ты себя чувствуешь после этого урока? Выбери смайлик для каждой цели.</span>
+      </p>
+    </header>
+
+    <section class="card self-assessment" aria-label="Autovalutazione finale">
+      <p class="assessment-intro">
+        Non è un test e non ci sono risposte giuste o sbagliate: questa scheda serve a capire che cosa sai già fare e che cosa vuoi ripassare.
+        <span class="goal-translation" lang="ru">Это не контрольная, здесь нет правильных и неправильных ответов: эта анкета поможет понять, что ты уже умеешь и что хочешь повторить.</span>
+      </p>
+      <div id="assessment-form">
+        <div id="goal-list" class="goal-list"></div>
+        <button id="submit-assessment" class="assessment-submit" type="button" disabled>
+          <span class="submit-label">Invia il mio bilancio <span lang="ru">Отправить результат</span></span>
+        </button>
+      </div>
+      <div id="assessment-status" class="assessment-status" role="status" aria-live="polite" hidden></div>
+      <section id="assessment-results" class="assessment-feedback" aria-live="polite" hidden>
+        <h2>Il tuo prossimo passo / Твой следующий шаг</h2>
+        <p id="feedback-it"></p>
+        <p id="feedback-ru" lang="ru"></p>
+      </section>
+      <section id="next-unit-navigation" class="next-unit-navigation" data-current-unit="12" data-next-unit="13" data-href="../u_013/013_lettura.html" aria-label="Unità successiva">
+        <a class="next-unit-link" aria-disabled="true" tabindex="-1">Vai all’Unità 13 / Перейти к разделу 13</a>
+        <button class="next-unit-enable" type="button" hidden>Abilita l’Unità 13 per il gruppo / Открыть группе раздел 13</button>
+        <p class="next-unit-status" role="status" aria-live="polite">Verifica dei permessi… / Проверка доступа…</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_SELF_ASSESSMENT = {
+      voteKey: "parlo_autovalutazione_unita_12_v1",
+      localStatsKey: "parlo_autovalutazione_unita_12_test_stats_v1",
+      statsPath: "statistiche/unita_12",
+      objectives: [
+        {
+          it: "Conosco i nomi dei luoghi della città e del tempo libero e uso le preposizioni giuste (in pizzeria, in palestra, al cinema, allo stadio, all’università, a teatro, a casa...).",
+          ru: "Я знаю названия городских мест и мест отдыха и правильно выбираю предлоги (in pizzeria, in palestra, al cinema, allo stadio, all’università, a teatro, a casa...)."
+        },
+        {
+          it: "So chiedere e dire quando, come (in autobus, a piedi...), con chi e perché vado in un posto, e so sostituire il luogo con la particella ci davanti al verbo (Ci vado spesso / Non ci vado mai).",
+          ru: "Я умею спросить и сказать, когда, как (in autobus, a piedi...), с кем и почему я куда-то иду/еду, и умею заменять название места частицей ci перед глаголом (Ci vado spesso / Non ci vado mai)."
+        },
+        {
+          it: "So coniugare il verbo venire al presente e distinguo bene quando usare andare, venire e arrivare (evitando il calco dal russo «приходить»).",
+          ru: "Я умею спрягать глагол venire в настоящем времени и чётко различаю, когда использовать andare, venire и arrivare (избегая дословного перевода русского «приходить»)."
+        },
+        {
+          it: "So raccontare la mia settimana tipo e le mie abitudini nel tempo libero, accordando correttamente da solo / da sola / da soli / da sole.",
+          ru: "Я могу рассказать о своей обычной неделе и привычках в свободное время, правильно согласуя выражение da solo / da sola / da soli / da sole."
+        }
+      ],
+      choices: [
+        { key: "happy", emoji: "😊", it: "Sì, senza problemi!", ru: "Да, легко!" },
+        { key: "neutral", emoji: "😐", it: "Così così, devo ripassare", ru: "Более-менее, нужно повторить" },
+        { key: "thinking", emoji: "🤔", it: "Non ancora", ru: "Пока нет" }
+      ]
+    };
+  </script>
+  <script src="../shared/self-assessment.js?v=1"></script>
+  <script src="../shared/next-unit-navigation.js?v=1"></script>
+</body>
+</html>
