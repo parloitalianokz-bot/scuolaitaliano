@@ -108,24 +108,35 @@
   }
 
   function aiCorrectionInstructions(section, item) {
+    const hintOnly = "Se la risposta è sbagliata, NON scrivere la soluzione, non riscrivere la frase corretta e non completare le parole mancanti. Dai soltanto un indizio breve in russo che indichi la regola da controllare e, se possibile, il punto della risposta da rivedere. Non usare frecce con la risposta. Se la risposta è corretta, scrivi esclusivamente: Текст правильный. Ошибок нет.";
+
     if (section.id === "caccia_errori") {
-      return "Questa è un'attività di correzione di una frase: la consegna contiene la frase errata e il testo dello studente è il suo tentativo di riscrittura. Valuta il tentativo rispetto alla regola grammaticale da correggere e al contesto. La risposta attesa fornita nella consegna è un esempio di soluzione, non l'unica formulazione accettabile: accetta qualsiasi variante grammaticalmente corretta, naturale e coerente con il significato e con la regola richiesta, anche se usa una preposizione o una formulazione diversa dall'esempio (per esempio, «nel parco» può essere corretto quanto «al parco» nel contesto appropriato). Non segnare come errore una variante italiana valida solo perché diversa dalla risposta attesa. Se la frase dello studente corregge l'errore richiesto ed è corretta, scrivi esclusivamente: Текст правильный. Ошибок нет. Se resta un errore, scrivi soltanto la frase corretta, poi una sola spiegazione breve in russo adatta a uno studente A1. Rivolgiti allo studente, mai al docente; non aggiungere introduzioni, commenti sul compito, citazioni della consegna o testo come «Correggiamo la frase». Non racchiudere la frase tra virgolette.";
+      return `Valuta se il tentativo corregge l’errore richiesto. Accetta ogni variante italiana grammaticalmente corretta, naturale e coerente con il contesto, non solo un esempio specifico. ${hintOnly} Rivolgiti direttamente allo studente in russo, senza introduzioni o giudizi personali.`;
     }
 
     if (section.id === "settimana") {
       const weeklyInstructions = {
-        week1: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «Dal lunedì al venerdì, dove vai di solito per lavoro o per studiare, e a che ora torni a casa?». Verifica che siano indicati sia un luogo sia l’orario di rientro. Per errori su preposizioni di luogo (in ufficio, all’università, a casa; attenzione a «nel ufficio» e a «in casa» quando significa andare a casa) usa [PREP], senza dare subito la forma corretta; per l’orario usa [PREP] se manca o è errata la costruzione «alle + numero»; per il presente indicativo (vado, lavoro, studio, torno, esco) usa [VERB]. Usa «→ ...» solo per parole mancanti ([X]) o lessico di professioni/luoghi fuori dal programma A1.",
-        week2: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «Nel tempo libero, fai sport? Dove vai, quando e con chi?». Verifica se fa sport e, se sì, che indichi luogo, momento e compagnia. Per preposizioni dei luoghi (in palestra, in piscina, allo stadio, al parco; attenzione a «al stadio») e per «giocare a tennis/calcio» usa [PREP], senza dare subito la forma corretta; per l’accordo «da solo/da sola» usa [ACC]; per il presente indicativo usa [VERB]. Usa «→ ...» solo per parole mancanti ([X]) o nomi di sport complessi fuori dal livello A1.",
-        week3: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «La sera, esci spesso o preferisci restare a casa? Dove vai quando esci?». Verifica che dica se esce o resta a casa e indichi almeno un luogo serale. Per «uscire» (esco, non «usco») e «preferisco + infinito» senza preposizione usa [VERB]; per i luoghi (restare a casa, al ristorante, in pizzeria, al cinema, a teatro, al concerto, in discoteca; attenzione a «in cinema», «nel teatro», «sul concerto») usa [PREP]; per la doppia negazione «non ... mai» usa [SINT]. Usa «→ ...» solo per lessico nuovo fuori dal livello A1 o parole mancanti ([X]).",
-        week4: "Correggi questa singola risposta di uno studente russofono A1 alla domanda: «Il fine settimana (sabato e domenica), che cosa fai di solito e che cosa non fai mai?». Verifica che contrasti un’abitudine del weekend con un’attività che non fa mai. Per la posizione di «non ... mai» e l’uso di connettivi come «invece», «però», «perché» usa [SINT]; per preposizioni di luogo usa [PREP]; per il presente indicativo e «piacere» (mi piace/mi piacciono; attenzione al calco «io piace») usa [VERB]. Usa «→ ...» solo se manca un connettivo essenziale ([X]) o per lessico fuori programma A1."
+        week1: "Controlla che siano indicati un luogo per lavoro o studio e l’orario di rientro. Per le preposizioni dei luoghi e l’orario usa [ПРЕДЛОГ]; per il presente indicativo usa [ГЛАГОЛ].",
+        week2: "Controlla se lo studente parla di sport e, se sì, se indica luogo, momento e compagnia. Per preposizioni e «giocare a» usa [ПРЕДЛОГ]; per l’accordo «da solo/da sola» usa [СОГЛАСОВАНИЕ]; per il presente indicativo usa [ГЛАГОЛ].",
+        week3: "Controlla se lo studente dice se esce o resta a casa e indica un luogo serale. Per il presente di «uscire» e «preferire + infinito» usa [ГЛАГОЛ]; per le preposizioni dei luoghi usa [ПРЕДЛОГ]; per «non ... mai» usa [СИНТАКСИС].",
+        week4: "Controlla che lo studente descriva un’abitudine del fine settimana e un’attività che non fa mai. Per «non ... mai» e i connettivi usa [СИНТАКСИС]; per le preposizioni usa [ПРЕДЛОГ]; per il presente indicativo e «piacere» usa [ГЛАГОЛ]."
       };
       const specificInstructions = weeklyInstructions[item.id];
       if (specificInstructions) {
-        return `${specificInstructions} Scrivi un feedback breve, incoraggiante e rivolto direttamente allo studente, in russo, massimo 3–4 righe. Se ci sono errori nelle regole studiate, indica soltanto i codici e invita lo studente ad autocorreggersi, senza svelare la forma esatta. Per parole mancanti o lessico fuori livello, indica la soluzione con «→». Se la risposta è completa e corretta, scrivi esclusivamente: Текст правильный. Ошибок нет. Non rivolgerti all’insegnante e non riscrivere tutta la risposta.`;
+        return `${specificInstructions} Scrivi un feedback breve in russo, massimo 3–4 righe. Se la risposta contiene errori, indica solo le categorie tra parentesi quadre in russo e invita lo studente a ricontrollare la frase, senza svelare la forma corretta. Se è completa e corretta, scrivi esclusivamente: Текст правильный. Ошибок нет. ${hintOnly}`;
       }
     }
 
-    return "Rispondi direttamente allo studente e correggi soltanto la risposta relativa alla consegna di questo esercizio. Usa esclusivamente il titolo, le istruzioni e la domanda forniti qui sopra: non dedurre il compito dal numero dell’esercizio e non applicare istruzioni o soluzioni di altri esercizi. Rispetta il tipo di attività: correggi o riformula una frase mantenendone il significato; per una domanda o una produzione libera, valuta pertinenza, contenuto e grammatica senza imporre una risposta modello. Accetta formulazioni equivalenti corrette. Se la risposta è corretta, scrivi esclusivamente: Текст правильный. Ошибок нет. Se è errata, fornisci soltanto la risposta completa corretta per questo esercizio in italiano e una spiegazione molto breve e semplice in russo, adatta a uno studente A1 a metà percorso. Non rivolgerti all’insegnante, non descrivere o valutare lo studente e non aggiungere informazioni, errori, saluti, introduzioni, titoli, elenchi, complimenti, consigli o domande.";
+    return `Valuta soltanto la risposta rispetto alla consegna e accetta formulazioni equivalenti corrette. Per risposte corrette scrivi esclusivamente: Текст правильный. Ошибок нет. ${hintOnly} Spiega l’indizio in russo semplice, adatto a uno studente A1. Non rivolgerti all’insegnante, non riscrivere la risposta e non aggiungere introduzioni, saluti o domande.`;
+  }
+
+  function displayAICorrection(text) {
+    return String(text || "")
+      .replace(/\[VERB\]/gi, "[ГЛАГОЛ]")
+      .replace(/\[PREP\]/gi, "[ПРЕДЛОГ]")
+      .replace(/\[ACC\]/gi, "[СОГЛАСОВАНИЕ]")
+      .replace(/\[SINT\]/gi, "[СИНТАКСИС]")
+      .replace(/\[X\]/gi, "[СЛОВО]");
   }
 
   function reviewFor(sectionId, itemId) {
@@ -411,12 +422,7 @@
             if (!await persistAnswer(section.id, item.id, testo)) {
               throw new Error("La risposta non è stata salvata. Controlla la connessione e riprova.");
             }
-            const expected = item.answer
-              ? section.id === "caccia_errori"
-                ? `Esempio di risposta attesa per questa correzione (non è l'unica soluzione accettabile; accetta anche varianti grammaticalmente corrette e naturali nel contesto): ${item.answer}`
-                : `Risposta attesa (solo come riferimento, possono essere corrette formulazioni equivalenti): ${item.answer}`
-              : "";
-            const consegna = [section.title, section.instructions, item.prompt, expected].filter(Boolean).join("\n");
+            const consegna = [section.title, section.instructions, item.prompt].filter(Boolean).join("\n");
             try {
               const response = await fetch("https://correttore-italiano.parloitaliano-kz.workers.dev", {
                 method: "POST",
@@ -457,7 +463,7 @@
                 }
               };
               applyAIGrade(textarea, grade);
-              result.textContent = correction;
+              result.textContent = displayAICorrection(correction);
             } catch (error) {
               result.textContent = `❌ ${error?.message || "Errore sconosciuto"} Controlla la connessione.`;
             } finally {
@@ -477,11 +483,6 @@
       card.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Da rivedere"));
     }
     return card;
-  }
-
-  function resizeCommentField(comment) {
-    comment.style.height = "auto";
-    comment.style.height = `${comment.scrollHeight}px`;
   }
 
   function renderTeacherItem(section, item, index) {
@@ -514,22 +515,22 @@
     }
     const savedAiCorrection = aiCorrections?.[safeFirebaseKey(section.id)]?.[safeFirebaseKey(item.id)];
     if (section.aiCorrection && savedAiCorrection) {
-      card.appendChild(element("p", "session-ai-result", `Correzione IA: ${savedAiCorrection}`));
+      card.appendChild(element("p", "session-ai-result", `Feedback IA: ${displayAICorrection(savedAiCorrection)}`));
     }
 
     if (submission.status === "pending") {
+      const commentDetails = document.createElement("details");
+      commentDetails.className = "session-comment-accordion";
+      commentDetails.open = Boolean(review.comment);
+      commentDetails.appendChild(element("summary", "", review.comment ? "Commento salvato · clicca per chiudere" : "Aggiungi un commento (facoltativo)"));
       const comment = document.createElement("textarea");
       comment.className = "session-comment";
       comment.maxLength = 1000;
-      comment.placeholder = "Commento per questa risposta (facoltativo)";
-      comment.rows = 1;
-      comment.style.minHeight = "0";
-      comment.style.overflowY = "hidden";
-      comment.style.resize = "none";
+      comment.placeholder = "Scrivi un indizio o un commento per questa risposta…";
+      comment.rows = 3;
       comment.value = review.comment || "";
-      comment.addEventListener("input", () => resizeCommentField(comment));
-      resizeCommentField(comment);
       comment.setAttribute("aria-label", `Commento per ${item.prompt}`);
+      commentDetails.appendChild(comment);
 
       const controls = element("div", "session-review-controls");
       [["approved", "Approva"], ["rejected", "Non approvare"]].forEach(([grade, label]) => {
@@ -563,7 +564,7 @@
       });
         controls.appendChild(button);
       });
-      card.append(comment, controls);
+      card.append(commentDetails, controls);
     }
     if (review.grade) card.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Non approvata"));
     return card;
@@ -706,9 +707,7 @@
           reviewedBy: session.teacher,
           teacherReview
         });
-        submission.status = "reviewed";
-        say("Revisione inviata allo studente. Il compito è archiviato e non può essere modificato.", "success");
-        render();
+        location.replace(new URL("../../compiti.html", location.href).href);
       } catch (_) {
         say("Errore durante l’invio della revisione.", "error");
         finish.disabled = false;
