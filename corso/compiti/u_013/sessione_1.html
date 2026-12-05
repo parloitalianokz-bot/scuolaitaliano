@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 13, Sessione 1: comprensione, lessico e presente indicativo.">
+  <title>Unità 13 · Sessione 1</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250, 248, 241, .78), rgba(250, 248, 241, .78)), url("../../u_013/img/sfondo.webp") center calc(50% - var(--background-offset, 0px)) / cover fixed, radial-gradient(ellipse at 50% -12%, rgba(111, 151, 116, .18), transparent 42%), #f5f1e7; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .session-true-false-option { position: relative; display: flex; flex: 1 1 5rem; align-items: center; justify-content: center; min-height: 42px; padding: 8px 11px; border: 1px solid #cbdacb; border-radius: 10px; background: #fffefa; color: var(--green); font-weight: 700; text-align: center; cursor: pointer; }
+    .session-true-false-option:hover { border-color: var(--green); background: #edf4ed; }
+    .session-true-false-option.is-selected { border-color: var(--green); background: var(--green); color: white; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-true-false-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-ai-check { margin-top: 12px; }
+    .session-ai-result { margin: 10px 0 0; padding: 11px 13px; border-left: 4px solid var(--accent); border-radius: 8px; background: #fff8f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u013_s1",
+    "title": "Unità 13 · Sessione 1",
+    "eyebrow": "Compito a casa · Unità 13",
+    "instructions": "Il grande scrittore: comprensione, lessico e presente indicativo.",
+    "sections": [
+      {
+        "id": "comprensione",
+        "type": "true_false",
+        "title": "1. Comprensione del racconto · Vero o Falso?",
+        "instructions": "🇮🇹 Rileggi il racconto «Il grande scrittore» e indica se le frasi sono Vere (V) o False (F).\n🇷🇺 Перечитайте рассказ Il grande scrittore и отметьте, верны ли утверждения (V — верно, F — неверно).",
+        "options": [{"value":"vero","label":"V"},{"value":"falso","label":"F"}],
+        "items": [
+          {"id":"statement1","prompt":"Riccardo Ricchi lavora in un grande ufficio in centro città.","answer":"falso","hintIt":"Nel racconto Riccardo abita in un castello e scrive lì.","hintRu":"В рассказе Риккардо живёт в замке и пишет там."},
+          {"id":"statement2","prompt":"Riccardo scrive dalle otto a mezzogiorno, tutta la mattina.","answer":"vero","hintIt":"Riccardo scrive tutta la mattina, fino a mezzogiorno.","hintRu":"Риккардо пишет всё утро, до полудня."},
+          {"id":"statement3","prompt":"Beatrice è la sorella di Riccardo e scrive romanzi insieme a lui.","answer":"falso","hintIt":"Beatrice è la donna di servizio: prepara il pranzo e pulisce le stanze.","hintRu":"Беатриче — домработница: она готовит обед и убирает комнаты."},
+          {"id":"statement4","prompt":"Beatrice lavora in casa dalla mattina alla sera.","answer":"vero","hintIt":"Nel racconto Beatrice pulisce e prepara i pasti durante la giornata.","hintRu":"В рассказе Беатриче убирает и готовит еду в течение дня."},
+          {"id":"statement5","prompt":"Nel pomeriggio Riccardo smette di lavorare e esce sempre di casa.","answer":"falso","hintIt":"Riccardo continua a scrivere e scrive tutto il pomeriggio.","hintRu":"Риккардо продолжает писать и пишет весь день после обеда."},
+          {"id":"statement6","prompt":"La sera Riccardo va al cinema con Beatrice.","answer":"falso","hintIt":"Gli amici lo invitano al cinema, ma Riccardo dice che non può andare e continua a scrivere.","hintRu":"Друзья зовут его в кино, но Риккардо говорит, что не может пойти, и продолжает писать."}
+        ]
+      },
+      {
+        "id": "lessico",
+        "type": "true_false",
+        "title": "2. Lessico in contesto e collocazioni",
+        "instructions": "🇮🇹 Scegli la parola giusta per completare ogni frase in base al senso del racconto.\n🇷🇺 Выберите подходящее слово, чтобы дополнить каждую фразу по смыслу рассказа.",
+        "items": [
+          {"id":"lex1","prompt":"Riccardo è un grande ______ e pubblica molti libri.","options":[{"value":"scrittore","label":"scrittore"},{"value":"medico","label":"medico"},{"value":"cameriere","label":"cameriere"}],"answer":"scrittore","hintIt":"Nel racconto Riccardo dice: «Sono uno…» e pubblica romanzi.","hintRu":"В рассказе Риккардо говорит: «Я …» и публикует романы."},
+          {"id":"lex2","prompt":"Ogni mattina Riccardo lavora nel suo ______ fino a mezzogiorno.","options":[{"value":"studio","label":"studio"},{"value":"giardino","label":"giardino"},{"value":"supermercato","label":"supermercato"}],"answer":"studio","hintIt":"Pensa al luogo tranquillo in cui Riccardo può scrivere.","hintRu":"Подумайте о тихом месте, где Риккардо может писать."},
+          {"id":"lex3","prompt":"Beatrice è la donna di ______ e prepara il pranzo e la cena.","options":[{"value":"servizio","label":"servizio"},{"value":"festa","label":"festa"},{"value":"vacanza","label":"vacanza"}],"answer":"servizio","hintIt":"Nel racconto l’espressione è «donna di servizio».","hintRu":"В рассказе используется выражение «donna di servizio» — домработница."},
+          {"id":"lex4","prompt":"Dopo pranzo, Riccardo continua a scrivere tutto il ______.","options":[{"value":"pomeriggio","label":"pomeriggio"},{"value":"notte","label":"notte"},{"value":"anno","label":"anno"}],"answer":"pomeriggio","hintIt":"Riccardo scrive anche dopo pranzo, fino alla sera.","hintRu":"Риккардо пишет и после обеда, до вечера."},
+          {"id":"lex5","prompt":"La sera Riccardo ______ il suo romanzo prima di andare a dormire.","options":[{"value":"scrive","label":"scrive"},{"value":"brucia","label":"brucia"},{"value":"legge","label":"legge"}],"answer":"brucia","hintIt":"Alla fine Riccardo accende il fuoco e mette il romanzo nel caminetto.","hintRu":"В конце Риккардо разжигает огонь и бросает роман в камин."}
+        ]
+      },
+      {
+        "id": "presente",
+        "type": "inline_gap_fill",
+        "autoCorrection": "conjugation",
+        "title": "3. Il presente indicativo in azione",
+        "instructions": "🇮🇹 Completa le frasi coniugando i verbi tra parentesi al presente indicativo.\n🇷🇺 Дополните фразы, поставив глаголы в скобках в настоящее время (presente indicativo).",
+        "items": [
+          {"id":"verb1","prompt":"Riccardo ___ molti romanzi interessanti. (scrivere)","answer":"scrive","hintIt":"Riccardo è lui: usa la terza persona singolare del presente.","hintRu":"Риккардо — lui: используй форму третьего лица единственного числа в настоящем времени."},
+          {"id":"verb2","prompt":"Beatrice ___ il pranzo. (preparare)","answer":"prepara","hintIt":"Beatrice è lei: attenzione alla desinenza dei verbi in -are.","hintRu":"Беатриче — lei: обрати внимание на окончание глаголов на -are."},
+          {"id":"verb3","prompt":"Poi Beatrice ___ i piatti. (lavare)","answer":"lava","hintIt":"Beatrice è lei: coniuga lavare al presente.","hintRu":"Беатриче — lei: поставь lavare в настоящее время."},
+          {"id":"verb4","prompt":"Io ___ un libro italiano ogni sera prima di dormire. (leggere)","answer":"leggo","hintIt":"Con io, leggere ha una forma irregolare: leggo.","hintRu":"С io глагол leggere имеет неправильную форму: leggo."},
+          {"id":"verb5","prompt":"Noi ___ la storia di Riccardo. (studiare)","answer":"studiamo","hintIt":"Con noi, i verbi in -are terminano in -iamo.","hintRu":"С noi глаголы на -are оканчиваются на -iamo."},
+          {"id":"verb6","prompt":"Noi ___ delle sue abitudini. (parlare)","answer":"parliamo","hintIt":"Il soggetto è noi: usa la prima persona plurale.","hintRu":"Подлежащее — noi: используй форму первого лица множественного числа."},
+          {"id":"verb7","prompt":"Tu ___ spesso al computer la mattina? (lavorare)","answer":"lavori","hintIt":"Con tu, i verbi in -are terminano in -i.","hintRu":"С tu глаголы на -are оканчиваются на -i."},
+          {"id":"verb8","prompt":"Gli studenti ___ il racconto. (leggere)","answer":"leggono","hintIt":"Gli studenti è plurale: usa la terza persona plurale di leggere.","hintRu":"Gli studenti — множественное число: используй форму третьего лица множественного числа глагола leggere."},
+          {"id":"verb9","prompt":"Gli studenti ___ insieme. (commentare)","answer":"commentano","hintIt":"Gli studenti è plurale: coniuga commentare alla terza persona plurale.","hintRu":"Gli studenti — множественное число: поставь commentare в третье лицо множественного числа."}
+        ]
+      },
+      {
+        "id": "produzione",
+        "aiCorrectionMode": "section",
+        "title": "4. Micro-produzione guidata · Correzione con IA e docente",
+        "instructions": "🇮🇹 Scrivi 3 frasi al presente per raccontare che cosa fai tu durante la giornata.\n🇷🇺 Напишите 3 предложения в настоящем времени о том, что вы делаете днём.\n\nSpunti / Подсказки:\nLa mattina io…\nNel pomeriggio…\nLa sera…",
+        "aiConsegna": "Lo studente deve scrivere tre frasi in italiano, al presente, su quello che fa durante la giornata. Valuta in quest'ordine: 1) comprensibilità per un madrelingua italiano; sii clemente con grammatica e ortografia e ignora la punteggiatura salvo che impedisca di capire; 2) coniugazione del presente e concordanza soggetto-verbo; 3) preposizioni articolate ed espressioni di tempo di base (la mattina, nel pomeriggio, dalle… alle…).",
+        "aiInstructions": "Valuta con clemenza uno studente russofono A1, seguendo rigorosamente l'ordine dei criteri: comprensibilità prima di tutto, poi coniugazione/concordanza, infine preposizioni ed espressioni temporali. Fornisci un feedback breve, non prolisso, in russo; includi un risultato sintetico con voto indicativo in percentuale, uno o due punti di forza e gli errori più importanti con spiegazioni brevi. Rivolgiti allo studente con ты se usa il tu e con Вы se usa la forma di cortesia Lei. Non penalizzare la punteggiatura, salvo che comprometta la comprensione.",
+        "items": [
+          {"id":"daily_story","prompt":""}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 13, Sessione 5: consolidamento di modali, espressioni di tempo e forma di cortesia Lei.">
+  <title>Unità 13 · Sessione 5</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250, 248, 241, .78), rgba(250, 248, 241, .78)), url("../../u_013/img/sfondo.webp") center calc(50% - var(--background-offset, 0px)) / cover fixed, radial-gradient(ellipse at 50% -12%, rgba(111, 151, 116, .18), transparent 42%), #f5f1e7; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    #session-section-2 textarea { min-height: 0; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: flex; flex-wrap: wrap; gap: 9px; }
+    .session-option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 13px; border: 1px solid #cbdacb; border-radius: 10px; background: #fffefa; cursor: pointer; font-weight: 700; }
+    .session-option.is-correct { border: 2px solid #267346; background: #e7f4e9; color: #185b35; }
+    .session-option.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; color: #842f29; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-gap-input { width: 8rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.is-correct, .session-section textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, .session-section textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-ai-result { margin: 10px 0 0; padding: 11px 13px; border-left: 4px solid var(--accent); border-radius: 8px; background: #fff8f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-ai-check { margin-top: 12px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u013_s5",
+    "title": "🏠 Compiti a casa · Unità 13 — Sessione 5 (Consolidamento)",
+    "eyebrow": "Compito a casa · Unità 13",
+    "instructions": "Ripasso integrato: modali, espressioni di tempo, cortesia Lei e racconto della giornata.",
+    "sections": [
+      {
+        "id": "scelta_integrata",
+        "type": "choices",
+        "autoCorrection": "color-feedback",
+        "title": "1. Scelta integrata in contesto (modali, tempo e cortesia)",
+        "instructions": "🇮🇹 Scegli la parola o la forma giusta per completare ogni frase o breve battuta, facendo attenzione al senso, al tempo e a chi parla.\n🇷🇺 Выберите подходящее слово или форму, чтобы дополнить каждую фразу или короткую реплику, обращая внимание на смысл, время и говорящего.",
+        "items": [
+          {"id":"choice1","prompt":"— Buongiorno, signor Ricchi, ______ disturbarla un minuto? — Sì, prego, dica pure.","options":[{"value":"posso","label":"posso"},{"value":"può","label":"può"},{"value":"voglio","label":"voglio"}],"answer":"posso","hintIt":"Chi parla chiede il permesso per sé: usa la prima persona, posso.","hintRu":"Говорящий просит разрешения для себя: используй первое лицо, posso."},
+          {"id":"choice2","prompt":"Oggi Beatrice non ______ uscire perché deve sistemare la casa tutta la mattina.","options":[{"value":"può","label":"può"},{"value":"vuole","label":"vuole"},{"value":"possono","label":"possono"}],"answer":"può","hintIt":"Il soggetto è Beatrice (lei): scegli la forma singolare può.","hintRu":"Подлежащее — Беатриче (lei): выбери форму единственного числа può."},
+          {"id":"choice3","prompt":"Riccardo lavora al nuovo romanzo ______ il giorno, dalle nove fino a sera.","options":[{"value":"tutto","label":"tutto"},{"value":"tutta","label":"tutta"},{"value":"tutti","label":"tutti"}],"answer":"tutto","hintIt":"Giorno è maschile singolare: si dice tutto il giorno.","hintRu":"Giorno — существительное мужского рода в единственном числе: tutto il giorno."},
+          {"id":"choice4","prompt":"— Scusi, signora, ______ ripetere l’indirizzo, per favore? — Certamente!","options":[{"value":"può","label":"può"},{"value":"puoi","label":"puoi"},{"value":"vuole","label":"vuole"}],"answer":"può","hintIt":"Con la forma di cortesia Lei, usa può.","hintRu":"При вежливом обращении Lei используй форму può."},
+          {"id":"choice5","prompt":"Ragazzi, domani abbiamo un test importante: stasera ______ studiare bene!","options":[{"value":"dovete","label":"dovete"},{"value":"volete","label":"volete"},{"value":"possono","label":"possono"}],"answer":"dovete","hintIt":"Ragazzi corrisponde a voi; il test esprime una necessità: dovete.","hintRu":"Ragazzi соответствует voi; контрольная выражает необходимость: dovete."},
+          {"id":"choice6","prompt":"La sera non studio mai: preferisco riposare ______ la sera sul divano.","options":[{"value":"tutta","label":"tutta"},{"value":"tutto","label":"tutto"},{"value":"tutte","label":"tutte"}],"answer":"tutta","hintIt":"Sera è femminile singolare: si dice tutta la sera.","hintRu":"Sera — существительное женского рода в единственном числе: tutta la sera."}
+        ]
+      },
+      {
+        "id": "mini_racconto",
+        "type": "inline_story",
+        "autoCorrection": "exact",
+        "title": "2. Completamento misto in un mini-racconto quotidiano",
+        "postTitle": "Un sabato tranquillo",
+        "postMeta": "Il mio diario · Una giornata",
+        "instructions": "🇮🇹 Completa il breve testo con le parole o le forme verbali corrette (verbi modali al presente, verbi al presente o espressioni di tempo con tutto/tutta). La risposta si controlla mentre scrivi; spazi e maiuscole vengono normalizzati.\n🇷🇺 Дополните короткий текст подходящими словами или глагольными формами (модальные глаголы в настоящем времени, глаголы в presente или выражения времени с tutto/tutta). Ответ проверяется автоматически; пробелы и заглавные буквы нормализуются.",
+        "items": [
+          {"id":"story1","prompt":"Oggi è sabato e io non ___ (dovere) andare al lavoro.\nLa mattina","answer":"devo","hintIt":"Con io, dovere al presente diventa devo.","hintRu":"С io глагол dovere в настоящем времени принимает форму devo."},
+          {"id":"story2","prompt":" ___ (alzarsi / io) con calma e faccio colazione.\nPoi leggo un libro italiano","answer":"mi alzo","hintIt":"Con io, il riflessivo alzarsi diventa mi alzo.","hintRu":"С io возвратный глагол alzarsi принимает форму mi alzo."},
+          {"id":"story3","prompt":" ___ (tutto / tutta) la mattina, fino a mezzogiorno.\nNel pomeriggio i miei amici","answer":"tutta","hintIt":"Mattina è femminile: usa tutta la mattina.","hintRu":"Mattina — слово женского рода: используй tutta la mattina."},
+          {"id":"story4","prompt":" ___ (volere) andare al cinema, ma io non","answer":"vogliono","hintIt":"I miei amici è plurale: la forma di volere è vogliono.","hintRu":"I miei amici — множественное число: форма volere — vogliono."},
+          {"id":"story5","prompt":" ___ (potere) uscire perché devo finire i compiti.\nLa sera finalmente io e mia sorella","answer":"posso","hintIt":"Il soggetto è io: potere diventa posso.","hintRu":"Подлежащее — io: глагол potere принимает форму posso."},
+          {"id":"story6","prompt":" ___ (potere) guardare un film insieme!","answer":"possiamo","hintIt":"Io e mia sorella corrisponde a noi: usa possiamo.","hintRu":"Io e mia sorella соответствует noi: используй possiamo."}
+        ]
+      },
+      {
+        "id": "caccia_errore",
+        "type": "free_response",
+        "autoCorrection": "exact",
+        "tolerateFinalPeriod": true,
+        "textareaRows": 2,
+        "title": "3. Caccia all’errore: sintassi, cortesia e tempo",
+        "instructions": "🇮🇹 Ogni frase contiene un errore (sul verbo modale, sull’infinito, sulla forma di cortesia Lei o su tutto/tutta). Riscrivi la parte corretta; puoi anche riscrivere l’intera frase.\n🇷🇺 В каждом предложении есть одна ошибка (в модальном глаголе, инфинитиве, вежливой форме Lei или в слове tutto/tutta). Напишите правильную часть; можно переписать всё предложение.",
+        "items": [
+          {"id":"error1","prompt":"Signor Rossi, vuoi un bicchiere d’acqua?","answer":"vuole","answers":["vuole","Signor Rossi, vuole un bicchiere d’acqua?"],"hintIt":"Con Signor Rossi si usa la forma di cortesia Lei: vuole.","hintRu":"При обращении Signor Rossi используется вежливая форма Lei: vuole."},
+          {"id":"error2","prompt":"Riccardo deve scrive almeno dieci pagine ogni giorno.","answer":"deve scrivere","answers":["deve scrivere","Riccardo deve scrivere almeno dieci pagine ogni giorno."],"hintIt":"Dopo il modale deve, il secondo verbo va all’infinito: scrivere.","hintRu":"После модального глагола deve второй глагол ставится в инфинитив: scrivere."},
+          {"id":"error3","prompt":"Oggi piove tutto la mattina e restiamo in casa.","answer":"tutta la mattina","answers":["tutta la mattina","Oggi piove tutta la mattina e restiamo in casa."],"hintIt":"Mattina è femminile: usa tutta la mattina.","hintRu":"Mattina — слово женского рода: используй tutta la mattina."},
+          {"id":"error4","prompt":"Noi non possiamo andiamo al parco perché fa troppo freddo.","answer":"possiamo andare","answers":["possiamo andare","Noi non possiamo andare al parco perché fa troppo freddo."],"hintIt":"Dopo possiamo serve l’infinito andare.","hintRu":"После possiamo нужен инфинитив andare."},
+          {"id":"error5","prompt":"Scusi, professore, puoi parlare un po’ più piano?","answer":"può parlare","answers":["può parlare","Scusi, professore, può parlare un po’ più piano?"],"hintIt":"Con professore e Scusi si usa la forma di cortesia: può parlare.","hintRu":"При обращении к преподавателю со Scusi используется вежливая форма: può parlare."}
+        ]
+      },
+      {
+        "id": "produzione_finale",
+        "aiCorrectionMode": "section",
+        "title": "4. Produzione finale di consolidamento: una giornata speciale o impegnativa (Correzione con IA / Docente)",
+        "instructions": "🇮🇹 Scrivi 4 o 5 frasi al presente per raccontare una giornata molto impegnativa oppure una giornata libera, usando almeno due verbi modali (volere, potere, dovere + infinito) e due espressioni di tempo (es. tutta la mattina, tutto il pomeriggio, tutto il giorno, dalle… alle…).\n🇷🇺 Напишите 4–5 предложений в настоящем времени о загруженном или свободном дне, используя хотя бы два модальных глагола (volere, potere, dovere + инфинитив) и два выражения времени (например, tutta la mattina, tutto il pomeriggio, tutto il giorno, dalle… alle…).\n\nSpunti (facoltativi):\nOggi è una giornata impegnativa / libera: la mattina…\nNon posso… perché devo…\nNel pomeriggio voglio… tutto il pomeriggio / dalle… alle…",
+        "aiConsegna": "Valuta un testo di 4 o 5 frasi in italiano al presente che racconta una giornata impegnativa o libera. Dai priorità alla comprensibilità per un madrelingua; poi valuta l’uso dei modali (volere, potere, dovere + infinito), il presente indicativo e la concordanza soggetto-verbo; infine controlla le espressioni di durata/tempo (tutto il giorno, tutta la mattina, tutto il pomeriggio, dalle… alle…) e la coesione tra le frasi.",
+        "aiInstructions": "Sei un tutor di italiano per uno studente russofono A1. Valuta in quest’ordine: 1) comprensibilità per un madrelingua italiano, criterio principale; sii clemente con grammatica e ortografia e ignora la punteggiatura se non compromette chiaramente la comprensione; 2) uso dei modali volere, potere, dovere + infinito, presente indicativo e concordanza soggetto-verbo; 3) accordo e uso delle espressioni di tempo/durata (tutto il giorno, tutta la mattina, tutto il pomeriggio, dalle… alle…) e coesione. Dai un feedback breve in russo, senza riscrivere tutto il testo corretto.",
+        "textareaRows": 5,
+        "items": [{"id":"special_day","prompt":"Racconta una giornata speciale o impegnativa."}]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

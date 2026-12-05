@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 13, Sessione 4: espressioni di tempo, forma di cortesia e routine quotidiana.">
+  <title>Unità 13 · Sessione 4</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250, 248, 241, .78), rgba(250, 248, 241, .78)), url("../../u_013/img/sfondo.webp") center calc(50% - var(--background-offset, 0px)) / cover fixed, radial-gradient(ellipse at 50% -12%, rgba(111, 151, 116, .18), transparent 42%), #f5f1e7; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea, select { width: 100%; min-height: 46px; padding: 9px 11px; border: 1px solid #a9bda9; border-radius: 9px; background: white; color: inherit; font: inherit; }
+    textarea { min-height: 100px; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-dialogue-group { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-dialogue-heading { margin: 0; color: var(--green); font-weight: 800; }
+    .session-dialogue-group > .session-item { margin-top: 8px; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.is-correct, .session-match-select.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, .session-match-select.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-match-select { margin-top: 4px; }
+    .session-match-select.is-inline { display: inline-block; width: auto; min-width: 6.5rem; max-width: 100%; min-height: 38px; margin: 0 3px; padding: 4px 8px; vertical-align: middle; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-ai-check { margin-top: 12px; }
+    .session-ai-result { margin: 10px 0 0; padding: 11px 13px; border-left: 4px solid var(--accent); border-radius: 8px; background: #fff8f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .session-section textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-section textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u013_s4",
+    "title": "Unità 13 · Sessione 4",
+    "eyebrow": "Compito a casa · Unità 13",
+    "instructions": "Espressioni di tempo, forma di cortesia Lei e racconto della giornata.",
+    "sections": [
+      {
+        "id": "espressioni_tempo",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "1. Espressioni di tempo e durata",
+        "instructions": "🇮🇹 Completa le frasi con l’espressione di tempo corretta (es. tutto il giorno, tutta la mattina, tutto il pomeriggio, tutta la sera).\n🇷🇺 Дополните фразы подходящим выражением времени (например, весь день, всё утро, весь день после обеда, весь вечер).",
+        "items": [
+          {"id":"duration1","prompt":"Riccardo scrive nel suo studio ___ la mattina, dalle otto a mezzogiorno.","answer":"tutta","hintIt":"Mattina è femminile: usa tutta.","hintRu":"Mattina — слово женского рода: используй tutta."},
+          {"id":"duration2","prompt":"Dopo pranzo, Riccardo continua a lavorare ___ il pomeriggio.","answer":"tutto","hintIt":"Pomeriggio è maschile: usa tutto.","hintRu":"Pomeriggio — слово мужского рода: используй tutto."},
+          {"id":"duration3","prompt":"Beatrice aiuta in casa ___ il giorno, dalla mattina alla sera.","answer":"tutto","hintIt":"Giorno è maschile: usa tutto.","hintRu":"Giorno — слово мужского рода: используй tutto."},
+          {"id":"duration4","prompt":"Stasera non esco: resto a casa a leggere ___ la sera.","answer":"tutta","hintIt":"Sera è femminile: usa tutta.","hintRu":"Sera — слово женского рода: используй tutta."},
+          {"id":"duration5","prompt":"Oggi piove ___ il giorno e non possiamo andare al parco.","answer":"tutto","hintIt":"Giorno è maschile: usa tutto.","hintRu":"Giorno — слово мужского рода: используй tutto."}
+        ]
+      },
+      {
+        "id": "forma_cortesia",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "hideItemNumbers": true,
+        "inlineSelects": true,
+        "title": "2. La forma di cortesia Lei: tra amici o con sconosciuti?",
+        "instructions": "🇮🇹 Leggi i brevi dialoghi: alcuni sono tra amici, altri tra persone che non si conoscono o in un contesto formale. Completa o scegli la forma corretta.\n🇷🇺 Прочитайте короткие диалоги: некоторые проходят между друзьями, а другие — между незнакомыми людьми или в формальной обстановке. Впишите или выберите верную форму.",
+        "items": [
+          {"id":"polite1","dialogueGroup":"Dialogo A (tra due amici, al bar)","prompt":"Ciao Marco, ___ prendere un caffè con noi oggi pomeriggio?","options":[{"value":"vuoi","label":"vuoi"},{"value":"vuole","label":"vuole"}],"answer":"vuoi","hintIt":"Con Marco, un amico, si usa tu: vuoi.","hintRu":"С другом Марко используется tu: vuoi."},
+          {"id":"polite2","dialogueGroup":"Dialogo A (tra due amici, al bar)","prompt":"Guarda, oggi non ___ uscire: devo finire di scrivere tutto il giorno.","options":[{"value":"posso","label":"posso"},{"value":"può","label":"può"}],"answer":"posso","hintIt":"Chi parla dice che non può uscire lui/lei: usa posso.","hintRu":"Говорящий говорит о себе: используй posso."},
+          {"id":"polite3","dialogueGroup":"Dialogo B (una persona che non conosci e il signor Ricchi, all’ingresso dello studio)","prompt":"Buongiorno, signor Ricchi, ___ entrare un momento?","options":[{"value":"posso","label":"posso"},{"value":"può","label":"può"}],"answer":"posso","hintIt":"Chi parla chiede il permesso di entrare per sé: usa posso.","hintRu":"Говорящий просит разрешения войти сам: используй posso."},
+          {"id":"polite4","dialogueGroup":"Dialogo B (una persona che non conosci e il signor Ricchi, all’ingresso dello studio)","prompt":"Prego, ___ accomodarsi pure.","options":[{"value":"può","label":"può"},{"value":"puoi","label":"puoi"}],"answer":"può","hintIt":"Con il signor Ricchi si usa la forma di cortesia: può accomodarsi.","hintRu":"При обращении к господину Рикки используется вежливая форма: può accomodarsi."},
+          {"id":"polite5","dialogueGroup":"Dialogo B (una persona che non conosci e il signor Ricchi, all’ingresso dello studio)","prompt":"Come ___ chiama?","options":[{"value":"si","label":"si"},{"value":"ti","label":"ti"}],"answer":"si","hintIt":"Con Lei, il verbo riflessivo si usa con si: si chiama.","hintRu":"С Lei возвратный глагол употребляется с si: si chiama."},
+          {"id":"polite6","dialogueGroup":"Dialogo C (tra amici in gruppo)","prompt":"Ragazzi, oggi non piove: ___ fare un giro in centro?","options":[{"value":"volete","label":"volete"},{"value":"vogliono","label":"vogliono"}],"answer":"volete","hintIt":"Ragazzi corrisponde a voi: usa volete.","hintRu":"Ragazzi соответствует voi: используй volete."},
+          {"id":"polite7","dialogueGroup":"Dialogo C (tra amici in gruppo)","prompt":"Sì, restiamo fuori ___ il pomeriggio!","options":[{"value":"tutto","label":"tutto"},{"value":"tutta","label":"tutta"}],"answer":"tutto","hintIt":"Pomeriggio è maschile: usa tutto.","hintRu":"Pomeriggio — слово мужского рода: используй tutto."},
+          {"id":"polite8","dialogueGroup":"Dialogo D (con uno sconosciuto per strada)","prompt":"Scusi, ___ dire dov’è la stazione?","options":[{"value":"puoi","label":"puoi"},{"value":"può","label":"può"}],"answer":"può","hintIt":"Con uno sconosciuto si usa la forma di cortesia Lei: può.","hintRu":"При обращении к незнакомому человеку используется вежливая форма Lei: può."},
+          {"id":"polite9","dialogueGroup":"Dialogo D (con uno sconosciuto per strada)","prompt":"Mi dispiace, non lo so: non abito qui ___ la settimana.","options":[{"value":"tutta","label":"tutta"},{"value":"tutto","label":"tutto"}],"answer":"tutta","hintIt":"Settimana è femminile: usa tutta.","hintRu":"Settimana — слово женского рода: используй tutta."}
+        ]
+      },
+      {
+        "id": "dialoghi_contesto",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "title": "3. Dialoghi e scelte in contesto",
+        "instructions": "🇮🇹 Scegli o completa la forma corretta in base al contesto del dialogo o della frase.\n🇷🇺 Выберите или впишите верную форму в зависимости от контекста диалога или фразы.",
+        "items": [
+          {"id":"dialogue1","prompt":"— Buongiorno, signor Ricchi, ___ entrare? — Sì, prego, entri pure.","options":[{"value":"posso","label":"posso"},{"value":"può","label":"può"},{"value":"vuole","label":"vuole"}],"answer":"posso","hintIt":"Chi parla chiede il permesso di entrare per sé: usa posso.","hintRu":"Говорящий просит разрешения войти сам: используй posso."},
+          {"id":"dialogue2","prompt":"— Scusi, professore, ___ aiutarmi con questo esercizio? — Certamente!","options":[{"value":"puoi","label":"puoi"},{"value":"può","label":"può"},{"value":"vuole","label":"vuole"}],"answer":"può","hintIt":"Ti rivolgi al professore con la forma di cortesia Lei.","hintRu":"Ты обращаешься к преподавателю на вежливое Lei."},
+          {"id":"dialogue3","prompt":"Riccardo non esce oggi perché ___ finire il capitolo entro sera.","options":[{"value":"vuole","label":"vuole"},{"value":"deve","label":"deve"},{"value":"può","label":"può"}],"answer":"deve","hintIt":"Finire il capitolo entro sera è una necessità.","hintRu":"Закончить главу до вечера — необходимость."},
+          {"id":"dialogue4","prompt":"Ragazzi, ___ fare una pausa dopo un’ora di studio?","options":[{"value":"volete","label":"volete"},{"value":"vogliono","label":"vogliono"},{"value":"dovete","label":"dovete"}],"answer":"volete","hintIt":"Ragazzi corrisponde a voi: la domanda chiede che cosa desiderate fare.","hintRu":"Ragazzi соответствует voi: вопрос о том, чего вы хотите."},
+          {"id":"time_from","prompt":"La mattina lavoro sempre ___ otto.","options":[{"value":"dalle","label":"dalle"},{"value":"alle","label":"alle"}],"answer":"dalle","hintIt":"Per indicare l’inizio di un intervallo si usa dalle.","hintRu":"Чтобы обозначить начало временного промежутка, используется dalle."},
+          {"id":"time_to","prompt":"Lavoro dalle otto ___ dodici.","options":[{"value":"dalle","label":"dalle"},{"value":"alle","label":"alle"}],"answer":"alle","hintIt":"Per indicare la fine dell’intervallo si usa alle.","hintRu":"Чтобы обозначить конец временного промежутка, используется alle."}
+        ]
+      },
+      {
+        "id": "racconto_giornata",
+        "aiCorrectionMode": "section",
+        "title": "4. Micro-produzione guidata · La mia giornata",
+        "instructions": "🇮🇹 Scrivi 3 o 4 frasi al presente per raccontare com’è una tua giornata (una giornata tipica oppure quella di oggi), usando almeno un’espressione di tempo e, se vuoi, un verbo modale.\n🇷🇺 Напишите 3–4 предложения в настоящем времени о том, как проходит ваш день (обычный день или сегодняшний), используя хотя бы одно выражение времени и, по желанию, модальный глагол.\n\nSpunti (facoltativi):\nLa mattina mi sveglio alle… e…\nNel pomeriggio devo / voglio / posso…\nLa sera…",
+        "aiConsegna": "Valuta un testo di 3 o 4 frasi in italiano al presente che descrive una giornata tipica o quella di oggi. Verifica la comprensibilità, la coniugazione e concordanza del presente, l’uso eventuale dei modali con infinito e almeno un’espressione temporale.",
+        "aiInstructions": "Sei un tutor di italiano per uno studente russofono A1. Valuta in ordine: 1) comprensibilità per un madrelingua italiano, criterio principale; sii clemente con grammatica e ortografia e ignora la punteggiatura se non impedisce di capire; 2) coniugazione del presente, concordanza soggetto-verbo e uso eventuale di modali + infinito o della forma di cortesia; 3) espressioni di tempo e preposizioni di durata (tutta la mattina, tutto il pomeriggio, tutto il giorno, dalle… alle…). Rispondi in russo, in modo breve, con un voto indicativo in percentuale, un punto di forza e gli errori più importanti spiegati concisamente. Non riscrivere tutto il testo corretto.",
+        "textareaRows": 4,
+        "items": [{"id":"daily_routine","prompt":"Racconta la tua giornata."}]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

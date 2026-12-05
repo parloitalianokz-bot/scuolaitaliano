@@ -2,8 +2,11 @@
   "use strict";
 
   const firebaseConfig = {
+    apiKey: "AIzaSyBbOOnXPeSgqV_oT7uXdAEioU4Ha9nkbSY",
+    authDomain: "esercizi-parlo-italiano.firebaseapp.com",
     databaseURL: "https://esercizi-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "esercizi-parlo-italiano"
+    projectId: "esercizi-parlo-italiano",
+    appId: "1:499443551452:web:0e05cb85de9f9ade897819"
   };
   const TEACHER_PINS = { Antonio: "2202", Assel: "2109" };
   const dataNode = document.getElementById("session-data");
@@ -80,6 +83,62 @@
 
   function safeFirebaseKey(value) {
     return String(value).replace(/[.#$\/[\]]/g, "_");
+  }
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  async function ensureFirebase() {
+    if (!window.firebase) await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+    if (!window.firebase?.database) await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js");
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    return firebase.database();
+  }
+
+  function dataUnitNumber(data) {
+    const fromId = String(data.id || "").match(/^u(\\d{3})_/i)?.[1];
+    const fromPath = location.pathname.match(/u_(\\d{3})/i)?.[1];
+    return Number(fromId || fromPath);
+  }
+
+  function groupEntries(value) {
+    return Array.isArray(value) ? value : Object.values(value || {});
+  }
+
+  async function verifyAccountAccess(data, database, groupId, teacherMode) {
+    if (session?.loginVerified !== true || !groupId) return false;
+    if (teacherMode) {
+      if (session.isTeacher !== true || !TEACHER_PINS[session.teacher]) return false;
+    } else if (session.isTeacher !== false || !session.name) {
+      return false;
+    }
+
+    const unitNumber = dataUnitNumber(data);
+    if (!Number.isInteger(unitNumber)) return false;
+    const groupSnapshot = await database.ref(`configurazioneScuola/gruppi/${safeFirebaseKey(groupId)}`).once("value");
+    const group = groupSnapshot.val();
+    if (!group) return false;
+
+    if (teacherMode) {
+      const allowedThrough = Number(group.unitNumber ?? 1);
+      return Number.isFinite(allowedThrough) && allowedThrough >= unitNumber;
+    }
+
+    const studentName = String(session.name).trim();
+    const activeStudent = groupEntries(group.studenti).find(student => student?.nome === studentName);
+    const inactiveStudent = groupEntries(group.studentiInattivi).find(student => student?.nome === studentName);
+    if (!activeStudent && !inactiveStudent) return false;
+    const allowedThrough = inactiveStudent
+      ? Number(inactiveStudent.unitNumber ?? group.unitNumber ?? 1)
+      : Number(group.unitNumber ?? 1);
+    return Number.isFinite(allowedThrough) && allowedThrough >= unitNumber;
   }
 
   function element(tag, className, text) {
@@ -285,9 +344,9 @@
     const current = savedAnswer(section.id, item.id);
     if (item.context) card.appendChild(element("p", "session-item-context", item.context));
 
-    if (section.type === "inline_gap_fill" || item.type === "inline_gap_fill" || isStory) {
-      const row = isStory ? card : element("div", "session-inline-row");
-      if (!isStory) row.appendChild(element("span", "session-inline-number", `${index + 1}.`));
+           if (section.type === "inline_gap_fill" || item.type === "inline_gap_fill" || isStory) {
+         const row = isStory ? card : element("div", "session-inline-row");
+         if (!isStory && !section.hideItemNumbers) row.appendChild(element("span", "session-inline-number", `${index + 1}.`));
               if (item.image) {
 
         const image = document.createElement("img");
@@ -347,15 +406,93 @@
       }
       if (!isStory) card.appendChild(row);
     } else {
-      const promptText = /^\s*\d+[.)]\s/.test(item.prompt)
-        ? item.prompt
-        : `${index + 1}. ${item.prompt}`;
-      const prompt = element("p", `session-prompt${section.presentation === "blog" ? " session-blog-prompt" : ""}`, promptText);
-      card.appendChild(prompt);
+      let inlineSelectSlot = null;
+      if (item.prompt) {
+        const promptText = /^\s*\d+[.)]\s/.test(item.prompt) || section.hideItemNumbers
+          ? item.prompt
+          : `${index + 1}. ${item.prompt}`;
+        const prompt = element("p", `session-prompt${section.presentation === "blog" ? " session-blog-prompt" : ""}`);
+        if (section.inlineSelects && (section.type === "select_match" || item.type === "select_match") && promptText.includes("___")) {
+          const fragments = promptText.split("___");
+          prompt.appendChild(document.createTextNode(fragments[0]));
+          inlineSelectSlot = document.createElement("span");
+          inlineSelectSlot.className = "session-inline-select-slot";
+          prompt.appendChild(inlineSelectSlot);
+          prompt.appendChild(document.createTextNode(fragments.slice(1).join("___")));
+        } else {
+          prompt.textContent = promptText;
+        }
+        card.appendChild(prompt);
+      }
 
-      if (section.type === "select_match" || item.type === "select_match") {
+      if (section.type === "word_order" || item.type === "word_order") {
+        const words = item.words || [];
+        const savedOrder = String(current || "").split(",").filter(Boolean).map(Number);
+        const order = savedOrder.filter(token => Number.isInteger(token) && token >= 0 && token < words.length);
+        const orderBox = element("div", "session-word-order-answer");
+        orderBox.setAttribute("aria-label", "Parole inserite nella frase");
+        orderBox.setAttribute("aria-live", "polite");
+        const bankLabel = element("p", "session-word-order-label", "Parole disponibili — clicca per inserirle:");
+        const bank = element("div", "session-word-order-bank");
+        const feedback = element("p", "session-auto-feedback");
+        feedback.setAttribute("role", "status");
+        feedback.setAttribute("aria-live", "polite");
+        feedback.hidden = true;
+        const renderWords = () => {
+          orderBox.replaceChildren();
+          order.forEach((token, position) => {
+            const word = element("button", "session-word-order-token in-answer", words[token]);
+            word.type = "button";
+            word.disabled = !canStudentEdit();
+            word.setAttribute("aria-label", `Rimuovi «${words[token]}» dalla frase`);
+            word.addEventListener("click", () => {
+              order.splice(position, 1);
+              feedback.hidden = true;
+              orderBox.classList.remove("is-correct", "is-incorrect");
+              scheduleAnswerSave(section.id, item.id, order.join(","), true);
+              renderWords();
+            });
+            orderBox.appendChild(word);
+          });
+          bank.replaceChildren();
+          words.forEach((wordText, token) => {
+            if (order.includes(token)) return;
+            const word = element("button", "session-word-order-token", wordText);
+            word.type = "button";
+            word.disabled = !canStudentEdit();
+            word.setAttribute("aria-label", `Inserisci «${wordText}» nella frase`);
+            word.addEventListener("click", () => {
+              order.push(token);
+              feedback.hidden = true;
+              orderBox.classList.remove("is-correct", "is-incorrect");
+              scheduleAnswerSave(section.id, item.id, order.join(","), true);
+              renderWords();
+            });
+            bank.appendChild(word);
+          });
+        };
+        renderWords();
+        const controls = element("div", "session-word-order-controls");
+        const verify = element("button", "", "Verifica la frase / Проверить");
+        verify.type = "button";
+        verify.disabled = !canStudentEdit();
+        verify.addEventListener("click", () => {
+          const expected = item.correctOrder || [];
+          const correct = order.length === expected.length && expected.every((token, position) => token === order[position]);
+          orderBox.classList.toggle("is-correct", correct);
+          orderBox.classList.toggle("is-incorrect", !correct);
+          feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+          feedback.textContent = correct
+            ? "✓ Frase corretta! Отлично, предложение составлено правильно!"
+            : `🇮🇹 Non ancora. ${item.hintIt || "Controlla l’ordine delle parole."}\\n🇷🇺 Пока неверно. ${item.hintRu || "Проверь порядок слов."}`;
+          feedback.hidden = false;
+          scheduleAnswerSave(section.id, item.id, order.join(","), true);
+        });
+        controls.appendChild(verify);
+        card.append(bankLabel, orderBox, bank, controls, feedback);
+      } else if (section.type === "select_match" || item.type === "select_match") {
         const select = document.createElement("select");
-        select.className = "session-match-select";
+        select.className = `session-match-select${inlineSelectSlot ? " is-inline" : ""}`;
         select.disabled = !canStudentEdit();
         select.setAttribute("aria-label", item.prompt);
         const placeholder = document.createElement("option");
@@ -394,7 +531,12 @@
           updateMatchFeedback();
           persistAnswer(section.id, item.id, select.value);
         });
-        card.append(select, feedback);
+        if (inlineSelectSlot) {
+          inlineSelectSlot.replaceWith(select);
+          card.appendChild(feedback);
+        } else {
+          card.append(select, feedback);
+        }
         if (current !== "") updateMatchFeedback();
       } else if (section.type === "true_false" || item.type === "true_false") {
         window.CompitiVeroFalsoND.renderStudent(card, {
@@ -406,6 +548,29 @@
         });
       } else if (item.type === "choice" || (item.options && item.options.length)) {
         const choices = element("div", "session-options");
+        const choiceLabels = [];
+        const feedback = section.autoCorrection === "color-feedback" ? element("p", "session-auto-feedback") : null;
+        if (feedback) {
+          feedback.setAttribute("role", "status");
+          feedback.setAttribute("aria-live", "polite");
+          feedback.hidden = true;
+        }
+        const updateChoiceFeedback = () => {
+          if (!feedback) return;
+          const selected = choices.querySelector("input:checked");
+          choiceLabels.forEach(label => label.classList.remove("is-correct", "is-incorrect"));
+          if (!selected) {
+            feedback.hidden = true;
+            return;
+          }
+          const correct = selected.value === String(item.answer ?? "");
+          selected.closest(".session-option")?.classList.add(correct ? "is-correct" : "is-incorrect");
+          feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+          feedback.textContent = correct
+            ? "✓ Risposta corretta! / Правильно!"
+            : `🇮🇹 Non ancora. ${item.hintIt || "Rileggi la frase e controlla la risposta."}\\n🇷🇺 Пока неверно. ${item.hintRu || "Перечитай предложение и проверь ответ."}`;
+          feedback.hidden = false;
+        };
         (item.options || section.options || []).forEach((option, optionIndex) => {
           const label = element("label", "session-option");
           const input = document.createElement("input");
@@ -414,17 +579,26 @@
           input.value = String(option.value ?? optionIndex);
           input.checked = String(current) === input.value;
           input.disabled = !canStudentEdit();
-          input.addEventListener("change", () => persistAnswer(section.id, item.id, input.value));
+          input.addEventListener("change", () => {
+            persistAnswer(section.id, item.id, input.value);
+            updateChoiceFeedback();
+          });
           label.append(input, document.createTextNode(option.label ?? option));
           choices.appendChild(label);
+          choiceLabels.push(label);
         });
         card.appendChild(choices);
+        if (feedback) {
+          card.appendChild(feedback);
+          if (current !== "") updateChoiceFeedback();
+        }
       } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = current;
-        textarea.maxLength = 3000;
+                 const textarea = document.createElement("textarea");
+         textarea.value = current;
+         textarea.rows = Number(section.textareaRows || item.textareaRows || 2);
+         textarea.maxLength = 3000;
         textarea.disabled = !canStudentEdit();
-        textarea.setAttribute("aria-label", item.prompt);
+        textarea.setAttribute("aria-label", item.prompt || section.title || "Risposta");
         if (section.aiCorrectionMode === "section") textarea.dataset.aiCorrectionItem = String(item.id);
         if (section.presentation === "blog") textarea.classList.add("session-blog-answer");
         textarea.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, textarea.value));
@@ -591,7 +765,7 @@
           result.textContent = "Completa tutti i campi prima della verifica.";
           return;
         }
-        const transcript = fields.map(({ item, field }, index) => `${index + 1}. ${item.prompt}\n${field.value.trim()}`).join("\n\n");
+                 const transcript = fields.map(({ item, field }, index) => `${item.prompt ? `${index + 1}. ${item.prompt}\n` : ""}${field.value.trim()}`).join("\n\n");
         button.disabled = true;
         button.textContent = "Analisi in corso...";
         result.hidden = false;
@@ -641,7 +815,8 @@
   function renderTeacherItem(section, item, index) {
     const card = element("div", "session-item");
     if (item.context) card.appendChild(element("p", "session-item-context", item.context));
-    card.appendChild(element("p", "session-prompt", `${index + 1}. ${item.prompt}`));
+    const promptText = section.hideItemNumbers ? item.prompt : `${index + 1}. ${item.prompt}`;
+    card.appendChild(element("p", "session-prompt", promptText));
     const saved = savedAnswer(section.id, item.id);
     let answer = saved;
     if ((section.type === "true_false" || item.type === "true_false") && answer !== "") {
@@ -1162,12 +1337,28 @@
          } else if (section.presentation === "whatsapp" && !isTeacher) {
            itemContainer = renderWhatsAppResponses(section, sectionNode);
          } else {
-                      (section.items || []).forEach((item, index) => {
-
-            itemContainer.appendChild(isTeacher
-              ? renderTeacherItem(section, item, index)
-              : renderStudentItem(section, item, index));
-         });
+                                             const items = section.items || [];
+          let dialogueGroup = null;
+          let dialogueGroupName = "";
+          items.forEach((item, index) => {
+            if (item.dialogueGroup) {
+              if (!dialogueGroup || dialogueGroupName !== item.dialogueGroup) {
+                dialogueGroup = element("div", "session-dialogue-group");
+                dialogueGroupName = item.dialogueGroup;
+                dialogueGroup.appendChild(element("p", "session-dialogue-heading", dialogueGroupName));
+                itemContainer.appendChild(dialogueGroup);
+              }
+              dialogueGroup.appendChild(isTeacher
+                ? renderTeacherItem(section, item, index)
+                : renderStudentItem(section, item, index));
+            } else {
+              dialogueGroup = null;
+              dialogueGroupName = "";
+              itemContainer.appendChild(isTeacher
+                ? renderTeacherItem(section, item, index)
+                : renderStudentItem(section, item, index));
+            }
+          });
        }
        if (section.aiCorrectionMode === "section") renderSectionAICorrection(section, sectionNode, itemContainer);
        root.appendChild(sectionNode);
@@ -1280,20 +1471,22 @@
     try {
       const data = JSON.parse(dataNode.textContent);
       document.title = `${data.title} · Compiti a casa`;
-      if (!assignmentId) {
-        isPreview = true;
-        render();
-        return;
-      }
-      if (!window.firebase) throw new Error("Firebase non disponibile.");
-      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-      const db = firebase.database();
       isTeacher = params.get("teacherReview") === "1";
       const groupId = isTeacher ? params.get("group") : session?.group;
       if (isTeacher && (!session?.isTeacher || !TEACHER_PINS[session.teacher] || !groupId || !params.get("student"))) {
         throw new Error("Parametri di revisione non validi. Riapri il compito dalla gestione compiti.");
       }
-      if (!isTeacher && (!session?.group || !session?.name)) throw new Error("Accedi dalla pagina principale per aprire questo compito.");
+
+      const db = await ensureFirebase();
+      if (!await verifyAccountAccess(data, db, groupId, isTeacher)) {
+        location.replace(new URL("../../index.html", location.href).href);
+        return;
+      }
+      if (!assignmentId) {
+        isPreview = true;
+        render();
+        return;
+      }
 
       assignmentRef = db.ref(`compiti/gruppi/${groupId}/assegnazioni/${assignmentId}`);
       const assignmentSnapshot = await assignmentRef.once("value");
