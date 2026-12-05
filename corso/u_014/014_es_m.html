@@ -9,12 +9,6 @@
   <link rel="stylesheet" href="../shared/speech-exercise.css?v=3" />
   <link rel="stylesheet" href="fondo.css" />
   <style>
-    .unit-gate { margin: 18px 0 28px; padding: 18px; border: 1px solid #d8e5d8; border-radius: 18px; background: var(--primary-light); text-align: center; }
-    .unit-gate p { margin: 0 0 10px; color: var(--primary-dark); }
-    .unit-gate a, .unit-gate button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin: 4px; padding: 9px 18px; border: 0; border-radius: 10px; background: var(--primary-dark); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-    .unit-gate a[aria-disabled="true"] { background: #879187; cursor: not-allowed; pointer-events: none; }
-    .unit-gate button:disabled { opacity: .6; cursor: wait; }
-    #unit-next-status { margin: 10px 0 0; color: var(--text-muted); font-size: .9rem; }
   </style>
 </head>
 <body data-page-key="014_es_m">
@@ -53,16 +47,9 @@
         <button id="previous-question" type="button">← Precedente</button>
         <span id="question-progress" class="slide-progress" aria-live="polite"></span>
         <button id="next-question" type="button">Successiva →</button>
-        <a id="next-exercise" href="#unit-gate" hidden>Vai allo sblocco dell’Unità 15 ↓</a>
       </nav>
     </section>
 
-    <section class="unit-gate" id="unit-gate" aria-labelledby="unit-next-heading" hidden>
-      <p id="unit-next-heading"><strong>Hai terminato l’Unità 14!</strong></p>
-      <button id="unlock-unit-next" type="button" hidden>🔓 Sblocca l’Unità 15 per il gruppo</button>
-      <a id="unit-next-link" href="../u_015/015_lettura.html" aria-disabled="true" tabindex="-1">Vai all’Unità 15 →</a>
-      <p id="unit-next-status" role="status" aria-live="polite">Unità 15 bloccata: attendi l’autorizzazione dell’insegnante.</p>
-    </section>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -209,84 +196,6 @@
       cards
     });
 
-    (() => {
-      const session = window.ParloSession || {};
-      const isTeacher = Boolean(session.isTeacher);
-      const safeGroup = session.safeGroup || "";
-      const unitGate = document.getElementById("unit-gate");
-      const unlockBtn = document.getElementById("unlock-unit-next");
-      const nextLink = document.getElementById("unit-next-link");
-      const statusEl = document.getElementById("unit-next-status");
-      const progressBar = document.getElementById("exercise-progress");
-      const targetUnit = 15;
-      let groupUnitNumber = 0;
-      let db = null;
-      let groupRef = null;
-
-      function syncGateVisibility() {
-        const steps = progressBar ? [...progressBar.querySelectorAll(".progress-step")] : [];
-        unitGate.hidden = steps[cards.length - 1]?.getAttribute("aria-current") !== "step";
-      }
-
-      function renderGateState() {
-        const unlocked = groupUnitNumber >= targetUnit;
-        nextLink.setAttribute("aria-disabled", String(!unlocked));
-        nextLink.tabIndex = unlocked ? 0 : -1;
-        unlockBtn.hidden = !isTeacher || !safeGroup || safeGroup === "sconosciuto" || unlocked;
-        statusEl.textContent = unlocked
-          ? "Unità 15 sbloccata per il gruppo."
-          : isTeacher
-            ? "L’Unità 15 è bloccata per il gruppo."
-            : "Unità 15 bloccata: attendi l’autorizzazione dell’insegnante.";
-      }
-
-      nextLink.addEventListener("click", event => {
-        if (groupUnitNumber < targetUnit) event.preventDefault();
-      });
-
-      if (window.firebase && safeGroup && safeGroup !== "sconosciuto") {
-        db = window.ParloModes ? ParloModes.initFirebase() : firebase.database();
-        if (db) {
-          groupRef = db.ref(`configurazioneScuola/gruppi/${safeGroup}`);
-          groupRef.child("unitNumber").on("value", snapshot => {
-            groupUnitNumber = Number(snapshot.val()) || 0;
-            renderGateState();
-          }, () => {
-            statusEl.textContent = "Impossibile verificare l’autorizzazione per l’Unità 15.";
-          });
-
-          unlockBtn.addEventListener("click", async () => {
-            if (!isTeacher || !groupRef) return;
-            unlockBtn.disabled = true;
-            statusEl.textContent = "Salvataggio dello sblocco…";
-            try {
-              const result = await groupRef.child("unitNumber").transaction(current =>
-                Math.max(Number(current) || 0, targetUnit)
-              );
-              if (!result.committed) throw new Error("Aggiornamento non completato");
-              const unlockedUnit = Number(result.snapshot.val()) || targetUnit;
-              await db.ref(`esercizi/gruppi/${safeGroup}/unitNumber`).transaction(current =>
-                Math.max(Number(current) || 0, unlockedUnit)
-              );
-              groupUnitNumber = unlockedUnit;
-              renderGateState();
-            } catch (_) {
-              statusEl.textContent = "Errore durante lo sblocco dell’Unità 15.";
-            } finally {
-              unlockBtn.disabled = false;
-            }
-          });
-        }
-      }
-
-      new MutationObserver(syncGateVisibility).observe(progressBar, {
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["aria-current"]
-      });
-      requestAnimationFrame(syncGateVisibility);
-      renderGateState();
-    })();
   </script>
 </body>
 </html>
