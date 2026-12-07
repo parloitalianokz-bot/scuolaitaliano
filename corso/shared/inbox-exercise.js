@@ -116,14 +116,20 @@
       const marker = /⟦([^⟧]+)⟧/g;
       let lastIndex = 0;
       let match;
+      const appendText = value => {
+        value.split("\n").forEach((line, lineIndex) => {
+          if (lineIndex) element.appendChild(document.createElement("br"));
+          if (line) element.appendChild(document.createTextNode(line));
+        });
+      };
       while ((match = marker.exec(text))) {
-        element.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        appendText(text.slice(lastIndex, match.index));
         const underline = document.createElement("u");
         underline.textContent = match[1];
         element.appendChild(underline);
         lastIndex = marker.lastIndex;
       }
-      element.appendChild(document.createTextNode(text.slice(lastIndex)));
+      appendText(text.slice(lastIndex));
     };
     const slots = questions.map((question, index) => ({
       id: `card_${index}`,
