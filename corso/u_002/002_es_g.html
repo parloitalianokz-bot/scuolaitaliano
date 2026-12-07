@@ -39,10 +39,10 @@
     .audio-row{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:9px;border-radius:11px;background:var(--primary-light);color:var(--primary-dark);font-weight:700}
     .audio-button{min-height:40px;padding:8px 14px;border:0;border-radius:9px;background:var(--primary);color:white;font:inherit;font-weight:800;cursor:pointer}
     .audio-button:hover:not(:disabled){background:var(--primary-dark)}.audio-button:disabled{opacity:.5;cursor:not-allowed}
-    .image-grid{display:grid;width:min(100%,520px);max-height:60vh;grid-template-columns:1fr;gap:8px;overflow-y:auto;padding:4px;overscroll-behavior:contain}
+    .image-grid{display:grid;width:min(100%,520px);grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px}
     .image-choice{display:flex;width:100%;min-width:0;flex-direction:column;align-items:center;gap:4px;padding:5px;border:2px solid transparent;border-radius:12px;background:#fff;color:var(--primary-dark);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
     .image-choice:hover:not(:disabled){transform:translateY(-2px);border-color:#a8c49f}
-    .image-choice img{display:block;width:100%;height:clamp(116px,36vw,224px);object-fit:contain;border-radius:8px;background:#f7f7f1}
+    .image-choice img{display:block;width:100%;height:clamp(72px,12vw,110px);object-fit:contain;border-radius:8px;background:#f7f7f1}
     .image-choice:disabled{cursor:default;opacity:.75}
     .image-choice.selected{border-color:var(--accent);background:#fff8f2}
     .image-choice.correct{border-color:var(--success);background:var(--success-bg)}
@@ -59,7 +59,7 @@
     .progress-track{height:7px;margin-top:10px;overflow:hidden;border-radius:99px;background:#e8eee6}
     .progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--primary),#a8c49f);transition:width .2s}
     .audio-unlock{display:block;margin:10px auto 0;padding:7px 11px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--primary-dark);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
-    @media(max-width:430px){body{padding:14px 7px}.hero{padding:19px 11px}.card{padding:9px}.slide-item{gap:8px;padding:9px}.image-grid{gap:5px}.image-choice{padding:3px;font-size:.7rem}.image-choice img{height:clamp(108px,36vw,152px)}.audio-row{padding:7px;font-size:.88rem}}
+    @media(max-width:430px){body{padding:14px 7px}.hero{padding:19px 11px}.card{padding:9px}.slide-item{gap:8px;padding:9px}.image-grid{gap:5px}.image-choice{padding:3px;font-size:.7rem}.image-choice img{height:clamp(60px,18vw,78px)}.audio-row{padding:7px;font-size:.88rem}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
   <link rel="stylesheet" href="fondo.css?v=1" />
@@ -252,8 +252,15 @@
       audio.play().then(() => { soundEnabled = true; }).catch(() => {
         setSaveStatus("Il browser ha bloccato l’audio. Tocca «Abilita l’audio condiviso» su questo dispositivo.",true);
       });
-      const command = {id:`${Date.now()}_${clientId}`,slide:index,actor:clientId,createdAt:Date.now()};
+            const command = {id:`${Date.now()}_${clientId}`,action:"play",slide:index,actor:clientId,createdAt:Date.now()};
       answersRef.child("audioCommand").set(command).catch(() => setSaveStatus("Impossibile sincronizzare l’audio. Controlla la connessione.",true));
+    }
+    function stopAudio() {
+      if (!writerMatchesCurrent() || !answersRef) return;
+      audio.pause();
+      audio.currentTime = 0;
+      const command = {id:`${Date.now()}_${clientId}`,action:"stop",actor:clientId,createdAt:Date.now()};
+      answersRef.child("audioCommand").set(command).catch(() => setSaveStatus("Impossibile sincronizzare lo stop audio. Controlla la connessione.",true));
     }
     function enableRemoteAudio() {
       audio.src = slides[activeSlide].audio;
@@ -290,15 +297,21 @@
         title.textContent = `Ascolto ${index+1} · Scegli chi parla`;
         const audioRow = document.createElement("div");
         audioRow.className = "audio-row";
-        const playButton = document.createElement("button");
+                const playButton = document.createElement("button");
         playButton.type = "button";
         playButton.className = "audio-button";
-        playButton.textContent = "▶ Ascolta";
+        playButton.textContent = "▶ Play";
         playButton.disabled = !writerMatchesCurrent() || !answersRef;
         playButton.addEventListener("click",() => playAudioForSlide(index));
+        const stopButton = document.createElement("button");
+        stopButton.type = "button";
+        stopButton.className = "audio-button";
+        stopButton.textContent = "■ Stop";
+        stopButton.disabled = !writerMatchesCurrent() || !answersRef;
+        stopButton.addEventListener("click",stopAudio);
         const audioLabel = document.createElement("span");
         audioLabel.textContent = "Traccia audio";
-        audioRow.append(playButton,audioLabel);
+        audioRow.append(playButton,stopButton,audioLabel);
         const grid = document.createElement("div");
         grid.className = "image-grid";
         const selected = answers[String(index)]?.selected || "";
@@ -423,14 +436,19 @@
           const command = data.audioCommand;
           if (command?.id && command.id !== lastAudioCommand) {
             lastAudioCommand = command.id;
-            if (command.actor !== clientId && Number.isInteger(Number(command.slide)) && slides[Number(command.slide)]) {
-              audio.pause();
-              audio.src = slides[Number(command.slide)].audio;
-              audio.currentTime = 0;
-              audio.play().catch(() => {
-                soundEnabled = false;
-                setSaveStatus("Riproduzione ricevuta: abilita l’audio su questo dispositivo per ascoltare.",true);
-              });
+                        if (command.actor !== clientId) {
+              if (command.action === "stop") {
+                audio.pause();
+                audio.currentTime = 0;
+              } else if (Number.isInteger(Number(command.slide)) && slides[Number(command.slide)]) {
+                audio.pause();
+                audio.src = slides[Number(command.slide)].audio;
+                audio.currentTime = 0;
+                audio.play().catch(() => {
+                  soundEnabled = false;
+                  setSaveStatus("Riproduzione ricevuta: abilita l’audio su questo dispositivo per ascoltare.",true);
+                });
+              }
             }
           }
           updateAssignmentStatus();
