@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 16, Sessione 5: possessivi e forme di cortesia in situazioni quotidiane.">
+  <title>Unità 16 · Sessione 5</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: radial-gradient(ellipse at 50% -12%, rgba(111,151,116,.18), transparent 42%), #f5f1e7; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 70px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation button { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation button.is-active, .session-navigation button:hover { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-gap-input, .session-match-select { max-width: 100%; min-height: 42px; margin: 0 4px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 9px; background: #fff; color: inherit; font: inherit; vertical-align: baseline; }
+    .session-gap-input { width: 10rem; text-align: center; }
+    .session-gap-input.is-correct, .session-match-select.is-correct, textarea.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-gap-input.is-incorrect, .session-match-select.is-incorrect, textarea.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section { border-radius: 14px; } .session-item { padding: 12px; } .session-gap-input { width: 8rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u016_s5",
+    "title": "Unità 16 · Sessione 5",
+    "eyebrow": "🏠 Compiti a casa · Unità 16 · Sessione 5",
+    "instructions": "Possessivi e forme di cortesia in situazioni quotidiane: autobus, tram e bar.",
+    "sections": [
+      {
+        "id": "scusi_possessivo_s5",
+        "type": "select_match",
+        "inlineSelects": true,
+        "hideItemNumbers": true,
+        "autoCorrection": "exact",
+        "title": "1. Abbinamento: possessivo + Scusi / Scusa / Scusate",
+        "instructions": "В ситуациях истории «Il portafoglio» (автобус, трамвай, бар) выберите подходящие формы обращения и притяжательного слова.",
+        "items": [
+          {"id":"pair1","prompt":"«___, signora, ha dimenticato il ___ portafoglio su questo sedile?»","selects":[{"options":[{"value":"Scusi","label":"Scusi"},{"value":"Scusa","label":"Scusa"},{"value":"Scusate","label":"Scusate"}],"answer":"Scusi"},{"options":[{"value":"Suo","label":"Suo"},{"value":"suo","label":"suo"},{"value":"tuo","label":"tuo"},{"value":"vostro","label":"vostro"}],"answer":["Suo","suo"]}],"hintIt":"Con «signora» si usa la forma cortese Scusi; il portafoglio è Suo.","hintRu":"При обращении «signora» используется вежливая форма Scusi; портмоне — её (Suo)."},
+          {"id":"pair2","prompt":"«___, Luca, questo biglietto è ___ o è di Marco?»","selects":[{"options":[{"value":"Scusi","label":"Scusi"},{"value":"Scusa","label":"Scusa"},{"value":"Scusate","label":"Scusate"}],"answer":"Scusa"},{"options":[{"value":"tuo","label":"tuo"},{"value":"mio","label":"mio"},{"value":"vostro","label":"vostro"}],"answer":"tuo"}],"hintIt":"Luca è un amico: Scusa. Il biglietto è suo: tuo.","hintRu":"Лука — друг: Scusa. Билет принадлежит ему: tuo."},
+          {"id":"pair3","prompt":"«___, signori, quei bagagli vicino alla porta sono ___?»","selects":[{"options":[{"value":"Scusi","label":"Scusi"},{"value":"Scusa","label":"Scusa"},{"value":"Scusate","label":"Scusate"}],"answer":"Scusate"},{"options":[{"value":"vostri","label":"vostri"},{"value":"nostri","label":"nostri"},{"value":"loro","label":"loro"}],"answer":"vostri"}],"hintIt":"«Signori» indica più persone: Scusate; i bagagli sono vostri.","hintRu":"«Signori» — обращение к нескольким людям: Scusate; багаж — их (vostri)."},
+          {"id":"pair4","prompt":"«___, signor Casini, il ___ documento è dentro la busta.»","selects":[{"options":[{"value":"Scusi","label":"Scusi"},{"value":"Scusa","label":"Scusa"},{"value":"Scusate","label":"Scusate"}],"answer":"Scusi"},{"options":[{"value":"Suo","label":"Suo"},{"value":"tuo","label":"tuo"},{"value":"loro","label":"loro"}],"answer":"Suo"}],"hintIt":"Con «signor Casini» si usa Scusi; il documento è Suo.","hintRu":"При обращении «signor Casini» используется Scusi; документ — его (Suo)."},
+          {"id":"pair5","prompt":"«___, ragazzi, non prendete il ___ caffè per sbaglio: il vostro è qui!»","selects":[{"options":[{"value":"Scusi","label":"Scusi"},{"value":"Scusa","label":"Scusa"},{"value":"Scusate","label":"Scusate"}],"answer":"Scusate"},{"options":[{"value":"nostro","label":"nostro"},{"value":"vostro","label":"vostro"},{"value":"loro","label":"loro"}],"answer":"nostro"}],"hintIt":"«Ragazzi» indica un gruppo: Scusate. Il caffè di chi parla è nostro; quello dei ragazzi è vostro.","hintRu":"«Ragazzi» — обращение к группе: Scusate. Кофе говорящего — nostro, а кофе ребят — vostro."},
+          {"id":"pair6","prompt":"«___, Anna, hai visto i ___ occhiali sul tavolo del bar?»","selects":[{"options":[{"value":"Scusi","label":"Scusi"},{"value":"Scusa","label":"Scusa"},{"value":"Scusate","label":"Scusate"}],"answer":"Scusa"},{"options":[{"value":"miei","label":"miei"},{"value":"tuoi","label":"tuoi"},{"value":"suoi","label":"suoi"}],"answer":"miei"}],"hintIt":"Anna è un’amica: Scusa. Gli occhiali appartengono a chi parla: miei.","hintRu":"Анна — подруга: Scusa. Очки принадлежат говорящему: miei."}
+        ]
+      },
+      {
+        "id": "possessivi_articoli_s5",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "2. Possessivo e articolo (quando serve)",
+        "instructions": "Вставьте притяжательное слово и артикль, где он нужен. Согласуйте их с предметом или родственником; помните о правиле артикля с названиями родства.",
+        "items": [
+          {"id":"possGap1","prompt":"Sul tram il signor Casini controlla ___ biglietto.","answer":"il suo","hintIt":"Biglietto è maschile singolare; il signor Casini controlla il suo biglietto.","hintRu":"Biglietto — мужской род, единственное число: il suo biglietto."},
+          {"id":"possGap2","prompt":"___ mamma e io prendiamo sempre quel tram per andare al parco.","answer":"mia","hintIt":"Con il nome di parentela singolare mamma, di norma non si mette l’articolo: mia mamma.","hintRu":"С названием родственника в единственном числе обычно артикль не ставится: mia mamma."},
+          {"id":"possGap3","prompt":"I turisti cercano ___ mappa.","answer":"la loro","hintIt":"Mappa è femminile singolare: la loro mappa.","hintRu":"Mappa — женский род, единственное число: la loro mappa."},
+          {"id":"possGap4","prompt":"I turisti cercano ___ biglietti.","answer":"i loro","hintIt":"Biglietti è maschile plurale: i loro biglietti.","hintRu":"Biglietti — мужской род, множественное число: i loro biglietti."},
+          {"id":"possGap5","prompt":"Oggi esco con ___ genitori e andiamo al cinema.","answer":"i miei","hintIt":"Con genitori al plurale si usa l’articolo: i miei genitori.","hintRu":"С genitori во множественном числе используется артикль: i miei genitori."},
+          {"id":"possGap6","prompt":"A casa non trovo più ___ ombrello: forse è rimasto sull’autobus.","answer":"il mio","hintIt":"Ombrello è maschile singolare: il mio ombrello.","hintRu":"Ombrello — мужской род, единственное число: il mio ombrello."},
+          {"id":"possGap7","prompt":"Ragazzi, ___ zia abita vicino alla stazione del tram?","answer":"vostra","hintIt":"Con zia al singolare non si mette l’articolo: vostra zia.","hintRu":"С zia в единственном числе артикль не ставится: vostra zia."},
+          {"id":"possGap8","prompt":"Paolo controlla sempre ___ fermata prima di scendere.","answer":"la sua","hintIt":"Fermata è femminile singolare: la sua fermata.","hintRu":"Fermata — женский род, единственное число: la sua fermata."}
+        ]
+      },
+      {
+        "id": "trasformazione_possessivi_s5",
+        "type": "open_response",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "textareaRows": 2,
+        "title": "3. Trasformazione di persona del possessivo",
+        "instructions": "В каждой фразе измените притяжательное слово и, если необходимо, артикль, перестроив реплику под нового обладателя или обращение и сохраняя смысл. Образец: «È il mio portafoglio.» (tu) → «È il tuo portafoglio.»",
+        "items": [
+          {"id":"transform1","prompt":"«Questo è il mio posto vicino al finestrino.» (Lei) →","answer":"Questo è il Suo posto vicino al finestrino.","answers":["Questo è il Suo posto vicino al finestrino."],"hintIt":"Con Lei, mio diventa Suo.","hintRu":"При обращении на Lei форма mio меняется на Suo."},
+          {"id":"transform2","prompt":"«La nostra borsa è sul tavolo in cucina.» (voi) →","answer":"La vostra borsa è sul tavolo in cucina.","answers":["La vostra borsa è sul tavolo in cucina."],"hintIt":"Con voi, nostra diventa vostra; l’articolo la resta invariato.","hintRu":"Для voi форма nostra меняется на vostra; артикль la не меняется."},
+          {"id":"transform3","prompt":"«Mia sorella aspetta alla fermata dell’autobus.» (noi) →","answer":"Nostra sorella aspetta alla fermata dell’autobus.","answers":["Nostra sorella aspetta alla fermata dell’autobus.","La nostra sorella aspetta alla fermata dell’autobus."],"hintIt":"Con noi, mia diventa nostra; con sorella al singolare normalmente non si usa l’articolo.","hintRu":"Для noi форма mia меняется на nostra; с sorella в единственном числе обычно артикль не ставится."},
+          {"id":"transform4","prompt":"«Il Suo giornale è sul sedile, signora.» (loro) →","answer":"Il loro giornale è sul sedile, signora.","answers":["Il loro giornale è sul sedile, signora."],"hintIt":"Per indicare il possesso di loro si usa loro; l’articolo il resta invariato.","hintRu":"Для владельцев loro используется loro; артикль il не меняется."},
+          {"id":"transform5","prompt":"«Non toccare il tuo zaino con le mani sporche.» (voi) →","answer":"Non toccate il vostro zaino con le mani sporche.","answers":["Non toccate il vostro zaino con le mani sporche."],"hintIt":"Con voi, usa l’imperativo non toccate e il possessivo vostro.","hintRu":"Для voi используй императив non toccate и притяжательное vostro."}
+        ]
+      },
+      {
+        "id": "dialogo_possessivi_s5",
+        "type": "open_response",
+        "textareaRows": 5,
+        "title": "4. Un breve dialogo al bar, sull’autobus o sul tram",
+        "instructions": "Напишите короткий диалог или сценку (3–4 реплики). Представьте, что кто-то находит или спрашивает о вещи и уточняет, кому она принадлежит. Используйте хотя бы одно обращение (Scusi / Scusa / Scusate) и притяжательные слова в разных формах или лицах.",
+        "items": [
+          {"id":"dialogoFinale","prompt":"Напишите свой вариант (3–4 реплики):","placeholder":"— Scusi, questo è il Suo portafoglio?\n— No, il mio è nella borsa.\n— ...\n— ...","textareaRows":5}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script>
+    (() => {
+      if (true) {
+        const runtime = document.createElement("script");
+        runtime.src = "../motori/session-runtime.js";
+        document.body.appendChild(runtime);
+        return;
+      }
+      const data = JSON.parse(document.getElementById("session-data").textContent);
+      const root = document.getElementById("session-app");
+      const make = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+      };
+      let active = 0;
+      const normalize = value => String(value || "").toLocaleLowerCase("it").replace(/[’‘`]/g, "'").replace(/[^\\p{L}\\p{N}\\s']/gu, " ").replace(/\\s+/g, " ").trim();
+      function render() {
+        root.replaceChildren();
+        root.appendChild(make("p", "session-instructions", "ANTEPRIMA LOCALE · Le risposte non vengono salvate."));
+        const heading = make("header", "session-heading");
+        heading.append(make("p", "session-eyebrow", data.eyebrow), make("h1", "", data.title), make("p", "session-intro", data.instructions));
+        root.appendChild(heading);
+        const nav = make("nav", "session-navigation");
+        nav.setAttribute("aria-label", "Navigazione esercizi");
+        data.sections.forEach((section, index) => {
+          const tab = make("button", index === active ? "is-active" : "", String(index + 1));
+          tab.type = "button";
+          tab.setAttribute("aria-label", section.title);
+          tab.addEventListener("click", () => { active = index; render(); });
+          nav.appendChild(tab);
+        });
+        root.appendChild(nav);
+        data.sections.forEach((section, sectionIndex) => {
+          const sectionNode = make("section", "session-section");
+          sectionNode.hidden = sectionIndex !== active;
+          sectionNode.append(make("h2", "", section.title), make("p", "session-instructions", section.instructions));
+          (section.items || []).forEach(item => {
+            const card = make("div", "session-item");
+            card.appendChild(make("p", "session-prompt", item.prompt || ""));
+            if (section.type === "select_match" && Array.isArray(item.selects)) {
+              const prompt = card.querySelector(".session-prompt");
+              const fragments = String(item.prompt).split("___");
+              const feedback = make("p", "session-auto-feedback");
+              const selects = [];
+              let savedValues = [];
+              try { savedValues = JSON.parse(item.savedAnswer || "[]"); } catch {}
+              prompt.textContent = "";
+              item.selects.forEach((definition, index) => {
+                prompt.appendChild(document.createTextNode(fragments[index] || ""));
+                const select = document.createElement("select");
+                select.className = "session-match-select";
+                select.setAttribute("aria-label", `${item.prompt || "Risposta"} (${index + 1})`);
+                const placeholder = document.createElement("option");
+                placeholder.value = "";
+                placeholder.textContent = "— Scegli —";
+                select.appendChild(placeholder);
+                definition.options.forEach(option => {
+                  const choice = document.createElement("option");
+                  choice.value = String(option.value ?? option);
+                  choice.textContent = option.label ?? option;
+                  select.appendChild(choice);
+                });
+                select.value = savedValues[index] || "";
+                selects.push(select);
+                prompt.appendChild(select);
+              });
+              prompt.appendChild(document.createTextNode(fragments.slice(item.selects.length).join("___")));
+              feedback.hidden = true;
+              const check = () => {
+                const values = selects.map(select => select.value);
+                const complete = values.every(Boolean);
+                const correct = complete && item.selects.every((definition, index) => (Array.isArray(definition.answer) ? definition.answer : [definition.answer]).includes(values[index]));
+                selects.forEach((select, index) => {
+                  const accepted = Array.isArray(item.selects[index].answer) ? item.selects[index].answer : [item.selects[index].answer];
+                  select.classList.toggle("is-correct", Boolean(values[index]) && accepted.includes(values[index]));
+                  select.classList.toggle("is-incorrect", Boolean(values[index]) && !accepted.includes(values[index]));
+                });
+                feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+                feedback.textContent = correct ? "✓ Risposta corretta! / Правильно!" : `🇮🇹 Non ancora. ${item.hintIt}\n🇷🇺 Пока неверно. ${item.hintRu}`;
+                feedback.hidden = !complete || correct;
+              };
+              selects.forEach(select => select.addEventListener("change", check));
+              card.appendChild(feedback);
+            } else if (section.type === "select_match") {
+              const prompt = card.querySelector(".session-prompt");
+              const fragments = String(item.prompt).split("___");
+              prompt.textContent = "";
+              prompt.appendChild(document.createTextNode(fragments[0]));
+              const select = document.createElement("select");
+              select.className = "session-match-select";
+              select.setAttribute("aria-label", item.prompt || "Risposta");
+              const placeholder = document.createElement("option");
+              placeholder.value = "";
+              placeholder.textContent = "— Scegli la risposta —";
+              select.appendChild(placeholder);
+              (item.options || section.options || []).forEach(option => {
+                const choice = document.createElement("option");
+                choice.value = String(option.value ?? option);
+                choice.textContent = option.label ?? option;
+                select.appendChild(choice);
+              });
+              const feedback = make("p", "session-auto-feedback");
+              feedback.hidden = true;
+              select.addEventListener("change", () => {
+                const value = select.value;
+                if (!value) {
+                  select.classList.remove("is-correct", "is-incorrect");
+                  feedback.hidden = true;
+                  return;
+                }
+                const correct = value === String(item.answer ?? "");
+                select.classList.toggle("is-correct", correct);
+                select.classList.toggle("is-incorrect", !correct);
+                feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+                feedback.textContent = correct ? "✓ Risposta corretta! / Правильно!" : `🇮🇹 Non ancora. ${item.hintIt}\n🇷🇺 Пока неверно. ${item.hintRu}`;
+                feedback.hidden = correct;
+              });
+              prompt.append(select, document.createTextNode(fragments.slice(1).join("___")));
+              card.appendChild(feedback);
+            } else if (section.type === "inline_gap_fill") {
+              const prompt = card.querySelector(".session-prompt");
+              const fragments = String(item.prompt).split("___");
+              prompt.textContent = "";
+              prompt.appendChild(document.createTextNode(fragments[0]));
+              const input = document.createElement("input");
+              input.className = "session-gap-input";
+              input.type = "text";
+              const feedback = make("p", "session-auto-feedback");
+              feedback.hidden = true;
+              const check = () => {
+                const value = normalize(input.value);
+                if (!value) { input.classList.remove("is-correct", "is-incorrect"); feedback.hidden = true; return; }
+                const correct = value === normalize(item.answer);
+                input.classList.toggle("is-correct", correct);
+                input.classList.toggle("is-incorrect", !correct);
+                feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+                feedback.textContent = correct ? "✓ Risposta corretta! / Правильно!" : `🇮🇹 Non ancora. ${item.hintIt}\n🇷🇺 Пока неверно. ${item.hintRu}`;
+                feedback.hidden = correct;
+              };
+              input.addEventListener("change", check);
+              input.addEventListener("blur", check);
+              prompt.append(input, document.createTextNode(fragments.slice(1).join("___")));
+              card.appendChild(feedback);
+            } else {
+              const answer = document.createElement("textarea");
+              answer.rows = Number(item.textareaRows || section.textareaRows || 2);
+              answer.placeholder = item.placeholder || "";
+              card.appendChild(answer);
+              if (section.autoCorrection === "exact") {
+                const feedback = make("p", "session-auto-feedback");
+                feedback.hidden = true;
+                const check = () => {
+                  if (!normalize(answer.value)) { answer.classList.remove("is-correct", "is-incorrect"); feedback.hidden = true; return; }
+                  const accepted = (item.answers || [item.answer]).filter(Boolean).map(normalize);
+                  const correct = accepted.includes(normalize(answer.value));
+                  answer.classList.toggle("is-correct", correct);
+                  answer.classList.toggle("is-incorrect", !correct);
+                  feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+                  feedback.textContent = correct ? "✓ Risposta corretta! / Правильно!" : `🇮🇹 Non ancora. ${item.hintIt || "Rileggi la frase e controlla la forma."}\n🇷🇺 Пока неверно. ${item.hintRu || "Перечитай предложение и проверь форму."}`;
+                  feedback.hidden = correct;
+                };
+                answer.addEventListener("blur", check);
+                answer.addEventListener("change", check);
+                card.appendChild(feedback);
+              }
+            }
+            sectionNode.appendChild(card);
+          });
+          root.appendChild(sectionNode);
+        });
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

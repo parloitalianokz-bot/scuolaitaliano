@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 16, Sessione 3: presente indicativo e imperativo.">
+  <title>Unità 16 · Sessione 3</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: radial-gradient(ellipse at 50% -12%, rgba(111,151,116,.18), transparent 42%), #f5f1e7; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 70px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation button { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); }
+    .session-navigation button.is-active, .session-navigation button:hover { background: var(--green); color: white; }
+    .session-section[hidden], .session-feedback[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border: 1px solid #e2e8df; border-radius: 9px; background: #fff; cursor: pointer; }
+    .session-option input { margin-top: 5px; accent-color: var(--green); }
+    .session-option.is-correct, .session-match-select.is-correct, textarea.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-option.is-incorrect, .session-match-select.is-incorrect, textarea.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-match-select { width: min(100%, 38rem); min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 9px; background: white; color: inherit; font: inherit; cursor: pointer; }
+    .session-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section { border-radius: 14px; } .session-item { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u016_s3",
+    "title": "Unità 16 · Sessione 3",
+    "eyebrow": "🏠 Compiti a casa · Unità 16 · Sessione 3",
+    "instructions": "Presente indicativo e imperativo: riconoscere le forme e usarle in contesto.",
+    "sections": [
+      {
+        "id": "presente_o_imperativo",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "title": "1. Presente Indicativo o Imperativo?",
+        "instructions": "Прочитайте фразы по мотивам сцен с автобусом, трамваем и баром. Определите, что выражает глагол — факт / привычку / описание (Presente Indicativo) или побуждение / указание / просьбу / запрет (Imperativo) — и выберите нужный вариант.",
+        "options": [
+          {"value":"presente","label":"Presente Indicativo"},
+          {"value":"imperativo","label":"Imperativo"}
+        ],
+        "items": [
+          {"id":"tense1","prompt":"Ogni mattina Marco prende l'autobus delle otto per andare in centro.","answer":"presente","hintIt":"«Ogni mattina» indica un’abitudine: prende descrive un fatto abituale.","hintRu":"«Ogni mattina» указывает на привычку: prende описывает регулярное действие."},
+          {"id":"tense2","prompt":"Marco, prendi l'autobus delle otto oggi, perché il tram è fermo!","answer":"imperativo","hintIt":"Ci si rivolge direttamente a Marco e gli si dà un’indicazione: prendi è imperativo.","hintRu":"Здесь прямо обращаются к Marco и дают указание: prendi — повелительное наклонение."},
+          {"id":"tense4","prompt":"Non lasciamo il portafoglio su quel tavolo: andiamo a sederci lì in fondo.","answer":"imperativo","hintIt":"È una proposta che include chi parla e chi ascolta: non lasciamo e andiamo sono imperativi di noi.","hintRu":"Это совместное предложение говорящего и собеседника: non lasciamo и andiamo — императив noi."},
+          {"id":"tense3","prompt":"Di solito al bar non lasciamo mai il portafoglio sul tavolo.","answer":"presente","hintIt":"«Di solito» descrive un’abitudine: non lasciamo è presente indicativo.","hintRu":"«Di solito» описывает привычку: non lasciamo стоит в Presente Indicativo."},
+          {"id":"tense5","prompt":"Il signor Casini, guarda sempre con attenzione dove mette le cose.","answer":"presente","hintIt":"Il soggetto «Il signor Casini» è espresso e «sempre» descrive un’abitudine: guarda è presente indicativo.","hintRu":"Подлежащее «Il signor Casini» названо, а «sempre» указывает на привычку: guarda — настоящее время."},
+          {"id":"tense6","prompt":"Signor Casini, guardi qui sotto il sedile, per favore!","answer":"imperativo","hintIt":"«Per favore» introduce una richiesta cortese rivolta a Lei: guardi è imperativo.","hintRu":"«Per favore» сопровождает вежливую просьбу к Lei: guardi — повелительная форма."},
+          {"id":"tense8","prompt":"Ragazzi, non correte sul tram quando frena!","answer":"imperativo","hintIt":"È un divieto rivolto a più persone: non correte è imperativo voi.","hintRu":"Это запрет, обращённый к нескольким людям: non correte — императив voi."},
+          {"id":"tense7","prompt":"I bambini sul tram non corrono quasi mai quando c'è molta gente.","answer":"presente","hintIt":"La frase descrive il comportamento abituale dei bambini: non corrono è presente indicativo.","hintRu":"Предложение описывает обычное поведение детей: non corrono — Presente Indicativo."},
+          {"id":"tense9","prompt":"Ogni sera i passeggeri scendono alla fermata centrale.","answer":"presente","hintIt":"«Ogni sera» indica un’azione abituale: scendono è presente indicativo.","hintRu":"«Ogni sera» указывает на регулярное действие: scendono стоит в настоящем времени."},
+          {"id":"tense10","prompt":"Signora, scenda pure qui se deve andare verso il bar.","answer":"imperativo","hintIt":"La forma cortese Lei dà un’indicazione: scenda è imperativo.","hintRu":"Вежливая форма Lei передаёт указание: scenda — повелительное наклонение."}
+        ]
+      },
+      {
+        "id": "trova_intruso",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "2. Trova l'intruso e correggi",
+        "instructions": "В каждой группе из трёх фраз две реплики подходят к ситуации/правилу, а одна ошибочна (по выбору Presente / Imperativo или по форме обращения). Отметьте лишнюю фразу (intruso).",
+        "items": [
+          {"id":"odd1","prompt":"(Описание привычки на «ты»)","options":[{"value":"A","label":"A. Ogni giorno controlli lo zaino prima di uscire."},{"value":"B","label":"B. Di solito lasci il telefono nella tasca interna."},{"value":"C","label":"C. Ora non controllare lo zaino, scendiamo subito!"}],"answer":"C","hintIt":"La situazione richiede un’abitudine al presente indicativo con tu; C è invece un ordine all’imperativo.","hintRu":"Нужно описать привычку с tu в настоящем времени; в C вместо этого дан приказ."},
+          {"id":"odd2","prompt":"(Вежливое обращение к незнакомцу на «Вы») ","options":[{"value":"A","label":"A. Scusi, signore, guardi qui un momento."},{"value":"B","label":"B. Fa attenzione, hai lasciato il giornale."},{"value":"C","label":"C. Non apra subito quel pacchetto, signore."}],"answer":"B","hintIt":"Con un estraneo si usa la forma cortese Lei; «fa’» e «hai» si rivolgono invece a tu.","hintRu":"С незнакомым человеком используется вежливая форма Lei; «fa’» и «hai» обращены к tu."},
+          {"id":"odd3","prompt":"(Предложение «мы» у бара)","options":[{"value":"A","label":"A. Entriamo al bar e prendiamo un caffè."},{"value":"B","label":"B. Andiamo a controllare se c'è un posto libero."},{"value":"C","label":"C. Entrate al bar e prendete un caffè da soli."}],"answer":"C","hintIt":"La situazione richiede una proposta condivisa con noi; «entrate» e «prendete» sono forme rivolte a voi.","hintRu":"Нужно совместное предложение с noi; «entrate» и «prendete» — формы обращения к voi."},
+          {"id":"odd4","prompt":"(Запрет на «ты» в трамвае)","options":[{"value":"A","label":"A. Non toccare quella borsa sul pavimento!"},{"value":"B","label":"B. Non tocchi quella borsa sul pavimento!"},{"value":"C","label":"C. Fermati e non toccare niente."}],"answer":"B","hintIt":"Per il divieto con tu si usa non + infinito: non toccare. Non tocchi è la forma cortese Lei.","hintRu":"Для запрета с tu используется non + инфинитив: non toccare. Non tocchi — вежливая форма Lei."},
+          {"id":"odd5","prompt":"(Констатация факта о пассажирах)","options":[{"value":"A","label":"A. Molti passeggeri aspettano il tram alla fermata."},{"value":"B","label":"B. Spesso i turisti sul tram guardano la mappa con attenzione."},{"value":"C","label":"C. Aspettate il tram alla fermata ogni giorno."}],"answer":"C","hintIt":"La situazione richiede un fatto o un’abitudine al presente indicativo; aspettate è un imperativo rivolto a voi.","hintRu":"Нужно сообщить факт или привычку в настоящем времени; aspettate — приказ для voi."}
+        ]
+      },
+      {
+        "id": "intenzioni_comunicative",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "title": "3. Abbina la frase all'intenzione comunicativa",
+        "instructions": "Соедините каждую реплику (1–6) с подходящим коммуникативным намерением (A–F).",
+        "options": [
+          {"value":"A","label":"A. Привлечение внимания."},
+          {"value":"B","label":"B. Предупреждение для собеседника (неформально)."},
+          {"value":"C","label":"C. Совместное предложение."},
+          {"value":"D","label":"D. Описание регулярной привычки."},
+          {"value":"E","label":"E. Вежливое обращение (формально)."},
+          {"value":"F","label":"F. Указание (неформально)."}
+        ],
+        "items": [
+          {"id":"intent1","prompt":"«Attento, non lasciare il portafoglio lì: qualcuno può prenderlo.»","answer":"B"},
+          {"id":"intent2","prompt":"«Andiamo al bar qui all'angolo, così ci riposiamo cinque minuti.»","answer":"C"},
+          {"id":"intent3","prompt":"«Scusi, signora, ha perso questo guanto sul tram?»","answer":"E"},
+          {"id":"intent4","prompt":"«Guardate tutti il tabellone: il prossimo autobus parte tra due minuti.»","answer":"A"},
+          {"id":"intent5","prompt":"«Di solito prendo sempre questo autobus per tornare a casa.»","answer":"D"},
+          {"id":"intent6","prompt":"«Non aprire subito la busta: prima controlliamo chi l'ha lasciata.»","answer":"F"}
+        ]
+      },
+      {
+        "id": "produzione_imperativo",
+        "type": "open_response",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "textareaRows": 2,
+        "title": "4. Trasforma il fatto in una battuta all'imperativo",
+        "instructions": "Для каждой ситуации дано описание того, что обычно происходит или делает герой. Напишите на итальянском короткую реплику в повелительном наклонении, обращённую к собеседнику/группе в конкретном моменте сцены.",
+        "items": [
+          {"id":"write1","prompt":"(Обычно Марко забывает билет в кармане → скажите ему сейчас в автобусе проверить билет)\nFatto: Di solito Marco dimentica il biglietto nella tasca.\nImperativo: «","answer":"Marco, controlla il biglietto.","answers":["Marco, controlla il biglietto.","Controlla il biglietto, Marco.","Controlla il biglietto."],"textareaRows":2,"hintIt":"Rivolgiti a Marco con tu e usa l’imperativo affermativo di controllare.","hintRu":"Обратитесь к Marco на tu и используйте утвердительную форму imperativo от controllare."},
+          {"id":"write2","prompt":"(Обычно пассажиры громко говорят на остановке → попросите группу говорить тише сейчас)\nFatto: Spesso i passeggeri parlano ad alta voce alla fermata.\nImperativo: «","answer":"Ragazzi, parlate più piano, per favore.","answers":["Ragazzi, parlate più piano, per favore.","Parlate più piano, per favore.","Parlate piano, per favore."],"textareaRows":2,"hintIt":"La richiesta è rivolta a un gruppo: usa voi, parlando più piano.","hintRu":"Просьба обращена к группе: используйте форму voi и попросите говорить тише."},
+          {"id":"write3","prompt":"(Обычно синьор Казини не смотрит под сиденье → вежливо попросите его посмотреть сейчас)\nFatto: Di solito il signor Casini non guarda sotto il sedile.\nImperativo: «","answer":"Signor Casini, guardi sotto il sedile, per favore.","answers":["Signor Casini, guardi sotto il sedile, per favore.","Signor Casini, guardi sotto il sedile.","Guardi sotto il sedile, per favore."],"textareaRows":2,"hintIt":"Usa la forma cortese Lei dell’imperativo di guardare: guardi.","hintRu":"Используйте вежливую форму Lei от guardare: guardi."},
+          {"id":"write4","prompt":"(Обычно друзья проходят мимо бара не заходя → предложите пойти вместе в бар сейчас)\nFatto: Spesso gli amici passano davanti al bar senza fermarsi.\nImperativo: «","answer":"Andiamo al bar insieme.","answers":["Andiamo al bar insieme.","Entriamo al bar insieme.","Andiamo al bar a prendere un caffè insieme."],"textareaRows":2,"hintIt":"Per fare una proposta condivisa, usa la forma noi: andiamo o entriamo.","hintRu":"Для совместного предложения используйте форму noi: andiamo или entriamo."},
+          {"id":"write5","prompt":"(Обычно друг забывает зонт в трамвае → предложите ему проверить сейчас)\nFatto: Spesso l'amico dimentica l'ombrello sul tram.\nImperativo: «","answer":"Controlla se hai dimenticato l'ombrello sul tram.","answers":["Controlla se hai dimenticato l'ombrello sul tram.","Controlla di non aver dimenticato l'ombrello sul tram.","Controlla se l'ombrello è sul tram."],"textareaRows":2,"hintIt":"Rivolgiti all’amico con tu e usa l’imperativo di controllare.","hintRu":"Обратитесь к другу на tu и используйте повелительную форму controllare."}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      if (true) {
+        const helper = document.createElement("script");
+        helper.src = "../motori/vero-falso-nondetto.js";
+        helper.onload = () => {
+          const runtime = document.createElement("script");
+          runtime.src = "../motori/session-runtime.js";
+          document.body.appendChild(runtime);
+        };
+        document.body.appendChild(helper);
+        return;
+      }
+
+      const data = JSON.parse(document.getElementById("session-data").textContent);
+      const root = document.getElementById("session-app");
+      const make = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+      };
+      let activeSection = 0;
+      const normalize = value => String(value || "").toLocaleLowerCase("it").normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "").replace(/[’‘`]/g, "'")
+        .replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+      const shuffled = values => {
+        const result = [...values];
+        for (let index = result.length - 1; index > 0; index--) {
+          const other = Math.floor(Math.random() * (index + 1));
+          [result[index], result[other]] = [result[other], result[index]];
+        }
+        return result;
+      };
+
+      function render() {
+        root.replaceChildren();
+        root.appendChild(make("p", "session-instructions", "ANTEPRIMA LOCALE · Le risposte non vengono salvate."));
+        const heading = make("header", "session-heading");
+        heading.append(make("p", "session-eyebrow", data.eyebrow), make("h1", "", data.title), make("p", "session-intro", data.instructions));
+        root.appendChild(heading);
+        const navigation = make("nav", "session-navigation");
+        navigation.setAttribute("aria-label", "Navigazione esercizi");
+        data.sections.forEach((section, index) => {
+          const tab = make("button", index === activeSection ? "is-active" : "", String(index + 1));
+          tab.type = "button";
+          tab.setAttribute("aria-label", section.title);
+          tab.addEventListener("click", () => { activeSection = index; render(); });
+          navigation.appendChild(tab);
+        });
+        root.appendChild(navigation);
+
+        data.sections.forEach((section, sectionIndex) => {
+          const sectionNode = make("section", "session-section");
+          sectionNode.hidden = sectionIndex !== activeSection;
+          sectionNode.append(make("h2", "", section.title), make("p", "session-instructions", section.instructions));
+          (section.items || []).forEach(item => {
+            const card = make("div", "session-item");
+            if (item.prompt) card.appendChild(make("p", "session-prompt", item.prompt));
+            const feedback = make("p", "session-feedback");
+            feedback.setAttribute("role", "status");
+            feedback.setAttribute("aria-live", "polite");
+            feedback.hidden = true;
+            const showFeedback = (input, value) => {
+              if (!value) { input.classList.remove("is-correct", "is-incorrect"); feedback.hidden = true; return; }
+              const correct = (item.answers || [item.answer]).map(normalize).includes(normalize(value));
+              input.classList.toggle("is-correct", correct);
+              input.classList.toggle("is-incorrect", !correct);
+              feedback.className = `session-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+              feedback.textContent = correct ? "✓ Risposta corretta! / Правильно!" : `🇮🇹 Non ancora. ${item.hintIt || "Rileggi la frase e controlla la risposta."}\n🇷🇺 Пока неверно. ${item.hintRu || "Перечитай фразу и проверь ответ."}`;
+              feedback.hidden = false;
+            };
+            if (section.type === "select_match") {
+              const select = document.createElement("select");
+              select.className = "session-match-select";
+              select.setAttribute("aria-label", item.prompt || "Risposta");
+              const blank = document.createElement("option"); blank.value = ""; blank.textContent = "— Scegli la risposta —"; select.appendChild(blank);
+              const selectOptions = item.options || section.options || [];
+              (section.shuffleOptions ? shuffled(selectOptions) : selectOptions).forEach(option => { const entry = document.createElement("option"); entry.value = option.value; entry.textContent = option.label; select.appendChild(entry); });
+              select.addEventListener("change", () => {
+                if (section.autoCorrection === "color") {
+                  select.classList.toggle("is-correct", select.value === item.answer);
+                  select.classList.toggle("is-incorrect", Boolean(select.value) && select.value !== item.answer);
+                  return;
+                }
+                showFeedback(select, select.value);
+              });
+              card.append(select);
+              if (section.autoCorrection !== "color") card.appendChild(feedback);
+            } else if (section.type === "choice") {
+              const options = make("div", "session-options");
+              (item.options || []).forEach(option => {
+                const label = make("label", "session-option");
+                const radio = document.createElement("input"); radio.type = "radio"; radio.name = item.id; radio.value = option.value;
+                radio.addEventListener("change", () => showFeedback(label, radio.value));
+                label.append(radio, document.createTextNode(option.label)); options.appendChild(label);
+              });
+              card.append(options, feedback);
+            } else {
+              const answer = document.createElement("textarea"); answer.rows = Number(item.textareaRows || section.textareaRows || 2);
+              answer.addEventListener("input", () => { answer.classList.remove("is-correct", "is-incorrect"); feedback.hidden = true; });
+              answer.addEventListener("change", () => showFeedback(answer, answer.value));
+              answer.addEventListener("blur", () => showFeedback(answer, answer.value));
+              card.append(answer, feedback);
+            }
+            sectionNode.appendChild(card);
+          });
+          root.appendChild(sectionNode);
+        });
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
