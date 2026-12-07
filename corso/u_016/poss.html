@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 16 — Scheda grammaticale sui possessivi a schede: Di chi è?, tabella, confronto con russo e kazako, riconoscimento e pratica.">
+  <title>Unità 16 — I possessivi · Scheda grammaticale</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    .poss-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .poss-tab-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid #d8e5d8;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--primary-dark);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .18s, border-color .18s, color .18s;
+    }
+    .poss-tab-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .poss-tab-btn[aria-selected="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    .poss-slide {
+      display: grid;
+      gap: 16px;
+    }
+    .poss-slide h2 {
+      margin: 0;
+      color: var(--primary-dark);
+      font-size: 1.24rem;
+      line-height: 1.3;
+    }
+    .poss-slide p {
+      margin: 0;
+      line-height: 1.62;
+    }
+    .trilingual-card {
+      display: grid;
+      gap: 10px;
+      padding: 16px 18px;
+      border: 1px solid #d8e5d8;
+      border-radius: 16px;
+      background: #fbfdf9;
+    }
+    .trilingual-card .ru-text {
+      color: var(--text-muted);
+    }
+    .trilingual-card .kk-text {
+      color: #2f4f35;
+    }
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .quote-pill {
+      display: grid;
+      gap: 6px;
+      padding: 14px 16px;
+      border: 1px solid #dce8dc;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fff 0%, #f5faf3 100%);
+      box-shadow: 0 4px 12px rgba(34, 67, 39, .05);
+    }
+    .quote-pill .quote-who {
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--primary);
+    }
+    .quote-pill .quote-it {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .quote-pill .quote-sub {
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .mini-table-card {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #f8faf5;
+    }
+    .mini-table-card h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+    }
+    .poss-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .95rem;
+      background: #fff;
+    }
+    .poss-table th,
+    .poss-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .poss-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .rule-card {
+      display: grid;
+      gap: 8px;
+      padding: 14px 16px;
+      border: 1px solid #d8e5d8;
+      border-radius: 16px;
+      background: #fff;
+    }
+    .rule-card h4 {
+      margin: 0;
+      color: var(--primary-dark);
+      font-size: .98rem;
+    }
+    .rule-card ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.6;
+    }
+    .lang-box {
+      display: grid;
+      gap: 8px;
+      padding: 15px 17px;
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      background: #fbfdf9;
+      line-height: 1.6;
+    }
+    .poss-table select,
+    .practice-item select {
+      min-height: 48px;
+      padding: 10px 44px 10px 14px;
+      border: 1.5px solid #c9dac9;
+      border-radius: 12px;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%234b7052' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      color: var(--primary-dark);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      appearance: none;
+      transition: border-color .18s, box-shadow .18s, background-color .18s;
+    }
+    .poss-table select:hover,
+    .practice-item select:hover {
+      border-color: var(--primary);
+      background-color: #fbfdf9;
+    }
+    .poss-table select:focus-visible,
+    .practice-item select:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(76, 130, 82, .16);
+    }
+    .practice-item select {
+      width: min(100%, 520px);
+      justify-self: start;
+    }
+    .try-feedback {
+      margin-top: 8px;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .practice-item {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid #dce8dc;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fff 0%, #f8fbf6 100%);
+      box-shadow: 0 4px 14px rgba(34, 67, 39, .06);
+      transition: border-color .18s, box-shadow .18s, transform .18s;
+    }
+    .practice-item:hover {
+      border-color: #b9d2b9;
+      box-shadow: 0 8px 22px rgba(34, 67, 39, .09);
+      transform: translateY(-1px);
+    }
+    .practice-item > p {
+      line-height: 1.6;
+    }
+    .practice-feedback {
+      min-width: 0;
+      margin-top: 0;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+    @media (max-width: 640px) {
+      .poss-table {
+        display: block;
+        overflow-x: auto;
+      }
+      .practice-item {
+        padding: 15px;
+        border-radius: 15px;
+      }
+      .practice-item select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body data-page-key="016_poss" data-next-href="016_es_a.html" data-next-label="Vai agli esercizi →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 16 · Grammatica e pragmatica</span>
+      <h1>I possessivi</h1>
+      <p class="hero-subtitle">Schede interattive · Dalla domanda «Di chi è?» all’uso in contesto</p>
+    </header>
+
+    <section class="card" aria-label="Schede sui possessivi">
+      <nav id="poss-tabs" class="poss-tabs" role="tablist" aria-label="Sezioni della scheda grammaticale"></nav>
+
+      <!-- Scheda 1 -->
+      <div class="poss-slide" role="tabpanel">
+        <h2>1. «Di chi è?»</h2>
+
+        <div class="trilingual-card">
+          <p><span aria-hidden="true">🇮🇹 </span>Nel racconto <em>Il portafoglio</em>, il signor Casini cerca il proprietario dell’oggetto trovato per terra. Per chiedere e rispondere a chi appartiene qualcosa, usiamo gli <strong>aggettivi e pronomi possessivi</strong> (<em>mio, tuo, suo, Suo, nostro, vostro, loro</em>).</p>
+          <p class="ru-text" lang="ru"><span aria-hidden="true">🇷🇺 </span>В рассказе <em>Il portafoglio</em> синьор Казини ищет владельца найденного кошелька. Чтобы спросить и ответить, кому принадлежит вещь, в итальянском используются <strong>притяжательные прилагательные и местоимения</strong> (<em>mio, tuo, suo, Suo, nostro, vostro, loro</em>).</p>
+          <p class="kk-text" lang="kk"><span aria-hidden="true">🇰🇿 </span><em>Il portafoglio</em> әңгімесінде синьор Казини жерде жатқан әмиянның иесін іздейді. Бір заттың кімге тиесілі екенін сұрау және жауап беру үшін <strong>тәуелдік есімдіктерін</strong> (<em>mio, tuo, suo, Suo, nostro, vostro, loro</em>) қолданамыз.</p>
+        </div>
+
+        <div class="quote-grid">
+          <div class="quote-pill">
+            <span class="quote-who">Alla signora · cortesia (Lei)</span>
+            <span class="quote-it">«Questo portafoglio è Suo?»</span>
+            <span class="quote-sub">🇷🇺 «Этот кошелёк ваш?»<br>🇰🇿 «Мына әмиян сіздікі ме?»</span>
+          </div>
+          <div class="quote-pill">
+            <span class="quote-who">La risposta · prima persona</span>
+            <span class="quote-it">«No, non è mio.»</span>
+            <span class="quote-sub">🇷🇺 «Нет, он не мой.»<br>🇰🇿 «Жоқ, менікі емес.»</span>
+          </div>
+          <div class="quote-pill">
+            <span class="quote-who">Il finale a sorpresa</span>
+            <span class="quote-it">«È proprio mio!»</span>
+            <span class="quote-sub">🇷🇺 «Да он же мой собственный!»<br>🇰🇿 «Бұл өзімдікі екен ғой!»</span>
+          </div>
+        </div>
+
+        <div class="mini-table-card">
+          <h3>Osserva le frasi del racconto e prova subito</h3>
+          <p><span aria-hidden="true">🇮🇹 </span>Abbina chi parla (o a chi si parla) al possessivo corretto:<br>
+          <span class="ru-text" lang="ru"><span aria-hidden="true">🇷🇺 </span>Соотнесите ситуацию с нужным притяжательным словом:</span></p>
+          <table class="poss-table">
+            <thead>
+              <tr>
+                <th>Situazione nel racconto</th>
+                <th>Possessivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Il signor Casini parla con cortesia alla signora (<em>Lei</em>): <em>«È ______?»</em></td>
+                <td>
+                  <select data-expected="Suo" aria-label="Possessivo per Lei di cortesia">
+                    <option value="">Scegli… / Выберите…</option>
+                    <option value="mio">mio</option>
+                    <option value="Suo">Suo</option>
+                    <option value="nostro">nostro</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td>I turisti rispondono insieme (<em>noi</em>): <em>«No, non è ______.»</em></td>
+                <td>
+                  <select data-expected="nostro" aria-label="Possessivo per noi">
+                    <option value="">Scegli… / Выберите…</option>
+                    <option value="mio">mio</option>
+                    <option value="Suo">Suo</option>
+                    <option value="nostro">nostro</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td>Il signor Casini legge i documenti (<em>io</em>): <em>«È proprio ______!»</em></td>
+                <td>
+                  <select data-expected="mio" aria-label="Possessivo per io">
+                    <option value="">Scegli… / Выберите…</option>
+                    <option value="mio">mio</option>
+                    <option value="Suo">Suo</option>
+                    <option value="nostro">nostro</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="intro-feedback" class="try-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Scheda 2 -->
+      <div class="poss-slide" role="tabpanel" hidden>
+        <h2>2. I possessivi: forme e articolo</h2>
+
+                <div class="rule-grid" aria-label="Forme dei possessivi">
+          <div class="rule-card">
+            <h4>io</h4>
+            <ul>
+              <li>Maschile sing.: <strong>il mio</strong></li>
+              <li>Femminile sing.: <strong>la mia</strong></li>
+              <li>Maschile plur.: <strong>i miei</strong></li>
+              <li>Femminile plur.: <strong>le mie</strong></li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>tu</h4>
+            <ul>
+              <li>Maschile sing.: <strong>il tuo</strong></li>
+              <li>Femminile sing.: <strong>la tua</strong></li>
+              <li>Maschile plur.: <strong>i tuoi</strong></li>
+              <li>Femminile plur.: <strong>le tue</strong></li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>lui / lei / Lei</h4>
+            <ul>
+              <li>Maschile sing.: <strong>il suo (Suo)</strong></li>
+              <li>Femminile sing.: <strong>la sua (Sua)</strong></li>
+              <li>Maschile plur.: <strong>i suoi (Suoi)</strong></li>
+              <li>Femminile plur.: <strong>le sue (Sue)</strong></li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>noi</h4>
+            <ul>
+              <li>Maschile sing.: <strong>il nostro</strong></li>
+              <li>Femminile sing.: <strong>la nostra</strong></li>
+              <li>Maschile plur.: <strong>i nostri</strong></li>
+              <li>Femminile plur.: <strong>le nostre</strong></li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>voi</h4>
+            <ul>
+              <li>Maschile sing.: <strong>il vostro</strong></li>
+              <li>Femminile sing.: <strong>la vostra</strong></li>
+              <li>Maschile plur.: <strong>i vostri</strong></li>
+              <li>Femminile plur.: <strong>le vostre</strong></li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>loro</h4>
+            <ul>
+              <li>Maschile sing.: <strong>il loro</strong></li>
+              <li>Femminile sing.: <strong>la loro</strong></li>
+              <li>Maschile plur.: <strong>i loro</strong></li>
+              <li>Femminile plur.: <strong>le loro</strong></li>
+            </ul>
+          </div>
+        </div>
+
+              </div>
+
+      <!-- Scheda 3 -->
+      <div class="poss-slide" role="tabpanel" hidden>
+        <h2>3. Confronta con la tua lingua</h2>
+
+        <div class="lang-box">
+          <p><span aria-hidden="true">🇮🇹 </span><strong>Tre cose da ricordare in italiano:</strong><br>
+          1) Il possessivo prende il <strong>genere e il numero della cosa posseduta</strong>, non del possessore (<em>il suo portafoglio / la sua borsa</em> sia per un uomo sia per una donna).<br>
+          2) <strong>Loro</strong> non cambia mai forma: cambia solo l’articolo (<em>il loro borsello, la loro macchina, i loro documenti, le loro chiavi</em>).<br>
+          3) Per rafforzare il possesso («proprio mio / suo») si usa l’aggettivo invariabile <strong>proprio</strong> prima del possessivo (<em>«È proprio mio!»</em>).</p>
+        </div>
+
+        <div class="lang-box" lang="ru">
+          <p><span aria-hidden="true">🇷🇺 </span><strong>Сравните с русским языком:</strong><br>
+          1) В русском нет артиклей (<em>мой кошелёк</em>), а в итальянском артикль почти всегда нужен (<em>il mio portafoglio</em>).<br>
+          2) Формы <strong>suo / sua / suoi / sue</strong> переводят и «его», и «её», и вежливое «Ваш / Ваша» (пишется с заглавной буквы: <em>Suo, Sua</em>) — род зависит от самого предмета, а не от владельца!<br>
+          3) В русском мы легко говорим «он взял <em>свой</em> кошелёк», а в итальянском «свой» передаётся через обычный притяжательный (<em>il suo portafoglio</em>), а слово <strong>proprio</strong> добавляется для усиления: <em>«È proprio mio!»</em> («Да он же мой собственный!»).</p>
+        </div>
+
+        <div class="lang-box" lang="kk">
+          <p><span aria-hidden="true">🇰🇿 </span><strong>Қазақ тілімен салыстырып көр:</strong><br>
+          1) Қазақ тілінде меншікті білдіру үшін сөздің соңына <strong>тәуелдік жалғауы</strong> жалғанады (<em>менің әмияным, сенің сөмкең, оның құжаттары</em>), ал итальян тілінде зат есімнің алдына <strong>артикль + тәуелдік сөз</strong> қойылады (<em>il mio portafoglio, la tua borsa, i suoi documenti</em>).<br>
+          2) Қазақша <em>оның</em> ер адамға да, әйел адамға да бірдей қолданылатыны сияқты, итальянша <strong>suo / sua</strong> сөзінің тегі иесіне емес, заттың өзіне (<em>il suo portafoglio</em> — м.р., <em>la sua borsa</em> — ж.р.) байланысты өзгереді.<br>
+          3) <strong>Loro</strong> сөзі мүлде өзгермейді, тек алдындағы артикль өзгереді (<em>il loro biglietto, le loro chiavi</em>).</p>
+        </div>
+      </div>
+
+      <!-- Scheda 4 -->
+      <div class="poss-slide" role="tabpanel" hidden>
+        <h2>4. Quale scegliere?</h2>
+
+        <div class="trilingual-card">
+          <p><span aria-hidden="true">🇮🇹 </span>Leggi il contesto e scegli il possessivo adatto dal menu a tendina. Fai attenzione al possessore e all’articolo!</p>
+          <p class="ru-text" lang="ru"><span aria-hidden="true">🇷🇺 </span>Прочитайте ситуацию и выберите подходящее притяжательное слово из списка. Обратите внимание на владельца и артикль!</p>
+          <p class="kk-text" lang="kk"><span aria-hidden="true">🇰🇿 </span>Жағдаятты оқып, тізімнен дұрыс тәуелдік есімдігін таңдаңыз. Иесі мен артикльге назар аударыңыз!</p>
+        </div>
+
+        <div class="mini-table-card">
+          <table class="poss-table">
+            <thead>
+              <tr>
+                <th>Frase in contesto</th>
+                <th>Scegli il possessivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1.</strong> Il signor Casini apre il portafoglio e vede i documenti con la ______ foto.</td>
+                <td>
+                  <select data-expected="sua" aria-label="Frase 1: la sua foto">
+                    <option value="">Scegli… / Выберите…</option>
+                    <option value="mia">mia</option>
+                    <option value="sua">sua</option>
+                    <option value="loro">loro</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2.</strong> Sul tram, il signor Casini chiede a un bambino: «Scusa, questo smartphone è ______?»</td>
+                <td>
+                  <select data-expected="tuo" aria-label="Frase 2: è tuo">
+                    <option value="">Scegli… / Выберите…</option>
+                    <option value="tuo">tuo</option>
+                    <option value="Suo">Suo</option>
+                    <option value="vostro">vostro</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3.</strong> Gli studenti giapponesi guardano il borsello e dicono: «No, non è ______.»</td>
+                <td>
+                  <select data-expected="nostro" aria-label="Frase 3: non è nostro">
+                    <option value="">Scegli… / Выберите…</option>
+                    <option value="mio">mio</option>
+                    <option value="nostro">nostro</option>
+                    <option value="loro">loro</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4.</strong> I turisti hanno una mappa in mano: è la ______ mappa della città.</td>
+                <td>
+                  <select data-expected="loro" aria-label="Frase 4: la loro mappa">
+                    <option value="">Scegli… / Выберите…</option>
+                    <option value="sua">sua</option>
+                    <option value="vostra">vostra</option>
+                    <option value="loro">loro</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>5.</strong> Domani vado a cena con ______ mamma e con i ______ amici.</td>
+                <td>
+                  <select data-expected="mia_miei" aria-label="Frase 5: mia mamma e i miei amici">
+                    <option value="">Scegli… / Выберите…</option>
+                    <option value="mia_miei">mia / miei</option>
+                    <option value="la_mia_miei">la mia / miei</option>
+                    <option value="mia_mio">mia / mio</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="choice-feedback" class="try-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Scheda 5 -->
+      <div class="poss-slide" role="tabpanel" hidden>
+        <h2>5. Ora tocca a te!</h2>
+
+        <div class="trilingual-card">
+          <p><span aria-hidden="true">🇮🇹 </span>Metti in pratica i possessivi nelle scene sull’autobus, sul tram e al bar. Ogni frase si corregge subito con la spiegazione nelle tre lingue!</p>
+          <p class="ru-text" lang="ru"><span aria-hidden="true">🇷🇺 </span>Потренируйте притяжательные в сценах в автобусе, трамвае и баре. Каждое предложение сразу проверяется с объяснением на трёх языках!</p>
+          <p class="kk-text" lang="kk"><span aria-hidden="true">🇰🇿 </span>Автобус, трамвай және бардағы көріністерде тәуелдік есімдіктерін қолданып көріңіз. Әр сөйлем үш тілдегі түсіндірмемен бірден тексеріледі!</p>
+        </div>
+
+        <div class="practice-item">
+          <p><strong>1. Sull’autobus:</strong> chiedi con cortesia all’autista se il giornale sul sedile è suo: «Scusi, questo giornale è ______?»</p>
+          <select data-expected="Suo" data-practice="0" aria-label="Esercizio 1: questo giornale è Suo">
+            <option value="">Scegli…</option>
+            <option value="tuo">tuo</option>
+            <option value="Suo">Suo</option>
+            <option value="nostro">nostro</option>
+          </select>
+          <div class="try-feedback practice-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="practice-item">
+          <p><strong>2. Sul tram:</strong> la ragazza con il gatto cerca lo smartphone nella borsa: «Dov’è ______ smartphone?»</p>
+          <select data-expected="il mio" data-practice="1" aria-label="Esercizio 2: il mio smartphone">
+            <option value="">Scegli…</option>
+            <option value="mio">mio</option>
+            <option value="il mio">il mio</option>
+            <option value="la mia">la mia</option>
+          </select>
+          <div class="try-feedback practice-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="practice-item">
+          <p><strong>3. Sul tram (il borsello):</strong> il signor Casini legge i contatti sul telefono e capisce che il borsello è ______.</p>
+          <select data-expected="proprio suo" data-practice="2" aria-label="Esercizio 3: è proprio suo">
+            <option value="">Scegli…</option>
+            <option value="proprio suo">proprio suo</option>
+            <option value="il proprio">il proprio</option>
+            <option value="proprio loro">proprio loro</option>
+          </select>
+          <div class="try-feedback practice-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="practice-item">
+          <p><strong>4. Al bar:</strong> il signor Casini vede un mazzo di chiavi per terra e chiede a due clienti seduti al tavolo: «Scusate, sono ______ queste chiavi?»</p>
+          <select data-expected="vostre" data-practice="3" aria-label="Esercizio 4: sono vostre queste chiavi">
+            <option value="">Scegli…</option>
+            <option value="vostri">vostri</option>
+            <option value="vostre">vostre</option>
+            <option value="nostre">nostre</option>
+          </select>
+          <div class="try-feedback practice-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="practice-item">
+          <p><strong>5. In famiglia:</strong> al bar entra la ragazza insieme a ______ padre e a ______ fratelli.</p>
+          <select data-expected="suo / i suoi" data-practice="4" aria-label="Esercizio 5: suo padre e i suoi fratelli">
+            <option value="">Scegli…</option>
+            <option value="il suo / i suoi">il suo / i suoi</option>
+            <option value="suo / i suoi">suo / i suoi</option>
+            <option value="suo / suoi">suo / suoi</option>
+          </select>
+          <div class="try-feedback practice-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <nav class="slide-navigation" aria-label="Navigazione tra le schede">
+        <button id="prev-slide" type="button">← Scheda precedente</button>
+        <span id="slide-counter" class="slide-progress" aria-live="polite"></span>
+        <button id="next-slide" type="button">Scheda successiva →</button>
+        <a id="next-page-link" href="016_es_a.html" hidden>Vai agli esercizi →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="016_unit-nav.js?v=1"></script>
+  <script>
+    (() => {
+      const tabLabels = ["1", "2", "3", "4", "5"];
+      const tabsNav = document.getElementById("poss-tabs");
+      const slides = Array.from(document.querySelectorAll(".poss-slide"));
+      const prevBtn = document.getElementById("prev-slide");
+      const nextBtn = document.getElementById("next-slide");
+      const counterEl = document.getElementById("slide-counter");
+      const nextPageLink = document.getElementById("next-page-link");
+      let activeIndex = 0;
+
+      function updateNav() {
+        const isLast = activeIndex === slides.length - 1;
+        prevBtn.disabled = activeIndex === 0;
+        nextBtn.hidden = isLast;
+        nextPageLink.hidden = !isLast;
+        counterEl.textContent = `Scheda ${activeIndex + 1} di ${slides.length}`;
+        tabsNav.querySelectorAll(".poss-tab-btn").forEach((btn, idx) => {
+          btn.setAttribute("aria-selected", String(idx === activeIndex));
+        });
+      }
+
+      function showSlide(index) {
+        activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+        slides.forEach((slide, idx) => {
+          slide.hidden = idx !== activeIndex;
+        });
+        updateNav();
+      }
+
+      tabLabels.forEach((label, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "poss-tab-btn";
+        btn.textContent = label;
+        btn.setAttribute("aria-label", `Scheda ${label}`);
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(idx === 0));
+        btn.addEventListener("click", () => showSlide(idx));
+        tabsNav.appendChild(btn);
+      });
+
+      prevBtn.addEventListener("click", () => showSlide(activeIndex - 1));
+      nextBtn.addEventListener("click", () => showSlide(activeIndex + 1));
+
+      // Feedback Scheda 1
+      const introSelects = Array.from(slides[0].querySelectorAll("select[data-expected]"));
+      const introFeedbackEl = document.getElementById("intro-feedback");
+      function evaluateIntro() {
+        const chosen = introSelects.filter(s => s.value !== "");
+        if (!chosen.length) {
+          introFeedbackEl.textContent = "";
+          return;
+        }
+        const correct = introSelects.filter(s => s.value === s.dataset.expected).length;
+        if (chosen.length < introSelects.length) {
+          introFeedbackEl.textContent = `Selezionate ${chosen.length} su ${introSelects.length} · Corrette finora: ${correct}.`;
+        } else if (correct === introSelects.length) {
+          introFeedbackEl.textContent = "✓ Ottimo! Hai abbinato correttamente Suo, nostro e mio.";
+        } else {
+          introFeedbackEl.textContent = `Corrette ${correct} su ${introSelects.length}. Rileggi le battute sopra e riprova.`;
+        }
+      }
+      introSelects.forEach(s => s.addEventListener("change", evaluateIntro));
+
+      // Feedback Scheda 4
+      const choiceSelects = Array.from(slides[3].querySelectorAll("select[data-expected]"));
+      const choiceFeedbackEl = document.getElementById("choice-feedback");
+      function evaluateChoice() {
+        const chosen = choiceSelects.filter(s => s.value !== "");
+        if (!chosen.length) {
+          choiceFeedbackEl.textContent = "";
+          return;
+        }
+        const correct = choiceSelects.filter(s => s.value === s.dataset.expected).length;
+        if (chosen.length < choiceSelects.length) {
+          choiceFeedbackEl.textContent = `Selezionate ${chosen.length} su ${choiceSelects.length} · Corrette finora: ${correct}.`;
+        } else if (correct === choiceSelects.length) {
+          choiceFeedbackEl.textContent = "✓ Bravissimo! Tutti i possessivi e gli articoli sono al posto giusto.";
+        } else {
+          choiceFeedbackEl.textContent = `Corrette ${correct} su ${choiceSelects.length}. Controlla genere, numero e nomi di parentela.`;
+        }
+      }
+      choiceSelects.forEach(s => s.addEventListener("change", evaluateChoice));
+
+      // Feedback Scheda 5 (trilingue IT / RU / KK)
+      const practiceSelects = Array.from(slides[4].querySelectorAll("select[data-practice]"));
+      const practiceFeedback = [
+        [
+          "Corretto: «Suo» — con l’autista si usa la forma di cortesia singolare (Lei → Suo) e «giornale» è maschile singolare.",
+          "Верно: «Suo» — при вежливом обращении к водителю используется форма «Lei → Suo», а «giornale» — мужского рода.",
+          "Дұрыс: «Suo» — жүргізушіге сыпайы түрде сөйлегенде «Lei → Suo» қолданылады, ал «giornale» — жекеше ер тек."
+        ],
+        [
+          "Corretto: «il mio» — davanti al nome «smartphone» (maschile singolare) serve l’articolo «il».",
+          "Верно: «il mio» — перед существительным «smartphone» (м.р., ед.ч.) нужен определённый артикль «il».",
+          "Дұрыс: «il mio» — «smartphone» сөзінің алдында белгілі артикль «il» қойылады."
+        ],
+        [
+          "Corretto: «proprio suo» — «proprio» rafforza il possesso («proprio di lui») senza bisogno dell’articolo dopo il verbo essere.",
+          "Верно: «proprio suo» — слово «proprio» усиливает принадлежность («его собственный»), а после глагола essere артикль не нужен.",
+          "Дұрыс: «proprio suo» — «proprio» сөзі меншікті күшейтеді («өзінікі»), ал essere етістігінен кейін артикль керек емес."
+        ],
+        [
+          "Corretto: «vostre» — si parla a due clienti («voi») e «chiavi» è femminile plurale (le chiavi → vostre).",
+          "Верно: «vostre» — обращение к двум клиентам («voi»), а «chiavi» — женский род, множественное число.",
+          "Дұрыс: «vostre» — екі адамға қарата айтылған («voi»), ал «chiavi» — көпше түрдегі әйел тек."
+        ],
+        [
+          "Corretto: «suo / i suoi» — «padre» è parentela al singolare (senza articolo: suo padre), mentre «fratelli» è plurale (con l’articolo: i suoi fratelli).",
+          "Верно: «suo / i suoi» — «padre» (родственник в ед.ч.) идёт без артикля (suo padre), а «fratelli» (во мн.ч.) — с артиклем (i suoi fratelli).",
+          "Дұрыс: «suo / i suoi» — «padre» жекеше туыстық атау болғандықтан артикльсіз (suo padre), ал «fratelli» көпше түрде артикльмен (i suoi fratelli) келеді."
+        ]
+      ];
+      practiceSelects.forEach(select => {
+        select.addEventListener("change", () => {
+          const feedback = select.closest(".practice-item").querySelector(".practice-feedback");
+          if (!select.value) {
+            feedback.textContent = "";
+            return;
+          }
+          const index = Number(select.dataset.practice);
+          const explanations = practiceFeedback[index];
+          const isCorrect = select.value === select.dataset.expected;
+          const heading = isCorrect ? "✓ Risposta corretta!" : `La risposta corretta è «${select.dataset.expected}».`;
+          feedback.textContent = `${heading}\n🇮🇹 ${explanations[0]}\n🇷🇺 ${explanations[1]}\n🇰🇿 ${explanations[2]}`;
+        });
+      });
+
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>

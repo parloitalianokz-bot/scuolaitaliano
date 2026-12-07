@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 16 — completa il racconto al presente e osserva le differenze rispetto all’originale.">
+  <title>Unità 16 — Il portafoglio · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    .reflection-box { display: grid; gap: 8px; padding: 14px; border: 1px solid #d8e5d8; border-radius: 12px; background: #fffefa; }
+    .reflection-box label { color: var(--primary-dark); font-weight: 800; line-height: 1.5; }
+    .reflection-box label span { display: block; margin-top: 3px; color: var(--text-muted); font-size: .9rem; font-weight: 500; }
+    .reflection-box textarea { width: 100%; min-height: 90px; padding: 10px 12px; border: 1.5px solid #d4e1d5; border-radius: 9px; color: var(--text); font: inherit; line-height: 1.5; resize: vertical; }
+    .reflection-box textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(71,119,85,.15); outline: none; }
+    .reflection-box textarea:disabled { background: #f1f4f0; color: #5f6863; cursor: not-allowed; }
+  </style>
+</head>
+<body data-page-key="016_es_b" data-next-href="016_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 16 · Grammatica e osservazione</span>
+      <h1>Il portafoglio</h1>
+      <p class="hero-subtitle">Esercizio B · Presente indicativo e confronto con il racconto</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Completa e osserva · Дополните и сравните</div>
+      <div class="instruction-text">
+        <p><strong>IT:</strong> Completa le frasi coniugando i verbi al presente indicativo. In ogni paragrafo ci sono variazioni o dettagli diversi rispetto al racconto: leggi con attenzione e poi scrivi una breve osservazione nel box.</p>
+        <p lang="ru"><strong>RU:</strong> Поставьте глаголы в форму Presente Indicativo. В каждом абзаце есть изменения или новые детали по сравнению с рассказом: внимательно прочитайте текст, а затем напишите короткий комментарий в поле.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Paragrafi da completare e commentare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento dei paragrafi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei paragrafi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successivo →</button>
+        <a id="next-exercise" href="016_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="016_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=3"></script>
+  <script>
+    const paragraphs = [
+      {
+        id: "016-b-1",
+        commentPrompt: "Qui non è in autobus, ma…",
+        text: "Un giorno, sul tram, il signor Casini VEDERE {{0}} un borsello in terra. Dentro ESSERCI {{1}} un bellissimo smartphone. Il signor Casini VOLERE {{2}} trovare il proprietario e restituire il telefono, perché ESSERE {{3}} una persona onesta.",
+        keys: ["vede", "c’è", "vuole", "è"],
+        infinitives: ["vedere", "esserci", "volere", "essere"]
+      },
+      {
+        id: "016-b-2",
+        commentPrompt: "Qui invece della signora c’è…",
+        text: "Per fortuna sul tram non ESSERCI {{0}} molti passeggeri. Accanto a lui ESSERCI {{1}} una giovane ragazza con un gatto. Il signor Casini CHIEDERE {{2}} alla ragazza se il borsello è suo; la ragazza GUARDARE {{3}} il borsello e RISPONDERE {{4}} che non è suo. Anche il gatto GUARDARE {{5}} il borsello, e anche lui DIRE {{6}}: “Miao. No, non è mio!”",
+        keys: ["ci sono", "c’è", "chiede", "guarda", "risponde", "guarda", "dice"],
+        infinitives: ["esserci", "esserci", "chiedere", "guardare", "rispondere", "guardare", "dire"]
+      },
+      {
+        id: "016-b-3",
+        commentPrompt: "Qui ci sono anche…",
+        text: "Dietro di lui ESSERE {{0}} seduto un ragazzo che ASCOLTARE {{1}} la musica; davanti a lui, invece, ESSERE {{2}} seduta una bambina che MANGIARE {{3}} una fetta di pizza. Il signor Casini CHIEDERE {{4}} anche a loro, ma RISPONDERE {{5}} che il borsello non è loro.",
+        keys: ["è", "ascolta", "è", "mangia", "chiede", "rispondono"],
+        infinitives: ["essere", "ascoltare", "essere", "mangiare", "chiedere", "rispondere"]
+      },
+      {
+        id: "016-b-4",
+        commentPrompt: "In più, sul tram…",
+        text: "Sul tram ESSERCI {{0}} anche un gruppo di studenti giapponesi. Il signor Casini FARE {{1}} anche agli studenti la stessa domanda. Loro all’inizio non CAPIRE {{2}}, ma poi RISPONDERE {{3}} che quel borsello non è loro.",
+        keys: ["c’è", "fa", "capiscono", "rispondono"],
+        infinitives: ["esserci", "fare", "capire", "rispondere"]
+      },
+      {
+        id: "016-b-5",
+        commentPrompt: "Qui sul tram c’è solo…",
+        text: "Sul tram non ESSERCI {{0}} altri passeggeri, ESSERCI {{1}} solo il controllore. Allora il signor Casini ANDARE {{2}} dal controllore e CHIEDERE {{3}} se per caso il borsello è suo. Il controllore RISPONDERE {{4}} che non è suo, ma DIRE {{5}} che dentro forse ESSERCI {{6}} il contatto di un parente del proprietario.",
+        keys: ["ci sono", "c’è", "va", "chiede", "risponde", "dice", "c’è"],
+        infinitives: ["esserci", "esserci", "andare", "chiedere", "rispondere", "dire", "esserci"]
+      },
+      {
+        id: "016-b-6",
+        commentPrompt: "Nei contatti trova anche…",
+        text: "Il signor Casini PENSARE {{0}} che è una buona idea, e SBLOCCARE {{1}} il telefonino. CERCARE {{2}} nei contatti e TROVARE {{3}} i numeri di sua mamma, di sua moglie e anche dell’amante. Allora CAPIRE {{4}} che il borsello è proprio suo! E RIMETTERE {{5}} il borsello nello zaino.",
+        keys: ["pensa", "sblocca", "cerca", "trova", "capisce", "rimette"],
+        infinitives: ["pensare", "sbloccare", "cercare", "trovare", "capire", "rimettere"]
+      },
+      {
+        id: "016-b-7",
+        commentPrompt: "Al bar trova anche…",
+        text: "Più tardi il signor Casini SCENDERE {{0}} dal tram e ANDARE {{1}} al bar. Dentro il bar ESSERCI {{2}} due o tre clienti e il barista. Il signor Casini ORDINARE {{3}} un cappuccino, e poi VEDERE {{4}} un mazzo di chiavi in terra. Naturalmente il signor Casini COMINCIARE {{5}} subito a cercare il proprietario, perché lui ESSERE {{6}} una persona onesta.",
+        keys: ["scende", "va", "ci sono", "ordina", "vede", "comincia", "è"],
+        infinitives: ["scendere", "andare", "esserci", "ordinare", "vedere", "cominciare", "essere"]
+      }
+    ];
+
+    const sentences = paragraphs.map(paragraph => ({
+      id: paragraph.id,
+      responseBox: { prompt: paragraph.commentPrompt },
+      parts: paragraph.text.split(/(\{\{\d+\}\})/g).map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return part;
+        const index = Number(match[1]);
+        return {
+          id: `${paragraph.id}-${index}`,
+          input: true,
+          correct: paragraph.keys[index],
+          placeholder: paragraph.infinitives[index]
+        };
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 16,
+      exercisePath: "016_es_b",
+      itemsLabel: "Paragrafo",
+      selfCorrection: true,
+      responseBox: {
+        label: "Che cosa cambia in questo paragrafo?",
+        placeholder: "Nel racconto originale…, qui invece…"
+      },
+      sentences
+    });
+  </script>
+</body>
+</html>

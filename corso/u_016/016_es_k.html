@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 16 — trasforma le frasi all’imperativo affermativo e negativo.">
+  <title>Unità 16 — L’imperativo · Esercizio K</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="016_es_k">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 16 · Grammatica</span>
+      <h1>L’imperativo</h1>
+      <p class="hero-subtitle">Esercizio K · Forma affermativa e negativa</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 K) Trasforma le frasi all’imperativo · Измените фразы, используя повелительное наклонение</div>
+      <div class="instruction-text">
+        <p>Trasforma ogni frase come nell’esempio: <em>Devi ridere. → Ridi! / Non ridere!</em></p>
+        <p lang="ru">Измените каждую фразу по образцу: <em>Devi ridere. → Ridi! / Non ridere!</em></p>
+        <p>Scrivi sia la forma affermativa sia quella negativa.</p>
+        <p lang="ru">Напишите утвердительную и отрицательную формы.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Trasformazione delle frasi all’imperativo">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="016_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=3"></script>
+  <script>
+    const prompts = [
+      ["Devi comprare il pane. → {{0}} / {{1}}", "Compra il pane!", "Non comprare il pane!"],
+      ["Deve restare qui, signore. → {{0}} / {{1}}", "Resti qui, signore!", "Non resti qui, signore!"],
+      ["Dovete aprire la finestra. → {{0}} / {{1}}", "Aprite la finestra!", "Non aprite la finestra!"],
+      ["Dobbiamo andare a letto. → {{0}} / {{1}}", "Andiamo a letto!", "Non andiamo a letto!"],
+      ["Devi chiudere la porta. → {{0}} / {{1}}", "Chiudi la porta!", "Non chiudere la porta!"],
+      ["Dovete fare ginnastica. → {{0}} / {{1}}", "Fate ginnastica!", "Non fate ginnastica!"],
+      ["Devi leggere il libro. → {{0}} / {{1}}", "Leggi il libro!", "Non leggere il libro!"],
+      ["Deve accendere la luce, signora. → {{0}} / {{1}}", "Accenda la luce, signora!", "Non accenda la luce, signora!"],
+      ["Dovete guardare la televisione. → {{0}} / {{1}}", "Guardate la televisione!", "Non guardate la televisione!"],
+      ["Deve parlare con Marco, professore. → {{0}} / {{1}}", "Parli con Marco, professore!", "Non parli con Marco, professore!"],
+      ["Devi bere l’acqua del rubinetto. → {{0}} / {{1}}", "Bevi l’acqua del rubinetto!", "Non bere l’acqua del rubinetto!"],
+      ["Dobbiamo tradurre questo testo. → {{0}} / {{1}}", "Traduciamo questo testo!", "Non traduciamo questo testo!"],
+      ["Devi lavare i piatti. → {{0}} / {{1}}", "Lava i piatti!", "Non lavare i piatti!"],
+      ["Devi ridere, non devi piangere. → {{0}} / {{1}}", "Ridi!", "Non piangere!"],
+      ["Deve rispondere al telefono, signorina. → {{0}} / {{1}}", "Risponda al telefono, signorina!", "Non risponda al telefono, signorina!"],
+      ["Devi preparare la cena. → {{0}} / {{1}}", "Prepara la cena!", "Non preparare la cena!"],
+      ["Dovete buttare via questa roba. → {{0}} / {{1}}", "Buttate via questa roba!", "Non buttate via questa roba!"],
+      ["Devi venire con me. → {{0}} / {{1}}", "Vieni con me!", "Non venire con me!"],
+      ["Deve spedire questa lettera, signora. → {{0}} / {{1}}", "Spedisca questa lettera, signora!", "Non spedisca questa lettera, signora!"],
+      ["Devi ricominciare da capo. → {{0}} / {{1}}", "Ricomincia da capo!", "Non ricominciare da capo!"]
+    ];
+
+    const sentences = prompts.map(([text, affirmative, negative], index) => ({
+      id: `016-k-${index + 1}`,
+      parts: text.split(/(\{\{\d+\}\})/g).map(part => {
+        if (part === "{{0}}") {
+          return {
+            id: `016-k-${index + 1}-affermativo`,
+            input: true,
+            correct: affirmative,
+            placeholder: "imperativo affermativo"
+          };
+        }
+        if (part === "{{1}}") {
+          return {
+            id: `016-k-${index + 1}-negativo`,
+            input: true,
+            correct: negative,
+            placeholder: "imperativo negativo"
+          };
+        }
+        return part;
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 16,
+      exercisePath: "016_es_k",
+      itemsLabel: "Frase",
+      selfCorrection: true,
+      sentences
+    });
+  </script>
+</body>
+</html>

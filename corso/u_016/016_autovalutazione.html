@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Autovalutazione finale dell’Unità 16: imperativo e possessivi.">
+  <title>Unità 16 — Autovalutazione</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <link rel="stylesheet" href="../shared/self-assessment.css?v=1">
+  <link rel="stylesheet" href="../shared/next-unit-navigation.css?v=1">
+  <style>
+    .trilingual-intro {
+      display: grid;
+      gap: 6px;
+    }
+    .ru-line {
+      color: var(--text-muted);
+    }
+    .kk-line {
+      color: #2f4f35;
+    }
+    .l1-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: .9rem;
+      line-height: 1.45;
+    }
+    .reflection {
+      margin-top: 20px;
+    }
+    .reflection label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .reflection label span {
+      display: block;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+    .reflection textarea {
+      display: block;
+      width: 100%;
+      min-height: 100px;
+      padding: 12px 14px;
+      border: 1px solid #cbdacb;
+      border-radius: 12px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      line-height: 1.55;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .reflection-note {
+      margin: 7px 0 0;
+      color: var(--text-muted);
+      font-size: .85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 16 · Autovalutazione finale</span>
+      <h1>✅ Il tuo bilancio dell’Unità 16 <span class="title-translation" lang="ru">/ Твой результат</span></h1>
+      <p class="hero-subtitle assessment-subtitle">
+        <span>Osserva come ti senti ora su questi punti e rispondi in modo sincero.</span>
+        <span lang="ru">Оцените честно, насколько уверенно вы чувствуете себя в этих пунктах.</span>
+        <span class="kk-line l1-sub" lang="kk">Бұл тармақтар бойынша өзіңізді қаншалықты сенімді сезінетініңізді шынайы бағалаңыз.</span>
+      </p>
+    </header>
+
+    <section class="card self-assessment" aria-label="Autovalutazione finale">
+      <div class="assessment-intro trilingual-intro">
+        <p>
+          <span aria-hidden="true">🇮🇹 </span>Hai completato il percorso dell’Unità 16. Non è un voto, ma una mappa per capire cosa funziona già bene e cosa vale la pena ripassare ancora un po’.
+        </p>
+        <p class="ru-line" lang="ru">
+          <span aria-hidden="true">🇷🇺 </span>Вы завершили работу над Уроком 16. Это не оценка, а ориентир, чтобы увидеть, что уже получается хорошо и что стоит ещё немного повторить.
+        </p>
+        <p class="kk-line" lang="kk">
+          <span aria-hidden="true">🇰🇿 </span>16-бөлімді аяқтадыңыз. Бұл баға емес, ненің жақсы шығып жатқанын және нені тағы да қайталау керегін көруге арналған бағдар.
+        </p>
+      </div>
+
+      <div id="assessment-form">
+        <div id="goal-list" class="goal-list"></div>
+
+        <section class="reflection" aria-label="Mini-bilancio facoltativo">
+          <label for="reflection-answer">Mini-bilancio aperto (facoltativo, in italiano, russo o kazako):
+            <span class="ru-line" lang="ru">Короткий итог (по желанию, на итальянском, русском или казахском):</span>
+            <span class="kk-line" lang="kk">Қысқаша қорытынды (қалауыңызша итальян, орыс немесе қазақ тілінде):</span>
+          </label>
+          <textarea id="reflection-answer" maxlength="2000" placeholder="Qual è la cosa che senti di aver capito meglio? Su che cosa vuoi ancora fare pratica? / Что вы поняли лучше всего? Что хотите ещё потренировать? / Нені жақсы түсіндіңіз? Нені әлі пысықтағыңыз келеді?"></textarea>
+          <p class="reflection-note">Questa riflessione è personale e non viene inviata insieme all’autovalutazione.</p>
+        </section>
+
+        <button id="submit-assessment" class="assessment-submit" type="button" disabled>
+          <span class="submit-label">Invia il mio bilancio · Отправить · Жіберу</span>
+        </button>
+      </div>
+
+      <div id="assessment-status" class="assessment-status" role="status" aria-live="polite" hidden></div>
+
+      <section id="assessment-results" class="assessment-feedback" aria-live="polite" hidden>
+        <h2>Il tuo prossimo passo / Твой следующий шаг / Келесі қадам</h2>
+        <p id="feedback-it"></p>
+        <p id="feedback-ru" lang="ru"></p>
+        <p id="feedback-kk" class="kk-line" lang="kk"></p>
+      </section>
+
+      <p class="assessment-closing"><strong>Hai terminato l’Unità 16!</strong> Puoi passare all’Unità 17 quando sarà abilitata per il tuo gruppo.</p>
+      <p class="assessment-closing" lang="ru">Ты завершил(а) Урок 16! Перейти к Уроку 17 можно, когда преподаватель откроет его для группы.</p>
+      <p class="assessment-closing kk-line" lang="kk">16-бөлімді аяқтадыңыз! Мұғалім топқа ашқан кезде 17-бөлімге өте аласыз.</p>
+
+      <section id="next-unit-navigation" class="next-unit-navigation" data-current-unit="16" data-next-unit="17" data-href="../u_017/017_lettura.html" aria-label="Unità successiva">
+        <a class="next-unit-link" aria-disabled="true" tabindex="-1">Vai all’Unità 17 / Перейти к разделу 17</a>
+        <button class="next-unit-enable" type="button" hidden>Abilita l’Unità 17 per il gruppo / Открыть группе раздел 17</button>
+        <p class="next-unit-status" role="status" aria-live="polite">Verifica dei permessi… / Проверка доступа…</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=6"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_SELF_ASSESSMENT = {
+      voteKey: "parlo_autovalutazione_unita_16_v1",
+      localStatsKey: "parlo_autovalutazione_unita_16_stats_v1",
+      statsPath: "statistiche/unita_16_autovalutazione_v1",
+      objectives: [
+        {
+          it: "Attiro l’attenzione con cortesia o familiarità usando Scusi (Lei), Scusa (tu) e Scusate (voi) nelle situazioni quotidiane.",
+          ru: "Я вежливо или по-дружески привлекаю внимание с помощью Scusi (Lei), Scusa (tu) и Scusate (voi) в повседневных ситуациях.",
+          kk: "Күнделікті жағдайларда Scusi (Lei), Scusa (tu) және Scusate (voi) арқылы сыпайы немесе еркін назар аудара аламын."
+        },
+        {
+          it: "Formo l’imperativo affermativo e negativo (tu, noi, voi, Lei) e applico «non + infinito» con tu.",
+          ru: "Я образую утвердительный и отрицательный императив (tu, noi, voi, Lei) и применяю «non + инфинитив» для tu.",
+          kk: "Болымды және болымсыз бұйрық райды (tu, noi, voi, Lei) жасай аламын және tu үшін «non + тұйық етістік» қолданамын."
+        },
+        {
+          it: "Distinggo tra Presente Indicativo (abitudini e descrizioni) e Imperativo (richieste, proposte, indicazioni, avvertimenti).",
+          ru: "Я различаю Presente Indicativo (привычки и описания) и Imperativo (просьбы, предложения, указания, предупреждения).",
+          kk: "Presente Indicativo (әдет/сипаттама) мен Imperativo (өтініш, ұсыныс, нұсқау, ескерту) арасын ажырата аламын."
+        },
+        {
+          it: "Uso i possessivi (mio, tuo, suo/Suo, nostro, vostro, loro, proprio) accordandoli all’oggetto posseduto e gestendo l’articolo.",
+          ru: "Я использую притяжательные слова (mio, tuo, suo/Suo, nostro, vostro, loro, proprio), согласуя их с предметом и учитывая артикль.",
+          kk: "Тәуелдік сөздерді (mio, tuo, suo/Suo, nostro, vostro, loro, proprio) затқа сай келістіріп, артикль ережесін сақтай отырып қолданамын."
+        },
+        {
+          it: "Uso i possessivi con i nomi di parentela al singolare senza articolo (mia mamma, mio papà) e con l’articolo al plurale (i miei genitori).",
+          ru: "Я употребляю притяжательные с названиями родственников в ед.ч. без артикля (mia mamma, mio papà) и во мн.ч. с артиклем (i miei genitori).",
+          kk: "Жекеше туыстық атауларды артикльсіз (mia mamma, mio papà), ал көпше түрде артикльмен (i miei genitori) қолданамын."
+        }
+      ],
+      choices: [
+        { key: "happy", emoji: "😊", it: "Sì, senza problemi!", ru: "Да, легко!", kk: "Иә, оңай!" },
+        { key: "neutral", emoji: "😐", it: "Così così, devo ripassare", ru: "Более-менее, нужно повторить", kk: "Орташа, қайталау керек" },
+        { key: "thinking", emoji: "🤔", it: "Non ancora", ru: "Пока нет", kk: "Әлі емес" }
+      ]
+    };
+  </script>
+  <script src="../shared/self-assessment.js?v=1"></script>
+  <script src="../shared/next-unit-navigation.js?v=1"></script>
+  <script src="016_unit-nav.js?v=1"></script>
+</body>
+</html>
