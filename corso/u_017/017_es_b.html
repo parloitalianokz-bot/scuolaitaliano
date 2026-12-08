@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 17 — completa il racconto Dove sei? con i verbi al presente.">
+  <title>Unità 17 — Dove sei? · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="017_es_b" data-next-href="017_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 17 · Grammatica</span>
+      <h1>Dove sei?</h1>
+      <p class="hero-subtitle">Completa il racconto con i verbi al presente.</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Esercizio B · Грамматика</div>
+      <div class="instruction-text" lang="ru">
+        <p>Поставьте глаголы в нужную форму (presente). Обратите внимание на неправильные глаголы и глаголы с суффиксом <em>-isc-</em>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa il racconto Dove sei?">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="017_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="017_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 17,
+      exercisePath: "017_es_b",
+      itemsLabel: "Paragrafo",
+      sentences: [
+        {
+          id: "sophie-arriva",
+          parts: [
+            "Oggi ", { id: "arriva-sophie", input: true, correct: "arriva", placeholder: "ARRIVARE" },
+            " Sophie. ", { id: "viene", input: true, correct: "viene", placeholder: "VENIRE" },
+            " a visitare la città: lei e Franco ", { id: "sono-daccordo", input: true, correct: "sono", placeholder: "ESSERE" },
+            " d’accordo di passare tutto il giorno insieme."
+          ]
+        },
+        {
+          id: "franco-va-stazione",
+          parts: [
+            "Sophie ", { id: "arriva-treno", input: true, correct: "arriva", placeholder: "ARRIVARE" },
+            " in treno. Franco ", { id: "va-prendere", input: true, correct: "va", placeholder: "ANDARE" },
+            " a prendere la sua amica alla stazione, perché lei non ", { id: "conosce", input: true, correct: "conosce", placeholder: "CONOSCERE" },
+            " la città e non ", { id: "parla", input: true, correct: "parla", placeholder: "PARLARE" },
+            " bene l’italiano. Perciò lui ", { id: "esce", input: true, correct: "esce", placeholder: "USCIRE" },
+            " di casa, ", { id: "va-piedi", input: true, correct: "va", placeholder: "ANDARE" },
+            " a piedi fino alla fermata e ", { id: "prende", input: true, correct: "prende", placeholder: "PRENDERE" },
+            " l’autobus che ", { id: "va-stazione", input: true, correct: "va", placeholder: "ANDARE" },
+            " alla stazione."
+          ]
+        },
+        {
+          id: "telefonino-stazione",
+          parts: [
+            "Il treno di Sophie ", { id: "arriva-orario", input: true, correct: "arriva", placeholder: "ARRIVARE" },
+            " in orario. Subito ", { id: "suona", input: true, correct: "suona", placeholder: "SUONARE" },
+            " il telefonino di Franco: è lei. Sophie ", { id: "dice-stazione", input: true, correct: "dice", placeholder: "DIRE" },
+            " che è alla stazione. Però dentro la stazione c’è troppa gente; allora Franco ",
+            { id: "dice-ingresso", input: true, correct: "dice", placeholder: "DIRE" },
+            " a Sophie di andare all’ingresso principale, là è più facile trovare una persona."
+          ]
+        },
+        {
+          id: "ingresso-piazza",
+          parts: [
+            "Franco ", { id: "va-ingresso", input: true, correct: "va", placeholder: "ANDARE" },
+            " davanti all’ingresso, ma Sophie non c’è. Lei ", { id: "telefona-ingresso", input: true, correct: "telefona", placeholder: "TELEFONARE" },
+            " di nuovo, e Franco ", { id: "dice-piazza", input: true, correct: "dice", placeholder: "DIRE" },
+            " a Sophie di andare al centro della piazza."
+          ]
+        },
+        {
+          id: "statua",
+          parts: [
+            "Dopo due minuti lui è nella piazza. Sophie non c’è, c’è solo una statua, e vicino alla statua non c’è nessuno. Franco allora ",
+            { id: "telefona-statua", input: true, correct: "telefona", placeholder: "TELEFONARE" },
+            " a Sophie e ", { id: "chiede", input: true, correct: "chiede", placeholder: "CHIEDERE" },
+            " dov’è; lei ", { id: "risponde", input: true, correct: "risponde", placeholder: "RISPONDERE" },
+            " che è vicino alla statua. Franco ", { id: "pensa", input: true, correct: "pensa", placeholder: "PENSARE" },
+            " che Sophie non ", { id: "dice-verita", input: true, correct: "dice", placeholder: "DIRE" },
+            " la verità."
+          ]
+        },
+        {
+          id: "pioggia-verita",
+          parts: [
+            "Mentre loro ", { id: "parlano", input: true, correct: "parlano", placeholder: "PARLARE" },
+            ", ", { id: "comincia", input: true, correct: "comincia", placeholder: "COMINCIARE" },
+            " a piovere. Franco dice che ", { id: "piove", input: true, correct: "piove", placeholder: "PIOVERE" },
+            ", Sophie risponde che c’è il sole. Finalmente lui ", { id: "capisce", input: true, correct: "capisce", placeholder: "CAPIRE" },
+            ": Sophie è in un’altra città!"
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

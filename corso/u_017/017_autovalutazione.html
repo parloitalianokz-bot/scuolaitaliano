@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guarda.js?v=3"></script>
+  <meta name="description" content="Autovalutazione finale dell’Unità 17: orientarsi, parlare di viaggi e usare l’imperativo.">
+  <title>Unità 17 — Autovalutazione</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <link rel="stylesheet" href="../shared/self-assessment.css?v=1">
+  <link rel="stylesheet" href="../shared/next-unit-navigation.css?v=1">
+  <style>
+    .reflection { margin-top: 20px; }
+    .reflection label { display: block; margin-bottom: 8px; color: var(--primary-dark); font-weight: 800; line-height: 1.5; }
+    .reflection label span { display: block; margin-top: 4px; color: var(--text-muted); font-weight: 500; }
+    .reflection textarea { display: block; width: 100%; min-height: 100px; padding: 12px 14px; border: 1px solid #cbdacb; border-radius: 12px; background: #fff; color: inherit; font: inherit; line-height: 1.55; resize: vertical; box-sizing: border-box; }
+    .reflection-note { margin: 7px 0 0; color: var(--text-muted); font-size: .85rem; }
+  </style>
+</head>
+<body data-page-key="017_autovalutazione">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 17 · Autovalutazione finale</span>
+      <h1>✅ Il tuo bilancio dell’Unità 17 <span class="title-translation" lang="ru">/ Самооценка</span></h1>
+      <p class="hero-subtitle assessment-subtitle">
+        <span>Segna ciò che sai già fare con sicurezza.</span>
+        <span lang="ru">Отметьте, что уже получается уверенно:</span>
+      </p>
+    </header>
+
+    <section class="card self-assessment" aria-label="Autovalutazione finale">
+      <p class="assessment-intro">
+        Hai completato il percorso dell’Unità 17 («Dove sei?»). Non è un voto, ma una mappa per capire cosa sai già fare e cosa vale la pena ripassare.
+        <span class="goal-translation" lang="ru">Вы завершили работу над Уроком 17 («Где ты?»). Это не оценка, а ориентир, который поможет понять, что уже получается и что стоит повторить.</span>
+      </p>
+
+      <div id="assessment-form">
+        <div id="goal-list" class="goal-list"></div>
+        <section class="reflection" aria-label="Riflessione personale">
+          <label for="reflection-answer">Il mio bilancio personale (facoltativo):
+            <span lang="ru">Итог для себя (по желанию):</span>
+          </label>
+          <textarea id="reflection-answer" maxlength="2000" placeholder="Che cosa ti è riuscito meglio? Su che cosa vuoi ancora lavorare? / Что получилось лучше всего? Над чем ещё стоит поработать?"></textarea>
+          <p class="reflection-note">Questa riflessione è personale e non viene inviata insieme all’autovalutazione.</p>
+        </section>
+        <button id="submit-assessment" class="assessment-submit" type="button" disabled>
+          <span class="submit-label">Invia il mio bilancio · Отправить результат</span>
+        </button>
+      </div>
+
+      <div id="assessment-status" class="assessment-status" role="status" aria-live="polite" hidden></div>
+      <section id="assessment-results" class="assessment-feedback" aria-live="polite" hidden>
+        <h2>Il tuo prossimo passo / Твой следующий шаг</h2>
+        <p id="feedback-it"></p>
+        <p id="feedback-ru" lang="ru"></p>
+      </section>
+      <p class="assessment-closing"><strong>Hai terminato l’Unità 17!</strong> Puoi passare all’Unità 18 quando sarà abilitata per il tuo gruppo.</p>
+      <p class="assessment-closing" lang="ru">Ты завершил(а) Урок 17! Перейти к Уроку 18 можно, когда преподаватель откроет его для группы.</p>
+      <section id="next-unit-navigation" class="next-unit-navigation" data-current-unit="17" data-next-unit="18" data-href="../u_018/018_lettura.html" aria-label="Unità successiva">
+        <a class="next-unit-link" aria-disabled="true" tabindex="-1">Vai all’Unità 18 / Перейти к разделу 18</a>
+        <button class="next-unit-enable" type="button" hidden>Abilita l’Unità 18 per il gruppo / Открыть группе раздел 18</button>
+        <p class="next-unit-status" role="status" aria-live="polite">Verifica dei permessi… / Проверка доступа…</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_SELF_ASSESSMENT = {
+      voteKey: "parlo_autovalutazione_unita_17_v1",
+      localStatsKey: "parlo_autovalutazione_unita_17_stats_v1",
+      statsPath: "statistiche/unita_17_autovalutazione_v1",
+      objectives: [
+        {
+          it: "Capisco la trama del racconto «Dove sei?» e il motivo del malinteso tra Franco e Sophie.",
+          ru: "Понимаю сюжет рассказа «Dove sei?» и причину недопонимания между Франко и Софи."
+        },
+        {
+          it: "Conosco parole ed espressioni per viaggiare e orientarmi (stazione, treno, autobus, piazza, statua, ingresso, andare a prendere, davanti / vicino / nel centro, piovere / esserci il sole).",
+          ru: "Знаю слова и выражения для поездок и ориентирования (stazione, treno, autobus, piazza, statua, ingresso, andare a prendere, davanti / vicino / nel centro, piovere / esserci il sole)."
+        },
+        {
+          it: "Coniugo correttamente i verbi al presente (compresi andare, venire, dire, capire, stare + gerundio) e scelgo le preposizioni semplici e articolate.",
+          ru: "Правильно ставлю глаголы в presente (в том числе andare, venire, dire, capire, stare + gerundio) и выбираю простые и слитные предлоги."
+        },
+        {
+          it: "Formo l’imperativo (tu, voi, Lei) e uso i pronomi diretti (lo, la, li, le), per esempio prenderla / prenderlo.",
+          ru: "Образую imperativo (tu, voi, Lei) и использую прямые местоимения (lo, la, li, le), например prenderla / prenderlo."
+        },
+        {
+          it: "So riassumere brevemente la storia e rispondere oralmente a domande sui viaggi.",
+          ru: "Могу кратко пересказать историю и устно ответить на вопросы о поездках."
+        }
+      ],
+      choices: [
+        { key: "happy", emoji: "😊", it: "Sì, senza problemi!", ru: "Да, уверенно!" },
+        { key: "neutral", emoji: "😐", it: "Così così, devo ripassare", ru: "Не совсем уверенно, нужно повторить" },
+        { key: "thinking", emoji: "🤔", it: "Non ancora", ru: "Пока нет" }
+      ]
+    };
+  </script>
+  <script src="../shared/self-assessment.js?v=1"></script>
+  <script src="../shared/next-unit-navigation.js?v=1"></script>
+  <script src="017_unit-nav.js?v=1"></script>
+</body>
+</html>

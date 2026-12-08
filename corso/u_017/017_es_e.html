@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 17 — completa il racconto con le preposizioni semplici e articolate.">
+  <title>Unità 17 — Dove sei? · Esercizio E</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="017_es_e" data-next-href="017_es_f.html" data-next-label="Vai all’esercizio F →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 17 · Grammatica</span>
+      <h1>Dove sei?</h1>
+      <p class="hero-subtitle">Esercizio E · Le preposizioni</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 E) Добавьте предлоги · Completa con le preposizioni</div>
+      <div class="instruction-text">
+        <p lang="ru">Вставьте простые или слитные с артиклем предлоги. Обращайте внимание на существительное после пропуска: иногда нужен артикль.</p>
+        <p>Inserisci le preposizioni semplici o articolate. Guarda il nome dopo lo spazio: a volte serve anche l’articolo.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Frasi da completare con le preposizioni">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="017_es_f.html" hidden>Vai all’esercizio F →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="017_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=3"></script>
+  <script>
+    const prompts = [
+      ["Sophie viene {{0}} visitare la città: nella mia città ci sono molte cose {{1}} vedere.", ["a", "da"]],
+      ["Sophie arriva {{0}} treno. Io devo andare {{1}} prenderla {{2}} stazione, perché lei non conosce la città.", ["in", "a", "alla"]],
+      ["Vado {{0}} piedi fino {{1}} fermata e prendo l’autobus che va {{2}} stazione.", ["a", "alla", "alla"]],
+      ["«Sono {{0}} stazione, e tu dove sei?». Lei risponde: «Anch’io sono {{1}} stazione!». Però dentro la stazione c’è troppa gente; allora dico {{2}} Sophie {{3}} andare {{4}} ingresso principale.", ["alla", "alla", "a", "di", "all’"]],
+      ["Davanti {{0}} stazione c’è una piazza; dico a Sophie di andare {{1}} centro {{2}} piazza.", ["alla", "al", "della"]],
+      ["Sophie è davanti {{0}} stazione, è {{1}} centro della piazza, è vicino {{2}} statua; ma è {{3}} un’altra città!", ["alla", "al", "alla", "in"]]
+    ];
+
+    const sentences = prompts.map(([text, answers], sentenceIndex) => ({
+      id: `017-e-${sentenceIndex + 1}`,
+      parts: text.split(/(\{\{\d+\}\})/g).map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return part;
+        const index = Number(match[1]);
+        return {
+          id: `017-e-${sentenceIndex + 1}-${index + 1}`,
+          input: true,
+          correct: answers[index],
+          placeholder: "preposizione"
+        };
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 17,
+      exercisePath: "017_es_e",
+      itemsLabel: "Frase",
+      selfCorrection: true,
+      sentences
+    });
+  </script>
+</body>
+</html>
