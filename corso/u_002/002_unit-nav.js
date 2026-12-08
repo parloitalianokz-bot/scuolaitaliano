@@ -14,7 +14,8 @@
     ],
     grammar: [
       { value: "002_numeri.html", label: "I numeri" },
-      { value: "002_verbo_avere.html", label: "Il verbo avere" }
+      { value: "002_verbo_avere.html", label: "Il verbo avere" },
+      { value: "002_presente_regolare.html", label: "Il presente regolare" }
     ]
   };
   load("../shared/unit-navigation.js?v=1");
