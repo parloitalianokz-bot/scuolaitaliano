@@ -73,7 +73,11 @@
     .interactive-task { margin-top:14px; padding:18px; border-radius:16px; background:#f7faf5; }
     .quiz-item { margin:0 0 15px; padding:0 0 14px; border:0; border-bottom:1px solid var(--border); }
     .quiz-item legend { margin-bottom:8px; font-weight:800; line-height:1.5; }
-    .quiz-item label { display:inline-flex; align-items:center; gap:6px; margin:4px 12px 4px 0; padding:8px 10px; border:1px solid var(--border); border-radius:9px; background:white; cursor:pointer; }
+        .quiz-item label { display:inline-flex; align-items:center; gap:6px; margin:4px 12px 4px 0; padding:9px 13px; border:1px solid var(--border); border-radius:9px; background:white; cursor:pointer; transition:background .15s,border-color .15s,color .15s; }
+    .quiz-item label:hover { border-color:var(--green); background:var(--green-light); }
+    .quiz-item label:has(input:checked) { border-color:var(--green); background:var(--green); color:white; }
+    .quiz-item label:has(input:checked).is-correct { border-color:var(--success); background:var(--success-bg); color:var(--success); }
+    .quiz-item label:has(input:checked).is-incorrect { border-color:var(--error); background:var(--error-bg); color:var(--error); }
     .quiz-item input { accent-color:var(--green); }
     .quiz-feedback { margin:14px 0 0; padding:12px 14px; border-radius:10px; font-weight:800; }
     .quiz-feedback.correct { background:var(--success-bg); color:var(--success); }
@@ -274,15 +278,14 @@
     <!-- 5. Проверка -->
     <section class="card" id="panel-quiz" role="tabpanel" tabindex="0" aria-labelledby="tab-quiz" hidden>
       <h2 id="quiz-title">🎯 5. Проверяем гипотезу</h2>
-      <p class="lead">Выберите подходящую форму глагола. После ответа нажмите «Проверить ответы».</p>
+      <p class="lead">Выберите подходящую форму глагола: выбранный ответ сразу подсветится зелёным или красным.</p>
       <form id="quiz" class="interactive-task">
-        <fieldset class="quiz-item"><legend>1. Io ___ italiano a scuola. (parlare)</legend><label><input type="radio" name="q1" value="parlo"> parlo</label><label><input type="radio" name="q1" value="parla"> parla</label><label><input type="radio" name="q1" value="parlano"> parlano</label></fieldset>
-        <fieldset class="quiz-item"><legend>2. Marco e Giulia ___ il caffè al bar. (prendere)</legend><label><input type="radio" name="q2" value="prende"> prende</label><label><input type="radio" name="q2" value="prendono"> prendono</label><label><input type="radio" name="q2" value="prendete"> prendete</label></fieldset>
-        <fieldset class="quiz-item"><legend>3. Noi ___ il lavoro alle sei, ma io ___ alle cinque. (finire)</legend><label><input type="radio" name="q3" value="finiamo-finisco"> finiamo / finisco</label><label><input type="radio" name="q3" value="finisciamo-finisco"> finisciamo / finisco</label><label><input type="radio" name="q3" value="finiamo-fino"> finiamo / fino</label></fieldset>
-        <fieldset class="quiz-item"><legend>4. Tu ___ le chiavi nella borsa? (cercare)</legend><label><input type="radio" name="q4" value="cerchi"> cerchi</label><label><input type="radio" name="q4" value="cerci"> cerci</label><label><input type="radio" name="q4" value="cerca"> cerca</label></fieldset>
-        <fieldset class="quiz-item"><legend>5. Io ___ spesso e tu ___ con me. (vincere)</legend><label><input type="radio" name="q5" value="vinco-vinci"> vinco / vinci</label><label><input type="radio" name="q5" value="vinco-vinciamo"> vinco / vinciamo</label><label><input type="radio" name="q5" value="vinci-vinco"> vinci / vinco</label></fieldset>
-        <button class="check-button" type="submit">Проверить ответы</button>
-        <button class="reset-button" id="reset-quiz" type="button">Начать заново</button>
+                <fieldset class="quiz-item"><legend>1. Io ___ italiano a scuola. (parlare)</legend><label><input type="radio" name="q1" value="parla"> parla</label><label><input type="radio" name="q1" value="parlo"> parlo</label><label><input type="radio" name="q1" value="parlano"> parlano</label></fieldset>
+        <fieldset class="quiz-item"><legend>2. Marco e Giulia ___ il caffè al bar. (prendere)</legend><label><input type="radio" name="q2" value="prende"> prende</label><label><input type="radio" name="q2" value="prendete"> prendete</label><label><input type="radio" name="q2" value="prendono"> prendono</label></fieldset>
+        <fieldset class="quiz-item"><legend>3. Noi ___ il lavoro alle sei, ma io ___ alle cinque. (finire)</legend><label><input type="radio" name="q3" value="finiamo-finisco"> finiamo / finisco</label><label><input type="radio" name="q3" value="finiamo-fino"> finiamo / fino</label><label><input type="radio" name="q3" value="finisciamo-finisco"> finisciamo / finisco</label></fieldset>
+        <fieldset class="quiz-item"><legend>4. Tu ___ le chiavi nella borsa? (cercare)</legend><label><input type="radio" name="q4" value="cerci"> cerci</label><label><input type="radio" name="q4" value="cerchi"> cerchi</label><label><input type="radio" name="q4" value="cerca"> cerca</label></fieldset>
+        <fieldset class="quiz-item"><legend>5. Io ___ spesso e tu ___ con me. (vincere)</legend><label><input type="radio" name="q5" value="vinco-vinciamo"> vinco / vinciamo</label><label><input type="radio" name="q5" value="vinci-vinco"> vinci / vinco</label><label><input type="radio" name="q5" value="vinco-vinci"> vinco / vinci</label></fieldset>
+        
         <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite" hidden></p>
       </form>
     </section>
@@ -337,25 +340,34 @@
         button.textContent = answer.hidden ? "Показать подсказку" : "Скрыть подсказку";
       });
     });
-    const correctAnswers = { q1:"parlo", q2:"prendono", q3:"finiamo-finisco", q4:"cerchi", q5:"vinco-vinci" };
+        const correctAnswers = { q1:"parlo", q2:"prendono", q3:"finiamo-finisco", q4:"cerchi", q5:"vinco-vinci" };
     const quiz = document.getElementById("quiz");
     const feedback = document.getElementById("quiz-feedback");
-    quiz.addEventListener("submit", event => {
-      event.preventDefault();
+    function correctQuiz() {
       let score = 0;
-      let unanswered = 0;
+      let answered = 0;
       Object.entries(correctAnswers).forEach(([question, answer]) => {
+        const item = quiz.querySelector(`input[name="${question}"]`)?.closest(".quiz-item");
         const selected = quiz.querySelector(`input[name="${question}"]:checked`);
-        if (!selected) unanswered++;
-        else if (selected.value === answer) score++;
+        item?.querySelectorAll("label").forEach(label => label.classList.remove("is-correct", "is-incorrect"));
+        if (!selected) return;
+        answered++;
+        const isCorrect = selected.value === answer;
+        if (isCorrect) score++;
+        selected.closest("label")?.classList.add(isCorrect ? "is-correct" : "is-incorrect");
       });
-      feedback.textContent = unanswered
-        ? `Вы ответили на ${Object.keys(correctAnswers).length - unanswered} из 5 вопросов. Заполните все пункты и проверьте ещё раз.`
-        : score === 5 ? `Прекрасно! ${score}/5 — вы верно определили формы правильных глаголов.` : `Результат: ${score}/5. Проверьте спряжение, суффикс -isc- и правила правописания.`;
-      feedback.className = `quiz-feedback ${score === 5 && !unanswered ? "correct" : "incorrect"}`;
+      feedback.textContent = answered < Object.keys(correctAnswers).length
+        ? `Correzione automatica: ${score} risposta${score === 1 ? "corretta" : "corrette"} su ${answered}. Scegli un’opzione per ogni domanda.`
+        : score === Object.keys(correctAnswers).length
+          ? `Прекрасно! ${score}/5 — вы верно определили формы правильных глаголов.`
+          : `Результат: ${score}/5. Проверьте спряжение, суффикс -isc- и правила правописания.`;
+      feedback.className = `quiz-feedback ${answered === Object.keys(correctAnswers).length && score === Object.keys(correctAnswers).length ? "correct" : "incorrect"}`;
       feedback.hidden = false;
+    }
+    quiz.addEventListener("change", event => {
+      if (event.target.matches('input[type="radio"]')) correctQuiz();
     });
-    document.getElementById("reset-quiz").addEventListener("click", () => { quiz.reset(); feedback.hidden = true; });
+    quiz.addEventListener("submit", event => event.preventDefault());
 
     let pending = false;
     function updateBackground() {
