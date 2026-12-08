@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 17, Sessione 1: lessico, comprensione e riordino della storia Dove sei?.">
+  <title>Unità 17 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_017/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; background: linear-gradient(rgba(250,248,241,.78), rgba(250,248,241,.78)), url("../../u_017/img/sfondo.webp") center / cover fixed, radial-gradient(ellipse at 50% -12%, rgba(111,151,116,.18), transparent 42%), #f5f1e7; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .session-true-false-option { position: relative; display: flex; flex: 1 1 7rem; align-items: center; justify-content: center; min-height: 46px; padding: 9px 14px; border: 2px solid #cbdacb; border-bottom-width: 4px; border-radius: 11px; background: #fff; color: var(--green); font-weight: 750; cursor: pointer; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-true-false-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .session-true-false-option:has(input:focus-visible) { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-order-blocks { display: grid; gap: 9px; }
+    .session-order-block { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 12px; border: 2px solid #d8e3d5; border-radius: 11px; background: white; }
+    .session-order-block.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-order-block.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-order-controls { display: flex; gap: 5px; }
+    .session-order-controls button { min-width: 42px; min-height: 42px; padding: 6px; }
+    .session-order-actions { margin-top: 14px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-order-block { grid-template-columns: minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u017_s1",
+    "title": "Unità 17 · Sessione 1",
+    "eyebrow": "🏠 Compiti a casa · Unità 17 · Sessione 1",
+    "instructions": "Dove sei? · Lessico, comprensione e sequenza della storia.",
+    "sections": [
+      {
+        "id": "lessico_collocazioni",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "title": "1. Lessico e collocazioni · Scegli la continuazione",
+        "instructions": "🇷🇺 Соедините слово или выражение с подходящим продолжением по смыслу рассказа.",
+        "options": [
+          {"value":"qualcuno davanti all’ingresso","label":"qualcuno davanti all’ingresso"},
+          {"value":"troppa gente","label":"troppa gente"},
+          {"value":"dell’aereo","label":"dell’aereo"},
+          {"value":"a prendere qualcuno","label":"a prendere qualcuno"},
+          {"value":"in orario","label":"in orario"}
+        ],
+        "items": [
+          {"id":"collocazione1","prompt":"Il treno di Sophie arriva…","answer":"in orario"},
+          {"id":"collocazione2","prompt":"Sophie ha paura…","answer":"dell’aereo"},
+          {"id":"collocazione3","prompt":"Franco va alla stazione…","answer":"a prendere qualcuno"},
+          {"id":"collocazione4","prompt":"Alla stazione c’è…","answer":"troppa gente"},
+          {"id":"collocazione5","prompt":"Franco non vede…","answer":"qualcuno davanti all’ingresso"}
+        ]
+      },
+      {
+        "id": "comprensione",
+        "type": "true_false",
+        "title": "2. Comprensione · Vero o Falso",
+        "instructions": "🇷🇺 Определите, верно (V) или неверно (F) утверждение. Если неверно — коротко исправьте по тексту.",
+        "options": [{"value":"vero","label":"Vero · V"},{"value":"falso","label":"Falso · F"}],
+        "items": [
+          {"id":"statement1","prompt":"Sophie arriva in aereo perché non ha tempo.","answer":"falso","hintIt":"Sophie arriva in treno perché ha paura dell’aereo.","hintRu":"Софи приезжает на поезде, потому что боится самолёта."},
+          {"id":"statement2","prompt":"Franco va alla stazione in autobus perché non ha la macchina.","answer":"vero"},
+          {"id":"statement3","prompt":"All’ingresso principale Franco trova subito Sophie.","answer":"falso","hintIt":"Sophie non c’è: Franco la cerca prima all’ingresso e poi nella piazza.","hintRu":"Софи там нет: Франко ищет её сначала у входа, затем на площади."},
+          {"id":"statement4","prompt":"Mentre parlano, da Franco piove, mentre da Sophie c’è il sole.","answer":"vero"}
+        ]
+      },
+      {
+        "id": "sequenza",
+        "type": "order_blocks",
+        "shuffleBlocks": true,
+        "hideBlockNumbers": true,
+        "title": "3. Ricostruzione · Rimetti in ordine gli eventi",
+        "instructions": "🇷🇺 Расставьте события в правильном порядке, чтобы получился логичный ход рассказа. Spostate i blocchi con le frecce e poi premete «Verifica ordine».",
+        "items": [
+          {"id":"story_order","prompt":"Ordina i blocchi della storia:","blocks":[
+            "Franco va a prendere Sophie alla stazione.",
+            "Il treno arriva in orario, ma tra i passeggeri Sophie non c’è.",
+            "Sophie telefona per la prima volta e chiede dove si trova Franco.",
+            "Franco risponde e dice a Sophie di andare all’ingresso principale.",
+            "Franco non trova Sophie all’ingresso e le dice di uscire nella piazza e andare vicino alla statua.",
+            "Mentre parlano, da Franco comincia a piovere, mentre da Sophie c’è il sole.",
+            "Franco capisce che Sophie è davvero davanti alla stazione e alla statua, ma in un’altra città."
+          ],"correctOrder":[0,1,2,3,4,5,6],"hintIt":"Rileggi gli eventi dall’arrivo del treno fino alla scoperta dell’equivoco.","hintRu":"Перечитайте события от прибытия поезда до выяснения недоразумения."}
+        ]
+      },
+      {
+        "id": "produzione_personale",
+        "title": "4. Micro-produzione personale · Una tua esperienza",
+        "instructions": "🇷🇺 Напишите 2–3 коротких предложения по-итальянски о своём опыте: как вы обычно ездите в другой город или встречаетесь с кем-то. Можно использовать опоры ниже.",
+        "textareaRows": 4,
+        "items": [
+          {"id":"esperienza","prompt":"Scrivi 2–3 frasi sulla tua esperienza. Puoi iniziare così: «Di solito arrivo in…», «Aspetto…», «Non ho paura…».","textareaRows":4,"placeholder":"Scrivi qui 2–3 frasi in italiano…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

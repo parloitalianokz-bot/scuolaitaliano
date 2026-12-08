@@ -101,55 +101,6 @@
     .task-description-dialog h2 { margin: 0 0 12px; color: var(--green); font-size: 1.2rem; }
     .task-description-text { margin: 0; color: var(--muted); line-height: 1.6; white-space: pre-wrap; }
     .task-description-dialog button { margin-top: 20px; }
-         .assignment-preview-dialog { width: min(96vw, 1200px); max-width: 1200px; height: min(92vh, 900px); max-height: 92vh; overflow: hidden; }
-     .assignment-preview-content { height: calc(100% - 92px); min-height: 0; }
-     .assignment-preview-frame { width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 12px; background: #f5f3ec; }
-
-    .preview-exercise { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcf8; }
-    .preview-exercise h3 { margin: 0 0 6px; color: var(--green); font-size: 1rem; }
-    .preview-exercise p { margin: 6px 0; line-height: 1.5; }
-    .preview-exercise ol, .preview-exercise ul { margin: 8px 0 0; padding-left: 24px; }
-    .preview-exercise li { margin: 5px 0; } 
-    .composer-box {
-      margin-top: 14px;
-      padding: 14px;
-      border: 1.5px dashed #b9cdb9;
-      border-radius: 14px;
-      background: #faf9f5;
-    }
-    .composer-grid {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-      max-height: 290px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .composer-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      cursor: pointer;
-    }
-    .composer-item.checked {
-      border-color: var(--green);
-      background: var(--green-light);
-    }
-    .composer-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      min-height: auto;
-      margin-top: 2px;
-      accent-color: var(--green);
-    }
-    .composer-item-meta {
-      font-size: .8rem;
-      color: var(--muted);
-    }
     @media (max-width: 600px) { .task-description-dialog { padding: 20px; } }
     .task-form { display: grid; gap: 9px; }
     .task-answer { margin: 8px 0; padding: 12px; border-radius: 9px; background: #fff; white-space: pre-wrap; }
@@ -201,7 +152,7 @@
         <div class="field">
           <label for="student-status">Mostra</label>
           <select id="student-status">
-            <option value="assigned">Da svolgere</option>
+            <option value="assigned">Da svolgere / da modificare</option>
             <option value="pending">In attesa di correzione</option>
             <option value="reviewed">Archivio — revisionati</option>
           </select>
@@ -270,11 +221,6 @@
       <p id="task-description-text" class="task-description-text"></p>
       <button id="close-task-description" type="button">Chiudi</button>
     </dialog>
-    <dialog id="assignment-preview-dialog" class="task-description-dialog assignment-preview-dialog" aria-labelledby="assignment-preview-title">
-      <h2 id="assignment-preview-title">Anteprima del compito</h2>
-      <div id="assignment-preview-content" class="assignment-preview-content"></div>
-      <button id="close-assignment-preview" type="button">Chiudi anteprima</button>
-    </dialog>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -304,6 +250,8 @@
        13: "Il grande scrittore",
        14: "Il nuovo direttore",
        15: "Il topo di campagna e il topo di città",
+       16: "Il portafoglio",
+       17: "Dove sei?",
        43: "Unità 43",
       46: "Il funerale dello zio Augusto",
              47: "I mostri",
@@ -333,8 +281,6 @@
     const taskDescriptionDialog = document.getElementById("task-description-dialog");
     const taskDescriptionText = document.getElementById("task-description-text");
     const assignmentPreviewButton = document.getElementById("assignment-preview-button");
-    const assignmentPreviewDialog = document.getElementById("assignment-preview-dialog");
-    const assignmentPreviewContent = document.getElementById("assignment-preview-content");
     const assignmentTitle = document.getElementById("assignment-title");
     const assignmentDescription = document.getElementById("assignment-description");
     const reviewGroup = document.getElementById("review-group");
@@ -449,49 +395,23 @@
         ...question, sectionTitle: section.title, sectionInstructions: section.instructions
       })));
     }
-    function previewText(value) {
-      if (Array.isArray(value)) return value.map(item => typeof item === "object" ? item.label || item.text || "" : item).filter(Boolean).join(" · ");
-      return value == null ? "" : String(value);
-    }
-         function addPreviewExercise(title, instructions, items, showOptions = true) {
-       const section = makeElement("section", "preview-exercise");
-       section.appendChild(makeElement("h3", "", title));
-       if (instructions) section.appendChild(makeElement("p", "", instructions));
-       const list = document.createElement("ol");
-       (items || []).forEach(item => {
-         const li = document.createElement("li");
-         const prompt = item.prompt || item.title || item.word || item.errorSentence ||
-           [item.before, "___", item.after].filter(Boolean).join(" ") || "Esercizio";
-         li.appendChild(document.createTextNode(previewText(prompt)));
-         if (item.cue) li.appendChild(makeElement("span", "composer-item-meta", ` (${item.cue})`));
-         if (item.options?.length && showOptions) {
-           const optionLabels = item.options.map(option => typeof option === "object" ? option.label || option.text || "" : option).filter(Boolean);
-           li.appendChild(makeElement("div", "composer-item-meta", `Opzioni: ${optionLabels.join(" · ")}`));
-         }
-         if (Array.isArray(item.words) && item.words.length) {
-           li.appendChild(makeElement("div", "composer-item-meta", `Parole da riordinare: ${item.words.join(" · ")}`));
-         }
-         list.appendChild(li);
-       });
-       if (list.children.length) section.appendChild(list);
-       assignmentPreviewContent.appendChild(section);
-     }
          async function showAssignmentPreview() {
        hideMessage();
        assignmentPreviewButton.disabled = true;
-       assignmentPreviewContent.replaceChildren();
        try {
          const selectedPath = assignmentTask.value;
          if (!selectedPath) throw new Error("Seleziona prima un compito da assegnare.");
          const title = assignmentTitle.value.trim() || assignmentTask.options[assignmentTask.selectedIndex]?.text || "Compito";
          let previewUrl;
 
-                             previewUrl = new URL(selectedPath, new URL(".", location.href)).href;
-
-
-                   window.open(previewUrl, "_blank", "noopener");
+                                                           previewUrl = new URL(selectedPath, new URL(".", location.href)).href;
+          if (/^compiti\/u_(?:014|017)\/sessione_\d+\.html$/.test(selectedPath)) {
+            const sessionPreviewUrl = new URL(previewUrl);
+            sessionPreviewUrl.searchParams.set("teacherPreview", "1");
+            previewUrl = sessionPreviewUrl.href;
+          }
+                    window.open(previewUrl, "_blank", "noopener");
        } catch (error) {
-         assignmentPreviewContent.replaceChildren();
          showMessage(error.message || "Impossibile caricare l’anteprima del compito.");
        } finally {
          assignmentPreviewButton.disabled = false;
@@ -540,11 +460,12 @@
                 const complete = questions.every(item => updatedAnswers[item.id]?.grade === "approved" || updatedAnswers[item.id]?.grade === "rejected");
                 const update = { answers: updatedAnswers };
                 if (complete) {
-                  Object.assign(update, { status: "reviewed", reviewedAt: Date.now(), reviewedBy: session.teacher });
+                  const needsRevision = Object.values(updatedAnswers).some(answer => answer?.grade === "rejected");
+                  Object.assign(update, { status: needsRevision ? "revision-needed" : "reviewed", reviewedAt: Date.now(), reviewedBy: session.teacher });
                 }
                 try {
                   await homeworkRef.child(`${assignmentId}/consegne/${studentKey}`).update(update);
-                  showMessage(complete ? `Revisione del compito di ${studentName} completata e archiviata.` : `Esito salvato per la risposta di ${studentName}.`, "success");
+                  showMessage(complete ? (Object.values(updatedAnswers).some(answer => answer?.grade === "rejected") ? `Compito di ${studentName} restituito per le modifiche.` : `Tutte le risposte di ${studentName} sono state corrette e archiviate.`) : `Esito salvato per la risposta di ${studentName}.`, "success");
                 } catch (_) {
                   showMessage("Impossibile salvare la correzione. Controlla la connessione.");
                   button.disabled = false;
@@ -645,9 +566,9 @@
       const visible = sortedAssignments().filter(([, assignment]) => {
         if (Number(assignment.unitNumber) > studentLimit(session.group, session.name)) return false;
         const submission = assignment.consegne?.[safeNameKey(session.name)];
-        if (wanted === "assigned") return !submission || submission.status === "in-progress";
+        if (wanted === "assigned") return !submission || submission.status === "in-progress" || submission.status === "revision-needed";
         if (wanted === "pending") return submission?.status === "pending";
-        return submission?.status === "reviewed" || submission?.status === "revision-needed";
+        return submission?.status === "reviewed";
       });
       studentTasks.replaceChildren();
       if (!visible.length) {
@@ -669,6 +590,10 @@
           card.appendChild(taskLink);
           if (wanted === "assigned" && submission?.status === "in-progress") {
             card.appendChild(makeElement("span", "status", "In corso · risposte salvate"));
+          } else if (wanted === "assigned" && submission?.status === "revision-needed") {
+            card.appendChild(makeElement("span", "status", "Restituito dall’insegnante · modifica le risposte richieste"));
+            if (submission.teacherReview?.finalComment) card.appendChild(makeElement("div", "task-feedback", `Indicazioni dell’insegnante: ${submission.teacherReview.finalComment}`));
+            appendTeacherReviewToStudentCard(card, submission);
           }
           if (wanted !== "assigned") {
             card.appendChild(makeElement("span", "status", wanted === "reviewed" ? "Revisionato" : "In attesa di correzione"));
@@ -683,7 +608,7 @@
           answer.required = true;
           answer.maxLength = 10000;
           answer.setAttribute("aria-label", `Risposta per ${assignment.title || `Unità ${assignment.unitNumber}`}`);
-          answer.value = "";
+          answer.value = submission?.status === "revision-needed" ? submission.answer || "" : "";
           const submit = makeElement("button", "", "Invia per la correzione");
           form.append(label, answer, submit);
           form.addEventListener("submit", async event => {
@@ -729,7 +654,7 @@
             if (Number(assignment.unitNumber) > studentLimit(reviewGroup.value, studentName)) return;
             const studentKey = safeNameKey(studentName);
             const submission = submissions[studentKey];
-            if (!submission || submission.status === "in-progress") {
+            if (!submission || submission.status === "in-progress" || submission.status === "revision-needed") {
               rows.push({ assignmentId, assignment, studentKey, studentName, submission });
             }
           });
@@ -739,7 +664,7 @@
       } else {
         assignments.forEach(([assignmentId, assignment]) => {
           Object.entries(assignment.consegne || {}).forEach(([studentKey, submission]) => {
-            if (submission?.status === wanted || (wanted === "reviewed" && submission?.status === "revision-needed")) rows.push({ assignmentId, assignment, studentKey, submission });
+            if (submission?.status === wanted) rows.push({ assignmentId, assignment, studentKey, submission });
           });
         });
         rows.sort((a, b) => Number(b.submission.submittedAt || 0) - Number(a.submission.submittedAt || 0));
@@ -760,7 +685,7 @@
           card.appendChild(makeElement("h3", "", `${studentName} · ${assignment.title || `Unità ${assignment.unitNumber}`}`));
           card.appendChild(makeElement("div", "task-meta", `${unitOptionLabel(Number(assignment.unitNumber))} · assegnato il ${formatDate(assignment.createdAt) || "data non disponibile"}`));
           if (assignment.description) card.appendChild(makeElement("p", "task-description", assignment.description));
-          card.appendChild(makeElement("span", "status", submission?.status === "in-progress" ? "In corso · non consegnato" : "Non consegnato"));
+          card.appendChild(makeElement("span", "status", submission?.status === "revision-needed" ? "Restituito · in attesa delle modifiche" : submission?.status === "in-progress" ? "In corso · non consegnato" : "Non consegnato"));
           teacherTasks.appendChild(card);
         });
         return;
@@ -832,7 +757,7 @@
       try {
         session = JSON.parse(localStorage.getItem("parlo_session") || "null");
       } catch (_) { session = null; }
-      if (!session || (!session.isTeacher && (!session.group || !session.name)) || (session.isTeacher && !TEACHER_PINS[session.teacher])) {
+             if (session?.loginVerified !== true || (!session.isTeacher && (!session.group || !session.name)) || (session.isTeacher && !TEACHER_PINS[session.teacher])) {
         identity.textContent = "Accedi dalla pagina principale per visualizzare i compiti.";
         showMessage("Sessione non valida o scaduta. Torna alla pagina principale ed effettua l’accesso.");
         return;
@@ -914,10 +839,6 @@
         if (event.target === taskDescriptionDialog) taskDescriptionDialog.close();
       });
       assignmentPreviewButton.addEventListener("click", showAssignmentPreview);
-      document.getElementById("close-assignment-preview").addEventListener("click", () => assignmentPreviewDialog.close());
-      assignmentPreviewDialog.addEventListener("click", event => {
-        if (event.target === assignmentPreviewDialog) assignmentPreviewDialog.close();
-      });
       const initialGroup = groupData[session.group] && groupData[session.group].attivo !== false ? session.group : activeGroups[0][0];
       assignmentGroup.value = initialGroup;
       selectLatestGroupUnit();
