@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unità 2 — Presente Indicativo: i verbi regolari</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; --green:#2f5739; --green-light:#edf4ed; --accent:#bd694d; --text:#292d28; --muted:#6b7069; --paper:#fffefa; --border:#d8e5d8; --success:#17623c; --success-bg:#e1f1e5; --error:#991b1b; --error-bg:#fde8e7; }
+    * { box-sizing:border-box; }
+    :focus-visible { outline:3px solid rgba(189,105,77,.55); outline-offset:3px; }
+    [hidden] { display:none !important; }
+    body { min-height:100vh; margin:0; padding:28px 14px; color:var(--text); background:linear-gradient(rgba(250,248,241,.78),rgba(250,248,241,.78)),url("img/sfondo.jpeg") center calc(50% - var(--background-offset,0px))/cover fixed,radial-gradient(ellipse at 50% 0,rgba(255,255,255,.72),transparent 55%),#e9e3d6; }
+    main { width:min(100%,900px); margin:0 auto; }
+    .navigation { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin:0 0 14px; }
+    .navigation select { min-height:42px; max-width:100%; padding:8px 12px; border:1px solid #d8e5d8; border-radius:10px; background:rgba(255,254,250,.95); color:var(--green); font:inherit; font-weight:700; cursor:pointer; }
+    .lesson-tabs { display:flex; gap:8px; margin:0 0 18px; padding:6px; overflow-x:auto; border:1px solid var(--border); border-radius:14px; background:rgba(255,254,250,.92); scrollbar-width:thin; }
+    .lesson-tabs button { flex:1 0 auto; min-height:42px; padding:9px 14px; border:0; border-radius:9px; background:transparent; color:var(--green); font:inherit; font-weight:750; cursor:pointer; white-space:nowrap; }
+    .lesson-tabs button:hover { background:var(--green-light); }
+    .lesson-tabs button[aria-selected="true"] { background:var(--green); color:#fff; }
+    .lesson-tabs button:focus-visible { outline-offset:-2px; }
+
+    .hero,.card { border:1px solid var(--border); border-radius:24px; background:rgba(255,254,250,.96); box-shadow:0 14px 36px rgba(43,69,46,.09); }
+    .hero { margin:8px 0 20px; padding:28px 20px; text-align:center; }
+    .eyebrow { display:inline-block; margin-bottom:10px; padding:8px 15px; border-radius:20px; background:var(--green-light); color:var(--green); font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { margin:4px 0; color:var(--green); font-size:clamp(2rem,6vw,3rem); letter-spacing:-.04em; }
+    .hero p { margin:8px 0 0; color:var(--muted); }
+    .card { margin:0 0 18px; padding:clamp(18px,4vw,28px); }
+    h2 { margin:0 0 12px; color:var(--green); font-size:1.35rem; }
+    h3 { margin:0 0 8px; color:var(--green); font-size:1.12rem; }
+    .lead { margin:0 0 16px; color:var(--muted); line-height:1.55; }
+    .discovery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .example { padding:16px; border:1px solid #e8e6dc; border-radius:15px; background:#faf9f5; }
+    .example .italian { display:block; margin-bottom:6px; color:var(--green); font-size:1.12rem; font-weight:800; }
+    .example .russian { color:var(--muted); }
+    .focus-word { padding:2px 5px; border-radius:6px; background:#f8e8df; color:#944d35; }
+    .question-prompt { margin-top:16px; padding:14px 16px; border-left:4px solid var(--accent); border-radius:10px; background:#fff7f1; line-height:1.55; }
+    .reveal-button,.check-button,.reset-button { min-height:42px; padding:9px 15px; border:0; border-radius:10px; background:var(--green); color:white; font:inherit; font-weight:800; cursor:pointer; }
+    .reveal-button { margin-top:12px; }
+    .reveal-answer { margin-top:10px; padding:12px 14px; border-radius:10px; background:var(--green-light); color:var(--green); line-height:1.5; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; text-align:left; }
+    th,td { padding:11px 12px; border-bottom:1px solid var(--border); }
+    th { color:var(--green); background:var(--green-light); }
+    td strong { color:var(--green); font-size:1.05rem; }
+
+    /* Блоки для -isc- и нюансов */
+    .isc-compare-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+    .isc-box { padding:16px; border:1px solid var(--border); border-radius:16px; background:#faf9f5; }
+    .isc-box h3 { margin-bottom:8px; }
+    .isc-forms { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+    .isc-pill { padding:4px 10px; border-radius:99px; font-size:.92rem; font-weight:750; background:#fff; border:1px solid var(--border); }
+    .isc-pill.has-isc { background:#fff7f1; border-color:#e8c4b4; color:#944d35; }
+    .isc-pill.no-isc { background:var(--green-light); border-color:var(--border); color:var(--green); }
+
+    .conj-block { margin-top:18px; padding:18px; border:1px solid var(--border); border-radius:18px; background:#faf9f5; }
+    .conj-block:first-of-type { margin-top:0; }
+    .conj-badge { display:inline-block; margin-bottom:8px; padding:4px 11px; border-radius:99px; background:var(--green-light); color:var(--green); font-size:.8rem; font-weight:800; }
+    .conj-rules-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:12px; }
+    .rule-card { display:flex; flex-direction:column; justify-content:space-between; padding:14px; border:1px solid #e8e6dc; border-radius:14px; background:#fff; }
+    .rule-card h4 { margin:0 0 6px; color:var(--green); font-size:1rem; }
+    .rule-card p { margin:0 0 12px; color:var(--text); font-size:.94rem; line-height:1.5; }
+    .rule-card img { display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--border); }
+    .single-rule-layout { display:grid; grid-template-columns:1fr 1.15fr; gap:16px; align-items:center; margin-top:12px; }
+    .single-rule-text { padding:14px; border:1px solid #e8e6dc; border-radius:14px; background:#fff; }
+    .single-rule-text h4 { margin:0 0 8px; color:var(--green); font-size:1rem; }
+    .single-rule-text p { margin:0 0 8px; font-size:.95rem; line-height:1.55; }
+    .single-rule-text p:last-child { margin-bottom:0; }
+    .single-rule-media img { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--border); background:#fff; }
+
+    .media-card { margin-top:16px; padding:14px; border:1px solid #e8e6dc; border-radius:16px; background:#faf9f5; text-align:center; }
+    .media-card img { display:block; max-width:100%; width:min(100%,680px); height:auto; margin:0 auto; border-radius:12px; border:1px solid var(--border); background:#fff; }
+    .media-caption { margin-top:8px; color:var(--muted); font-size:.9rem; line-height:1.45; }
+    .interactive-task { margin-top:14px; padding:18px; border-radius:16px; background:#f7faf5; }
+    .quiz-item { margin:0 0 15px; padding:0 0 14px; border:0; border-bottom:1px solid var(--border); }
+    .quiz-item legend { margin-bottom:8px; font-weight:800; line-height:1.5; }
+    .quiz-item label { display:inline-flex; align-items:center; gap:6px; margin:4px 12px 4px 0; padding:8px 10px; border:1px solid var(--border); border-radius:9px; background:white; cursor:pointer; }
+    .quiz-item input { accent-color:var(--green); }
+    .quiz-feedback { margin:14px 0 0; padding:12px 14px; border-radius:10px; font-weight:800; }
+    .quiz-feedback.correct { background:var(--success-bg); color:var(--success); }
+    .quiz-feedback.incorrect { background:var(--error-bg); color:var(--error); }
+    .quiz-feedback[hidden] { display:none; }
+    footer { padding:10px 4px 24px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media(max-width:700px) { body{padding:16px 8px}.discovery-grid,.isc-compare-grid,.conj-rules-grid,.single-rule-layout{grid-template-columns:1fr}.card{border-radius:18px}th,td{padding:9px 8px} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important} }
+  </style>
+  <link rel="stylesheet" href="fondo.css?v=1" />
+</head>
+<body>
+  <main>
+    <nav class="navigation" aria-label="Menu Unità 2">
+      <select id="exercise-menu" aria-label="Esercizi e lettura">
+        <option value="">Esercizi e lettura</option>
+        <option value="002_lettura.html">Lettura</option>
+        <option value="002_es_a.html">Esercizio A</option><option value="002_es_b.html">Esercizio B</option><option value="002_es_c.html">Esercizio C</option>
+        <option value="002_es_d.html">Esercizio D</option><option value="002_es_e.html">Esercizio E</option><option value="002_es_f.html">Esercizio F</option><option value="002_es_g.html">Esercizio G</option><option value="002_es_h.html">Esercizio H</option><option value="002_es_i.html">Esercizio I</option><option value="002_es_j.html">Esercizio J</option><option value="002_es_k.html">Esercizio K</option><option value="002_es_l.html">Esercizio L</option><option value="002_es_m.html">Esercizio M</option>
+      </select>
+      <select id="grammar-menu" aria-label="Schede grammaticali">
+        <option value="">Grammatica</option>
+        <option value="002_presente_regolare.html" selected>I verbi regolari</option>
+        <option value="002_verbo_avere.html">Il verbo avere</option>
+        <option value="002_numeri.html">I numeri</option>
+      </select>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">Грамматика · Unità 2</span>
+      <h1>Presente Indicativo: <em>i verbi regolari</em></h1>
+      <p>Сравните формы глаголов в примерах, найдите закономерность трёх спряжений и проверьте себя.</p>
+    </header>
+
+    <nav class="lesson-tabs" role="tablist" aria-label="Schede della lezione sui verbi regolari">
+      <button id="tab-observe" type="button" role="tab" aria-selected="true" aria-controls="panel-observe">1 · Наблюдаем</button>
+      <button id="tab-rule" type="button" role="tab" aria-selected="false" aria-controls="panel-rule" tabindex="-1">2 · Правило</button>
+      <button id="tab-isc" type="button" role="tab" aria-selected="false" aria-controls="panel-isc" tabindex="-1">3 · Суффикс -ISC-</button>
+      <button id="tab-nuances" type="button" role="tab" aria-selected="false" aria-controls="panel-nuances" tabindex="-1">4 · Нюансы</button>
+      <button id="tab-quiz" type="button" role="tab" aria-selected="false" aria-controls="panel-quiz" tabindex="-1">5 · Проверка</button>
+    </nav>
+
+    <!-- 1. Наблюдаем -->
+    <section class="card" id="panel-observe" role="tabpanel" tabindex="0" aria-labelledby="tab-observe">
+      <h2 id="observe-title">🔎 1. Сначала наблюдаем</h2>
+      <p class="lead">Прочитайте пары форм и короткие примеры. Посмотрите, какая часть слова остаётся неизменной, а какая меняется.</p>
+      <div class="discovery-grid">
+        <div class="example"><span class="italian">Io <span class="focus-word">parlo</span> italiano.</span><span class="russian">Я говорю по-итальянски (parl- + -o).</span></div>
+        <div class="example"><span class="italian">Tu <span class="focus-word">parli</span> bene?</span><span class="russian">Ты хорошо говоришь? (parl- + -i).</span></div>
+        <div class="example"><span class="italian">Marco <span class="focus-word">prende</span> il caffè.</span><span class="russian">Марко берёт / пьёт кофе (prend- + -e).</span></div>
+        <div class="example"><span class="italian">Noi <span class="focus-word">prendiamo</span> il treno.</span><span class="russian">Мы садимся на поезд (prend- + -iamo).</span></div>
+        <div class="example"><span class="italian">La bambina <span class="focus-word">dorme</span>.</span><span class="russian">Девочка спит (dorm- + -e).</span></div>
+        <div class="example"><span class="italian">Io <span class="focus-word">finisco</span> presto / Noi <span class="focus-word">finiamo</span>.</span><span class="russian">Я заканчиваю рано / Мы заканчиваем.</span></div>
+      </div>
+
+      <div class="media-card">
+        <img src="img/analogia.jpg" alt="Сравнение глагольных окончаний в русском и итальянском языках" loading="lazy" />
+        <div class="media-caption">Как и в русском языке, в итальянском глагол меняет личное окончание в зависимости от лица.</div>
+      </div>
+
+      <div class="media-card">
+        <img src="img/radice.jpg" alt="Неизменная основа parl- и сменное окончание -are" loading="lazy" />
+        <div class="media-caption">Если убрать окончание инфинитива (<strong>-are</strong>, <strong>-ere</strong>, <strong>-ire</strong>), остаётся неизменная основа (например, <em>parl-</em>).</div>
+      </div>
+
+      <div class="question-prompt"><strong>Подумайте:</strong> по какой гласной легко отличить первое спряжение (<strong>-are</strong>), второе (<strong>-ere</strong>) и третье (<strong>-ire</strong>) в формах <em>lui/lei</em> и <em>voi</em>? И почему в <em>finisco</em> появляется <strong>-isc-</strong>, а в <em>finiamo</em> его нет?</div>
+      <button class="reveal-button" type="button" aria-expanded="false" aria-controls="discovery-answer">Показать подсказку</button>
+      <div class="reveal-answer" id="discovery-answer" hidden>В настоящем времени для <em>lui/lei</em> и <em>voi</em> «характерная» гласная спряжения проявляется особенно отчётливо: <strong>-a / -ate</strong> для <strong>-are</strong>, <strong>-e / -ete</strong> для <strong>-ere</strong>, <strong>-e / -ite</strong> для <strong>-ire</strong>. Суффикс <strong>-isc-</strong> у части глаголов на <em>-ire</em> появляется во всех формах, <strong>кроме noi и voi</strong>.</div>
+    </section>
+
+    <!-- 2. Правило -->
+    <section class="card" id="panel-rule" role="tabpanel" tabindex="0" aria-labelledby="tab-rule" hidden>
+      <h2 id="forms-title">🧩 2. Формулируем правило: три спряжения</h2>
+      <p class="lead">Каждый правильный глагол относится к одному из трёх спряжений: <strong>-are</strong> (I), <strong>-ere</strong> (II) или <strong>-ire</strong> (III). Основа берётся от инфинитива, к ней прибавляются личные окончания.</p>
+
+      <div class="media-card">
+        <img src="img/are-ere-ire.jpg" alt="Три спряжения глаголов: -ARE, -ERE, -IRE" loading="lazy" />
+        <div class="media-caption"><strong>-ARE</strong> — самая многочисленная и открытая группа (включая новые глаголы вроде <em>chattare, twittare, postare</em>); рядом — базовые примеры <strong>-ERE</strong> (<em>prendere</em>) и <strong>-IRE</strong> (<em>dormire</em>).</div>
+      </div>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Лицо</th><th>-ARE (parlare)</th><th>-ERE (prendere)</th><th>-IRE (dormire)</th><th>-IRE + -isc- (finire)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>io</strong> — я</td><td>parl<strong>o</strong></td><td>prend<strong>o</strong></td><td>dorm<strong>o</strong></td><td>fin<strong>isco</strong></td></tr>
+          <tr><td><strong>tu</strong> — ты</td><td>parl<strong>i</strong></td><td>prend<strong>i</strong></td><td>dorm<strong>i</strong></td><td>fin<strong>isci</strong></td></tr>
+          <tr><td><strong>lui / lei / Lei</strong> — он / она / Вы</td><td>parl<strong>a</strong></td><td>prend<strong>e</strong></td><td>dorm<strong>e</strong></td><td>fin<strong>isce</strong></td></tr>
+          <tr><td><strong>noi</strong> — мы</td><td>parl<strong>iamo</strong></td><td>prend<strong>iamo</strong></td><td>dorm<strong>iamo</strong></td><td>fin<strong>iamo</strong></td></tr>
+          <tr><td><strong>voi</strong> — вы</td><td>parl<strong>ate</strong></td><td>prend<strong>ete</strong></td><td>dorm<strong>ite</strong></td><td>fin<strong>ite</strong></td></tr>
+          <tr><td><strong>loro</strong> — они</td><td>parl<strong>ano</strong></td><td>prend<strong>ono</strong></td><td>dorm<strong>ono</strong></td><td>fin<strong>iscono</strong></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="media-card">
+        <img src="img/tabella.jpg" alt="Сводная матрица окончаний для -ARE, -ERE, -IRE и -IRE (-isc-)" loading="lazy" />
+        <div class="media-caption">Сводная таблица окончаний: формы <strong>io</strong>, <strong>tu</strong> и <strong>noi</strong> во всех спряжениях строятся на общих базовых элементах (<strong>-o</strong>, <strong>-i</strong>, <strong>-iamo</strong>).</div>
+      </div>
+
+      <div class="question-prompt"><strong>Ударение:</strong> в большинстве форм ударение падает на предпоследний слог, но в форме <strong>loro</strong> смещается на третий слог от конца (<em>PAR-la-no</em>, <em>PREN-do-no</em>).</div>
+
+      <div class="media-card">
+        <img src="img/accento.jpg" alt="Сдвиг ударения в форме loro на примере parlare" loading="lazy" />
+        <div class="media-caption">Сравните: <em>par-<strong>LIA</strong>-mo</em>, <em>par-<strong>LA</strong>-te</em>, но <strong><em>PAR</em></strong><em>-la-no</em>.</div>
+      </div>
+    </section>
+
+    <!-- 3. Суффикс -ISC- -->
+    <section class="card" id="panel-isc" role="tabpanel" tabindex="0" aria-labelledby="tab-isc" hidden>
+      <h2 id="isc-title">🕵️ 3. Глаголы III спряжения и суффикс <em>-ISC-</em></h2>
+      <p class="lead">В III спряжении (глаголы на <strong>-ire</strong>) есть две модели спряжения: стандартная (как <em>dormire</em>) и с вставкой суффикса <strong>-isc-</strong> между основой и окончанием (как <em>finire</em>).</p>
+
+      <div class="isc-compare-grid">
+        <div class="isc-box">
+          <h3>Где ставится суффикс <em>-isc-</em>?</h3>
+          <p>Суффикс <strong>-isc-</strong> добавляется во всех лицах, <strong>кроме noi и voi</strong>:</p>
+          <div class="isc-forms">
+            <span class="isc-pill has-isc">io fin<strong>isc</strong>o</span>
+            <span class="isc-pill has-isc">tu fin<strong>isc</strong>i</span>
+            <span class="isc-pill has-isc">lui/lei fin<strong>isc</strong>e</span>
+            <span class="isc-pill no-isc">noi finiamo</span>
+            <span class="isc-pill no-isc">voi finite</span>
+            <span class="isc-pill has-isc">loro fin<strong>isc</strong>ono</span>
+          </div>
+        </div>
+        <div class="isc-box">
+          <h3>Частые глаголы с <em>-isc-</em></h3>
+          <p>Запомните самые употребительные глаголы этой группы:</p>
+          <div class="isc-forms">
+            <span class="isc-pill has-isc">finire (заканчивать)</span>
+            <span class="isc-pill has-isc">capire (понимать)</span>
+            <span class="isc-pill has-isc">preferire (предпочитать)</span>
+            <span class="isc-pill has-isc">pulire (чистить)</span>
+            <span class="isc-pill has-isc">spedire (отправлять)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-prompt">
+        <strong>Трюк детектива: Как узнать, нужен ли суффикс -ISC-?</strong><br>
+        Строгого правила нет, но есть отличная подсказка.<br>
+        Посмотрите на <strong>две последние буквы основы</strong> (перед <em>-ire</em>):
+        <ul style="margin:8px 0 0;padding-left:20px;">
+          <li><strong>Гласная + Согласная (V + C)</strong> — например, <em>f<strong>in</strong>-ire</em>, <em>c<strong>ap</strong>-ire</em> → часто нужен <strong>-ISC-</strong> (<em>finisco, capisco</em>).</li>
+          <li><strong>Согласная + Согласная (C + C)</strong> — например, <em>do<strong>rm</strong>-ire</em>, <em>pa<strong>rt</strong>-ire</em> → обычно стандартно, без <strong>-ISC-</strong> (<em>dormo, parto</em>).</li>
+        </ul>
+      </div>
+
+      <div class="media-card">
+        <img src="img/isc.jpg" alt="Трюк детектива: как определить суффикс -ISC- по двум последним буквам основы" loading="lazy" />
+        <div class="media-caption">Схема-подсказка по корню слова: пара «гласная + согласная» перед <em>-ire</em> часто сигнализирует о суффиксе <strong>-isc-</strong>, а две согласные — о стандартном спряжении.</div>
+      </div>
+    </section>
+
+    <!-- 4. Нюансы (I и II спряжение раздельными блоками) -->
+    <section class="card" id="panel-nuances" role="tabpanel" tabindex="0" aria-labelledby="tab-nuances" hidden>
+      <h2 id="uses-title">💡 4. Орфография и произношение при спряжении</h2>
+      <p class="lead">Итальянское письмо тесно связано со звучанием. Посмотрите, как сохраняются или меняются звуки в I и II спряжениях.</p>
+
+      <!-- Блок I спряжения -->
+      <div class="conj-block">
+        <span class="conj-badge">I спряжение · Глаголы на -ARE</span>
+        <h3>Сохранение звука и недопущение двойной <em>i</em></h3>
+        <div class="conj-rules-grid">
+          <article class="rule-card">
+            <div>
+              <h4>1. Фонетический щит H (-care / -gare)</h4>
+              <p>В глаголах на <strong>-care</strong> и <strong>-gare</strong> (например, <em>cercare</em>, <em>pagare</em>) перед окончаниями на <strong>-i</strong> (формы <em>tu</em> и <em>noi</em>) пишется немая буква <strong>h</strong>, чтобы сохранить твёрдый звук [к] или [г]: <em>tu cer<strong>chi</strong></em>, <em>noi cer<strong>chiamo</strong></em>.</p>
+            </div>
+            <img src="img/1-h.jpg" alt="Фонетический щит H для глаголов на -care и -gare на примере cercare" loading="lazy" />
+          </article>
+
+          <article class="rule-card">
+            <div>
+              <h4>2. Оптимизация гласных (-iare)</h4>
+              <p>Если основа глагола I спряжения уже заканчивается на <strong>-i</strong> (<em>mangiare, studiare, copiare</em>), в формах <em>tu</em> и <em>noi</em> вторая <strong>i</strong> не добавляется — буква не удваивается: <em>tu man<strong>gi</strong></em> (не <em>mangii</em>), <em>noi man<strong>giamo</strong></em>.</p>
+            </div>
+            <img src="img/1-ii.jpg" alt="Оптимизация гласных в глаголах на -iare на примере mangiare" loading="lazy" />
+          </article>
+        </div>
+      </div>
+
+      <!-- Блок II спряжения -->
+      <div class="conj-block">
+        <span class="conj-badge">II спряжение · Глаголы на -ERE</span>
+        <h3>Чередование мягкого и твёрдого звука (-cere / -gere)</h3>
+        <div class="single-rule-layout">
+          <div class="single-rule-text">
+            <h4>Мягкий [ч]/[дж] → твёрдый [к]/[г] перед -o</h4>
+            <p>У глаголов II спряжения на <strong>-cere</strong> и <strong>-gere</strong> (например, <em>vincere</em>, <em>leggere</em>) перед гласными <strong>-i</strong> и <strong>-e</strong> звук остаётся мягким: <em>tu vinci, lui vince, noi vinciamo, voi vincete</em>.</p>
+            <p>Но в формах <strong>io</strong> и <strong>loro</strong> перед гласной <strong>-o</strong> щит <em>h</em> не ставится, поэтому звук становится твёрдым [к] или [г]: <em>io vin<strong>co</strong></em>, <em>loro vin<strong>cono</strong></em>.</p>
+          </div>
+          <div class="single-rule-media">
+            <img src="img/2-c.jpg" alt="Звуковые трансформации в глаголах на -cere и -gere на примере vincere" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Проверка -->
+    <section class="card" id="panel-quiz" role="tabpanel" tabindex="0" aria-labelledby="tab-quiz" hidden>
+      <h2 id="quiz-title">🎯 5. Проверяем гипотезу</h2>
+      <p class="lead">Выберите подходящую форму глагола. После ответа нажмите «Проверить ответы».</p>
+      <form id="quiz" class="interactive-task">
+        <fieldset class="quiz-item"><legend>1. Io ___ italiano a scuola. (parlare)</legend><label><input type="radio" name="q1" value="parlo"> parlo</label><label><input type="radio" name="q1" value="parla"> parla</label><label><input type="radio" name="q1" value="parlano"> parlano</label></fieldset>
+        <fieldset class="quiz-item"><legend>2. Marco e Giulia ___ il caffè al bar. (prendere)</legend><label><input type="radio" name="q2" value="prende"> prende</label><label><input type="radio" name="q2" value="prendono"> prendono</label><label><input type="radio" name="q2" value="prendete"> prendete</label></fieldset>
+        <fieldset class="quiz-item"><legend>3. Noi ___ il lavoro alle sei, ma io ___ alle cinque. (finire)</legend><label><input type="radio" name="q3" value="finiamo-finisco"> finiamo / finisco</label><label><input type="radio" name="q3" value="finisciamo-finisco"> finisciamo / finisco</label><label><input type="radio" name="q3" value="finiamo-fino"> finiamo / fino</label></fieldset>
+        <fieldset class="quiz-item"><legend>4. Tu ___ le chiavi nella borsa? (cercare)</legend><label><input type="radio" name="q4" value="cerchi"> cerchi</label><label><input type="radio" name="q4" value="cerci"> cerci</label><label><input type="radio" name="q4" value="cerca"> cerca</label></fieldset>
+        <fieldset class="quiz-item"><legend>5. Io ___ spesso e tu ___ con me. (vincere)</legend><label><input type="radio" name="q5" value="vinco-vinci"> vinco / vinci</label><label><input type="radio" name="q5" value="vinco-vinciamo"> vinco / vinciamo</label><label><input type="radio" name="q5" value="vinci-vinco"> vinci / vinco</label></fieldset>
+        <button class="check-button" type="submit">Проверить ответы</button>
+        <button class="reset-button" id="reset-quiz" type="button">Начать заново</button>
+        <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <footer>Отлично! Теперь переходите к упражнениям и тексту Unità 2, чтобы закрепить формы в контексте.</footer>
+  </main>
+  <script>
+    function getLoginParams() {
+      const params = new URLSearchParams(location.search);
+      try {
+        const session = JSON.parse(localStorage.getItem("parlo_session") || "null");
+        if (!params.has("gruppo") && session?.group) params.set("gruppo", session.group);
+        if (!params.has("nome") && !session?.isTeacher && session?.name) params.set("nome", session.name);
+      } catch (_) {}
+      return params;
+    }
+    document.querySelectorAll("#exercise-menu, #grammar-menu").forEach(menu => {
+      menu.addEventListener("change", event => {
+        if (!event.target.value) return;
+        const target = new URL(event.target.value, location.href);
+        const params = getLoginParams();
+        ["gruppo", "nome"].forEach(key => { if (params.has(key)) target.searchParams.set(key, params.get(key)); });
+        location.href = target.href;
+      });
+    });
+
+    const lessonTabs = [...document.querySelectorAll('[role="tablist"] [role="tab"]')];
+    lessonTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        lessonTabs.forEach((item, itemIndex) => {
+          const selected = itemIndex === index;
+          item.setAttribute("aria-selected", String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+        });
+      });
+      tab.addEventListener("keydown", event => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? lessonTabs.length - 1
+          : (index + (event.key === "ArrowRight" ? 1 : -1) + lessonTabs.length) % lessonTabs.length;
+        lessonTabs[nextIndex].focus();
+        lessonTabs[nextIndex].click();
+      });
+    });
+
+    document.querySelectorAll(".reveal-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const answer = document.getElementById(button.getAttribute("aria-controls"));
+        answer.hidden = !answer.hidden;
+        button.setAttribute("aria-expanded", String(!answer.hidden));
+        button.textContent = answer.hidden ? "Показать подсказку" : "Скрыть подсказку";
+      });
+    });
+    const correctAnswers = { q1:"parlo", q2:"prendono", q3:"finiamo-finisco", q4:"cerchi", q5:"vinco-vinci" };
+    const quiz = document.getElementById("quiz");
+    const feedback = document.getElementById("quiz-feedback");
+    quiz.addEventListener("submit", event => {
+      event.preventDefault();
+      let score = 0;
+      let unanswered = 0;
+      Object.entries(correctAnswers).forEach(([question, answer]) => {
+        const selected = quiz.querySelector(`input[name="${question}"]:checked`);
+        if (!selected) unanswered++;
+        else if (selected.value === answer) score++;
+      });
+      feedback.textContent = unanswered
+        ? `Вы ответили на ${Object.keys(correctAnswers).length - unanswered} из 5 вопросов. Заполните все пункты и проверьте ещё раз.`
+        : score === 5 ? `Прекрасно! ${score}/5 — вы верно определили формы правильных глаголов.` : `Результат: ${score}/5. Проверьте спряжение, суффикс -isc- и правила правописания.`;
+      feedback.className = `quiz-feedback ${score === 5 && !unanswered ? "correct" : "incorrect"}`;
+      feedback.hidden = false;
+    });
+    document.getElementById("reset-quiz").addEventListener("click", () => { quiz.reset(); feedback.hidden = true; });
+
+    let pending = false;
+    function updateBackground() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        const offset = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : Math.min(window.scrollY * .04, 180);
+        document.body.style.setProperty("--background-offset", `${offset}px`);
+        pending = false;
+      });
+    }
+    addEventListener("scroll", updateBackground, { passive:true });
+    updateBackground();
+  </script>
+<script src="002_unit-nav.js?v=1"></script>
+</body>
+</html>
