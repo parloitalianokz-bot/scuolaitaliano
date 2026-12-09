@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Autovalutazione finale bilingue dell’Unità 49: Aspettando l’autobus.">
+  <title>Unità 49 — Autovalutazione</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <link rel="stylesheet" href="../shared/self-assessment.css?v=1">
+  <style>
+    .reflection { margin-top: 20px; }
+    .reflection label { display: block; margin-bottom: 8px; color: var(--primary-dark); font-weight: 800; line-height: 1.5; }
+    .reflection label span { display: block; margin-top: 4px; color: var(--text-muted); font-weight: 500; }
+    .reflection textarea { display: block; width: 100%; min-height: 130px; padding: 12px 14px; border: 1px solid #cbdacb; border-radius: 12px; background: #fff; color: inherit; font: inherit; line-height: 1.55; resize: vertical; box-sizing: border-box; }
+    .reflection-note { margin: 7px 0 0; color: var(--text-muted); font-size: .85rem; }
+  </style>
+</head>
+<body data-page-key="049_autovalutazione">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 49 · Autovalutazione finale</span>
+      <h1>✅ Autovalutazione — Unità B1 <span class="title-translation" lang="ru">«Aspettando l’autobus» · Самооценка</span></h1>
+      <p class="hero-subtitle assessment-subtitle">
+        <span>Segna ciò che sai già fare con sicurezza.</span>
+        <span lang="ru">Отметьте галочкой то, что уже получается уверенно:</span>
+      </p>
+    </header>
+
+    <section class="card self-assessment" aria-label="Autovalutazione finale">
+      <p class="assessment-intro">
+        Hai completato il percorso dell’Unità 49. Non è un voto, ma un’occasione per riconoscere i tuoi progressi e capire che cosa vuoi ripassare.
+        <span class="goal-translation" lang="ru">Вы завершили работу над уроком «Aspettando l’autobus». Это не оценка, а возможность увидеть свой прогресс и понять, что стоит повторить.</span>
+      </p>
+
+      <div id="assessment-form">
+        <div id="goal-list" class="goal-list"></div>
+        <section class="reflection" aria-label="Riflessione personale">
+          <label for="reflection-answer">Il mio bilancio personale (facoltativo):
+            <span lang="ru">Главный вывод для себя (по желанию):</span>
+          </label>
+          <textarea id="reflection-answer" maxlength="2000" placeholder="Che cosa è riuscito meglio? Su che cosa vuoi ancora lavorare? / Что получилось лучше всего? Над чем стоит ещё поработать?"></textarea>
+          <p class="reflection-note">Questa riflessione è personale e non viene inviata insieme all’autovalutazione.</p>
+        </section>
+        <button id="submit-assessment" class="assessment-submit" type="button" disabled>
+          <span class="submit-label">Invia il mio bilancio · Отправить результат</span>
+        </button>
+      </div>
+
+      <div id="assessment-status" class="assessment-status" role="status" aria-live="polite" hidden></div>
+      <section id="assessment-results" class="assessment-feedback" aria-live="polite" hidden>
+        <h2>Il tuo prossimo passo / Твой следующий шаг</h2>
+        <p id="feedback-it"></p>
+        <p id="feedback-ru" lang="ru"></p>
+      </section>
+      <p class="assessment-closing"><strong>Hai terminato l’Unità 49!</strong> Complimenti per il lavoro svolto.</p>
+      <p class="assessment-closing" lang="ru">Ты завершил(а) урок «Aspettando l’autobus»! Поздравляем с проделанной работой.</p>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_SELF_ASSESSMENT = {
+      voteKey: "parlo_autovalutazione_unita_49_v1",
+      localStatsKey: "parlo_autovalutazione_unita_49_stats_v1",
+      statsPath: "statistiche/unita_49_autovalutazione_v1",
+      objectives: [
+        {
+          it: "Capisco la trama del racconto «Aspettando l’autobus», seguo il susseguirsi degli eventi e ne colgo il significato ironico e simbolico.",
+          ru: "Понимаю сюжет рассказа «Aspettando l’autobus», слежу за сменой событий и улавливаю его ироничный и символический смысл."
+        },
+        {
+          it: "Capisco e uso le parole e le espressioni chiave sul tema dell’attesa, del viaggio e del tempo (fermata, essere in attesa, ammazzare il tempo, non esserci traccia, riuscire a salire, non fa niente).",
+          ru: "Понимаю и использую ключевые слова и выражения по теме ожидания, дороги и времени (fermata, essere in attesa, ammazzare il tempo, non esserci traccia, riuscire a salire, non fa niente)."
+        },
+        {
+          it: "Scelgo correttamente i tempi verbali nella narrazione (passato prossimo, imperfetto, futuro, presente) e accordo le forme.",
+          ru: "Правильно выбираю времена глаголов в повествовании (passato prossimo, imperfetto, futuro, presente) и согласую формы."
+        },
+        {
+          it: "Uso con sicurezza i pronomi atoni (lo/la/li/le, i pronomi indiretti, ne e ci), facendo attenzione all’accordo del participio.",
+          ru: "Уверенно использую безударные местоимения (lo/la/li/le, косвенные, ne и ci), следя за согласованием причастия."
+        },
+        {
+          it: "So raccontare la storia in modo coerente con l’aiuto delle tracce e rispondere in modo articolato a voce a domande sulle mie esperienze, abitudini e riflessioni.",
+          ru: "Могу связно пересказать историю по опорам и развёрнуто ответить устно на вопросы об опыте, привычках и размышлениях."
+        }
+      ],
+      choices: [
+        { key: "happy", emoji: "😊", it: "Sì, senza problemi!", ru: "Да, уверенно!" },
+        { key: "neutral", emoji: "😐", it: "Così così, devo ripassare", ru: "Не совсем уверенно, нужно повторить" },
+        { key: "thinking", emoji: "🤔", it: "Non ancora", ru: "Пока нет" }
+      ]
+    };
+  </script>
+  <script src="../shared/self-assessment.js?v=1"></script>
+  <script src="049_unit-nav.js?v=3"></script>
+</body>
+</html>

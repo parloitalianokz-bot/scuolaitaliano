@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Parla dei trasporti, delle attese e delle decisioni, Unità 49, Esercizio I." />
+  <title>Unità 49 — Aspettando l’autobus · Esercizio I</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/speech-exercise.css?v=2" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+</head>
+<body data-page-key="049_es_i">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 49 · Produzione orale</span>
+      <h1>Aspettando l’autobus</h1>
+      <p class="hero-subtitle">Per parlare un po’ · Esprimi le tue opinioni e racconta le tue esperienze.</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">💡 Esercizio I · Per parlare un po’</h2>
+      <div class="instruction-text">
+        <p><strong>Ответьте на вопросы по очереди, стараясь дать развернутый ответ — не менее 3–4 предложений. Используйте краткие подсказки.</strong></p>
+        <p lang="it">Rispondi a turno, cercando di dare una risposta articolata di almeno 3–4 frasi. Usa le brevi tracce come appoggio. Puoi parlare al microfono oppure scrivere la risposta.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Conversazione sui trasporti, le attese e le decisioni">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle domande" hidden></nav>
+      <div id="questions-container"></div>
+      <nav id="slide-navigation" class="slide-navigation" aria-label="Navigazione delle domande">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="049_unit-nav.js?v=3"></script>
+  <script src="../shared/speech-exercise.js?v=2"></script>
+  <script>
+    ParloSpeechExercise.init({
+      unitNumber: 49,
+      exercisePath: "049_es_i",
+      lang: "it-IT",
+      cards: [
+        {
+          key: "mezzo-trasporto-preferito",
+          title: "Domanda 1 · Il mezzo di trasporto preferito",
+          intro: "Tracce: comodità, velocità, libertà; quando lo usi; cosa ti piace di più o di meno.",
+          prompts: ["Qual è il tuo mezzo di trasporto preferito e perché?"]
+        },
+        {
+          key: "esperienza-attesa",
+          title: "Domanda 2 · Un’esperienza particolare",
+          intro: "Tracce: dove e quando è successo; cosa è successo di insolito; come hai reagito.",
+          prompts: ["Hai mai avuto un’esperienza particolare o strana mentre aspettavi un autobus o un treno?"]
+        },
+        {
+          key: "passare-il-tempo",
+          title: "Domanda 3 · Passare il tempo",
+          intro: "Tracce: leggere, ascoltare musica, guardare le persone, usare il telefono; cosa cambia se aspetti cinque minuti o un’ora.",
+          prompts: ["Cosa fai di solito per passare il tempo mentre aspetti? Hai dei trucchi o delle attività preferite?"]
+        },
+        {
+          key: "ritardo",
+          title: "Domanda 4 · Essere in ritardo",
+          intro: "Tracce: ansia, fastidio, comprensione; cosa fai di solito; quanto margine di tolleranza hai.",
+          prompts: ["Come ti senti quando sei in ritardo o quando qualcuno è in ritardo?"]
+        },
+        {
+          key: "traffico",
+          title: "Domanda 5 · Il traffico",
+          intro: "Tracce: orari di punta; come organizzi gli spostamenti; alternative come andare a piedi, prendere la metro o partire in anticipo.",
+          prompts: ["Come influisce il traffico sulle tue giornate? Fai spesso tardi a causa del traffico?"]
+        },
+        {
+          key: "mezzi-allestero",
+          title: "Domanda 6 · I mezzi di trasporto all’estero",
+          intro: "Tracce: quale paese o città; puntualità, biglietti e orientamento; differenze rispetto alla tua città.",
+          prompts: ["Hai mai viaggiato in un paese straniero? Com’è stata l’esperienza con i mezzi di trasporto locali?"]
+        },
+        {
+          key: "attesa-evento",
+          title: "Domanda 7 · Una lunga attesa",
+          intro: "Tracce: quale evento o occasione; com’è stata l’attesa; se ne è valsa la pena.",
+          prompts: ["Hai mai dovuto aspettare a lungo per un evento importante?"]
+        },
+        {
+          key: "trasporti-pubblici-privati",
+          title: "Domanda 8 · Trasporti pubblici e privati",
+          intro: "Tracce: costo, parcheggio, orari e indipendenza; quale preferisci nella vita di tutti i giorni.",
+          prompts: ["Quali sono i principali vantaggi e svantaggi dei mezzi di trasporto pubblici rispetto a quelli privati?"]
+        },
+        {
+          key: "aspettare-opportunita",
+          title: "Domanda 9 · Aspettare un’opportunità",
+          intro: "Tracce: perdere l’occasione; cambiare le condizioni; paura di sbagliare o coraggio di decidere.",
+          prompts: ["Quali sono i rischi di aspettare troppo a lungo per cogliere un’opportunità?"]
+        },
+        {
+          key: "aspettative-sogni",
+          title: "Domanda 10 · Aspettative e sogni",
+          intro: "Tracce: aspettative realistiche o troppo alte; motivazione o delusione; un esempio concreto.",
+          prompts: ["In che modo le aspettative e i sogni possono influenzare le decisioni che prendi nella vita?"]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Completa le frasi con i pronomi atoni, Unità 49, Esercizio F." />
+  <title>Unità 49 — Aspettando l’autobus · Esercizio F</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1" />
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+</head>
+<body data-page-key="049_es_f" data-next-href="049_es_g.html" data-next-label="Vai all’esercizio G →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 49 · Grammatica</span>
+      <h1>Aspettando l’autobus</h1>
+      <p class="hero-subtitle">Completa le frasi con i pronomi diretti, indiretti, <em>ne</em> e <em>ci</em>.</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">💡 Esercizio F · Pronomi atoni</h2>
+      <div class="instruction-text">
+        <p><strong>Вставьте подходящее безударное местоимение (прямое, косвенное, ne или ci).</strong></p>
+        <p lang="it">Inserisci il pronome corretto. Fai attenzione alla posizione dei pronomi con gli infiniti e alle forme di cortesia.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa le frasi con i pronomi atoni">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="049_es_g.html" hidden>Vai all’esercizio G →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="049_unit-nav.js?v=3"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 49,
+      exercisePath: "049_es_f",
+      specialChars: ["'", "à", "è", "ì", "ò", "ù", "È"],
+      sentences: [
+        {
+          id: "te-latte-limone",
+          hintsLang: "it",
+          hints: ["«Nel tè» indica il luogo o il recipiente: si riprende con «ci». «Lo» riprende il tè nella seconda parte."],
+          parts: ["Nel tè metti il latte o il limone? — Non ", { id: "ci-mettere", input: true, correct: "ci" }, " metto niente, ", { id: "lo-prendere", input: true, correct: "lo" }, " prendo con un po’ di zucchero e basta."]
+        },
+        {
+          id: "gianni-telefono",
+          hintsLang: "it",
+          hints: ["Gianni è il destinatario dell’azione: con «telefonare» e «dire» si usa il pronome indiretto «gli»."],
+          parts: ["Perché Gianni non arriva? Adesso ", { id: "gli-telefono", input: true, correct: "gli" }, " telefono e ", { id: "gli-dico", input: true, correct: "gli" }, " dico di sbrigarsi."]
+        },
+        {
+          id: "film-preferito",
+          hintsLang: "it",
+          hints: ["«Lo» riprende «il film»; «piacere» richiede il pronome indiretto «mi» per la persona a cui piace."],
+          parts: ["Questo è il mio film preferito: ogni volta che ", { id: "lo-vedo", input: true, correct: "lo" }, " vedo, ", { id: "mi-piace", input: true, correct: "mi" }, " piace di più."]
+        },
+        {
+          id: "anni-sessantaquattro",
+          hintsLang: "it",
+          hints: ["Per indicare l’età con una quantità si usa «ne»."],
+          parts: ["Quanti anni ha, Signorina? — ", { id: "ne-anni", input: true, correct: "ne" }, " ho sessantaquattro."]
+        },
+        {
+          id: "carne-piatto",
+          hintsLang: "it",
+          hints: ["«Ne» riprende una quantità non precisata di carne."],
+          parts: ["Prendi un po’ di carne? — No, grazie: ", { id: "ne-carne-piatto", input: true, correct: "ne" }, " ho ancora nel piatto."]
+        },
+        {
+          id: "pianoforte",
+          hintsLang: "it",
+          hints: ["Per dire che si possiede qualcosa si usa «ce l’ho»; con «sapere suonare» il pronome diretto riprende «il pianoforte»."],
+          parts: ["Hai il pianoforte a casa? — Sì, ", { id: "ce-lho", input: true, correct: ["ce l’ho", "ce l'ho", "lo"] }, ", ma non ", { id: "lo-so-suonare", input: true, correct: "lo" }, " so suonare."]
+        },
+        {
+          id: "marito-ubriaco",
+          hintsLang: "it",
+          hints: ["I tre infiniti hanno come complemento oggetto il marito. Il pronome diretto si unisce all’infinito, che perde la «e» finale."],
+          parts: ["Signora, se suo marito torna a casa ubriaco tutte le notti, Lei deve picchiar", { id: "picchiarlo", input: true, correct: "lo" }, ", sgridar", { id: "sgridarlo", input: true, correct: "lo" }, " e poi lasciar", { id: "lasciarlo", input: true, correct: "lo" }, "."]
+        },
+        {
+          id: "riviste-italiane",
+          hintsLang: "it",
+          hints: ["«Ne» riprende una quantità indefinita di riviste; «poche» precisa la quantità."],
+          parts: ["Leggete qualche rivista italiana? — No, ", { id: "ne-riviste", input: true, correct: "ne" }, " leggiamo poche."]
+        },
+        {
+          id: "bicchieri-cucina",
+          hintsLang: "it",
+          hints: ["«Ti» è il pronome indiretto riferito a «tu»; «li» riprende «i bicchieri»."],
+          parts: ["Se ", { id: "ti-servono", input: true, correct: "ti" }, " servono i bicchieri, ", { id: "li-trovare", input: true, correct: "li" }, " puoi trovare in cucina."]
+        },
+        {
+          id: "caffe-male",
+          hintsLang: "it",
+          hints: ["«Mi» indica la persona a cui il caffè fa male. Con «bere» si può riprendere «il caffè» con «lo» oppure indicarne una quantità con «ne»."],
+          parts: ["Il caffè ", { id: "mi-fa-male", input: true, correct: "mi" }, " fa male, non posso ber", { id: "berlo", input: true, correct: ["lo", "ne"] }, "."]
+        },
+        {
+          id: "rita-sei-mesi",
+          hintsLang: "it",
+          hints: ["«Rita» è un complemento oggetto femminile singolare: si usa «la»."],
+          parts: ["Da quanto tempo conosci Rita? — ", { id: "la-conosco", input: true, correct: "la" }, " conosco da sei mesi."]
+        },
+        {
+          id: "nonno-russa",
+          hintsLang: "it",
+          hints: ["«Il nonno» è il complemento oggetto di «svegliare»: il pronome «lo» si unisce all’infinito."],
+          parts: ["Se di notte il nonno russa, bisogna svegliar", { id: "svegliarlo", input: true, correct: "lo" }, " con un secchio d’acqua ghiacciata."]
+        },
+        {
+          id: "regali-marito",
+          hintsLang: "it",
+          hints: ["«Ti» e «mi» indicano le persone che ricevono i regali o a cui non vengono comprati. «Fare» e «comprare» richiedono qui il pronome indiretto."],
+          parts: ["Sei una donna fortunata: tuo marito ", { id: "ti-fa", input: true, correct: "ti" }, " fa sempre un sacco di regali! Il mio invece non ", { id: "mi-compra", input: true, correct: "mi" }, " compra mai niente, neppure i fiori."]
+        },
+        {
+          id: "telefonini-comodino",
+          hintsLang: "it",
+          hints: ["«Lo» riprende «il telefonino», maschile singolare."],
+          parts: ["Molti non spengono il telefonino neppure di notte, e ", { id: "lo-tengono", input: true, correct: "lo" }, " tengono sul comodino accanto al letto."]
+        },
+        {
+          id: "dottoressa-scusi",
+          hintsLang: "it",
+          hints: ["Con «Dottoressa» si usa la forma di cortesia «La» per «scusare» e «la» per «disturbare». Con «dire una cosa a Lei» si usa il pronome indiretto «le»."],
+          parts: ["Dottoressa, ", { id: "la-scusi", input: true, correct: "la" }, " scusi se ", { id: "la-disturbo", input: true, correct: "la" }, " disturbo, ma dovrei dir", { id: "dirle", input: true, correct: "le" }, " una cosa urgente."]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

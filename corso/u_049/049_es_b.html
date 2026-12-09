@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Completa Aspettando l’autobus con i verbi e i pronomi corretti, Unità 49." />
+  <title>Unità 49 — Aspettando l’autobus · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2" />
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1" />
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1" />
+  <link rel="stylesheet" href="fondo.css?v=1" />
+</head>
+<body data-page-key="049_es_b" data-next-href="049_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 49 · Grammatica</span>
+      <h1>Aspettando l’autobus</h1>
+      <p class="hero-subtitle">B) Completa il racconto con la forma corretta dei verbi.</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Esercizio B · Упражнение B</div>
+      <div class="instruction-text" lang="ru">
+        <p>Поставьте глаголы в нужную форму (presente, futuro, passato prossimo, imperfetto) и добавьте местоимения там, где это необходимо.</p>
+        <p lang="it">Completa gli spazi con la forma corretta dei verbi e aggiungi i pronomi quando servono.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Racconto da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="049_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="049_unit-nav.js?v=3"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script>
+    const passages = [
+      {
+        id: "b1",
+        text: "Tempo fa, non {{0}} quando, in una fredda mattina d’inverno, {{1}} di casa presto per prendere l'autobus e andare in centro a fare qualche spesa.",
+        keys: ["ricordo", "sono uscito"],
+        infinitives: ["ricordare", "uscire"]
+      },
+      {
+        id: "b2",
+        text: "Arrivato alla fermata, {{0}} un signore anziano, con un bastone e una lunga barba bianca, che {{1}} l’autobus.",
+        keys: ["ho notato", "aspettava"],
+        infinitives: ["notare", "aspettare"]
+      },
+      {
+        id: "b3",
+        text: "Così, facendo il simpatico, {{0}}: “Scusi, {{1}} già il 45?”.",
+        keys: ["gli ho chiesto", "è già passato"],
+        infinitives: ["chiedere", "passare"]
+      },
+      {
+        id: "b4",
+        text: "Lui {{0}} e {{1}} di no, che {{2}} da molto e {{3}} stanco, {{4}} tornare a casa.",
+        keys: ["mi ha guardato", "ha detto", "stava aspettando", "si sentiva", "voleva"],
+        infinitives: ["guardare", "dire", "aspettare", "sentirsi", "volere"],
+        hint: "Per ASPETTARE sono corrette sia la forma stava aspettando sia aspettava."
+      },
+      {
+        id: "b5",
+        text: "Allora, da bravo ragazzo, {{0}}: “Signore, {{1}} andare a casa se {{2}}, {{3}} io l’autobus”.",
+        keys: ["gli ho detto", "può", "vuole", "lo aspetterò"],
+        infinitives: ["dire", "potere", "volere", "aspettare"]
+      },
+      {
+        id: "b6",
+        text: "Lui {{0}} stupito e con un sorriso, {{1}}: “Buona idea. {{2}} il mio bastone, {{3}} esserle utile”. E {{4}}.",
+        keys: ["mi ha guardato", "mi ha detto", "Le lascio", "potrà", "se n'è andato"],
+        infinitives: ["guardare", "dire", "lasciare", "potere", "andarsene"]
+      },
+      {
+        id: "b7",
+        text: "{{0}} ad aspettare. {{1}} un po' di tempo e {{2}} arrivare un autobus, ma non {{3}} il 45.",
+        keys: ["Ho iniziato", "È passato", "ho visto", "era"],
+        infinitives: ["iniziare", "passare", "vedere", "essere"]
+      },
+      {
+        id: "b8",
+        text: "{{0}} il 46, che {{1}} anche lui in centro, ma {{2}} più tempo.",
+        keys: ["Era", "andava", "ci mette"],
+        infinitives: ["essere", "andare", "metterci"]
+      },
+      {
+        id: "b9",
+        text: "{{0}} che non {{1}} fretta e {{2}} andare.",
+        keys: ["Ho deciso", "avevo", "l'ho lasciato"],
+        infinitives: ["decidere", "avere", "lasciare"]
+      },
+      {
+        id: "b10",
+        text: "Dopo un'ora {{0}} passare il 44, il 47, il 72, {{1}} un sacco di macchine, biciclette, un'ambulanza, un bambino su un monopattino e {{2}} persino un gatto con gli stivali. Ma del 45, neanche l’ombra.",
+        keys: ["ho visto", "sono passate", "è passato"],
+        infinitives: ["vedere", "passare", "passare"]
+      },
+      {
+        id: "b11",
+        text: "Nel frattempo, alla fermata {{0}} altra gente. Tutti {{1}} in attesa del 45.",
+        keys: ["è arrivata", "si sono messi"],
+        infinitives: ["arrivare", "mettersi"]
+      },
+      {
+        id: "b12",
+        text: "{{0}} da quanto tempo {{1}} e io, con nonchalance, {{2}} che {{3}} solo da quella mattina.",
+        keys: ["Mi hanno chiesto", "lo aspettavo", "ho risposto", "lo aspettavo"],
+        infinitives: ["chiedere", "aspettare", "rispondere", "aspettare"]
+      },
+      {
+        id: "b13",
+        text: "{{0}} di aspettare insieme, così {{1}} a tutti di comprarsi qualcosa da leggere e da mangiare, visto che vicino alla fermata {{2}} un negozio di alimentari e un’edicola. {{3}} anch’io un giornale.",
+        keys: ["Abbiamo deciso", "ho consigliato", "c'erano", "Ho preso"],
+        infinitives: ["decidere", "consigliare", "esserci", "prendere"],
+        hint: "Per PRENDERE è possibile anche la variante: Mi sono preso."
+      },
+      {
+        id: "b14",
+        text: "Alla fermata, per passare il tempo, {{0}} chi {{1}}, chi {{2}} a carte, chi {{3}} ginnastica e chi {{4}}.",
+        keys: ["c'era", "parlava", "giocava", "faceva", "dormiva"],
+        infinitives: ["esserci", "parlare", "giocare", "fare", "dormire"]
+      },
+      {
+        id: "b15",
+        text: "Un ragazzo {{0}} fumare, così {{1}} una sigaretta. {{2}} tutti amici aspettando l’autobus e alcuni addirittura {{3}}.",
+        keys: ["voleva", "gli ho offerto", "Siamo diventati", "si sono sposati"],
+        infinitives: ["volere", "offrire", "diventare", "sposarsi"]
+      },
+      {
+        id: "b16",
+        text: "Finalmente, dopo un’eternità, {{0}} il 45, ma {{1}} strapieno e nessuno {{2}} a {{3}}.",
+        keys: ["è passato", "era", "è riuscito", "salirci"],
+        infinitives: ["passare", "essere", "riuscire", "salire"]
+      },
+      {
+        id: "b17",
+        text: "Io, con un sorriso forzato, {{0}}: “Non {{1}} niente, {{2}} il prossimo!”.",
+        keys: ["ho detto", "fa", "aspettiamo"],
+        infinitives: ["dire", "fare", "aspettare"]
+      },
+      {
+        id: "b18",
+        text: "Gli altri, esausti, {{0}} di andarsene. {{1}} solo, il sole {{2}} e {{3}} le prime stelle.",
+        keys: ["hanno deciso", "Sono rimasto", "è tramontato", "sono comparse"],
+        infinitives: ["decidere", "rimanere", "tramontare", "comparire"]
+      },
+      {
+        id: "b19",
+        text: "La notte {{0}}, la strada {{1}}, gli uccelli notturni {{2}} sui pali della luce, i gatti {{3}}, i cani {{4}} e i lupi {{5}}.",
+        keys: ["è arrivata", "si è svuotata", "volavano", "miagolavano", "abbaiavano", "ululavano"],
+        infinitives: ["arrivare", "svuotarsi", "volare", "miagolare", "abbaiare", "ululare"]
+      },
+      {
+        id: "b20",
+        text: "{{0}} a piovere. {{1}} tutta la notte, anche se {{2}} paura del buio e degli animali, anche se {{3}} freddo e {{4}}.",
+        keys: ["Ha cominciato", "Ho aspettato", "avevo", "faceva", "pioveva"],
+        infinitives: ["cominciare", "aspettare", "avere", "fare", "piovere"]
+      },
+      {
+        id: "b21",
+        text: "Poi {{0}} la mattina, e di nuovo la sera; {{1}} la primavera, poi l'estate, e di nuovo l'inverno.",
+        keys: ["è arrivata", "è passata"],
+        infinitives: ["arrivare", "passare"]
+      },
+      {
+        id: "b22",
+        text: "Gli anni {{0}}, la città {{1}}, {{2}} nuove case e {{3}} le vecchie, e io {{4}} alla fermata del 45. Ma il 45 non {{5}} mai più.",
+        keys: ["sono passati", "è cambiata", "sono sorte", "sono scomparse", "sono invecchiato", "è mai più passato"],
+        infinitives: ["passare", "cambiare", "sorgere", "scomparire", "invecchiare", "passare"]
+      }
+    ];
+
+    const sentences = passages.map(passage => ({
+      id: passage.id,
+      hints: passage.hint ? [passage.hint] : [],
+      hintsLang: "it",
+      parts: passage.text.split(/(\{\{\d+\}\})/g).map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return part;
+        const index = Number(match[1]);
+        return {
+          id: `${passage.id}-${index}`,
+          input: true,
+          correct: passage.keys[index],
+          placeholder: passage.infinitives[index]
+        };
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 49,
+      exercisePath: "049_es_b",
+      sentences
+    });
+  </script>
+</body>
+</html>
