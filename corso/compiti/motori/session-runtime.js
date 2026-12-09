@@ -393,8 +393,9 @@
             feedback.hidden = true;
             return;
           }
-          const accepted = (item.answers || [item.answer]).filter(Boolean).map(normalizeAnswer);
-          const correct = accepted.includes(value);
+                     const accepted = (item.answers || [item.answer]).filter(Boolean)
+             .map(answer => normalizedForComparison(section, answer));
+           const correct = accepted.includes(value);
           input.classList.toggle("is-correct", correct);
           input.classList.toggle("is-incorrect", !correct);
           feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
@@ -412,13 +413,15 @@
       }
       if (!isStory) card.appendChild(row);
     } else {
-             let inlineSelectSlot = null;
-       let inlineSelectSlots = null;
-       if (item.prompt) {
-        const promptText = /^\s*\d+[.)]\s/.test(item.prompt) || section.hideItemNumbers
-          ? item.prompt
-          : `${index + 1}. ${item.prompt}`;
-        const prompt = element("p", `session-prompt${section.presentation === "blog" ? " session-blog-prompt" : ""}`);
+                     let inlineSelectSlot = null;
+        let inlineSelectSlots = null;
+        const promptText = item.prompt
+          ? (/^\s*\d+[.)]\s/.test(item.prompt) || section.hideItemNumbers
+            ? item.prompt
+            : `${index + 1}. ${item.prompt}`)
+          : "";
+        if (item.prompt) {
+         const prompt = element("p", `session-prompt${section.presentation === "blog" ? " session-blog-prompt" : ""}`);
                  if (section.inlineSelects && (section.type === "select_match" || item.type === "select_match") && promptText.includes("___")) {
            const fragments = promptText.split("___");
            prompt.appendChild(document.createTextNode(fragments[0]));
@@ -1664,6 +1667,12 @@
       const data = JSON.parse(dataNode.textContent);
       document.title = `${data.title} · Compiti a casa`;
       isTeacher = params.get("teacherReview") === "1";
+      if (params.get("anteprimaLocale") === "1" && !assignmentId && !isTeacher) {
+        isPreview = true;
+        say("Anteprima locale: le risposte non vengono salvate.");
+        render();
+        return;
+      }
        const teacherPreview = params.get("teacherPreview") === "1";
        const groupId = isTeacher ? params.get("group") : session?.group;
        if (isTeacher && (!session?.loginVerified || !session.isTeacher || !TEACHER_PINS[session.teacher] || !groupId || !params.get("student"))) {

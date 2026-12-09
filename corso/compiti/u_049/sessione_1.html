@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 49, Sessione 1: Aspettando l’autobus.">
+  <title>Unità 49 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_049/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: min(100%, 20rem); min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; }
+    .session-gap-input.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-order-blocks { display: grid; gap: 9px; }
+    .session-order-block { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 12px; border: 2px solid #d8e3d5; border-radius: 11px; background: white; }
+    .session-order-block.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-order-block.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-order-controls { display: flex; gap: 5px; }
+    .session-order-controls button { min-width: 42px; min-height: 42px; padding: 6px; }
+    .session-order-actions { margin-top: 14px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-order-block { grid-template-columns: minmax(0,1fr); } .session-inline-row { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u049_s1",
+    "title": "Unità 49 · Sessione 1 · Aspettando l’autobus",
+    "eyebrow": "🏠 Compiti a casa · Unità 49 · Sessione 1",
+    "instructions": "Aspettando l’autobus · Sequenza narrativa, lessico, passato prossimo e imperfetto.",
+    "sections": [
+      {
+        "id": "sequenza",
+        "type": "order_blocks",
+        "shuffleBlocks": true,
+        "hideBlockNumbers": true,
+        "verifyOrder": true,
+        "title": "1. Ricostruzione della sequenza narrativa e del cambio di atmosfera",
+        "instructions": "🇷🇺 Расставьте события рассказа в правильном хронологическом порядке (от 1 до 8), опираясь на логику сюжета и смену времени суток.\nSpostate i blocchi con le frecce su e giù e premete «Verifica ordine».",
+        "items": [
+          {"id":"story_order","prompt":"Ordina gli eventi del racconto:","blocks":[
+            "Passano tanti altri autobus e mezzi vari, ma del 45 non c'è traccia.",
+            "Cala la notte, arrivano i versi degli animali notturni e comincia a piovere.",
+            "Il protagonista esce presto in una fredda mattina d'inverno per andare in centro.",
+            "Il 45 finalmente passa, ma è strapieno e nessuno riesce a salire.",
+            "Passano le stagioni e gli anni, la città cambia e il protagonista invecchia alla fermata.",
+            "Arrivano altre persone e insieme cercano di passare il tempo alla fermata.",
+            "Passa il 46, che va in centro ma ci mette più tempo, e il protagonista decide di non prenderlo.",
+            "Gli altri tornano a casa stanchi e il protagonista resta solo mentre il sole tramonta."
+          ],"correctOrder":[2,6,0,5,3,7,1,4]}
+        ]
+      },
+      {
+        "id": "lessico",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "2. Lessico in contesto · Espressioni e collocazioni",
+        "instructions": "🇷🇺 Вставьте подходящее выражение или слово из списка в нужном грамматическом оформлении: non esserci traccia, ammazzare il tempo, riuscire a salire, non fa niente, fare qualche spesa, in attesa di.",
+        "hideItemNumbers": true,
+        "items": [
+          {"id":"lex1","prompt":"Siamo alla fermata da mezz'ora e ___ ancora del 45.","answer":"non c'è traccia","maxLength":32},
+          {"id":"lex2","prompt":"L'autobus è così pieno che nessuno ___ a bordo.","answer":"riesce a salire","maxLength":32},
+          {"id":"lex3","prompt":"«Ho perso il treno!» — «___, c'è il prossimo tra venti minuti.»","answer":"non fa niente","maxLength":32},
+          {"id":"lex4","prompt":"Quando dobbiamo aspettare a lungo in aeroporto, leggiamo o giochiamo a carte per ___.","answer":"ammazzare il tempo","maxLength":32},
+          {"id":"lex5","prompt":"Molte persone erano ___ del 45 già da prima di mezzogiorno.","answer":"in attesa","maxLength":24},
+          {"id":"lex6","prompt":"Se hai solo due cose da comprare, puoi ___ veloce vicino a casa.","answer":"fare qualche spesa","maxLength":32},
+          {"id":"lex7","prompt":"Abbiamo guardato verso la strada, ma del nostro autobus ___.","answer":"non c'era traccia","maxLength":32},
+          {"id":"lex8","prompt":"Con la pioggia e il vento, nessuno ___ a prendere il primo autobus.","answer":"è riuscito","maxLength":24}
+        ]
+      },
+      {
+        "id": "passato",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "3. Scelta del tempo del passato · Passato prossimo o imperfetto",
+        "instructions": "🇷🇺 Выберите подходящую форму прошедшего времени (passato prossimo для завершённых событий в цепочке или imperfetto для фона, состояния, длительности и описания обстановки) и впишите глагол.\nEsempio: Quando sono arrivato alla fermata, un signore anziano aspettava (aspettare) già da un po'.",
+        "hideItemNumbers": true,
+        "items": [
+          {"id":"past1","prompt":"Quella mattina d'inverno ___ molto freddo. (fare)","answer":"faceva","maxLength":20},
+          {"id":"past2","prompt":"Io ___ presto di casa. (uscire)","answer":"sono uscito","answers":["sono uscito","sono uscita"],"maxLength":24},
+          {"id":"past3","prompt":"Il signore anziano ___ stanco. (sentirsi)","answer":"si sentiva","maxLength":24},
+          {"id":"past4","prompt":"Il signore ___ tornare a casa. (volere)","answer":"voleva","maxLength":20},
+          {"id":"past5","prompt":"Dopo un po' ___ il 46. (passare)","answer":"è passato","maxLength":24},
+          {"id":"past6","prompt":"Io non lo ___ . (prendere)","answer":"ho preso","maxLength":20},
+          {"id":"past7","prompt":"Vicino alla fermata ___ un'edicola e un negozio di alimentari. (esserci)","answer":"c'erano","maxLength":24},
+          {"id":"past8","prompt":"Mentre gli altri ___, un ragazzo ha chiesto una sigaretta. (chiacchierare)","answer":"chiacchieravano","maxLength":28},
+          {"id":"past9","prompt":"Un ragazzo ___ una sigaretta. (chiedere)","answer":"ha chiesto","maxLength":24},
+          {"id":"past10","prompt":"Quando il 45 finalmente ___, era troppo pieno. (arrivare)","answer":"è arrivato","maxLength":24},
+          {"id":"past11","prompt":"Il 45 ___ troppo pieno. (essere)","answer":"era","maxLength":16},
+          {"id":"past12","prompt":"Durante la notte ___ a piovere. (cominciare)","answer":"ha cominciato","maxLength":28},
+          {"id":"past13","prompt":"Io ___ paura del buio. (avere)","answer":"avevo","maxLength":20},
+          {"id":"past14","prompt":"Con il passare degli anni la città ___. (cambiare)","answer":"è cambiata","maxLength":24},
+          {"id":"past15","prompt":"Io ___ alla fermata. (invecchiare)","answer":"sono invecchiato","answers":["sono invecchiato","sono invecchiata"],"maxLength":30}
+        ]
+      },
+      {
+        "id": "micro_riflessione",
+        "title": "4. Micro-riflessione scritta · Indizi e sfumature del testo",
+        "instructions": "🇷🇺 Ответьте кратко (по 2–3 предложения на каждый вопрос) по-итальянски, опираясь на детали текста и свои наблюдения.\nEsempio: Perché il signore anziano lascia il bastone al protagonista? → Perché dice che potrà essergli utile; in senso simbolico sembra quasi un passaggio di testimone di una lunga attesa.",
+        "textareaRows": 3,
+        "items": [
+          {"id":"reflection1","prompt":"Perché il protagonista non sale sul 46 anche se va in centro?","textareaRows":3,"placeholder":"Scrivi 2–3 frasi in italiano…"},
+          {"id":"reflection2","prompt":"Cosa rende l'attesa alla fermata sempre più strana o irreale man mano che passa il tempo?","textareaRows":3,"placeholder":"Scrivi 2–3 frasi in italiano…"},
+          {"id":"reflection3","prompt":"Cosa cambia quando gli altri passeggeri vanno via e il protagonista resta solo?","textareaRows":3,"placeholder":"Scrivi 2–3 frasi in italiano…"},
+          {"id":"reflection4","prompt":"Qual è la frase o l'immagine del racconto che ti colpisce di più e perché?","textareaRows":3,"placeholder":"Scrivi 2–3 frasi in italiano…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

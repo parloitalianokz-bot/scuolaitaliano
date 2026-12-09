@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 49, Sessione 2: pronomi diretti, ne, ci e riassunto.">
+  <title>Unità 49 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_049/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    .session-gap-input { width: 8rem; min-height: 42px; padding: 6px 9px; border: 2px solid #cbdacb; border-radius: 9px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 20rem); }
+    #session-section-0 .session-gap-input.long-answer { width: 8rem; }
+    #session-section-2 .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 3.5em; text-align: left; resize: vertical; }
+    .session-gap-input.is-correct, textarea.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u049_s2",
+    "title": "Unità 49 · Sessione 2 · Aspettando l’autobus",
+    "eyebrow": "🏠 Compiti a casa · Unità 49 · Sessione 2",
+    "instructions": "Aspettando l’autobus · Pronomi combinati con il racconto e riassunto guidato.",
+    "sections": [
+      {
+        "id": "pronomi_diretti_ne",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "1. Discriminazione pronominale · Pronomi diretti o ne",
+        "instructions": "🇷🇺 Выберите и впишите подходящее местоимение (lo, la, li, le или ne) в зависимости от того, идёт ли речь об определённом предмете или лице целиком либо о количестве или части.\nEsempio: Quanti autobus passano prima del 45? — Ne passano molti, ma nessuno è quello giusto.",
+        "hideItemNumbers": true,
+        "ignorePunctuation": true,
+        "items": [
+          {"id":"pron1","prompt":"Hai letto il giornale che hai comprato all'edicola? — Sì, ___ ho letto tutto.","answer":"l'","answers":["l'","lo"],"maxLength":8},
+          {"id":"pron2","prompt":"Quanti caffè prendi quando devi aspettare a lungo? — Di solito ___ prendo due.","answer":"ne","maxLength":8},
+          {"id":"pron3","prompt":"Hai riconosciuto il signore anziano con il bastone? — Sì, ___ ho notato subito alla fermata.","answer":"l'","answers":["l'","lo"],"maxLength":8},
+          {"id":"pron4","prompt":"Quante sigarette hai offerto al ragazzo? — ___ ho offerta solo una.","answer":"ne","maxLength":8},
+          {"id":"pron5","prompt":"Hai visto l'autobus 46? — Sì, ___ ho visto passare, ma non l'ho preso.","answer":"l'","answers":["l'","lo"],"maxLength":8},
+          {"id":"pron6","prompt":"Hai comprato tante cose al negozio di alimentari? — No, ___ ho comprate poche.","answer":"ne","maxLength":8},
+          {"id":"pron7","prompt":"Avete salutato le persone che andavano via? — Sì, ___ abbiamo salutate prima che calasse il buio.","answer":"le","maxLength":8},
+          {"id":"pron8","prompt":"Hai ancora voglia di aspettare? — No, non ___ ho più nessuna.","answer":"ne","maxLength":8}
+        ]
+      },
+      {
+        "id": "ci_indiretti",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "2. Pronomi ci e pronomi indiretti",
+        "instructions": "🇷🇺 Вставьте безударное местоимение (ci или gli, le, mi, ti), обращая внимание на управление глагола и положение местоимения при инфинитиве.\nEsempio: Il signore anziano gli dice che il bastone potrà essergli utile.",
+        "hideItemNumbers": true,
+        "items": [
+          {"id":"ci1","prompt":"L'autobus 45 è troppo pieno e nessuno riesce a salir___.","answer":"ci","maxLength":8},
+          {"id":"ci2","prompt":"Il 46 ___ mette più tempo per arrivare in centro.","answer":"ci","maxLength":8},
+          {"id":"ci3","prompt":"Un ragazzo vuole fumare e il protagonista ___ offre una sigaretta.","answer":"gli","maxLength":8},
+          {"id":"ci4","prompt":"Quando il signore anziano arriva alla fermata, il protagonista ___ consiglia di comprare qualcosa da mangiare.","answer":"gli","maxLength":8},
+          {"id":"ci5","prompt":"Se l'autobus non arriva, ___ conviene aspettare ancora un po' o cambiare strada.","answer":"ti","maxLength":8},
+          {"id":"ci6","prompt":"Il vecchio signore lascia il bastone al protagonista e ___ dice che può andare a casa.","answer":"gli","maxLength":8},
+          {"id":"ci7","prompt":"Quando cala la notte e inizia a piovere, non ___ resta quasi più nessuno per strada.","answer":"ci","maxLength":8},
+          {"id":"ci8","prompt":"Se hai bisogno di un consiglio su come passare il tempo, chiedi pure a me e ___ dico cosa faccio io.","answer":"ti","maxLength":8}
+        ]
+      },
+      {
+        "id": "trasformazioni_pronominali",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "3. Eliminazione delle ripetizioni con i pronomi (lo, la, li, le, ne)",
+        "instructions": "🇷🇺 Перепишите предложения, заменив повторяющееся существительное во второй части безударным местоимением (lo, la, li, le или ne), и при необходимости согласуйте причастие в passato prossimo.\nEsempio: Ero in ritardo per l’autobus 46 e ho perso l’autobus 46. → Ero in ritardo per l’autobus 46 e l’ho perso.",
+        "hideItemNumbers": true,
+        "ignorePunctuation": true,
+        "items": [
+          {"id":"transform1","prompt":"All’edicola ho comprato un giornale e ho letto il giornale mentre aspettavo. → ___","answer":"All’edicola ho comprato un giornale e l’ho letto mentre aspettavo.","answers":["All’edicola ho comprato un giornale e l’ho letto mentre aspettavo.","All’edicola ho comprato un giornale e lo ho letto mentre aspettavo."],"maxLength":240,"multiline":true,"rows":2},
+          {"id":"transform2","prompt":"Alla fermata ho visto molti autobus passare, ma non ho preso nessun autobus. → ___","answer":"Alla fermata ho visto molti autobus passare, ma non ne ho preso nessuno.","answers":["Alla fermata ho visto molti autobus passare, ma non ne ho preso nessuno.","Alla fermata ho visto molti autobus passare, ma non ne ho presi."],"maxLength":240,"multiline":true,"rows":2},
+          {"id":"transform3","prompt":"Il signore anziano aveva un bastone e ha lasciato il bastone al protagonista. → ___","answer":"Il signore anziano aveva un bastone e l’ha lasciato al protagonista.","answers":["Il signore anziano aveva un bastone e l’ha lasciato al protagonista.","Il signore anziano aveva un bastone e lo ha lasciato al protagonista."],"maxLength":240,"multiline":true,"rows":2},
+          {"id":"transform4","prompt":"Al negozio di alimentari c’erano delle mele fresche e ho comprato due mele. → ___","answer":"Al negozio di alimentari c’erano delle mele fresche e ne ho comprate due.","maxLength":240,"multiline":true,"rows":2},
+          {"id":"transform5","prompt":"Ho incontrato dei vecchi amici alla fermata e ho salutato i miei vecchi amici con piacere. → ___","answer":"Ho incontrato dei vecchi amici alla fermata e li ho salutati con piacere.","maxLength":240,"multiline":true,"rows":2},
+          {"id":"transform6","prompt":"Abbiamo preparato molte domande per l’autista, ma abbiamo fatto solo tre domande. → ___","answer":"Abbiamo preparato molte domande per l’autista, ma ne abbiamo fatte solo tre.","maxLength":240,"multiline":true,"rows":2},
+          {"id":"transform7","prompt":"Avevo portato la sciarpa pesante, ma poi ho dimenticato la sciarpa sulla panchina. → ___","answer":"Avevo portato la sciarpa pesante, ma poi l’ho dimenticata sulla panchina.","answers":["Avevo portato la sciarpa pesante, ma poi l’ho dimenticata sulla panchina.","Avevo portato la sciarpa pesante, ma poi la ho dimenticata sulla panchina."],"maxLength":240,"multiline":true,"rows":2},
+          {"id":"transform8","prompt":"Sono passate tante macchine davanti alla fermata e ho guardato le macchine sfilare per ore. → ___","answer":"Sono passate tante macchine davanti alla fermata e le ho guardate sfilare per ore.","maxLength":240,"multiline":true,"rows":2}
+        ]
+      },
+      {
+        "id": "riassunto_guidato",
+        "title": "4. Riassunto guidato · Racconta la storia per blocchi",
+        "instructions": "🇷🇺 Напишите связный пересказ рассказа (8–10 предложений), опираясь на 4 смысловых блока и используя союзы и выражения из списка: all’inizio, mentre, così, nel frattempo, però, anche se, alla fine.\nEsempio: All’inizio il protagonista esce presto d'inverno e incontra alla fermata un signore anziano con un bastone, che poi se ne va.\n\nBlocchi da sviluppare:\n• L’uscita la mattina e l’incontro alla fermata\n• L’attesa, cosa vede, le nuove persone\n• Il passaggio del 45, la notte e il passare del tempo\n• La conclusione e il possibile significato allegorico del racconto",
+        "textareaRows": 8,
+        "items": [
+          {"id":"riassunto","prompt":"Scrivi qui il tuo riassunto in 8–10 frasi.","textareaRows":8,"placeholder":"Scrivi 8–10 frasi in italiano, usando i connettivi proposti…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

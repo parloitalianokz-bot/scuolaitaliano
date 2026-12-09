@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 49, Sessione 3: pronomi, discorso indiretto, connettivi e produzione orale.">
+  <title>Unità 49 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_049/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-gap-input.is-correct, textarea.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-inline-select-slot { display: inline; }
+    .session-match-select { max-width: 100%; min-height: 40px; padding: 5px 9px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-inline { margin: 2px 3px; vertical-align: middle; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u049_s3",
+    "title": "Unità 49 · Sessione 3 · Aspettando l’autobus",
+    "eyebrow": "🏠 Compiti a casa · Unità 49 · Sessione 3",
+    "instructions": "Aspettando l’autobus · Pronomi diretti, discorso indiretto, connettivi e produzione orale.",
+    "sections": [
+      {
+        "id": "pronomi_diretti_ci",
+        "title": "1. Risposte brevi con pronomi diretti e «ci»",
+        "instructions": "🇷🇺 Ответьте на вопросы кратко (утвердительно или отрицательно), используя прямое местоимение (lo, la, li, le) для определённых предметов/лиц или ci для мест/событий и согласуя причастие.\nEsempio: Hai letto il giornale che hai preso all'edicola? → Sì, l’ho letto stamattina, era molto interessante.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"pronci1","prompt":"Hai visto i miei occhiali, per caso?","textareaRows":2,"placeholder":"Sì/No, …"},
+          {"id":"pronci2","prompt":"Sei mai stato/a alla mostra degli impressionisti?","textareaRows":2,"placeholder":"Sì/No, …"},
+          {"id":"pronci3","prompt":"Avete fatto la spesa prima che arrivasse la pioggia?","textareaRows":2,"placeholder":"Sì/No, …"},
+          {"id":"pronci4","prompt":"Giovanni è andato alla conferenza in centro?","textareaRows":2,"placeholder":"Sì/No, …"},
+          {"id":"pronci5","prompt":"Hai accompagnato la nonna dal dentista stamattina?","textareaRows":2,"placeholder":"Sì/No, …"},
+          {"id":"pronci6","prompt":"Siete andati/e a trovare la zia domenica scorsa?","textareaRows":2,"placeholder":"Sì/No, …"},
+          {"id":"pronci7","prompt":"Hai spedito le cartoline prima di partire?","textareaRows":2,"placeholder":"Sì/No, …"},
+          {"id":"pronci8","prompt":"Ieri sei andato/a a lavorare in autobus?","textareaRows":2,"placeholder":"Sì/No, …"}
+        ]
+      },
+      {
+        "id": "discorso_indiretto",
+        "title": "2. Dal discorso diretto al racconto indiretto",
+        "instructions": "🇷🇺 Переведите реплики прямой речи в косвенную в прошлом времени (ha detto / ha chiesto / ha risposto), меняя при необходимости лица глаголов, местоимения и указатели времени.\nEsempio: «Scusi, è già passato il 45?» → Gli ho chiesto se era già passato il 45.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"indiretto1","prompt":"«Signore, può andare a casa se vuole, lo aspetto io, l’autobus.» → Gli ho detto che…","textareaRows":2,"placeholder":"Gli ho detto che…"},
+          {"id":"indiretto2","prompt":"«Le lascio il mio bastone, potrà esserle utile.» → Il signore anziano ha risposto che…","textareaRows":2,"placeholder":"Il signore anziano ha risposto che…"},
+          {"id":"indiretto3","prompt":"«Da quanto tempo lo aspetti?» → Alla fermata mi hanno chiesto…","textareaRows":2,"placeholder":"Alla fermata mi hanno chiesto…"},
+          {"id":"indiretto4","prompt":"«Lo aspetto solo da questa mattina.» → Ho risposto che…","textareaRows":2,"placeholder":"Ho risposto che…"},
+          {"id":"indiretto5","prompt":"«Non fa niente, aspettiamo il prossimo!» → Quando il 45 è passato strapieno, ho detto che…","textareaRows":2,"placeholder":"Ho detto che…"},
+          {"id":"indiretto6","prompt":"«Siamo stanchi di aspettare e torniamo a casa.» → Gli altri hanno detto che…","textareaRows":2,"placeholder":"Gli altri hanno detto che…"}
+        ]
+      },
+      {
+        "id": "connettivi_tempo",
+        "type": "select_match",
+        "inlineSelects": true,
+        "autoCorrection": "color",
+        "title": "3. Connettivi e marcatori di tempo nella frase complessa",
+        "instructions": "🇷🇺 Выберите подходящий союз или выражение из списка (mentre, appena, finché, quando, così, nel frattempo, prima di, anche se) и завершите фразу по смыслу. Используйте изъявительное наклонение или инфинитив после prima di, без сослагательного наклонения. Некоторые варианты используются несколько раз.\nEsempio: Ho comprato il giornale all’edicola mentre aspettavo l’autobus.",
+        "items": [
+          {"id":"conn1","prompt":"___ è arrivato il 46, ho deciso di non prenderlo perché andava troppo piano.","selects":[{"answer":["quando","appena"],"options":["mentre","appena","finché","quando","così","nel frattempo","prima di"]}]},
+          {"id":"conn2","prompt":"Siamo rimasti alla fermata ___ non ha cominciato a piovere forte.","selects":[{"answer":"finché","options":["mentre","appena","finché","quando","così","nel frattempo","prima di"]}]},
+          {"id":"conn3","prompt":"___ è calata la notte, la strada si è svuotata e sono comparse le stelle.","selects":[{"answer":["appena","quando"],"options":["mentre","appena","finché","quando","così","nel frattempo","prima di"]}]},
+          {"id":"conn4","prompt":"Il protagonista ha continuato ad aspettare ___ faceva molto freddo e c'era buio.","selects":[{"answer":"anche se","options":["mentre","appena","finché","quando","così","nel frattempo","prima di","anche se"]}]},
+          {"id":"conn5","prompt":"Un ragazzo voleva fumare, ___ gli ho offerto una sigaretta.","selects":[{"answer":"così","options":["mentre","appena","finché","quando","così","nel frattempo","prima di"]}]},
+          {"id":"conn6","prompt":"Il signore anziano se n'è andato; ___ sono arrivate altre persone in attesa del 45.","selects":[{"answer":"nel frattempo","options":["mentre","appena","finché","quando","così","nel frattempo","prima di"]}]},
+          {"id":"conn7","prompt":"___ il 45 è passato, era già troppo pieno e nessuno è riuscito a salire.","selects":[{"answer":"quando","options":["mentre","appena","finché","quando","così","nel frattempo","prima di","anche se"]}]},
+          {"id":"conn8","prompt":"___ scendere dall'autobus in un posto nuovo, è utile guardarsi intorno per orientarsi.","selects":[{"answer":"prima di","options":["mentre","appena","finché","quando","così","nel frattempo","prima di"]}]}
+        ]
+      },
+      {
+        "id": "produzione_orale",
+        "title": "4. Preparazione guidata al giro di parola · Produzione orale",
+        "instructions": "🇷🇺 Подготовьте 3 развёрнутых ответа (по 4–5 предложений каждый) на вопросы для обсуждения, опираясь на краткие тезисы. Выберите любые три вопроса и запишите ответы по-итальянски.",
+        "textareaRows": 5,
+        "items": [
+          {"id":"orale1","prompt":"Hai mai avuto un’esperienza particolare o strana mentre aspettavi un autobus o un treno? (dove/quando — cosa è successo — come hai reagito)","textareaRows":5,"placeholder":"Scrivi 4–5 frasi…"},
+          {"id":"orale2","prompt":"Cosa fai di solito per passare il tempo mentre aspetti? Hai dei trucchi o delle attività preferite? (attività — differenza tra breve e lunga attesa — cosa eviti di fare)","textareaRows":5,"placeholder":"Scrivi 4–5 frasi…"},
+          {"id":"orale3","prompt":"Come ti senti quando sei in ritardo o quando qualcuno è in ritardo? (emozioni — cosa fai — tolleranza)","textareaRows":5,"placeholder":"Scrivi 4–5 frasi…"},
+          {"id":"orale4","prompt":"Quali sono i rischi di aspettare troppo a lungo per cogliere un’opportunità? (occasione persa — condizioni che cambiano — esempio o riflessione)","textareaRows":5,"placeholder":"Scrivi 4–5 frasi…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
