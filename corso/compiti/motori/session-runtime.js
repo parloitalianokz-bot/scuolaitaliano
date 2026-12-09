@@ -1667,12 +1667,6 @@
       const data = JSON.parse(dataNode.textContent);
       document.title = `${data.title} · Compiti a casa`;
       isTeacher = params.get("teacherReview") === "1";
-      if (params.get("anteprimaLocale") === "1" && !assignmentId && !isTeacher) {
-        isPreview = true;
-        say("Anteprima locale: le risposte non vengono salvate.");
-        render();
-        return;
-      }
        const teacherPreview = params.get("teacherPreview") === "1";
        const groupId = isTeacher ? params.get("group") : session?.group;
        if (isTeacher && (!session?.loginVerified || !session.isTeacher || !TEACHER_PINS[session.teacher] || !groupId || !params.get("student"))) {
