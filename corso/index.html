@@ -2067,14 +2067,14 @@
       hideMessage(teacherMessage);
     });
 
-         function mergeRegisteredStudents(groups) {
+     function mergeRegisteredStudents(groups) {
        const groupForName = name => Object.entries(groups).find(([, group]) =>
          String(group.nome || "").toLocaleLowerCase("it") === name.toLocaleLowerCase("it")
        );
 
        STUDENT_ROSTER.forEach(profile => {
-         let found = groupForName(profile.gruppo);
-         if (!found) {
+         let canonicalGroup = groupForName(profile.gruppo);
+         if (!canonicalGroup) {
            const id = LEGACY_GROUP_IDS[profile.gruppo] || profile.gruppo;
            groups[id] = {
              id,
@@ -2085,22 +2085,32 @@
              studentiInattivi: [],
              attivo: true
            };
-           found = [id, groups[id]];
+           canonicalGroup = [id, groups[id]];
          }
 
-         const group = found[1];
-         group.studenti = Array.isArray(group.studenti) ? group.studenti : [];
-         group.studentiInattivi = Array.isArray(group.studentiInattivi) ? group.studentiInattivi : [];
          const names = [profile.nome, ...(profile.aliases || [])].map(name => name.toLocaleLowerCase("it"));
          const matchesProfile = student =>
            (student.email && student.email.trim().toLowerCase() === profile.email.toLowerCase()) ||
            names.includes(String(student.nome || "").toLocaleLowerCase("it"));
-         const previous = [...group.studenti, ...group.studentiInattivi].find(matchesProfile) || {};
-         group.studenti = group.studenti.filter(student => !matchesProfile(student));
-         group.studentiInattivi = group.studentiInattivi.filter(student => !matchesProfile(student));
+         const matches = Object.entries(groups).flatMap(([id, group]) => {
+           group.studenti = Array.isArray(group.studenti) ? group.studenti : [];
+           group.studentiInattivi = Array.isArray(group.studentiInattivi) ? group.studentiInattivi : [];
+           return [...group.studenti, ...group.studentiInattivi]
+             .filter(matchesProfile)
+             .map(student => ({ id, group, student }));
+         });
+         // A record outside the roster's original group indicates a deliberate move.
+         const previous = matches.find(match => match.id !== canonicalGroup[0]) || matches[0];
+         const destination = previous?.group || canonicalGroup[1];
+         const previousStudent = previous?.student || {};
+
+         Object.values(groups).forEach(group => {
+           group.studenti = group.studenti.filter(student => !matchesProfile(student));
+           group.studentiInattivi = group.studentiInattivi.filter(student => !matchesProfile(student));
+         });
 
          const record = {
-           ...previous,
+           ...previousStudent,
            nome: profile.nome,
            nomeCompleto: profile.nomeCompleto,
            email: profile.email.toLowerCase()
@@ -2109,11 +2119,13 @@
          delete record.unitNumber;
          if (profile.inattivo) {
            record.unitNumber = profile.unitNumber;
-           group.studentiInattivi.push(record);
+           destination.studentiInattivi.push(record);
          } else {
-           group.studenti.push(record);
+           destination.studenti.push(record);
          }
        });
+
+       
 
        const genova = groupForName("Genova");
        if (genova) {
@@ -2132,28 +2144,23 @@
        return groups;
      }
 
-     function hasRegisteredRosterUpdates(remoteGroups, normalizedGroups) {
+          function hasRegisteredRosterUpdates(remoteGroups, normalizedGroups) {
        const remote = Object.values(remoteGroups || {});
        for (const profile of STUDENT_ROSTER) {
-         const sourceGroup = remote.find(group =>
-           String(group?.nome || "").toLocaleLowerCase("it") === profile.gruppo.toLocaleLowerCase("it")
-         );
-         if (!sourceGroup) return true;
-         const expectedArray = profile.inattivo ? sourceGroup.studentiInattivi : sourceGroup.studenti;
-         const wrongArray = profile.inattivo ? sourceGroup.studenti : sourceGroup.studentiInattivi;
-         const candidates = [...(sourceGroup.studenti || []), ...(sourceGroup.studentiInattivi || [])];
          const matches = student =>
            (student.email && student.email.trim().toLowerCase() === profile.email.toLowerCase()) ||
            [profile.nome, ...(profile.aliases || [])].some(name =>
              String(student.nome || "").toLocaleLowerCase("it") === name.toLocaleLowerCase("it")
            );
-         const matchingRecords = candidates.filter(matches);
-         const existing = (expectedArray || []).find(matches);
-         if (matchingRecords.length !== 1 || !existing || existing.nome !== profile.nome || existing.nomeCompleto !== profile.nomeCompleto ||
+         const matchingRecords = remote.flatMap(group => [
+           ...(group?.studenti || []).filter(matches).map(student => ({ student, inactive: false })),
+           ...(group?.studentiInattivi || []).filter(matches).map(student => ({ student, inactive: true }))
+         ]);
+         const existing = matchingRecords[0]?.student;
+         if (matchingRecords.length !== 1 || matchingRecords[0].inactive !== Boolean(profile.inattivo) ||
+             !existing || existing.nome !== profile.nome || existing.nomeCompleto !== profile.nomeCompleto ||
              existing.email?.toLowerCase() !== profile.email.toLowerCase() ||
-             (profile.inattivo && Number(existing.unitNumber) !== profile.unitNumber) ||
-             (wrongArray || []).some(matches)) return true;
-         if (candidates.length !== (sourceGroup.studenti || []).length + (sourceGroup.studentiInattivi || []).length) return true;
+             (profile.inattivo && Number(existing.unitNumber) !== profile.unitNumber)) return true;
        }
        const remoteGenova = remote.find(group => String(group?.nome || "").toLocaleLowerCase("it") === "genova");
        return Boolean(remoteGenova && [...(remoteGenova.studenti || []), ...(remoteGenova.studentiInattivi || [])]
