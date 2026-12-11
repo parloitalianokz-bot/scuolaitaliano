@@ -2113,20 +2113,24 @@
            group.studentiInattivi = group.studentiInattivi.filter(student => !matchesProfile(student));
          });
 
-         const record = {
-           ...previousStudent,
-           nome: profile.nome,
-           nomeCompleto: profile.nomeCompleto,
-           email: profile.email.toLowerCase()
-         };
-         delete record.dataEsclusione;
-         delete record.unitNumber;
-         if (profile.inattivo) {
-           record.unitNumber = profile.unitNumber;
-           destination.studentiInattivi.push(record);
-         } else {
-           destination.studenti.push(record);
-         }
+                   const record = {
+            ...previousStudent,
+            nome: profile.nome,
+            nomeCompleto: profile.nomeCompleto,
+            email: profile.email.toLowerCase()
+          };
+          const remainsInactive = previous
+            ? previous.inactive
+            : Boolean(profile.inattivo);
+          if (remainsInactive) {
+            record.unitNumber = previousStudent.unitNumber ?? profile.unitNumber ?? destination.unitNumber;
+            if (previousStudent.dataEsclusione) record.dataEsclusione = previousStudent.dataEsclusione;
+            destination.studentiInattivi.push(record);
+          } else {
+            delete record.dataEsclusione;
+            delete record.unitNumber;
+            destination.studenti.push(record);
+          }
        });
 
        
@@ -2161,8 +2165,8 @@
            ...(group?.studentiInattivi || []).filter(matches).map(student => ({ student, inactive: true }))
          ]);
          const existing = matchingRecords[0]?.student;
-         if (matchingRecords.length !== 1 || matchingRecords[0].inactive !== Boolean(profile.inattivo) ||
-             !existing || existing.nome !== profile.nome || existing.nomeCompleto !== profile.nomeCompleto ||
+                   if (matchingRecords.length !== 1 ||
+              !existing || existing.nome !== profile.nome || existing.nomeCompleto !== profile.nomeCompleto ||
              existing.email?.toLowerCase() !== profile.email.toLowerCase() ||
              (profile.inattivo && Number(existing.unitNumber) !== profile.unitNumber)) return true;
        }
