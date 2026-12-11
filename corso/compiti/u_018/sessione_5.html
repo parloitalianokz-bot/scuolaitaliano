@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 18, Sessione 5: consolidamento di cortesia, pronomi e lessico alberghiero.">
+  <title>Unità 18 · Sessione 5 · Consolidamento</title>
+  <link rel="stylesheet" href="../../u_018/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 76px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.9); box-shadow: 0 8px 24px rgba(43,69,46,.13); backdrop-filter: blur(14px); scrollbar-width: thin; }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-size: 1rem; font-weight: 800; transition: color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .session-navigation .session-nav-tab:hover:not(:disabled) { transform: translateY(-2px); background: #edf4eb; color: var(--green); }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; box-shadow: 0 4px 11px rgba(47,87,57,.28); }
+    .session-navigation .session-nav-tab:disabled { opacity: .65; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-hint { margin: 12px 0 18px; border: 1px solid #d9e6d6; border-radius: 12px; background: #f2f7ef; color: #354b38; }
+    .session-hint summary { padding: 12px 16px; color: var(--green); font-weight: 750; cursor: pointer; }
+    .session-hint p { margin: 0; padding: 0 16px 15px; line-height: 1.7; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fffefa; cursor: pointer; }
+    .session-option input { flex: 0 0 auto; margin-top: .35em; accent-color: var(--green); }
+    .session-option.is-correct { border-color: #8bbd94; background: #e7f4e9; }
+    .session-option.is-incorrect { border-color: #e2a39a; background: #fff0ed; }
+    .session-auto-feedback { margin: 9px 0 0; padding: 9px 11px; border-radius: 9px; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u018_s5",
+    "title": "Unità 18 · Sessione 5 · Consolidamento",
+    "eyebrow": "🏠 Compiti a casa · Unità 18 · Sessione 5",
+    "instructions": "Домашнее задание — Сессия консолидации (Юнит 18 «В отеле»). Выполняйте письменно и индивидуально.\nCompiti scritti e individuali — Sessione di consolidamento dell’Unità 18 «In hotel».",
+    "sections": [
+      {
+        "id": "registro_albergo_s5",
+        "title": "1. Riformulazione formale o informale in contesto d’albergo",
+        "instructions": "Переформулируйте каждую реплику, соблюдая указанную форму обращения: Lei в официальной ситуации или tu в неформальной.\nRiformulate ogni battuta usando la forma di cortesia Lei o l’informale tu, come indicato.",
+        "hintTitle": "▶ Подсказка · Suggerimento: выбор регистра (Lei / tu) в ситуации",
+        "hint": "🇷🇺 При официальном обращении к сотруднику или гостю используйте Lei и притяжательные формы Suo, Sua, Suoi, Sue. В дружеском или неформальном обращении используйте tu и tuo, tua, tuoi, tue.\n🇮🇹 In un contesto formale rivolto a un dipendente o a un ospite usate Lei e i possessivi Suo, Sua, Suoi, Sue. In una situazione amichevole o informale usate tu e tuo, tua, tuoi, tue.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"registro1","prompt":"Chiedi cortesemente al receptionist a che ora apre il bar (rivolgendoti con Lei).","placeholder":"Riformula la richiesta…"},
+          {"id":"registro2","prompt":"Domandi a un amico che sta per partire se ha bisogno di aiuto per le valigie (rivolgendoti con tu).","placeholder":"Riformula la domanda…"},
+          {"id":"registro3","prompt":"Chiedi a una signora alla reception se ha un documento d’identità (rivolgendoti con Lei).","placeholder":"Riformula la domanda…"},
+          {"id":"registro4","prompt":"Dici a un compagno di viaggio di aspettarti all’ingresso dell’hotel (rivolgendoti con tu).","placeholder":"Riformula l’invito…"},
+          {"id":"registro5","prompt":"Chiedi al direttore se la colazione è compresa nel prezzo (rivolgendoti con Lei).","placeholder":"Riformula la domanda…"},
+          {"id":"registro6","prompt":"Domandi a un’amica se preferisce la camera singola o la camera matrimoniale (rivolgendoti con tu).","placeholder":"Riformula la domanda…"},
+          {"id":"registro7","prompt":"Inviti un ospite (con Lei) a firmare qui per la registrazione.","placeholder":"Riformula l’invito…"}
+        ]
+      },
+      {
+        "id": "pronomi_confronto_s5",
+        "title": "2. Pronomi diretti atoni e tonici a confronto",
+        "instructions": "Дополните предложения подходящими безударными или ударными местоимениями.\nCompletate le frasi con i pronomi diretti atoni o tonici corretti.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"pronomi1","prompt":"1. — Chiami tu il portiere o lo chiama Alessandro? — Lo chiama ______, perché io non ho il suo numero.","placeholder":"Completa…"},
+          {"id":"pronomi2","prompt":"— Quante camere libere avete? — ______ abbiamo solo due.","placeholder":"Completa…"},
+          {"id":"pronomi3","prompt":"Questa è la nostra valigia, non la vostra, e anche questo pacchetto è per ______ e non per ______.","placeholder":"Inserisci i due pronomi…"},
+          {"id":"pronomi5","prompt":"Non voglio uscire senza ______: non conosco bene la zona. Tu invece la conosci bene.","placeholder":"Completa…"},
+          {"id":"pronomi6","prompt":"Quanti asciugamani mancano in bagno? ______ mancano tre.","placeholder":"Completa…"},
+          {"id":"pronomi7","prompt":"— Chi accompagna i turisti in stazione? — ______ accompagna l’autista.","placeholder":"Completa…"},
+          {"id":"pronomi8","prompt":"Secondo ______, questo albergo è molto tranquillo; e secondo ______?","placeholder":"Inserisci i due pronomi…"}
+        ]
+      },
+      {
+        "id": "quiz_albergo_s5",
+        "title": "3. Quiz a scelta multipla su domande e risposte d’albergo",
+        "instructions": "Выберите один правильный ответ из четырёх вариантов для каждого вопроса гостя.\nScegliete una sola risposta corretta tra le quattro proposte per ogni domanda dell’ospite.",
+        "autoCorrection": "color-feedback",
+        "items": [
+          {"id":"quiz1","prompt":"Avete una camera libera?","answer":"B","hintRu":"Выберите ответ о наличии свободного номера.","hintIt":"Scegliete la risposta che indica la disponibilità di una camera.","options":[{"value":"A","label":"A) Dal 5 al 10 aprile."},{"value":"B","label":"B) Sì, una camera matrimoniale."},{"value":"C","label":"C) No, non è compresa."},{"value":"D","label":"D) 100 euro."}]},
+          {"id":"quiz2","prompt":"Da quando?","answer":"A","hintRu":"Укажите даты проживания.","hintIt":"Indicate il periodo del soggiorno.","options":[{"value":"A","label":"A) Dal 5 al 10 aprile."},{"value":"B","label":"B) Certamente. A che ora?"},{"value":"C","label":"C) Sì, con vista sul mare."},{"value":"D","label":"D) No, abbiamo il parcheggio."}]},
+          {"id":"quiz3","prompt":"Quanto viene la camera?","answer":"C","hintRu":"Выберите ответ о цене.","hintIt":"Scegliete la risposta che indica il prezzo.","options":[{"value":"A","label":"A) Sono ammessi solo piccoli animali."},{"value":"B","label":"B) No, c’è solo la doccia."},{"value":"C","label":"C) 100 euro."},{"value":"D","label":"D) Sì, può chiamare direttamente."}]},
+          {"id":"quiz4","prompt":"È compresa la colazione?","answer":"B","hintRu":"Ответьте, входит ли завтрак в стоимость.","hintIt":"Rispondete se la colazione è inclusa nel prezzo.","options":[{"value":"A","label":"A) No, c’è il bar dell’albergo."},{"value":"B","label":"B) No, non è compresa."},{"value":"C","label":"C) Sì, una camera matrimoniale."},{"value":"D","label":"D) Dal 5 al 10 aprile."}]},
+          {"id":"quiz5","prompt":"È possibile avere la sveglia?","answer":"A","hintRu":"Выберите вежливый ответ на просьбу об услуге.","hintIt":"Scegliete una risposta adatta alla richiesta di un servizio.","options":[{"value":"A","label":"A) Certamente. A che ora?"},{"value":"B","label":"B) No, abbiamo il parcheggio."},{"value":"C","label":"C) 100 euro."},{"value":"D","label":"D) No, c’è solo la doccia."}]},
+          {"id":"quiz6","prompt":"È possibile portare animali?","answer":"C","hintRu":"Укажите правило о размещении с животными.","hintIt":"Indicate la regola per gli animali in albergo.","options":[{"value":"A","label":"A) Sì, può chiamare direttamente."},{"value":"B","label":"B) No, non è compresa."},{"value":"C","label":"C) Sono ammessi solo piccoli animali."},{"value":"D","label":"D) Sì, con vista sul mare."}]},
+          {"id":"quiz7","prompt":"C’è il telefono in camera?","answer":"B","hintRu":"Выберите ответ о телефоне в номере.","hintIt":"Scegliete la risposta relativa al telefono in camera.","options":[{"value":"A","label":"A) No, c’è il bar dell’albergo."},{"value":"B","label":"B) Sì, può chiamare direttamente."},{"value":"C","label":"C) Certamente. A che ora?"},{"value":"D","label":"D) Dal 5 al 10 aprile."}]},
+          {"id":"quiz8","prompt":"C’è la vasca in camera?","answer":"A","hintRu":"Укажите, есть ли в номере ванна.","hintIt":"Indicate se in camera c’è la vasca.","options":[{"value":"A","label":"A) No, c’è solo la doccia."},{"value":"B","label":"B) Sono ammessi solo piccoli animali."},{"value":"C","label":"C) Sì, una camera matrimoniale."},{"value":"D","label":"D) 100 euro."}]},
+          {"id":"quiz9","prompt":"C’è il frigobar in camera?","answer":"B","hintRu":"Выберите ответ о мини-баре в номере.","hintIt":"Scegliete la risposta relativa al frigobar in camera.","options":[{"value":"A","label":"A) No, abbiamo il parcheggio."},{"value":"B","label":"B) No, c’è il bar dell’albergo."},{"value":"C","label":"C) Certamente. A che ora?"},{"value":"D","label":"D) No, non è compresa."}]},
+          {"id":"quiz10","prompt":"Avete il garage?","answer":"C","hintRu":"Выберите ответ о наличии гаража.","hintIt":"Scegliete la risposta relativa al garage.","options":[{"value":"A","label":"A) Sì, con vista sul mare."},{"value":"B","label":"B) Sì, può chiamare direttamente."},{"value":"C","label":"C) No, abbiamo il parcheggio."},{"value":"D","label":"D) Sono ammessi solo piccoli animali."}]},
+          {"id":"quiz11","prompt":"C’è un balcone?","answer":"A","hintRu":"Выберите ответ о балконе и виде.","hintIt":"Scegliete la risposta relativa al balcone e alla vista.","options":[{"value":"A","label":"A) Sì, con vista sul mare."},{"value":"B","label":"B) No, c’è solo la doccia."},{"value":"C","label":"C) 100 euro."},{"value":"D","label":"D) No, c’è il bar dell’albergo."}]}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

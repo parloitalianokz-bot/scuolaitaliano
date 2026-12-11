@@ -977,6 +977,7 @@
       15: { title: "Il topo di campagna e il topo di città", path: "u_015" },
       16: { title: "Il portafoglio", path: "u_016" },
       17: { title: "Dove sei?", path: "u_017" },
+      18: { title: "In albergo", path: "u_018" },
       46: { title: "Il funerale dello zio Augusto", path: "u_046" },
       47: { title: "I mostri",               path: "u_047" },
       48: { title: "Gli animali del signor Rossi", path: "u_048" },
@@ -1000,7 +1001,7 @@
       { gruppo: "Milano", nome: "Sana", nomeCompleto: "Sana Anuar", email: "629sana@gmail.com" },
       { gruppo: "Milano", nome: "Zhanara", nomeCompleto: "Zhanargul Mukashkereyeva", email: "zhanargulmukashkereyeva@gmail.com", aliases: ["Zhanar"] },
       { gruppo: "Milano", nome: "Milla", nomeCompleto: "Milla Bondareva", email: "millabondareva8@gmail.com", inattivo: true, unitNumber: 13 },
-      { gruppo: "Venezia", nome: "Dinara", nomeCompleto: "Dinara (sorella di Aliya)", email: "orlik880@gmail.com" },
+      { gruppo: "Milano", nome: "Dinara", nomeCompleto: "Dinara (sorella di Aliya)", email: "orlik880@gmail.com" },
       { gruppo: "Venezia", nome: "Aiaru", nomeCompleto: "Aiaru", email: "suundikovaajaru@gmail.com", aliases: ["Ayaru"] },
       { gruppo: "Venezia", nome: "Eva", nomeCompleto: "Eva", email: "gotovskaaeva22@gmail.com" },
       { gruppo: "Venezia", nome: "Arlan", nomeCompleto: "Arlan Iskakov", email: "arlanisk09@gmail.com" },
@@ -2099,8 +2100,11 @@
              .filter(matchesProfile)
              .map(student => ({ id, group, student }));
          });
-         // A record outside the roster's original group indicates a deliberate move.
-         const previous = matches.find(match => match.id !== canonicalGroup[0]) || matches[0];
+                   // Preserve a deliberate move only when there is exactly one existing record.
+          // If duplicates exist, prefer the roster's canonical group and remove the others.
+          const previous = matches.length === 1
+            ? matches[0]
+            : matches.find(match => match.id === canonicalGroup[0]) || matches[0];
          const destination = previous?.group || canonicalGroup[1];
          const previousStudent = previous?.student || {};
 

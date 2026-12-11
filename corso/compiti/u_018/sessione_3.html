@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 18, Sessione 3: funzioni sintattiche e pronomi tonici.">
+  <title>Unità 18 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_018/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.9); box-shadow: 0 8px 24px rgba(43,69,46,.13); backdrop-filter: blur(14px); scrollbar-width: thin; }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-size: 1rem; font-weight: 800; transition: color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .session-navigation .session-nav-tab:hover:not(:disabled) { transform: translateY(-2px); background: #edf4eb; color: var(--green); }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; box-shadow: 0 4px 11px rgba(47,87,57,.28); }
+    .session-navigation .session-nav-tab:disabled { opacity: .65; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-hint { margin: 12px 0 18px; border: 1px solid #d9e6d6; border-radius: 12px; background: #f2f7ef; color: #354b38; }
+    .session-hint summary { padding: 12px 16px; color: var(--green); font-weight: 750; cursor: pointer; }
+    .session-hint p { margin: 0; padding: 0 16px 15px; line-height: 1.7; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { top: 8px; justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u018_s3",
+    "title": "Unità 18 · Sessione 3",
+    "eyebrow": "🏠 Compiti a casa · Unità 18 · Sessione 3",
+    "instructions": "Домашнее задание — Сессия 3 (Юнит 18 «В отеле»). Письменно, индивидуально: подлежащее и прямое дополнение, ударные местоимения.",
+    "sections": [
+      {
+        "id": "soggetto_oggetto",
+        "title": "1. Soggetto o oggetto diretto?",
+        "instructions": "🇷🇺 Замените повторяющееся слово во втором предложении безударным местоимением (lo, la, li, le), если это прямое дополнение, или опустите его, если это подлежащее. Полностью перепишите второе предложение.\n🇮🇹 Sostituite la parola ripetuta nella seconda frase con un pronome atono (lo, la, li, le), se è un complemento oggetto, oppure omettetela se è il soggetto. Riscrivete per intero la seconda frase.",
+        "hintTitle": "▶ Подсказка · Suggerimento: подлежащее или прямое дополнение?",
+        "hint": "🇷🇺 Посмотрите на повторяющееся слово во втором предложении. Если оно само выполняет действие (подлежащее), просто опустите его: в итальянском языке местоимение-подлежащее обычно не ставится. Если на него направлено действие глагола (прямое дополнение), замените его на lo, la, li или le перед глаголом.\n🇮🇹 Osservate la parola ripetuta nella seconda frase. Se compie l’azione (soggetto), omettetela: in italiano il pronome soggetto di solito non si esprime. Se invece riceve l’azione del verbo (complemento oggetto), sostituitela con lo, la, li o le prima del verbo.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"soggetto1","prompt":"Il direttore è un signore italiano. Il direttore accoglie gli ospiti all’ingresso.","placeholder":"Riscrivi la seconda frase…"},
+          {"id":"soggetto2","prompt":"Il cliente cerca la chiave. La chiave è sul tavolo della sala colazione.","placeholder":"Riscrivi la seconda frase…"},
+          {"id":"soggetto3","prompt":"I turisti arrivano dal Kazakistan. Il direttore accoglie i turisti all’ingresso.","placeholder":"Riscrivi la seconda frase…"},
+          {"id":"soggetto4","prompt":"La colazione è inclusa nel prezzo della camera. Per un prezzo extra, il cameriere porta la colazione in camera.","placeholder":"Riscrivi la seconda frase…"},
+          {"id":"soggetto5","prompt":"Il portiere conosce bene la città. Il portiere dà molti consigli ai turisti.","placeholder":"Riscrivi la seconda frase…"},
+          {"id":"soggetto6","prompt":"La chiave è sul tavolo della sala colazione. Il cliente invece cerca la chiave nella borsa.","placeholder":"Riscrivi la seconda frase…"},
+          {"id":"soggetto7","prompt":"Il portiere dà molti consigli ai turisti. I turisti salutano il portiere prima di partire.","placeholder":"Riscrivi la seconda frase…"},
+          {"id":"soggetto8","prompt":"La colazione è inclusa nel prezzo della camera. La colazione è sempre pronta alle sette.","placeholder":"Riscrivi la seconda frase…"}
+        ]
+      },
+      {
+        "id": "pronomi_tonici_preposizioni",
+        "title": "2. Pronomi tonici dopo preposizioni e locuzioni (10 item)",
+        "instructions": "🇷🇺 Дополните предложения подходящими ударными местоимениями после предлогов или сочетаний предлога с di.\n🇮🇹 Completate le frasi con i pronomi tonici corretti dopo le preposizioni o le locuzioni preposizionali.",
+        "hintTitle": "▶ Подсказка · Suggerimento: pronomi tonici",
+        "hint": "🇷🇺 После предлогов (con, per, senza, tra, a) и сочетаний (secondo, su di, sotto di) используются ударные формы: con me, per lei, senza di loro.\n🇮🇹 Dopo le preposizioni (con, per, senza, tra, a) e le locuzioni (secondo, su di, sotto di) si usano i pronomi tonici: con me, per lei, senza di loro.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"tonico1","prompt":"Mio marito non cena quasi mai con ______ (io).","placeholder":"Completa la frase…"},
+          {"id":"tonico2","prompt":"Mia nonna non vuole andare in vacanza senza di ______ (i suoi nipoti).","placeholder":"Completa la frase…"},
+          {"id":"tonico3","prompt":"Secondo ______ (mio cugino, un ragazzo) questo ristorante è troppo caro.","placeholder":"Completa la frase…"},
+          {"id":"tonico4","prompt":"Tra ______ (io) e ______ (Alice) c’è una grande amicizia.","placeholder":"Completa la frase…"},
+          {"id":"tonico5","prompt":"Non posso contare su di ______ (mio fratello): è troppo distratto.","placeholder":"Completa la frase…"},
+          {"id":"tonico6","prompt":"A chi telefona tua madre tutte le sere? Telefona a ______ (me e mia sorella).","placeholder":"Completa la frase…"},
+          {"id":"tonico7","prompt":"Voglio pranzare con ______ (tu e Silvia).","placeholder":"Completa la frase…"},
+          {"id":"tonico8","prompt":"I miei nonni abitano proprio sotto di ______ (io).","placeholder":"Completa la frase…"},
+          {"id":"tonico9","prompt":"Sono tutti felici tranne ______ (tu).","placeholder":"Completa la frase…"},
+          {"id":"tonico10","prompt":"Se volete, domani sera potete venire al cinema con ______ (io e mio marito).","placeholder":"Completa la frase…"}
+        ]
+      },
+      {
+        "id": "tonici_contrasto",
+        "title": "3. Pronomi tonici in contrasto ed esclamazioni (6 item)",
+        "instructions": "🇷🇺 Вставьте подходящее ударное местоимение, учитывая контраст и род/число.\n🇮🇹 Inserite il pronome tonico adatto, facendo attenzione al contrasto e al genere/numero.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"contrasto1","prompt":"Scusa, chi stai chiamando, il papà o la mamma? Non sto chiamando ______ (il papà), sto chiamando ______ (la mamma).","placeholder":"Completa la frase…"},
+          {"id":"contrasto2","prompt":"Con chi esci stasera, con Marco e Giovanni o con Enrico? Esco con ______ (Marco e Giovanni), non con ______ (Enrico).","placeholder":"Completa la frase…"},
+          {"id":"contrasto3","prompt":"Questo regalo non è per ______ (Carla), è per ______ (Luca).","placeholder":"Completa la frase…"},
+          {"id":"contrasto4","prompt":"Anna e Paolo vanno in vacanza alle Hawaii. Beati ______ (Anna e Paolo)!","placeholder":"Completa la frase…"},
+          {"id":"contrasto5","prompt":"Domani Paolo ha un esame e non è pronto. Povero ______ (Paolo)!","placeholder":"Completa la frase…"},
+          {"id":"contrasto6","prompt":"— Stasera Maria esce con l’uomo dei suoi sogni. — Beata ______ (Maria)!","placeholder":"Completa la frase…"}
+        ]
+      },
+      {
+        "id": "correzione_pronomi",
+        "title": "4. Correzione di errori: pronomi atoni e tonici (6 item)",
+        "instructions": "🇷🇺 Найдите и исправьте ошибку в употреблении безударного или ударного местоимения. Перепишите предложение правильно.\n🇮🇹 Individuate e correggete l’errore nell’uso del pronome atono o tonico. Riscrivete correttamente la frase.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"correzione1","prompt":"Vieni al cinema con mi stasera?","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"correzione2","prompt":"Questo messaggio è per la.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"correzione3","prompt":"Conosci Marco? Sì, lui conosco bene.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"correzione4","prompt":"Secondo me, la camera è libera; secondo ti no?","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"correzione5","prompt":"Le valigie sono pronte: li porto giù io.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"correzione6","prompt":"Parliamo spesso di loro, ma non vediamo loro oggi.","placeholder":"Riscrivi la frase corretta…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

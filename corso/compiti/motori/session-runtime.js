@@ -1097,7 +1097,7 @@
       order.forEach((id, index) => {
         const turn = turns.find(entry => entry.id === id);
         if (!turn) return;
-                 const row = element("article", "session-sortable-turn");
+                                   const row = element("article", `session-sortable-turn${section.presentation === "whatsapp" ? ` session-sortable-turn-chat${turn.side === "self" ? " is-self" : ""}` : ""}`);
 
         const text = element("p", "session-sortable-turn-text", turn.text);
         const controls = element("div", "session-sortable-controls");
@@ -1123,7 +1123,15 @@
         up.addEventListener("click", () => move(-1));
         down.addEventListener("click", () => move(1));
         controls.append(up, down);
-        row.append(text, controls);
+        if (section.presentation === "whatsapp") {
+          const avatar = element("span", "session-chat-avatar", turn.avatar || String(turn.author || "?").slice(0, 1).toUpperCase());
+          avatar.setAttribute("aria-hidden", "true");
+          const content = element("div", "session-chat-bubble-content");
+          content.append(element("span", "session-chat-author", turn.author || ""), text);
+          row.append(avatar, content, controls);
+        } else {
+          row.append(text, controls);
+        }
         list.appendChild(row);
       });
     };
@@ -1349,24 +1357,50 @@
       const sectionNode = element("section", "session-section");
       sectionNode.id = `session-section-${sectionIndex}`;
       sectionNode.hidden = sectionIndex !== activeSectionIndex;
-      sectionNode.append(element("h2", "", section.title));
-      if (section.instructions) sectionNode.append(element("p", "session-instructions", section.instructions));
-      if (Array.isArray(section.chat) && section.chat.length) {
-        const chat = element("div", "session-chat");
-        chat.setAttribute("aria-label", section.chatTitle || "Chat");
-        const header = element("header", "session-chat-header");
-        header.append(element("span", "session-chat-title", section.chatTitle || "Chat"));
-        if (section.chatMeta) header.append(element("span", "session-chat-meta", section.chatMeta));
-        chat.appendChild(header);
-        section.chat.forEach(message => {
-          const bubble = element("article", `session-chat-message${message.side === "self" ? " is-self" : ""}`);
-          bubble.append(element("span", "session-chat-author", message.name || ""));
-          bubble.append(element("p", "session-chat-text", message.text || ""));
-          chat.appendChild(bubble);
-        });
-        sectionNode.appendChild(chat);
-      }
-      let itemContainer = sectionNode;
+             sectionNode.append(element("h2", "", section.title));
+       if (section.instructions) sectionNode.append(element("p", "session-instructions", section.instructions));
+       if (section.hint) {
+         const hint = element("details", "session-hint");
+         hint.append(element("summary", "", section.hintTitle || "Suggerimento"), element("p", "", section.hint));
+         sectionNode.appendChild(hint);
+       }
+               let sortableContainer = sectionNode;
+        const whatsappSortable = section.type === "sortable_dialogue" && section.presentation === "whatsapp";
+        if (whatsappSortable) {
+          const chat = element("div", "session-chat session-chat-sortable");
+          chat.setAttribute("aria-label", section.chatTitle || "Chat WhatsApp");
+          const header = element("header", "session-chat-header");
+          header.append(element("span", "session-chat-title", section.chatTitle || "Chat WhatsApp"));
+          if (section.chatMeta) header.append(element("span", "session-chat-meta", section.chatMeta));
+          chat.appendChild(header);
+          sectionNode.appendChild(chat);
+          sortableContainer = chat;
+        }
+        if (Array.isArray(section.chat) && section.chat.length) {
+         const chat = whatsappSortable ? sortableContainer : element("div", "session-chat");
+         if (!whatsappSortable) {
+           chat.setAttribute("aria-label", section.chatTitle || "Chat");
+           const header = element("header", "session-chat-header");
+           header.append(element("span", "session-chat-title", section.chatTitle || "Chat"));
+           if (section.chatMeta) header.append(element("span", "session-chat-meta", section.chatMeta));
+           chat.appendChild(header);
+         }
+         section.chat.forEach(message => {
+           const bubble = element("article", `session-chat-message${message.side === "self" ? " is-self" : ""}`);
+           if (whatsappSortable) {
+             const avatar = element("span", "session-chat-avatar", message.avatar || String(message.name || "?").slice(0, 1).toUpperCase());
+             avatar.setAttribute("aria-hidden", "true");
+             bubble.appendChild(avatar);
+           }
+           const content = element("div", whatsappSortable ? "session-chat-bubble-content" : "");
+           content.append(element("span", "session-chat-author", message.name || ""));
+           content.append(element("p", "session-chat-text", message.text || ""));
+           bubble.appendChild(content);
+           chat.appendChild(bubble);
+         });
+         if (!whatsappSortable) sectionNode.appendChild(chat);
+       }
+       let itemContainer = sectionNode;
       if (section.presentation === "blog" && !isTeacher) {
         const post = element("article", "session-blog-post");
         post.appendChild(element("p", "session-blog-kicker", section.blogKicker || "Diario personale"));
@@ -1393,8 +1427,8 @@
         sectionNode.appendChild(post);
         itemContainer = story;
       }
-             if (section.type === "sortable_dialogue") {
-         renderSortableDialogue(section, sectionNode);
+                           if (section.type === "sortable_dialogue") {
+          renderSortableDialogue(section, sortableContainer);
                } else if (section.type === "chat_dialogue" && Array.isArray(section.dialogue)) {
           const isInterview = section.presentation === "interview";
           const chat = element(isInterview ? "article" : "div", isInterview ? "session-interview" : "session-chat");
@@ -1666,6 +1700,11 @@
     try {
       const data = JSON.parse(dataNode.textContent);
       document.title = `${data.title} · Compiti a casa`;
+      if (params.get("localPreview") === "1" || params.get("anteprimaLocale") === "1") {
+        isPreview = true;
+        render();
+        return;
+      }
       isTeacher = params.get("teacherReview") === "1";
        const teacherPreview = params.get("teacherPreview") === "1";
        const groupId = isTeacher ? params.get("group") : session?.group;

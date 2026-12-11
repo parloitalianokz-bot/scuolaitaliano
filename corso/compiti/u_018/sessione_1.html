@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 18, Sessione 1: c’è e ci sono, articoli, comprensione dell’albergo, plurale e riassunto guidato.">
+  <title>Unità 18 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_018/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 18px;
+      padding: 8px;
+      overflow-x: auto;
+      border: 1px solid rgba(216, 227, 213, .9);
+      border-radius: 999px;
+      background: rgba(255, 254, 250, .88);
+      box-shadow: 0 8px 24px rgba(43, 69, 46, .13);
+      backdrop-filter: blur(14px);
+      scrollbar-width: thin;
+    }
+    .session-navigation .session-nav-tab {
+      flex: 0 0 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: transparent;
+      color: #526454;
+      font-size: 1rem;
+      font-weight: 800;
+      transition: color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    .session-navigation .session-nav-tab:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #edf4eb;
+      color: var(--green);
+    }
+    .session-navigation .session-nav-tab.is-active {
+      background: linear-gradient(145deg, #3c7049, #284c33);
+      color: #fff;
+      box-shadow: 0 4px 11px rgba(47, 87, 57, .28);
+    }
+    .session-navigation .session-nav-tab:disabled { opacity: .65; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .session-true-false-option { position: relative; display: flex; flex: 1 1 7rem; align-items: center; justify-content: center; min-height: 46px; padding: 9px 14px; border: 2px solid #cbdacb; border-bottom-width: 4px; border-radius: 11px; background: #fff; color: var(--green); font-weight: 750; cursor: pointer; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-true-false-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .session-true-false-option:has(input:focus-visible) { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 22rem); text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) {
+      body { padding: 16px 10px 32px; }
+      .session-heading, .session-section, .session-submit { border-radius: 14px; }
+      .session-item { padding: 12px; }
+      .session-inline-row { align-items: flex-start; }
+      .session-navigation { top: 8px; justify-content: flex-start; width: 100%; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u018_s1",
+    "title": "Unità 18 · Sessione 1",
+    "eyebrow": "🏠 Compiti a casa · Unità 18 · Sessione 1",
+    "instructions": "Spazio, esistenza, articoli e contesto dell’albergo\nПисьменно, индивидуально.",
+    "sections": [
+      {
+        "id": "ce_ci_sono_articoli",
+        "type": "select_match",
+        "inlineSelects": true,
+        "autoCorrection": "color-feedback",
+        "title": "1. C’è / ci sono + articoli · Completa le frasi (8 item)",
+        "instructions": "🇷🇺 Подсказка: c’è употребляется с существительным в единственном числе (c’è una camera / c’è il bagno), ci sono — с существительным во множественном числе (ci sono due letti / ci sono le chiavi). Неопределённый артикль (un, uno, una, un’) вводит новый предмет, определённый (il, lo, la, l’, i, gli, le) — конкретный или уже известный. Впишите в оба пропуска подходящие формы.",
+        "items": [
+          {"id":"hotel_ascensore","prompt":"Nell’albergo ___ ___ ascensore molto comodo.","selects":[{"options":["ci sono","c’è"],"answer":"c’è"},{"options":["una","un","il","uno"],"answer":"un"}],"hintIt":"Ascensore è singolare e inizia con vocale: c’è un ascensore.","hintRu":"Ascensore стоит в единственном числе: c’è un ascensore."},
+          {"id":"camera_finestre","prompt":"In questa camera ___ ___ finestre sul cortile.","selects":[{"options":["c’è","ci sono"],"answer":"ci sono"},{"options":["un","due","la"],"answer":"due"}],"hintIt":"Il nome è plurale ed è già introdotto dal numero due.","hintRu":"Существительное во множественном числе, перед ним уже стоит числительное due."},
+          {"id":"piano_reception","prompt":"Al primo piano ___ ___ reception aperta giorno e notte.","selects":[{"options":["ci sono","c’è"],"answer":"c’è"},{"options":["le","la","una"],"answer":"la"}],"hintIt":"Reception è qui un servizio preciso dell’albergo.","hintRu":"Имеется в виду конкретная стойка регистрации в отеле."},
+          {"id":"bagno_asciugamani","prompt":"Nel bagno ___ ___ asciugamani puliti.","selects":[{"options":["c’è","ci sono"],"answer":"ci sono"},{"options":["un","degli","dei"],"answer":"degli"}],"hintIt":"Asciugamani è maschile plurale e comincia con vocale.","hintRu":"Asciugamani — существительное мужского рода во множественном числе, начинается с гласной."},
+          {"id":"stazione","prompt":"Vicino all’hotel ___ ___ stazione ferroviaria.","selects":[{"options":["ci sono","c’è"],"answer":"c’è"},{"options":["la","un’","una"],"answer":"una"}],"hintIt":"Stazione è femminile singolare.","hintRu":"Stazione — существительное женского рода в единственном числе."},
+          {"id":"lampada","prompt":"Sul comodino ___ ___ lampada da lettura.","selects":[{"options":["c’è","ci sono"],"answer":"c’è"},{"options":["un’","la","una"],"answer":"una"}],"hintIt":"Lampada è femminile singolare.","hintRu":"Lampada — существительное женского рода в единственном числе."},
+          {"id":"tavoli","prompt":"In sala colazione ___ ___ tavoli per quattro persone.","selects":[{"options":["ci sono","c’è"],"answer":"ci sono"},{"options":["molti","molte","un"],"answer":"molti"}],"hintIt":"Tavoli è maschile plurale: si dice «molti tavoli».","hintRu":"Tavoli — существительное мужского рода во множественном числе: «molti tavoli»."},
+          {"id":"parcheggio","prompt":"Dietro l’albergo ___ ___ parcheggio gratuito.","selects":[{"options":["c’è","ci sono"],"answer":"c’è"},{"options":["la","uno","un"],"answer":"un"}],"hintIt":"Parcheggio è maschile singolare e comincia con consonante.","hintRu":"Parcheggio — существительное мужского рода в единственном числе, начинается с согласной."}
+        ]
+      },
+      {
+        "id": "comprensione_albergo",
+        "type": "true_false",
+        "title": "2. Vero o falso · Comprensione dell’albergo (6 item)",
+        "instructions": "🇷🇺 Отметьте V (верно) или F (неверно) по содержанию урока и текста об отеле. Если утверждение неверно, запишите исправленный вариант по-итальянски в поле после списка.",
+        "options": [{"value":"vero","label":"Vero · V"},{"value":"falso","label":"Falso · F"}],
+        "items": [
+          {"id":"ascensore_sempre","prompt":"In tutti gli alberghi italiani c’è sempre l’ascensore.","answer":"falso","hintIt":"Non tutti gli alberghi hanno necessariamente l’ascensore.","hintRu":"Не во всех отелях обязательно есть лифт."},
+          {"id":"documento_reception","prompt":"Alla reception il cliente chiede una camera e mostra un documento.","answer":"vero"},
+          {"id":"colazione_camera","prompt":"La colazione in albergo si fa sempre nella propria camera.","answer":"falso","hintIt":"La colazione si fa di solito nell’apposita sala; è possibile chiedere se è compresa nel prezzo.","hintRu":"Завтрак обычно проходит в специальном зале; можно спросить, включён ли он в стоимость."},
+          {"id":"colazione_prezzo","prompt":"Il cliente può chiedere se la colazione è compresa nel prezzo.","answer":"vero"},
+          {"id":"camera_doppia","prompt":"La camera doppia ha un solo letto per una persona.","answer":"falso","hintIt":"Una camera doppia è destinata a due persone.","hintRu":"Двухместный номер предназначен для двух человек."},
+          {"id":"receptionist_accoglie","prompt":"Il portiere o il receptionist accoglie gli ospiti all’arrivo.","answer":"vero"}
+        ]
+      },
+      {
+        "id": "plurale_sintagmi",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "3. Trasformazione al plurale",
+        "instructions": "🇷🇺 Поставьте словосочетание во множественное число в итальянском языке.",
+        "items": [
+          {"id":"camera_singola","prompt":"una camera singola → ___","answer":"delle camere singole","maxLength":48},
+          {"id":"chiave_stanza","prompt":"la chiave della stanza → ___","answer":"le chiavi delle stanze","maxLength":48},
+          {"id":"documento_identita","prompt":"il documento d’identità → ___","answers":["i documenti d’identità","i documenti d'identità"],"maxLength":48},
+          {"id":"finestra_luminosa","prompt":"una finestra luminosa → ___","answer":"delle finestre luminose","maxLength":48},
+          {"id":"bagno_privato","prompt":"il bagno privato → ___","answer":"i bagni privati","maxLength":48},
+          {"id":"asciugamano_grande","prompt":"un asciugamano grande → ___","answer":"degli asciugamani grandi","maxLength":48},
+          {"id":"ospite_straniero","prompt":"l’ospite straniero → ___","answers":["gli ospiti stranieri","gli ospiti stranieri"],"maxLength":48},
+          {"id":"prenotazione_confermata","prompt":"la prenotazione confermata → ___","answer":"le prenotazioni confermate","maxLength":48}
+        ]
+      },
+      {
+        "id": "domande_albergo",
+        "title": "4. Rispondi alle domande",
+        "instructions": "🇷🇺 Ответьте по-итальянски на вопросы по тексту.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"domanda1","prompt":"1. Dove si trova l’albergo e chi è il cliente che arriva?","textareaRows":2,"placeholder":"Scrivi la risposta in italiano…"},
+          {"id":"domanda2","prompt":"2. Quale camera chiede, singola o doppia? Perché?","textareaRows":2,"placeholder":"Scrivi la risposta in italiano…"},
+          {"id":"domanda3","prompt":"3. Che documenti chiede il portiere?","textareaRows":2,"placeholder":"Scrivi la risposta in italiano…"},
+          {"id":"domanda4","prompt":"4. Cosa fa la cliente appena rimane sola in camera?","textareaRows":2,"placeholder":"Scrivi la risposta in italiano…"},
+          {"id":"domanda5","prompt":"5. Perché alla fine la signora telefona al portiere?","textareaRows":2,"placeholder":"Scrivi la risposta in italiano…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

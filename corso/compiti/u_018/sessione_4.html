@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 18, Sessione 4: dialoghi, richieste e reclami in albergo.">
+  <title>Unità 18 · Sessione 4</title>
+  <link rel="stylesheet" href="../../u_018/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 76px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.9); box-shadow: 0 8px 24px rgba(43,69,46,.13); backdrop-filter: blur(14px); scrollbar-width: thin; }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-size: 1rem; font-weight: 800; transition: color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .session-navigation .session-nav-tab:hover:not(:disabled) { transform: translateY(-2px); background: #edf4eb; color: var(--green); }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; box-shadow: 0 4px 11px rgba(47,87,57,.28); }
+    .session-navigation .session-nav-tab:disabled { opacity: .65; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-chat { max-width: 720px; margin: 18px auto; padding: 14px; border: 1px solid #c9d9c6; border-radius: 18px; background: #e9f0e5; box-shadow: inset 0 0 30px rgba(255,255,255,.4); }
+    .session-chat-header { margin: -14px -14px 14px; padding: 12px 16px; border-bottom: 1px solid #d4e0d1; border-radius: 17px 17px 0 0; background: #f8fff5; }
+    .session-chat-title { display: block; color: #263f2d; font-weight: 800; }
+    .session-chat-meta { display: block; color: #69766a; font-size: .84rem; }
+    .session-chat-message { width: fit-content; max-width: 90%; margin: 9px 0; padding: 9px 12px; border: 1px solid #d8e3d5; border-radius: 5px 15px 15px 15px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+    .session-chat-message.is-self { margin-left: auto; border-color: #b7d7c0; border-radius: 15px 5px 15px 15px; background: #e6f4ea; }
+    .session-chat-author { display: block; margin-bottom: 3px; color: #54805a; font-size: .82rem; font-weight: 800; }
+    .session-chat-text { margin: 0; white-space: pre-line; }
+    .session-chat-message textarea { min-height: 3.2em; margin-top: 6px; background: rgba(255,255,255,.9); }
+    .session-sortable-dialogue { display: grid; gap: 10px; margin: 16px 0; }
+    .session-sortable-turn { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fffefa; }
+    .session-sortable-turn-text { margin: 0; }
+    .session-sortable-controls { display: flex; gap: 5px; }
+    .session-sortable-controls button { min-width: 42px; min-height: 40px; padding: 6px 10px; }
+    .session-chat-sortable { max-width: 760px; padding: 14px; border-color: #c7d7c3; background-color: #e8e2d7; background-image: radial-gradient(rgba(75,95,76,.09) 1px, transparent 1px); background-size: 18px 18px; }
+    .session-chat-sortable .session-chat-header { display: flex; align-items: center; gap: 12px; min-height: 58px; padding-left: 66px; position: relative; background: #075e54; color: white; }
+    .session-chat-sortable .session-chat-header::before { position: absolute; left: 14px; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #d7eee7; color: #075e54; content: "🏨"; font-size: 1.25rem; }
+    .session-chat-sortable .session-chat-title, .session-chat-sortable .session-chat-meta { color: white; }
+    .session-chat-sortable .session-chat-avatar { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #d6e7d2; color: #31563a; font-size: .78rem; font-weight: 800; }
+    .session-chat-sortable .session-chat-message, .session-chat-sortable .session-sortable-turn-chat { display: flex; align-items: flex-end; gap: 8px; width: fit-content; max-width: 94%; margin: 9px 0; padding: 8px 10px; border: 0; border-radius: 12px 12px 12px 3px; background: white; box-shadow: 0 1px 2px rgba(0,0,0,.14); }
+    .session-chat-sortable .session-chat-message.is-self, .session-chat-sortable .session-sortable-turn-chat.is-self { flex-direction: row-reverse; margin-left: auto; border-radius: 12px 12px 3px 12px; background: #d9fdd3; }
+    .session-chat-sortable .session-chat-bubble-content { min-width: 0; flex: 1; }
+    .session-chat-sortable .session-chat-author { margin-bottom: 3px; color: #128c7e; font-size: .76rem; }
+    .session-chat-sortable .session-sortable-turn-text { line-height: 1.5; }
+    .session-chat-sortable .session-sortable-controls { flex: 0 0 auto; }
+    .session-chat-sortable .session-sortable-controls button { min-width: 34px; min-height: 34px; padding: 4px 8px; background: #128c7e; }
+    .session-chat-sortable .session-sortable-check { margin-top: 8px; }
+    .session-sortable-check { margin-top: 4px; }
+    .session-sortable-result { margin: 10px 0 0; padding: 11px 13px; border-radius: 9px; background: #fff8f2; white-space: pre-line; }
+    .session-sortable-result.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-sortable-result.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { top: 8px; justify-content: flex-start; width: 100%; border-radius: 16px; } .session-sortable-turn { grid-template-columns: 1fr; } .session-sortable-controls { justify-content: flex-end; } .session-chat-message { max-width: 96%; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u018_s4",
+    "title": "Unità 18 · Sessione 4",
+    "eyebrow": "🏠 Compiti a casa · Unità 18 · Sessione 4",
+    "instructions": "Домашнее задание — Сессия 4 (Юнит 18 «В отеле»). Письменно, индивидуально.\nCompiti a casa — Sessione 4 (Unità 18 «In hotel»). Svolgi gli esercizi per iscritto e individualmente.",
+    "sections": [
+      {
+        "id": "dialogo_prenotazione_s4",
+        "type": "sortable_dialogue",
+        "presentation": "whatsapp",
+        "title": "1. Riordino di un mini-dialogo d’albergo",
+        "instructions": "Расставьте реплики в правильном порядке. Первая реплика отмечена и закреплена; перемещайте остальные стрелками вверх и вниз.\nRimettete le battute nell’ordine corretto. La prima battuta è indicata e fissata; spostate le altre con le frecce.",
+        "chatTitle": "Colazione e deposito bagagli",
+        "chatMeta": "Cliente · Reception · La prima battuta è già al suo posto",
+        "chat": [
+          {"name":"Cliente","avatar":"C","text":"Buongiorno, posso chiedere a che ora è la colazione domani?","side":"self"}
+        ],
+        "orderItemId": "ordine_prenotazione",
+        "verifyOrder": true,
+        "turns": [
+          {"id":"deposito","author":"Reception","avatar":"R","side":"incoming","text":"Certo, il deposito bagagli è gratuito e apre alle sette."},
+          {"id":"saluto","author":"Reception","avatar":"R","side":"incoming","text":"Prego, a domani mattina!"},
+          {"id":"domanda_bagagli","author":"Cliente","avatar":"C","side":"self","text":"Sì, non sappiamo dove lasciare le valigie. Possiamo lasciarle qui dopo il check-out?"},
+          {"id":"orario_colazione","author":"Reception","avatar":"R","side":"incoming","text":"Dalle otto alle dieci e mezza. Desidera qualcos’altro?"},
+          {"id":"conferma_bagagli","author":"Cliente","avatar":"C","side":"self","text":"Perfetto, allora lasciamo qui le valigie alle dieci. Grazie mille!"}
+        ],
+        "items": [
+          {"id":"ordine_prenotazione","prompt":"Ordine delle battute del dialogo","answer":"orario_colazione,domanda_bagagli,deposito,conferma_bagagli,saluto"}
+        ]
+      },
+      {
+        "id": "dialogo_checkin_s4",
+        "type": "chat_dialogue",
+        "title": "2. Completamento di battute mancanti in dialogo",
+        "instructions": "Впишите подходящие реплики в шесть пропусков диалога при заселении в отель. Используйте вежливые формы и выражения из гостиничной ситуации.\nCompletate i sei spazi del dialogo al momento del check-in. Usate le forme di cortesia e le espressioni adatte alla situazione in albergo.",
+        "chatTitle": "Alla reception · Check-in",
+        "chatMeta": "Completa le nuvolette verdi «Tu»",
+        "items": [
+          {"id":"checkin1","prompt":"Chiedi a nome di chi è stata fatta la prenotazione."},
+          {"id":"checkin2","prompt":"Chiedi gentilmente di vedere i passaporti."},
+          {"id":"checkin3","prompt":"Chiedi quanti bagagli hanno gli ospiti."},
+          {"id":"checkin4","prompt":"Rispondi che avete tre valigie."},
+          {"id":"checkin5","prompt":"Di’ che il facchino può aiutare con i bagagli."},
+          {"id":"checkin6","prompt":"Rispondi indicando il piano della camera."}
+        ],
+        "dialogue": [
+          {"name":"Ospite","text":"Buonasera, abbiamo prenotato una camera."},
+          {"itemId":"checkin1","name":"Reception","placeholder":"Chiedi a nome di chi è la prenotazione…"},
+          {"name":"Ospite","text":"Barbieri, Alessandro Barbieri."},
+          {"itemId":"checkin2","name":"Reception","placeholder":"Chiedi di vedere i passaporti…"},
+          {"name":"Ospite","text":"Sì, ecco i nostri passaporti."},
+          {"itemId":"checkin3","name":"Reception","placeholder":"Chiedi quanti bagagli hanno…"},
+          {"itemId":"checkin4","name":"Ospite","placeholder":"Rispondi che avete tre valigie…"},
+          {"itemId":"checkin5","name":"Reception","placeholder":"Offri l’aiuto del facchino…"},
+          {"name":"Ospite","text":"Grazie. A che piano è la camera?"},
+          {"itemId":"checkin6","name":"Reception","placeholder":"Indica il piano della camera…"}
+        ]
+      },
+      {
+        "id": "reclami_camera_s4",
+        "title": "3. Telefonate brevi alla reception: problemi in camera",
+        "instructions": "Напишите короткий телефонный разговор гостя с ресепшеном для каждой ситуации: 2–3 реплики. Вежливо объясните проблему и попросите помочь.\nScrivete una breve telefonata tra l’ospite e la reception per ogni situazione: 2–3 battute. Spiegate il problema con cortesia e chiedete aiuto.",
+        "items": [
+          {"id":"reclamo_acqua","prompt":"Non c’è acqua calda in bagno.","textareaRows":3,"placeholder":"Ospite: …\nReception: …\nOspite: …"},
+          {"id":"reclamo_clima","prompt":"Non funziona l’aria condizionata / il riscaldamento.","textareaRows":3,"placeholder":"Ospite: …\nReception: …\nOspite: …"},
+          {"id":"reclamo_wifi_tv","prompt":"Non funziona il Wi-Fi o la televisione.","textareaRows":3,"placeholder":"Ospite: …\nReception: …\nOspite: …"},
+          {"id":"reclamo_ordine","prompt":"La camera è in disordine.","textareaRows":3,"placeholder":"Ospite: …\nReception: …\nOspite: …"},
+          {"id":"reclamo_rumore","prompt":"C’è troppo rumore nella camera.","textareaRows":3,"placeholder":"Ospite: …\nReception: …\nOspite: …"},
+          {"id":"reclamo_guasto","prompt":"Il rubinetto perde acqua oppure la finestra non si chiude.","textareaRows":3,"placeholder":"Ospite: …\nReception: …\nOspite: …"}
+        ]
+      },
+      {
+        "id": "produzione_alberghi_s4",
+        "title": "4. Produzione scritta conclusiva: gli alberghi in Italia",
+        "instructions": "Напишите связный текст на итальянском языке из 6–7 предложений на тему «Что я думаю об итальянских отелях». Опишите свои ожидания или впечатления, завтрак, расположение, особенности (например, номер или лифт) и то, что важно лично для вас.\nScrivete un breve testo in italiano di 6–7 frasi sul tema «Che cosa penso degli alberghi italiani». Descrivete aspettative o impressioni, colazione, posizione, eventuali caratteristiche (per esempio la camera o l’ascensore) e ciò che è importante per voi.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"testo_alberghi","prompt":"Il mio pensiero sugli alberghi italiani","textareaRows":8,"placeholder":"Scrivi qui il tuo testo di 6–7 frasi…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

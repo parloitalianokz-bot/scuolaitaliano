@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 18, Sessione 2: cortesia con Lei e pronomi diretti atoni.">
+  <title>Unità 18 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_018/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 92px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.9); box-shadow: 0 8px 24px rgba(43,69,46,.13); backdrop-filter: blur(14px); scrollbar-width: thin; }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-size: 1rem; font-weight: 800; transition: color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .session-navigation .session-nav-tab:hover:not(:disabled) { transform: translateY(-2px); background: #edf4eb; color: var(--green); }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; box-shadow: 0 4px 11px rgba(47,87,57,.28); }
+    .session-navigation .session-nav-tab:disabled { opacity: .65; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-hint { margin: 12px 0 18px; border: 1px solid #d9e6d6; border-radius: 12px; background: #f2f7ef; color: #354b38; }
+    .session-hint summary { padding: 12px 16px; color: var(--green); font-weight: 750; cursor: pointer; }
+    .session-hint p { margin: 0; padding: 0 16px 15px; line-height: 1.7; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) {
+      body { padding: 16px 10px 32px; }
+      .session-heading, .session-section, .session-submit { border-radius: 14px; }
+      .session-item { padding: 12px; }
+      .session-navigation { top: 8px; justify-content: flex-start; width: 100%; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u018_s2",
+    "title": "Unità 18 · Sessione 2",
+    "eyebrow": "🏠 Compiti a casa · Unità 18 · Sessione 2",
+    "instructions": "Домашнее задание — Сессия 2 (Юнит 18 «В отеле»). Письменно, индивидуально: вежливая форма Lei и безударные прямые местоимения lo, la, li, le, ne.\nCompiti scritti e individuali — Sessione 2 (Unità 18 «In hotel»): la forma di cortesia Lei e i pronomi diretti atoni lo, la, li, le, ne.", 
+    "sections": [
+      {
+        "id": "imperativo_tu_lei",
+        "title": "1. Imperativo informale (tu) → formale (Lei) (8 item)",
+        "instructions": "Преобразуйте каждую фразу из неформальной формы tu в вежливую форму Lei.\nTrasforma ogni frase dalla forma informale tu alla forma cortese Lei.",
+        "hintTitle": "Подсказка · Suggerimento: форма вежливости Lei",
+        "hint": "Глагол ставится в форму 3-го лица ед. ч. (dà, dica, prenda, aspetti, firmi, mostri). Безударное mi остаётся перед глаголом (Mi dia...), а tuo / tuoi / tua / tue переходит в Suo / Suoi / Sua / Sue.\nIl verbo si usa alla 3ª persona singolare (dà, dica, prenda, aspetti, firmi, mostri). Il pronome atono mi resta prima del verbo (Mi dia...), mentre tuo / tuoi / tua / tue diventano Suo / Suoi / Sua / Sue.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"lei1","prompt":"Dammi il passaporto, per favore.","placeholder":"Riscrivi la frase con Lei…","textareaRows":2},
+          {"id":"lei2","prompt":"Dimmi il tuo nome, per favore.","placeholder":"Riscrivi la frase con Lei…","textareaRows":2},
+          {"id":"lei3","prompt":"Prendi la tua valigia.","placeholder":"Riscrivi la frase con Lei…","textareaRows":2},
+          {"id":"lei4","prompt":"Aspetta qui un momento.","placeholder":"Riscrivi la frase con Lei…","textareaRows":2},
+          {"id":"lei5","prompt":"Firma qui, per favore.","placeholder":"Riscrivi la frase con Lei…","textareaRows":2},
+          {"id":"lei6","prompt":"Portami la chiave della camera.","placeholder":"Riscrivi la frase con Lei…","textareaRows":2},
+          {"id":"lei7","prompt":"Mostrami il tuo documento.","placeholder":"Riscrivi la frase con Lei…","textareaRows":2},
+          {"id":"lei8","prompt":"Non dimenticare il tuo ombrello.","placeholder":"Riscrivi la frase con Lei…","textareaRows":2}
+        ]
+      },
+      {
+        "id": "pronomi_diretti",
+        "title": "2. Sostituzione con pronomi diretti atoni (lo, la, li, le) (7 item)",
+        "instructions": "Во втором предложении замените повторяющееся дополнение подходящим безударным прямым местоимением.\nRiscrivi la seconda frase sostituendo l’elemento ripetuto con il pronome diretto corretto.",
+        "hintTitle": "Подсказка · Suggerimento: lo, la, li, le",
+        "hint": "Во втором предложении повторяющееся существительное (прямое дополнение) заменяется на безударное местоимение (lo, la, li, le), согласованное в роде и числе: prenoto questa camera → la prenoto.\nNella seconda frase, il nome ripetuto (complemento oggetto) si sostituisce con il pronome atono lo, la, li o le, concordato per genere e numero: prenoto questa camera → la prenoto.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"pronome1","prompt":"Prenoto una camera doppia. Prenoto questa camera per sabato. →","placeholder":"Riscrivi la seconda frase…","textareaRows":2},
+          {"id":"pronome2","prompt":"Dobbiamo confermare la prenotazione. Dobbiamo confermare questa prenotazione oggi. →","placeholder":"Riscrivi la seconda frase…","textareaRows":2},
+          {"id":"pronome3","prompt":"Conosci questi clienti? Sì, conosco tutti questi clienti. →","placeholder":"Riscrivi la risposta…","textareaRows":2},
+          {"id":"pronome4","prompt":"Non ho le chiavi della stanza. Hai tu le chiavi della stanza? →","placeholder":"Riscrivi la seconda frase…","textareaRows":2},
+          {"id":"pronome5","prompt":"Posso vedere il passaporto? Ecco il mio passaporto. →","placeholder":"Riscrivi la risposta…","textareaRows":2},
+          {"id":"pronome6","prompt":"Le valigie sono pesanti. Chiama il facchino per portare le valigie. →","placeholder":"Riscrivi la seconda frase…","textareaRows":2},
+          {"id":"pronome7","prompt":"Scusi, dobbiamo portare le valigie al secondo piano. Può gentilmente prendere le nostre valigie? →","placeholder":"Riscrivi la seconda frase…","textareaRows":2}
+        ]
+      },
+      {
+        "id": "quantita_ne",
+        "title": "3. Risposte con quantità e pronome ne (7 item)",
+        "instructions": "Ответьте по-итальянски, используя ne и указание количества.\nRispondi in italiano usando ne e indicando una quantità.",
+        "hintTitle": "Подсказка · Suggerimento: quantità e pronome ne",
+        "hint": "Отвечая на вопрос о количестве (quanti / quante / quanto), используйте частицу ne и укажите число или количество: Quanti caffè prende? → Ne prende due. / Quante notti restate? → Ne restiamo tre.\nPer rispondere a una domanda sulla quantità (quanti / quante / quanto), usa ne e indica un numero o una quantità: Quanti caffè prende? → Ne prende due. / Quante notti restate? → Ne restiamo tre.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"quantita1","prompt":"Quanti caffè prende?","placeholder":"Ne…","textareaRows":2},
+          {"id":"quantita2","prompt":"Quante notti avete prenotato in hotel?","placeholder":"Ne…","textareaRows":2},
+          {"id":"quantita3","prompt":"Quanta acqua bevi ogni giorno?","placeholder":"Ne…","textareaRows":2},
+          {"id":"quantita4","prompt":"Quante valigie avete?","placeholder":"Ne…","textareaRows":2},
+          {"id":"quantita5","prompt":"Quante camere libere avete?","placeholder":"Ne…","textareaRows":2},
+          {"id":"quantita6","prompt":"Quante brioche mangi a colazione?","placeholder":"Ne…","textareaRows":2},
+          {"id":"quantita7","prompt":"Quanti monumenti visitate a Roma?","placeholder":"Ne…","textareaRows":2}
+        ]
+      },
+      {
+        "id": "domande_pronomi",
+        "title": "4. Domande dirette a partire dalle risposte con pronome atono (6 item)",
+        "instructions": "Составьте вопрос по-итальянски, на который данная фраза будет естественным ответом.\nFormula una domanda in italiano alla quale la frase data possa essere una risposta naturale.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"domanda1","prompt":"Sì, la prenoto subito per domani. →","placeholder":"Scrivi la domanda…","textareaRows":2},
+          {"id":"domanda2","prompt":"No, non li conosco ancora. →","placeholder":"Scrivi la domanda…","textareaRows":2},
+          {"id":"domanda3","prompt":"Sì, ne prendo due, grazie. →","placeholder":"Scrivi la domanda…","textareaRows":2},
+          {"id":"domanda4","prompt":"La lascio alla reception. →","placeholder":"Scrivi la domanda…","textareaRows":2},
+          {"id":"domanda5","prompt":"Sì, la confermiamo entro stasera. →","placeholder":"Scrivi la domanda…","textareaRows":2},
+          {"id":"domanda6","prompt":"Ne prenotiamo due, una singola e una doppia. →","placeholder":"Scrivi la domanda…","textareaRows":2}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
