@@ -1318,23 +1318,19 @@
         return;
       }
 
-      nameSel.disabled = false;
-      const students = [
-        ...(GROUPS[group].studenti || []).map(student => ({ ...student, inactive: false })),
-        ...(GROUPS[group].studentiInattivi || []).map(student => ({ ...student, inactive: true }))
-      ].sort((a, b) => a.nome.localeCompare(b.nome, "it"));
+      const students = [...(GROUPS[group].studenti || [])]
+        .sort((a, b) => a.nome.localeCompare(b.nome, "it"));
+      nameSel.disabled = students.length === 0;
 
       const defaultOpt = document.createElement("option");
       defaultOpt.value = "";
-      defaultOpt.textContent = "— Scegli il tuo nome —";
+      defaultOpt.textContent = students.length ? "— Scegli il tuo nome —" : "Nessuno studente attivo in questo gruppo";
       nameSel.appendChild(defaultOpt);
 
-      students.forEach(s => {
+      students.forEach(student => {
         const opt = document.createElement("option");
-        opt.value = s.nome;
-        opt.textContent = s.inactive
-          ? `${s.nome} (inattivo · accesso fino all’unità ${s.unitNumber ?? GROUPS[group].unitNumber})`
-          : s.nome;
+        opt.value = student.nome;
+        opt.textContent = student.nome;
         nameSel.appendChild(opt);
       });
 
