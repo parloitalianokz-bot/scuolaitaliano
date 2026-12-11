@@ -866,6 +866,23 @@
         <button type="submit" class="btn-secondary">Aggiungi</button>
       </form>
       <div class="student-actions-grid">
+        <form id="student-access-mode-form" class="student-action-card">
+          <h4>Modalità di accesso</h4>
+          <div class="form-group">
+            <label for="student-access-mode-student">Studente</label>
+            <select id="student-access-mode-student" required></select>
+          </div>
+          <div class="form-group">
+            <label for="student-access-mode">Modalità consentita</label>
+            <select id="student-access-mode" required>
+              <option value="all">Tutte le modalità</option>
+              <option value="online">Solo lezione online</option>
+              <option value="distance">Solo esercitazione a distanza</option>
+              <option value="individual">Solo autoapprendimento</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-secondary">Salva modalità</button>
+        </form>
         <form id="deactivate-student-form" class="student-action-card">
           <h4>Disattiva studente</h4>
           <div class="form-group">
@@ -1013,7 +1030,7 @@
       { gruppo: "Genova", nome: "Inkar", nomeCompleto: "Inkar Zhampeissova", email: "inkarazhampeissova@gmail.com" },
       { gruppo: "Genova", nome: "Korkema", nomeCompleto: "Korkem Amanova", email: "amanovakorkem0@gmail.com", aliases: ["Korkem"] },
       { gruppo: "Genova", nome: "Teya", nomeCompleto: "Teya Chay", email: "teyachay98@gmail.com" },
-      { gruppo: "Genova", nome: "Aleksei", nomeCompleto: "Alexei Loginov", email: "alex.o.loginov@gmail.com", aliases: ["Alexei", "Alexey", "Alexey Loginov", "Alexei Loginov", "Aleksei", "Nicnkame Aleksei", "Nckname Aleksei"] },
+             { gruppo: "Genova", nome: "Aleksei", nomeCompleto: "Alexei Loginov", email: "alex.o.loginov@gmail.com", inattivo: true, unitNumber: 2, aliases: ["Alexei", "Alexey", "Alexey Loginov", "Alexei Loginov", "Aleksei", "Nicnkame Aleksei", "Nckname Aleksei"] },
       { gruppo: "Genova", nome: "Chenara", nomeCompleto: "Chenara", email: "a.s.chenara@gmail.com", aliases: ["Chenar"] },
       { gruppo: "Test", nome: "Test", nomeCompleto: "Account di test", email: "parloitaliano.kz@gmail.com" }
     ];
@@ -1129,6 +1146,9 @@
     const newStudentName = document.getElementById("new-student-name");
     const newStudentFullName = document.getElementById("new-student-full-name");
     const newStudentEmail = document.getElementById("new-student-email");
+    const studentAccessModeForm = document.getElementById("student-access-mode-form");
+    const studentAccessModeStudentSelect = document.getElementById("student-access-mode-student");
+    const studentAccessModeSelect = document.getElementById("student-access-mode");
     const deactivateStudentForm = document.getElementById("deactivate-student-form");
     const deactivateStudentSelect = document.getElementById("deactivate-student-select");
     const studentAccessLimit = document.getElementById("student-access-limit");
@@ -1272,6 +1292,18 @@
       return Number.isInteger(groupUnit) ? groupUnit : 1;
     }
 
+    function getStudentAccessMode(student) {
+      return ["online", "distance", "individual"].includes(student?.modalitaAccesso)
+        ? student.modalitaAccesso
+        : "all";
+    }
+
+    function resolveStudentActivityMode(student, requestedMode = "online") {
+      const accessMode = getStudentAccessMode(student);
+      if (accessMode !== "all") return accessMode;
+      return ["online", "distance", "individual"].includes(requestedMode) ? requestedMode : "online";
+    }
+
     function updateNames() {
       const group = groupSelect.value;
       const nameSel = nameSelect;
@@ -1318,7 +1350,8 @@
           group: currentGroup,
           name: currentName,
           studentPinVerified: currentStudentPinVerified,
-          activityMode: currentActivityMode
+          activityMode: currentActivityMode,
+          email: firebase.auth().currentUser?.email?.trim().toLowerCase() || ""
         }));
       } catch (e) { /* ignore */ }
     }
@@ -1343,8 +1376,11 @@
         if (!data) return false;
         const storedGroup = GROUPS[data.group] ? data.group : LEGACY_GROUP_IDS[data.group];
 
-        if (data.isTeacher && data.teacher && GROUPS[storedGroup]
-            && firebase.auth().currentUser?.email?.toLowerCase() === AUTHORIZED_TEACHER_EMAIL) {
+        const authenticatedUser = firebase.auth().currentUser;
+        const authenticatedEmail = authenticatedUser?.email?.trim().toLowerCase();
+        const isGoogleAccount = authenticatedUser?.providerData?.some(provider => provider.providerId === "google.com");
+        if (data.isTeacher && data.teacher && GROUPS[storedGroup] && isGoogleAccount
+            && authenticatedEmail === AUTHORIZED_TEACHER_EMAIL) {
           isTeacher = true;
           currentTeacher = data.teacher;
           currentGroup = storedGroup;
@@ -1358,16 +1394,16 @@
           return true;
         }
 
-        const storedGroupName = GROUPS[storedGroup]?.nome || storedGroup;
-        if (!data.isTeacher && storedGroup && data.name && getStudentRecord(storedGroup, data.name)
-            && (storedGroupName !== "Cremona" || data.studentPinVerified === true)) {
+        const student = storedGroup && data.name ? getStudentRecord(storedGroup, data.name) : null;
+        const googleEmail = authenticatedEmail;
+        if (!data.isTeacher && storedGroup && data.name && student && isGoogleAccount && googleEmail
+            && student.email?.trim().toLowerCase() === googleEmail
+            && GROUPS[storedGroup].attivo !== false) {
           isTeacher = false;
-          currentStudentPinVerified = storedGroupName === "Cremona";
+          currentStudentPinVerified = false;
           currentGroup = storedGroup;
           currentName = data.name;
-          currentActivityMode = ["online", "distance", "individual"].includes(data.activityMode)
-            ? data.activityMode
-            : "online";
+          currentActivityMode = resolveStudentActivityMode(student, data.activityMode);
           studentModeSwitch.value = currentActivityMode;
           showStudentUI();
           renderUnits(getStudentMaxUnit(storedGroup, data.name));
@@ -1393,10 +1429,15 @@
 
        teacherEditor.classList.add("hidden");
        userInfoDiv.classList.remove("hidden");
-      const maxUnit = getStudentMaxUnit(currentGroup, currentName);
-      studentModeSwitchWrap.hidden = false;
+      const student = getStudentRecord(currentGroup, currentName);
+      const accessMode = getStudentAccessMode(student);
+      currentActivityMode = resolveStudentActivityMode(student, currentActivityMode);
+      studentModeSwitchWrap.hidden = accessMode !== "all";
       studentModeSwitch.value = currentActivityMode;
-      userInfoText.textContent = `${currentName} - ${GROUPS[currentGroup]?.nome || currentGroup}`;
+      const status = student?.inactive
+        ? ` · inattivo, accesso fino all’unità ${getStudentMaxUnit(currentGroup, currentName)}`
+        : "";
+      userInfoText.textContent = `${currentName} - ${GROUPS[currentGroup]?.nome || currentGroup}${status}`;
     }
 
     function syncTeacherReviewStudentSelector() {
@@ -1695,6 +1736,20 @@
       groupEditorList.appendChild(row);
 
              const activeStudents = [...group.studenti].sort((a, b) => a.nome.localeCompare(b.nome, "it"));
+       studentAccessModeStudentSelect.replaceChildren(new Option(
+         activeStudents.length ? "— Scegli uno studente —" : "Nessuno studente attivo",
+         ""
+       ));
+       activeStudents.forEach(student => studentAccessModeStudentSelect.add(new Option(studentAdminLabel(student), student.nome)));
+       studentAccessModeStudentSelect.disabled = activeStudents.length === 0;
+       studentAccessModeSelect.disabled = activeStudents.length === 0;
+       studentAccessModeForm.querySelector('button[type="submit"]').disabled = activeStudents.length === 0;
+       const syncStudentAccessMode = () => {
+         const student = activeStudents.find(item => item.nome === studentAccessModeStudentSelect.value);
+         studentAccessModeSelect.value = getStudentAccessMode(student);
+       };
+       studentAccessModeStudentSelect.addEventListener("change", syncStudentAccessMode);
+       syncStudentAccessMode();
        [deactivateStudentSelect, moveStudentSelect].forEach(select => {
          select.replaceChildren(new Option("— Scegli uno studente —", ""));
          activeStudents.forEach(student => select.add(new Option(studentAdminLabel(student), student.nome)));
@@ -1718,6 +1773,26 @@
       moveStudentForm.querySelector('button[type="submit"]').disabled =
         activeStudents.length === 0 || moveStudentGroup.disabled;
 
+      studentAccessModeForm.onsubmit = async event => {
+        event.preventDefault();
+        const student = activeStudents.find(item => item.nome === studentAccessModeStudentSelect.value);
+        const mode = studentAccessModeSelect.value;
+        if (!student || !["all", "online", "distance", "individual"].includes(mode)) return;
+        const previousMode = student.modalitaAccesso;
+        if (mode === "all") delete student.modalitaAccesso;
+        else student.modalitaAccesso = mode;
+        try {
+          await saveCurrentGroup();
+          showMessage(editorMessage, `Modalità di accesso aggiornata per ${student.nome}.`, "success");
+          buildTeacherEditor();
+        } catch (_) {
+          if (previousMode === undefined) delete student.modalitaAccesso;
+          else student.modalitaAccesso = previousMode;
+          showMessage(editorMessage, "Errore: impossibile salvare la modalità dello studente.", "error");
+          buildTeacherEditor();
+        }
+      };
+
       deactivateStudentForm.onsubmit = async event => {
         event.preventDefault();
         const student = group.studenti.find(item => item.nome === deactivateStudentSelect.value);
@@ -1725,12 +1800,14 @@
         const maxUnit = Number(studentAccessLimit.value);
         if (!Number.isInteger(maxUnit) || maxUnit < 0 || maxUnit > 130) return;
         group.studenti = group.studenti.filter(item => item.nome !== student.nome);
-        group.studentiInattivi.push({
+        const inactiveStudent = {
+          ...student,
           nome: student.nome,
           descrizione: student.descrizione || "",
           unitNumber: maxUnit,
           dataEsclusione: formatDate()
-        });
+        };
+        group.studentiInattivi.push(inactiveStudent);
         try {
           await saveCurrentGroup();
           showMessage(editorMessage, `${student.nome} disattivato: accesso fino all’unità ${maxUnit}.`, "success");
@@ -1808,7 +1885,9 @@
             showMessage(editorMessage, `Nel gruppo ${groupOptionLabel(destination)} esiste già uno studente con questo nome.`, "error");
             return;
           }
-          const restoredStudent = { nome: student.nome, descrizione: student.descrizione || "" };
+          const restoredStudent = { ...student, descrizione: student.descrizione || "" };
+          delete restoredStudent.unitNumber;
+          delete restoredStudent.dataEsclusione;
           const remainingInactive = sourceGroup.studentiInattivi.filter(item => item !== student);
           try {
             if (destination === sourceId) {
@@ -1920,12 +1999,12 @@
       studentPinInput.value = "";
       updateNames();
     });
-    studentModeSwitch.addEventListener("change", () => {
-      currentActivityMode = ["online", "distance", "individual"].includes(studentModeSwitch.value)
-        ? studentModeSwitch.value
-        : "online";
-      saveSession();
-    });
+         studentModeSwitch.addEventListener("change", () => {
+       const student = getStudentRecord(currentGroup, currentName);
+       currentActivityMode = resolveStudentActivityMode(student, studentModeSwitch.value);
+       studentModeSwitch.value = currentActivityMode;
+       saveSession();
+     });
          teacherActivitySwitch.addEventListener("change", () => {
        if (!isTeacher || !currentGroup) return;
        const previewKey = `parlo_teacher_preview_${String(currentGroup).replace(/[.#$\/\[\]]/g, "_")}`;
@@ -1953,23 +2032,28 @@
         provider.setCustomParameters({ prompt: "select_account" });
         const result = await firebase.auth().signInWithPopup(provider);
         const email = result.user?.email?.trim().toLowerCase();
-        const match = email && Object.entries(GROUPS).flatMap(([groupId, group]) =>
-          [...(group.studenti || []), ...(group.studentiInattivi || [])]
+        const matches = email ? Object.entries(GROUPS).flatMap(([groupId, group]) =>
+          group.attivo === false ? [] : [...(group.studenti || []), ...(group.studentiInattivi || [])]
             .filter(student => student.email?.trim().toLowerCase() === email)
             .map(student => ({ groupId, group, student }))
-        )[0];
+        ) : [];
 
-        if (!match) {
-          showMessage(loginMessage, `L’indirizzo ${email || "Google"} non è associato a uno studente. Contatta l’insegnante.`, "error");
+        if (matches.length !== 1) {
+          await firebase.auth().signOut();
+          const message = matches.length > 1
+            ? "Questo account è associato a più profili. Contatta l’insegnante per correggere il gruppo."
+            : `L’indirizzo ${email || "Google"} non è associato a un gruppo attivo. Contatta l’insegnante.`;
+          showMessage(loginMessage, message, "error");
           return;
         }
 
+        const match = matches[0];
         isTeacher = false;
         currentTeacher = null;
         currentStudentPinVerified = false;
         currentGroup = match.groupId;
         currentName = match.student.nome;
-        currentActivityMode = "online";
+        currentActivityMode = resolveStudentActivityMode(match.student, "online");
         saveSession();
         showStudentUI();
         renderUnits(getStudentMaxUnit(currentGroup, currentName));
@@ -2096,15 +2180,19 @@
          const matches = Object.entries(groups).flatMap(([id, group]) => {
            group.studenti = Array.isArray(group.studenti) ? group.studenti : [];
            group.studentiInattivi = Array.isArray(group.studentiInattivi) ? group.studentiInattivi : [];
-           return [...group.studenti, ...group.studentiInattivi]
-             .filter(matchesProfile)
-             .map(student => ({ id, group, student }));
-         });
-                   // Preserve a deliberate move only when there is exactly one existing record.
-          // If duplicates exist, prefer the roster's canonical group and remove the others.
-          const previous = matches.length === 1
-            ? matches[0]
-            : matches.find(match => match.id === canonicalGroup[0]) || matches[0];
+                     return [...group.studenti, ...group.studentiInattivi]
+              .filter(matchesProfile)
+              .map(student => ({
+                id,
+                group,
+                student,
+                inactive: group.studentiInattivi.includes(student)
+              }));
+          });
+                    // Preserve a deliberate move and ensure a deactivated account stays inactive.
+           const previous = matches.length === 1
+             ? matches[0]
+             : matches.find(match => match.inactive) || matches.find(match => match.id === canonicalGroup[0]) || matches[0];
          const destination = previous?.group || canonicalGroup[1];
          const previousStudent = previous?.student || {};
 
@@ -2119,9 +2207,7 @@
             nomeCompleto: profile.nomeCompleto,
             email: profile.email.toLowerCase()
           };
-          const remainsInactive = previous
-            ? previous.inactive
-            : Boolean(profile.inattivo);
+                     const remainsInactive = Boolean(profile.inattivo) || Boolean(previous?.inactive);
           if (remainsInactive) {
             record.unitNumber = previousStudent.unitNumber ?? profile.unitNumber ?? destination.unitNumber;
             if (previousStudent.dataEsclusione) record.dataEsclusione = previousStudent.dataEsclusione;
@@ -2164,11 +2250,12 @@
            ...(group?.studenti || []).filter(matches).map(student => ({ student, inactive: false })),
            ...(group?.studentiInattivi || []).filter(matches).map(student => ({ student, inactive: true }))
          ]);
-         const existing = matchingRecords[0]?.student;
-                   if (matchingRecords.length !== 1 ||
+                   const existingRecord = matchingRecords[0];
+          const existing = existingRecord?.student;
+          if (matchingRecords.length !== 1 ||
               !existing || existing.nome !== profile.nome || existing.nomeCompleto !== profile.nomeCompleto ||
-             existing.email?.toLowerCase() !== profile.email.toLowerCase() ||
-             (profile.inattivo && Number(existing.unitNumber) !== profile.unitNumber)) return true;
+              existing.email?.toLowerCase() !== profile.email.toLowerCase() ||
+              (profile.inattivo && (!existingRecord.inactive || Number(existing.unitNumber) !== profile.unitNumber))) return true;
        }
        const remoteGenova = remote.find(group => String(group?.nome || "").toLocaleLowerCase("it") === "genova");
        return Boolean(remoteGenova && [...(remoteGenova.studenti || []), ...(remoteGenova.studentiInattivi || [])]

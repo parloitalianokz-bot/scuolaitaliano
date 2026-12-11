@@ -224,13 +224,15 @@
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-     
-
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const firebaseConfig = {
+      apiKey: "AIzaSyBbOOnXPeSgqV_oT7uXdAEioU4Ha9nkbSY",
+      authDomain: "esercizi-parlo-italiano.firebaseapp.com",
       databaseURL: "https://esercizi-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "esercizi-parlo-italiano"
+      projectId: "esercizi-parlo-italiano",
+      appId: "1:499443551452:web:0e05cb85de9f9ade897819"
     };
     const TEACHER_PINS = { Antonio: "2202", Assel: "2109" };
     const UNIT_TITLES = {
@@ -290,6 +292,8 @@
     const teacherTasks = document.getElementById("teacher-tasks");
 
     let session = null;
+    let authenticatedEmail = "";
+    let authenticatedWithGoogle = false;
     let groupData = {};
     let homeworkRef = null;
     let listeningRef = null;
@@ -353,7 +357,7 @@
     }
     function studentLimit(groupId, studentName) {
       const group = groupData[groupId];
-      if (!group) return -1;
+      if (!group || group.attivo === false) return -1;
       const active = (group.studenti || []).some(student => student.nome === studentName);
       const inactive = (group.studentiInattivi || []).find(student => student.nome === studentName);
       if (!active && !inactive) return -1;
@@ -767,6 +771,15 @@
       try {
         if (!window.firebase) throw new Error("Firebase non disponibile");
         firebase.initializeApp(firebaseConfig);
+        const authUser = await new Promise(resolve => {
+          let unsubscribe = () => {};
+          unsubscribe = firebase.auth().onAuthStateChanged(user => {
+            unsubscribe();
+            resolve(user);
+          }, () => resolve(null));
+        });
+        authenticatedEmail = authUser?.email?.trim().toLowerCase() || "";
+        authenticatedWithGoogle = Boolean(authUser?.providerData?.some(provider => provider.providerId === "google.com"));
         const groupsSnapshot = await firebase.database().ref("configurazioneScuola/gruppi").once("value");
         groupData = groupsSnapshot.val() || {};
         const catalogResponse = await fetch("compiti/catalogo.json", { cache: "no-store" });
@@ -782,9 +795,13 @@
     function initializeStudent() {
       const group = groupData[session.group];
       const limit = studentLimit(session.group, session.name);
-      if (!group || limit < 0) {
-        identity.textContent = "Studente o gruppo non trovato.";
-        showMessage("Il tuo account non risulta più attivo in questo gruppo. Torna alla pagina principale.");
+      const records = group ? [...(group.studenti || []), ...(group.studentiInattivi || [])] : [];
+      const student = records.find(item => item.nome === session.name);
+      const profileEmail = student?.email?.trim().toLowerCase();
+      if (!group || limit < 0 || !authenticatedWithGoogle || !authenticatedEmail
+          || authenticatedEmail !== profileEmail || session.email?.trim().toLowerCase() !== authenticatedEmail) {
+        identity.textContent = "Account studente non autorizzato.";
+        showMessage("Accedi con l’account Google associato al tuo profilo. Se l’accesso è stato revocato, contatta l’insegnante.");
         return;
       }
       identity.textContent = `${session.name} · ${group.nome || session.group} · accesso fino all’unità ${limit}`;
