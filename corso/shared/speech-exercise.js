@@ -488,7 +488,8 @@
 
       // Contenuto guida della scheda (es. incipit + lista domande per racconto, oppure sottotitolo)
       let promptBlock = null;
-      if (card.intro || card.starter || (Array.isArray(card.prompts) && card.prompts.length)) {
+            if (card.intro || card.starter || card.support || (Array.isArray(card.prompts) && card.prompts.length)) {
+
         promptBlock = document.createElement("div");
         promptBlock.className = "speech-prompts";
                 if (card.intro) {
@@ -549,9 +550,28 @@
           });
 
           viewport.appendChild(ol);
-          promptBlock.appendChild(viewport);
+                    promptBlock.appendChild(viewport);
+        }
+        if (card.support) {
+          const supportBlock = document.createElement("div");
+          supportBlock.className = "speech-prompts-support";
+          const supportTitle = document.createElement("h3");
+          supportTitle.textContent = card.support.title || "Espressioni utili";
+          supportBlock.appendChild(supportTitle);
+          if (card.support.connectors) {
+            const connectors = document.createElement("p");
+            connectors.innerHTML = `<strong>Per collegare le frasi:</strong> ${card.support.connectors}`;
+            supportBlock.appendChild(connectors);
+          }
+          if (card.support.expressions) {
+            const expressions = document.createElement("p");
+            expressions.innerHTML = `<strong>Espressioni:</strong> ${card.support.expressions}`;
+            supportBlock.appendChild(expressions);
+          }
+          promptBlock.appendChild(supportBlock);
         }
       }
+
 
       // Consigli espandibili per registrazione stabile del microfono (in russo)
       const tipsDetails = document.createElement("details");

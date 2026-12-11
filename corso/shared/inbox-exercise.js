@@ -330,7 +330,7 @@
       const answerInput = document.createElement("textarea");
       answerInput.id = `answer-input-${index}`;
       answerInput.className = "answer-input";
-      answerInput.rows = 3;
+      answerInput.rows = Number.isInteger(config.answerRows) && config.answerRows > 0 ? config.answerRows : 3;
       answerInput.placeholder = question.placeholder == null ? placeholder : question.placeholder;
       answerInput.disabled = true;
       const accentToolbar = createItalianCharToolbar(answerInput, specialChars);
