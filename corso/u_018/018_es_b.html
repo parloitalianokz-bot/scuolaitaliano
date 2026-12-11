@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 18 — completa il racconto In albergo con i verbi al presente indicativo.">
+  <title>Unità 18 — In albergo · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="018_es_b" data-next-href="018_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 18 · Grammatica</span>
+      <h1>In albergo</h1>
+      <p class="hero-subtitle">Completa il racconto con i verbi al presente indicativo.</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Esercizio B · Грамматика</div>
+      <div class="instruction-text" lang="ru">
+        <p>Поставьте глаголы в нужную форму (Presente Indicativo).</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa il racconto In albergo">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="018_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_UNIT_NAV = {
+      unitNumber: 18,
+      exercises: [
+        { value: "018_intro.html", label: "Introduzione" },
+        { value: "018_lettura.html", label: "Lettura" },
+        ..."abcdefghijklmn".split("").map(letter => ({
+          value: `018_es_${letter}.html`,
+          label: `Esercizio ${letter.toUpperCase()}`
+        })),
+        { value: "018_autovalutazione.html", label: "Autovalutazione finale" }
+      ],
+      grammar: []
+    };
+  </script>
+  <script src="../shared/unit-navigation.js?v=3"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 18,
+      exercisePath: "018_es_b",
+      itemsLabel: "Paragrafo",
+      sentences: [
+        {
+          id: "albergo-arrivo",
+          parts: [
+            "Una vecchia turista inglese ", { id: "volere-arrivo", input: true, correct: "vuole", placeholder: "VOLERE" },
+            " passare una notte a Pisa. ", { id: "entrare", input: true, correct: "entra", placeholder: "ENTRARE" },
+            " in un albergo; il portiere ", { id: "chiedere", input: true, correct: "chiede", placeholder: "CHIEDERE" },
+            " il passaporto, poi ", { id: "accompagnare", input: true, correct: "accompagna", placeholder: "ACCOMPAGNARE" },
+            " la signora nella sua camera."
+          ]
+        },
+        {
+          id: "albergo-lamentele",
+          parts: [
+            "“Negli alberghi italiani non ", { id: "funzionare", input: true, correct: "funziona", placeholder: "FUNZIONARE" },
+            " mai niente e nelle camere ", { id: "mancare", input: true, correct: "manca", placeholder: "MANCARE" },
+            " sempre qualcosa”, ", { id: "dire", input: true, correct: "dice", placeholder: "DIRE" },
+            " la turista. “Se ha bisogno di qualcosa, ", { id: "potere", input: true, correct: "può", placeholder: "POTERE" },
+            " chiamare in qualsiasi momento”, ", { id: "rispondere", input: true, correct: "risponde", placeholder: "RISPONDERE" },
+            " il portiere."
+          ]
+        },
+        {
+          id: "albergo-controllo",
+          parts: [
+            "Il portiere ", { id: "uscire", input: true, correct: "esce", placeholder: "USCIRE" },
+            " e la vecchia signora ", { id: "cominciare", input: true, correct: "comincia", placeholder: "COMINCIARE" },
+            " subito a controllare la camera. ", { id: "volere-controllo", input: true, correct: "vuole", placeholder: "VOLERE" },
+            " vedere se tutto è a posto."
+          ]
+        },
+        {
+          id: "albergo-camera-bagno",
+          parts: [
+            "In camera c’è un armadio, una sedia, un piccolo frigorifero e un televisore: non ", { id: "mancare-camera", input: true, correct: "manca", placeholder: "MANCARE" },
+            " niente. Poi la turista ", { id: "andare-camera", input: true, correct: "va", placeholder: "ANDARE" },
+            " in bagno. In bagno ci sono gli asciugamani, c’è la carta igienica e c’è il sapone: anche lì non ", { id: "mancare-bagno", input: true, correct: "manca", placeholder: "MANCARE" },
+            " niente."
+          ]
+        },
+        {
+          id: "albergo-prove",
+          parts: [
+            "La turista ", { id: "accendere", input: true, correct: "accende", placeholder: "ACCENDERE" },
+            " il riscaldamento e l’aria condizionata, ", { id: "controllare", input: true, correct: "controlla", placeholder: "CONTROLLARE" },
+            " il televisore e tutte le lampade; ", { id: "funzionare-tutto", input: true, correct: "funziona", placeholder: "FUNZIONARE" },
+            " tutto. ", { id: "aprire", input: true, correct: "apre", placeholder: "APRIRE" },
+            " il frigorifero e ", { id: "alzare", input: true, correct: "alza", placeholder: "ALZARE" },
+            " il telefono: ", { id: "funzionare-telefono", input: true, correct: "funzionano", placeholder: "FUNZIONARE" },
+            " anche quelli."
+          ]
+        },
+        {
+          id: "albergo-specchio",
+          parts: [
+            "Alla fine la turista ", { id: "andare-fine", input: true, correct: "va", placeholder: "ANDARE" },
+            " di nuovo in bagno e ", { id: "accendere-luce", input: true, correct: "accende", placeholder: "ACCENDERE" },
+            " la luce, perché ", { id: "volere-guardarsi", input: true, correct: "vuole", placeholder: "VOLERE" },
+            " guardarsi allo specchio. La sua faccia è grigia, piena di rughe, e ha le borse sotto gli occhi. Tutta contenta, ", { id: "pensare", input: true, correct: "pensa", placeholder: "PENSARE" },
+            ": “Ecco! Finalmente c’è qualcosa che non ", { id: "andare-specchio", input: true, correct: "va", placeholder: "ANDARE" },
+            "!”"
+          ]
+        },
+        {
+          id: "albergo-telefonata",
+          parts: [
+            "La signora ", { id: "telefonare", input: true, correct: "telefona", placeholder: "TELEFONARE" },
+            " subito al portiere: “Pronto! ", { id: "chiamare", input: true, correct: "chiamo", placeholder: "CHIAMARE" },
+            " dalla camera 333”. “C’è qualcosa che non ", { id: "andare-problema", input: true, correct: "va", placeholder: "ANDARE" },
+            ", Signora?”. “Sì! È possibile cambiare lo specchio? Non ", { id: "funzionare-specchio", input: true, correct: "funziona", placeholder: "FUNZIONARE" },
+            "!”"
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 18 — completa il racconto con c’è, ci sono e gli articoli.">
+  <title>Unità 18 — In albergo · Esercizio E</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="018_es_e" data-next-href="018_es_f.html" data-next-label="Vai all’esercizio F →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 18 · Grammatica</span>
+      <h1>In albergo</h1>
+      <p class="hero-subtitle">Esercizio E · C’è / ci sono e gli articoli</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 E) Добавьте c’è / ci sono и артикли</div>
+      <div class="instruction-text">
+        <p lang="ru">Вставьте c’è или ci sono и определённые или неопределённые артикли.</p>
+        <p>Completa il racconto con <strong>c’è / ci sono</strong> e gli articoli determinativi o indeterminativi.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa il racconto In albergo">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="018_es_f.html" hidden>Vai all’esercizio F →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="018_unit-nav.js?v=3"></script>
+  <script src="../shared/inline-fill-exercise.js?v=3"></script>
+  <script>
+    const prompts = [
+      ["Una sera {{0}} vecchia turista inglese e {{1}} vecchio cane inglese entrano in {{2}} albergo italiano.", ["la", "il", "un"]],
+      ["Parlano con {{0}} portiere: «Buonasera», dice {{1}} signora, «avete {{2}} camera libera?». ", ["il", "la", "una"]],
+      ["«Certo», risponde {{0}} portiere. «Vuole {{1}} camera doppia o singola?». «Doppia. Sono con {{2}} cane, non vede?». ", ["il", "una", "il"]],
+      ["Il portiere chiede {{0}} documenti ai due turisti: {{1}} signora ha {{2}} passaporto, {{3}} cane no.", ["i", "la", "un", "il"]],
+      ["Poi accompagna {{0}} due clienti in camera. Accende {{1}} luce e fa vedere {{2}} camera.", ["i", "la", "la"]],
+      ["{{0}} signora controlla attentamente {{1}} camera.", ["la", "la"]],
+      ["In camera {{0}} {{1}} armadio, {{2}} {{3}} sedia, {{4}} {{5}} piccolo frigorifero, {{6}} {{7}} grande televisore e {{8}} {{9}} telefono: non manca niente.", ["c’è", "un", "c’è", "una", "c’è", "un", "c’è", "un", "c’è", "un"]],
+      ["Anche in bagno {{0}} tutto: {{1}} {{2}} doccia, {{3}} {{4}} lavandino doppio, {{5}} {{6}} asciugamani puliti, {{7}} {{8}} carta igienica e {{9}} {{10}} bel sapone profumato. «It’s strange», pensa {{11}} vecchia turista; «è strano!».", ["c’è", "c’è", "la", "c’è", "un", "ci sono", ["degli", "gli"], "c’è", "la", "c’è", "un", "la"]],
+      ["{{0}} turista accende {{1}} riscaldamento e {{2}} aria condizionata, accende {{3}} televisore e tutte {{4}} lampade; funziona tutto.", ["la", "il", "l’", "il", "le"]],
+      ["«It’s really strange! È molto strano!». Controlla {{0}} frigorifero, controlla {{1}} telefono: funzionano. «It’s incredible! È incredibile!», pensa {{2}} vecchia signora.", ["il", "il", "la"]],
+      ["Poi {{0}} turista va di nuovo in bagno, accende {{1}} luce e si guarda allo specchio.", ["la", "la"]],
+      ["Vede che {{0}} sua faccia è grigia, piena di rughe, e ha {{1}} borse sotto {{2}} occhi.", ["la", ["delle", "le"], "gli"]],
+      ["Telefona subito al portiere: «Pronto! Ho {{0}} problema! È possibile cambiare {{1}} specchio?».", ["un", "lo"]]
+    ];
+
+    const sentences = prompts.map(([text, answers], sentenceIndex) => ({
+      id: `018-e-${sentenceIndex + 1}`,
+      parts: text.split(/(\{\{\d+\}\})/g).map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return part;
+        const index = Number(match[1]);
+        return {
+          id: `018-e-${sentenceIndex + 1}-${index + 1}`,
+          input: true,
+          correct: answers[index]
+        };
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 18,
+      exercisePath: "018_es_e",
+      itemsLabel: "Frase",
+      sentences
+    });
+  </script>
+</body>
+</html>

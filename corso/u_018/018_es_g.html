@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 18 — sostituisci i nomi con i pronomi diretti.">
+  <title>Unità 18 — In albergo · Esercizio G</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="018_es_g" data-next-href="018_es_h.html" data-next-label="Vai all’esercizio H →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 18 · Grammatica</span>
+      <h1>In albergo</h1>
+      <p class="hero-subtitle">Esercizio G · I pronomi diretti</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 G) Замените выделенные/повторяющиеся слова прямыми местоимениями (lo, la, li, le) и поставьте местоимение перед глаголом</div>
+      <div class="instruction-text">
+        <p><strong>Esempio:</strong> Conosci Mario? → Sì, lo conosco bene.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa le frasi con i pronomi diretti">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="018_es_h.html" hidden>Vai all’esercizio H →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="018_unit-nav.js?v=3"></script>
+  <script src="../shared/inline-fill-exercise.js?v=3"></script>
+  <script>
+    const prompts = [
+      ["Ricordi queste regole? → Sì, {{0}} ricordo.", ["le"]],
+      ["Leggi il giornale? → Sì, {{0}} leggo ogni mattina.", ["lo"]],
+      ["Leggete queste riviste? → No, non {{0}} leggiamo.", ["le"]],
+      ["Carlo fa la doccia tutti i giorni; anche Giulio {{0}} fa tutti i giorni.", ["la"]],
+      ["Paola cucina bene gli spaghetti; io non {{0}} cucino bene.", ["li"]],
+      ["Lasciamo sempre la macchina vicino a casa; anche oggi {{0}} lasciamo lì.", ["la"]],
+      ["Chi compra la frutta? → {{0}} compro io.", ["la"]],
+      ["Conosci quelle ragazze? → Sì, {{0}} conosco tutte.", ["le"]],
+      ["Io guardo il panorama; {{0}} guardi anche tu?", ["lo"]],
+      ["Loro vogliono i soldi; tutti {{0}} vogliono.", ["li"]],
+      ["Io guido bene la macchina; Paolo {{0}} guida meglio di me.", ["la"]],
+      ["Prendi il passaporto? → Sì, {{0}} prendo subito.", ["lo"]]
+    ];
+
+    const sentences = prompts.map(([text, answers], sentenceIndex) => ({
+      id: `018-g-${sentenceIndex + 1}`,
+      parts: text.split(/(\{\{\d+\}\})/g).map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return part;
+        const index = Number(match[1]);
+        return {
+          id: `018-g-${sentenceIndex + 1}-${index + 1}`,
+          input: true,
+          correct: answers[index]
+        };
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 18,
+      exercisePath: "018_es_g",
+      itemsLabel: "Frase",
+      sentences
+    });
+  </script>
+</body>
+</html>

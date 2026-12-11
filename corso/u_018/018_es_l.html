@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 18 — completa i dialoghi in albergo, esercizio L.">
+  <title>Unità 18 — In albergo · Esercizio L</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    .container { width: min(100% - 24px, 900px); margin: 0 auto; padding: 20px 0 36px; }
+    .hero { margin: 8px 0 18px; padding: 22px 18px; text-align: center; border: 1px solid var(--border); border-radius: 22px; background: rgba(255,255,255,.92); box-shadow: 0 12px 32px rgba(43,69,46,.08); }
+    .eyebrow { display: inline-block; margin-bottom: 7px; padding: 6px 12px; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark); font-size: .8rem; font-weight: 800; }
+    h1 { margin: 3px 0; color: var(--primary-dark); font-size: clamp(1.8rem, 5vw, 2.5rem); }
+    .hero-subtitle { margin: 6px 0 0; color: var(--text-muted); }
+    .instruction-box { margin-bottom: 18px; padding: 14px 18px; border: 1px solid #d8e5d8; border-left: 5px solid var(--accent); border-radius: 15px; background: #fff; line-height: 1.5; }
+    .instruction-box p { margin: 5px 0; }
+    .card { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--border); border-radius: 24px; background: var(--card-bg); box-shadow: 0 18px 48px rgba(43,69,46,.1); }
+    .connection-banner { margin-bottom: 14px; padding: 10px 13px; border-radius: 10px; background: #fde8e7; color: #991b1b; font-weight: 700; }
+    .connection-banner[hidden], .section-box[hidden], .next-exercise-link[hidden] { display: none; }
+    .overall-progress { display: flex; gap: 7px; overflow-x: auto; margin: 0 0 16px; padding: 2px 1px 8px; }
+    .progress-step { flex: 0 0 40px; min-height: 40px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 800; cursor: pointer; }
+    .progress-step[aria-current="step"] { border-color: var(--primary-dark); background: var(--primary-dark); color: #fff; }
+    .progress-step.done { border-color: #6ab082; background: #e5f5ea; color: #17623c; }
+    .section-box { padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 1px solid #eef2ee; }
+    .section-title { display: flex; align-items: center; gap: 10px; color: var(--primary-dark); font-size: 1.08rem; font-weight: 800; }
+    .number { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--primary); color: #fff; }
+    .turn-pill { margin-left: auto; color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+    .turn-pill.is-me { color: var(--accent); }
+    .worksheet-card { padding: 14px; border: 1px solid #dce8dc; border-radius: 14px; background: #f8faf6; }
+    .worksheet-card.active-turn { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(189,105,77,.13); }
+    .worksheet-header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .worksheet-label { color: var(--primary-dark); font-weight: 800; }
+    .turn-hint-tag { color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+    .accent-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .accent-toolbar button { min-width: 34px; min-height: 32px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .accent-toolbar button:disabled { opacity: .45; cursor: not-allowed; }
+    .dialogue-turns-list { display: grid; gap: 11px; }
+    .dialogue-turn { display: flex; }
+    .dialogue-turn.speaker-agent { justify-content: flex-start; }
+    .dialogue-turn.speaker-caller { justify-content: flex-end; }
+    .dialogue-line-bubble { width: min(88%, 620px); padding: 10px 12px; border: 1px solid #dce5dc; border-radius: 13px; background: #fff; line-height: 1.5; overflow-wrap: anywhere; }
+    .speaker-caller .dialogue-line-bubble { border-color: #cfe3cf; background: #eaf5e8; }
+    .student-reply { display: inline-block; width: min(100%, 480px); min-height: 50px; margin: 5px 0 0; padding: 9px 11px; border: 1.5px solid #cbd9cb; border-radius: 9px; background: #fff; color: var(--text); font: inherit; line-height: 1.45; resize: vertical; vertical-align: middle; }
+    .student-reply:disabled { background: #f1f4f0; color: #475569; }
+    .dialogue-question-mark { padding-left: 3px; font-weight: 800; }
+    .actions-row { min-height: 1.3em; margin-top: 9px; text-align: right; }
+    .sync-feedback { color: var(--text-muted); font-size: .84rem; font-weight: 700; }
+    .sync-feedback.saved { color: #17623c; }
+    .sync-feedback.error { color: #991b1b; }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .slide-navigation button, .next-exercise-link { min-height: 42px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .next-exercise-link { display: inline-flex; align-items: center; margin-top: 12px; }
+    .slide-navigation button:disabled { opacity: .45; cursor: not-allowed; }
+    .slide-progress { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 16px, 900px); padding-top: 12px; }
+      .section-box { padding: 13px; }
+      .section-header { align-items: flex-start; flex-wrap: wrap; }
+      .turn-pill { width: 100%; margin-left: 44px; }
+      .dialogue-line-bubble { width: 96%; }
+      .slide-navigation { flex-wrap: wrap; }
+      .slide-navigation button { flex: 1; }
+      .slide-progress { order: -1; width: 100%; }
+    }
+  </style>
+</head>
+<body data-page-key="018_es_l" data-next-href="018_es_m.html" data-next-label="Vai all’esercizio M →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 18 · Dialoghi</span>
+      <h1>In albergo</h1>
+      <p class="hero-subtitle">Esercizio L · Completa i dialoghi</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <strong>L) Дополните диалоги, вписав пропущенные реплики:</strong>
+      <p lang="ru">Прочитайте весь диалог и заполните пропуски подходящими репликами. Ответы открытые: они должны соответствовать ситуации.</p>
+    </section>
+
+    <section class="card" aria-label="Dialoghi da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona un dialogo"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei dialoghi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+      <a id="next-exercise" class="next-exercise-link" href="018_es_m.html" hidden>Vai all’esercizio M →</a>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/dialogue-completion-exercise.js?v=1"></script>
+  <script src="018_unit-nav.js?v=3"></script>
+  <script>
+    ParloDialogueCompletionExercise.init({
+      unitNumber: 18,
+      exercisePath: "018_es_l",
+      dialogues: [
+        {
+          id: "l1",
+          title: "1 · Prenotazione e check-in",
+          questions: [
+            { q: "Chiedi di prenotare una camera.", questionMark: true },
+            { q: "Scegli una camera doppia.", questionMark: false },
+            { q: "Indica per quante notti." },
+            { q: "Mostra il documento." },
+            { q: "Rispondi sulla presenza del bagaglio." }
+          ],
+          script: [
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Sì, certo. Doppia o singola?" },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Per quante notti?" },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Bene, posso vedere il Suo passaporto?" },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Ha bagaglio?" },
+            { speaker: "caller", question: 4 }
+          ]
+        },
+        {
+          id: "l2",
+          title: "2 · Arrivo in albergo",
+          questions: [
+            { q: "Chiedi a nome di chi è la prenotazione.", questionMark: true },
+            { q: "Chiedi i passaporti.", questionMark: true },
+            { q: "Rispondi alle valigie e prosegui il check-in." },
+            { q: "Chiedi a che piano si trova la camera.", questionMark: true },
+            { q: "Indica il piano della camera." }
+          ],
+          script: [
+            { speaker: "agent", text: "Buonasera, abbiamo prenotato una camera." },
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Barbieri." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Sì, ecco i nostri passaporti." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Abbiamo tre valigie." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Grazie. A che piano è la camera?" },
+            { speaker: "caller", question: 4 }
+          ]
+        },
+        {
+          id: "l3",
+          title: "3 · Una camera singola",
+          questions: [
+            { q: "Chiedi una camera per una notte.", questionMark: true },
+            { q: "Conferma che la camera singola va bene." },
+            { q: "Indica la durata del soggiorno." },
+            { q: "Mostra un documento." },
+            { q: "Chiedi a che piano si trova la camera.", questionMark: true }
+          ],
+          script: [
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Una singola va bene?" },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Per quante notti?" },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Ha un documento?" },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Ecco la chiave. È la camera 222." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Al secondo. Non c’è l’ascensore. Posso portare io la Sua valigia." }
+          ]
+        },
+        {
+          id: "l4",
+          title: "4 · Il Wi-Fi in albergo",
+          questions: [
+            { q: "Rispondi che il Wi-Fi è disponibile in camera." },
+            { q: "Chiedi la password.", questionMark: true },
+            { q: "Spiega a che ora si chiude la porta dell’albergo." }
+          ],
+          script: [
+            { speaker: "agent", text: "Buongiorno, mi scusi. C’è il Wi-Fi in camera?" },
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "E la password?" },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Grazie mille. A che ora chiude la porta dell’albergo la sera?" },
+            { speaker: "caller", question: 2 }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

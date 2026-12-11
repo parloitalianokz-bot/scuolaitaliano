@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 18 — completa le frasi con i pronomi diretti e il pronome ne.">
+  <title>Unità 18 — In albergo · Esercizio H</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+</head>
+<body data-page-key="018_es_h" data-next-href="018_es_i.html" data-next-label="Vai all’esercizio I →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 18 · Grammatica</span>
+      <h1>In albergo</h1>
+      <p class="hero-subtitle">Esercizio H · I pronomi diretti e ne</p>
+    </header>
+
+    <details class="instruction-box">
+      <summary><strong>Краткая подсказка: прямые местоимения (lo, la, li, le) и ne</strong></summary>
+      <div class="instruction-text" lang="ru">
+        <p><strong>Прямые местоимения</strong> <em>lo, la, li, le</em> заменяют конкретный предмет или лицо, обычно с определённым артиклем или указательным местоимением: <em>il pane → lo andiamo a comprare</em> / <em>la torta → la dimentica</em> / <em>le cose → le voglio fare</em>.</p>
+        <p><strong>Частичное местоимение ne</strong> используется, когда речь идёт о количестве, числе или части целого: <em>due sorelle → Ne ho due</em> / <em>molte sigarette → Lui ne ha molte</em> / <em>poca neve → ce n’è poca</em> / <em>49 anni → Ne ho 49</em>.</p>
+        <p><strong>Позиция местоимения:</strong> обычно перед спрягаемым глаголом (<em>lo leggo</em>, <em>ne ho due</em>). Перед инфинитивом местоимение можно поставить перед ним или присоединить к нему: <em>non lo voglio vedere</em> / <em>non voglio vederlo</em>.</p>
+      </div>
+    </details>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 H) Замените выделенные/повторяющиеся слова прямыми местоимениями (lo, la, li, le) или частичным местоимением (ne)</div>
+      <div class="instruction-text">
+        <p><strong>Esempio:</strong> Quante sorelle hai? → Ne ho due.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa le frasi con i pronomi diretti e ne">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="018_es_i.html" hidden>Vai all’esercizio I →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="018_unit-nav.js?v=3"></script>
+  <script src="../shared/inline-fill-exercise.js?v=3"></script>
+  <script>
+    const prompts = [
+      ["Chi va a comprare il pane? → {{0}} andiamo a comprare noi.", ["lo"]],
+      ["Se vuoi una sigaretta, perché non chiedi {{0}} a Giorgio? Lui {{1}} ha molte.", [["una", "la"], "ne"]],
+      ["Sono arrabbiato con Mario: non {{0}} voglio più vedere.", ["lo"]],
+      ["Tu hai due elefanti uguali; io invece {{0}} ho uno verde e uno rosso.", ["ne"]],
+      ["Ogni volta che la nonna fa una torta, {{0}} dimentica nel forno e così {{1}} brucia.", ["la", "la"]],
+      ["A Mosca d’inverno c’è sempre la neve; in Italia invece {{0}} poca perché il clima è più mite.", ["ce n’è"]],
+      ["Mi piacciono i film italiani, ma purtroppo {{0}} conosco pochi.", ["ne"]],
+      ["Il frigorifero è rotto: bisogna chiamare un tecnico per riparar{{0}}.", ["lo"]],
+      ["Ho molte cose importanti da fare, ma {{0}} voglio fare più tardi.", ["le"]],
+      ["Quanto tempo abbiamo ancora per prepararci? → {{0}} abbiamo poco.", ["ne"]],
+      ["Quanti soldi avete? → {{0}} abbiamo molti.", ["ne"]],
+      ["Quanti anni hai? → {{0}} ho 49.", ["ne"]]
+    ];
+
+    const sentences = prompts.map(([text, answers], sentenceIndex) => ({
+      id: `018-h-${sentenceIndex + 1}`,
+      parts: text.split(/(\{\{\d+\}\})/g).map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return part;
+        const index = Number(match[1]);
+        return {
+          id: `018-h-${sentenceIndex + 1}-${index + 1}`,
+          input: true,
+          correct: answers[index]
+        };
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 18,
+      exercisePath: "018_es_h",
+      itemsLabel: "Frase",
+      sentences
+    });
+  </script>
+</body>
+</html>

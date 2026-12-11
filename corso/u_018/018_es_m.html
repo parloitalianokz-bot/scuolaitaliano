@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 18 — descrivi i problemi in albergo con un dialogo telefonico, esercizio M.">
+  <title>Unità 18 — In albergo · Esercizio M</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/speech-exercise.css?v=3">
+  <link rel="stylesheet" href="../shared/inline-s2s.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    .prompt-box { line-height: 1.75; }
+    .prompt-box p { margin: 7px 0; }
+    .prompt-box .inline-input { display: inline-block; max-width: 100%; min-height: 38px; margin: 3px 4px; padding: 6px 9px; border: 1.5px solid #cbd9cb; border-radius: 8px; background: #fff; color: var(--text); font: inherit; vertical-align: middle; }
+    .prompt-box .inline-input:disabled { background: #f1f4f0; color: #475569; }
+    .slide-img-container { width: min(100%, 480px); margin: 0 auto; padding: 9px; border: 1px solid #dce8dc; border-radius: 14px; background: #fff; }
+    .slide-img { display: block; width: 100%; max-height: 380px; object-fit: contain; border-radius: 8px; }
+    @media (max-width: 560px) { .prompt-box .inline-input { width: min(100% - 8px, 100%) !important; } }
+  </style>
+</head>
+<body data-page-key="018_es_m" data-next-href="018_es_n.html" data-next-label="Vai all’esercizio N →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 18 · Conversazione</span>
+      <h1>In albergo</h1>
+      <p class="hero-subtitle">Esercizio M · Problemi in albergo — dialogo in coppia</p>
+    </header>
+
+    <details class="dialogue-tips" lang="ru">
+      <summary>▶ Краткая подсказка: как сообщить о проблеме на ресепшен</summary>
+      <div class="dialogue-tips-body">
+        <ul>
+          <li>Начало разговора: <em>Buongiorno / Buonasera, chiamo dalla camera… C’è un problema.</em></li>
+          <li><em>Non funziona</em> + существительное в единственном числе; <em>Non funzionano</em> + существительное во множественном числе.</li>
+          <li><em>Non c’è…</em> / <em>Manca…</em> — чего-то нет; <em>È rotto / È rotta…</em> — что-то сломано.</li>
+          <li>Ответ администратора: <em>Mi dispiace molto! Lo / La cambiamo o ripariamo subito.</em></li>
+        </ul>
+        <div class="example-dialogue" lang="it">
+          <strong>Modello:</strong><br>
+          — Pronto, reception, mi dica!<br>
+          — Buonasera, chiamo dalla camera 115. Scusi, il frigobar non funziona.<br>
+          — Mi dispiace molto, signore! Lo ripariamo subito.<br>
+          — Grazie mille, arrivederci.
+        </div>
+      </div>
+    </details>
+
+    <section class="instruction-box exercise-instruction" lang="ru" aria-label="Инструкция">
+      <div class="instruction-title">Esercizio M · Lavorate in coppia</div>
+      <div class="instruction-text">
+        <p><strong>Разыграйте или запишите короткий телефонный разговор между гостем (cliente) и администратором (reception).</strong></p>
+        <p>Рассмотрите изображение и заполните реплики двух персонажей. Гость сообщает о проблеме, администратор отвечает и предлагает решение; гость благодарит.</p>
+      </div>
+    </section>
+
+    <p id="mode-note" class="mode-note" role="status" aria-live="polite"></p>
+
+    <section id="teacher-controls" class="teacher-controls" hidden aria-label="Assegnazione dei turni">
+      <div class="assignment-grid">
+        <label class="assignment-field" for="writer-a-select">🎭 Cliente · Ospite
+          <select id="writer-a-select"><option value="">— Nessuno assegnato —</option></select>
+        </label>
+        <label class="assignment-field" for="writer-b-select">🎭 Reception · Amministratore
+          <select id="writer-b-select"><option value="">— Nessuno assegnato —</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Telefonate dalla camera">
+      <p id="assignment-status" class="assignment-status" role="status" aria-live="polite"></p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona una scheda visiva"></nav>
+      <div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle schede">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="018_es_n.html" hidden>Vai all’esercizio N →</a>
+      </nav>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inline-s2s.js?v=2"></script>
+  <script src="018_unit-nav.js?v=3"></script>
+  <script>
+    const hotelProblems = [
+      { id: "m1", title: "Manca l’acqua", img: "img/no-acqua.webp" },
+      { id: "m2", title: "Aria condizionata", img: "img/no_ac.webp" },
+      { id: "m3", title: "Riscaldamento", img: "img/no_calore.webp" },
+      { id: "m4", title: "Televisore", img: "img/no_tv.webp" },
+      { id: "m5", title: "Wi-Fi", img: "img/no_wifi.webp" },
+      { id: "m6", title: "Luce", img: "img/no_luce.webp" },
+      { id: "m7", title: "Camera in disordine", img: "img/disordine.webp" },
+      { id: "m8", title: "Rumore", img: "img/rumore.webp" },
+      { id: "m9", title: "Rubinetto rotto", img: "img/rubinetto.webp" },
+      { id: "m10", title: "Finestra rotta", img: "img/finestra.webp" }
+    ].map(problem => ({
+      ...problem,
+      speakerA: "Cliente",
+      speakerB: "Reception",
+      keys: ["", "", ""],
+      keyRoles: ["A", "B", "A"],
+      placeholders: ["Descrivi il problema…", "Rispondi e proponi una soluzione…", "Ringrazia e concludi…"],
+      template: `<p><strong>Reception:</strong> Pronto, reception, mi dica!</p><p><strong>Cliente:</strong> {{0:390}}</p><p><strong>Reception:</strong> {{1:390}}</p><p><strong>Cliente:</strong> {{2:390}}</p>`
+    }));
+
+    ParloInlineS2S.init({
+      dialogues: hotelProblems,
+      exercisePath: "018_es_m",
+      unitNumber: 18,
+      validateAnswers: false
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 18 — distingui i pronomi diretti dal soggetto della frase.">
+  <title>Unità 18 — In albergo · Esercizio I</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <style>
+    main.container {
+      width: min(100%, 880px);
+      margin-inline: auto;
+    }
+  </style>
+</head>
+<body data-page-key="018_es_i" data-next-href="018_es_j.html" data-next-label="Vai all’esercizio J →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 18 · Grammatica</span>
+      <h1>In albergo</h1>
+      <p class="hero-subtitle">Esercizio I · I pronomi diretti e il soggetto</p>
+    </header>
+
+    <details class="instruction-box">
+      <summary><strong>Краткая подсказка: когда заменять на lo, la, li, le, а когда — нет</strong></summary>
+      <div class="instruction-text" lang="ru">
+        <p><strong>Прямое дополнение</strong> (кого? что? после переходного глагола) заменяем на <em>lo, la, li, le</em>. Местоимение ставится перед глаголом или присоединяется к инфинитиву: <em>Leggi il giornale? Sì, leggo il giornale. → Sì, lo leggo.</em> (il giornale — прямое дополнение).</p>
+        <p><strong>Подлежащее</strong> (кто? что? совершает действие или стоит при <em>essere / esserci</em>) прямым местоимением <em>lo, la, li, le</em> не заменяется. Оставляем существительное или опускаем его, если оно понятно из контекста: <em>La nonna vuole mettere gli occhiali, ma non sa dove sono gli occhiali. → La nonna vuole mettere gli occhiali, ma non sa dove sono.</em> (gli occhiali — подлежащее).</p>
+      </div>
+    </details>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 I) Перепишите предложения целиком: замените повторяющееся существительное на lo, la, li, le, ТОЛЬКО если оно является прямым дополнением. Если оно подлежащее — не используйте прямое местоимение.</div>
+      <div class="instruction-text">
+        <p><strong>Esempio:</strong> Studiate l’italiano? Sì, studiamo l’italiano. → Sì, lo studiamo.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Riscrivi le frasi usando i pronomi diretti quando necessario">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="018_es_j.html" hidden>Vai all’esercizio J →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="018_unit-nav.js?v=3"></script>
+  <script src="../shared/inline-fill-exercise.js?v=3"></script>
+  <script>
+    const prompts = [
+      ["La nonna vuole mettere gli occhiali, ma non sa dove sono gli occhiali. → {{0}}", ["La nonna vuole mettere gli occhiali, ma non sa dove sono."]],
+      ["Prepari tu gli spaghetti? No, stasera non preparo gli spaghetti. → {{0}}", ["No, stasera non li preparo."]],
+      ["Oggi c’è l’esame di italiano, ma l’esame di italiano è difficile. → {{0}}", ["Oggi c’è l’esame di italiano, ma è difficile."]],
+      ["Compri tu il pane? Sì, compro io il pane. → {{0}}", ["Sì, lo compro io."]],
+      ["La finestra è aperta, ma la finestra dà sul cortile. → {{0}}", ["La finestra è aperta, ma dà sul cortile."]],
+      ["Saluti tu l’amico di Giovanni? Sì, saluto io l’amico di Giovanni. → {{0}}", ["Sì, lo saluto io."]],
+      ["Il frigorifero è piccolo, ma il frigorifero funziona bene. → {{0}}", ["Il frigorifero è piccolo, ma funziona bene."]],
+      ["Vuoi bere il caffè? No, non voglio bere il caffè. → {{0}}", ["No, non lo voglio bere.", "No, non voglio berlo."]],
+      ["Le riviste sono sul tavolo, ma le riviste sono vecchie. → {{0}}", ["Le riviste sono sul tavolo, ma sono vecchie."]],
+      ["Aspetti tu Giovanni? Sì, aspetto io Giovanni. → {{0}}", ["Sì, lo aspetto io."]],
+      ["La camera è grande, ma la camera non ha il balcone. → {{0}}", ["La camera è grande, ma non ha il balcone."]],
+      ["Prendi tu le valigie? Sì, prendo io le valigie. → {{0}}", ["Sì, le prendo io."]]
+    ];
+
+    const sentences = prompts.map(([text, answers], sentenceIndex) => ({
+      id: `018-i-${sentenceIndex + 1}`,
+      parts: text.split(/(\{\{\d+\}\})/g).map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return part;
+        const index = Number(match[1]);
+        return {
+          id: `018-i-${sentenceIndex + 1}-${index + 1}`,
+          input: true,
+          correct: answers[index]
+        };
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 18,
+      exercisePath: "018_es_i",
+      itemsLabel: "Frase",
+      sentences
+    });
+  </script>
+</body>
+</html>
