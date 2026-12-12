@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Osservazione guidata e attività sul passato prossimo, Unità 20.">
+  <title>Unità 20 — Il passato prossimo</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/reading.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    main { width: min(100%, 900px); margin: 0 auto; }
+    .page-heading, .grammar-card { margin: 8px auto 22px; padding: clamp(18px, 4vw, 30px); border: 1px solid #d8e5d8; border-radius: 22px; background: rgba(255,254,250,.97); box-shadow: 0 10px 30px rgba(43,69,46,.12); }
+    .page-heading { text-align: center; }
+    .page-heading h1 { margin: 0; }
+    .page-heading .subtitle { margin: 9px 0 0; }
+    .intro-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 20px; }
+    .intro-tab, .slide-control, .check-button { min-height: 44px; padding: 9px 12px; border: 1px solid #d8e5d8; border-radius: 12px; background: #fffefa; color: var(--primary-dark); font: inherit; font-weight: 800; cursor: pointer; }
+    .intro-tab[aria-selected="true"], .check-button { border-color: var(--primary); background: var(--primary); color: white; }
+    .intro-tab:hover:not([aria-selected="true"]), .slide-control:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .slide-panel[hidden] { display: none; }
+    .slide-title { margin: 0 0 12px; color: var(--primary-dark); font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.35; }
+    .slide-lead, .slide-panel { line-height: 1.7; }
+    .slide-lead { color: var(--text-muted); }
+    .example, .activity-box { margin: 14px 0; padding: 14px 16px; border: 1px solid #dce8d9; border-radius: 14px; background: #f5f8f2; }
+    .example p, .activity-box p { margin: 6px 0; }
+    .participle-table-wrap { margin: 18px 0; overflow-x: auto; border: 1px solid #d8e5d8; border-radius: 16px; background: #fffefa; box-shadow: 0 8px 20px rgba(43,69,46,.08); }
+    .participle-table { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.6; }
+    .participle-table caption { padding: 14px 16px; color: var(--primary-dark); font-size: 1.1rem; font-weight: 800; text-align: left; }
+    .participle-table th, .participle-table td { padding: 12px 15px; border-top: 1px solid #e3eadf; vertical-align: top; }
+    .participle-table thead th { border-top: 0; background: #edf4e9; color: var(--primary-dark); font-size: .9rem; letter-spacing: .02em; }
+    .participle-table tbody tr:nth-child(even) { background: #f7f9f4; }
+    .participle-table .table-section th { padding: 9px 15px; background: #e5efe0; color: var(--primary-dark); text-align: left; }
+    .participle-table td:first-child { width: 120px; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+    .participle-table td:nth-child(2) { width: 150px; font-weight: 700; white-space: nowrap; }
+    .observation-list { display: grid; gap: 12px; margin: 18px 0; }
+    .observation-card { padding: 17px 19px; border: 1px solid #d7e3d1; border-radius: 15px; background: linear-gradient(135deg, #fffefa, #f1f6ec); box-shadow: 0 5px 0 #d4dfce, 0 9px 16px rgba(43,69,46,.12); color: var(--primary-dark); font-size: clamp(1rem, 2.4vw, 1.12rem); }
+    .observation-card p { margin: 4px 0; }
+    .observation-card .pair-divider { margin-top: 9px; padding-top: 9px; border-top: 1px solid #dfe7da; }
+    .question-list { display: grid; gap: 10px; padding-left: 24px; }
+    .question-list li { padding: 11px 13px; border: 1px solid #e6e9df; border-radius: 12px; background: white; }
+    .ru { color: var(--text-muted); }
+    .formula { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 17px 0; padding: 16px; border-radius: 14px; background: white; color: var(--primary-dark); font-size: 1.12rem; font-weight: 800; text-align: center; }
+    .formula span { padding: 8px 12px; border: 1px solid #d8e5d8; border-radius: 10px; }
+    .exercise-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 13px 0; }
+    .exercise-row label { line-height: 1.9; }
+    .exercise-row input { width: min(100%, 190px); min-height: 42px; margin: 4px 5px; padding: 8px 10px; border: 1px solid #bfcfba; border-radius: 9px; font: inherit; }
+    .inline-exercise input { width: 125px; }
+    .exercise-row input.is-correct { border-color: #27834a; background: #e7f5e9; }
+    .exercise-row input.is-incorrect { border-color: #bd3c36; background: #fff0ee; }
+    .feedback { min-height: 1.6em; font-weight: 800; }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 15px; border-top: 1px solid #e6e9df; }
+    .slide-counter { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .slide-control:disabled { opacity: .45; cursor: not-allowed; }
+    .image-zoom-trigger { padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .image-zoom-dialog { position: fixed; width: min(94vw, 1200px); max-width: none; max-height: 92vh; padding: 18px; border: 1px solid #d8e5d8; border-radius: 16px; background: #fffefa; box-shadow: 0 18px 60px rgba(0,0,0,.35); }
+    .image-zoom-dialog::backdrop { background: rgba(20, 27, 21, .82); }
+    .image-zoom-controls { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+    .image-zoom-controls input { width: min(42vw, 260px); accent-color: var(--primary); }
+    .image-zoom-controls output { min-width: 3.5em; color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .image-zoom-reset { min-height: 38px; padding: 6px 11px; border: 1px solid #d8e5d8; border-radius: 10px; background: var(--primary-light); color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .image-zoom-viewport { max-height: 72vh; overflow: auto; touch-action: none; cursor: grab; }
+    .image-zoom-viewport:active { cursor: grabbing; }
+    .image-zoom-dialog img { display: block; max-width: 100%; max-height: 72vh; margin: 0 auto; object-fit: contain; }
+    .image-zoom-viewport img { max-width: none; max-height: none; }
+    .image-zoom-close { display: block; min-height: 40px; margin: 0 0 10px auto; padding: 7px 13px; border: 1px solid #d8e5d8; border-radius: 10px; background: var(--primary-light); color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    button:focus-visible, input:focus-visible, [role="tabpanel"]:focus-visible { outline: 3px solid #c47b34; outline-offset: 2px; }
+    @media (max-width: 640px) { .intro-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .slide-navigation { flex-wrap: wrap; } .slide-navigation > * { flex: 1; } }
+  </style>
+</head>
+<body data-page-key="020_pp">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="page-heading">
+      <span class="eyebrow">Unità 20 · Grammatica</span>
+      <h1>Il passato prossimo</h1>
+      <p class="subtitle">Abitudine e fatto compiuto · <span lang="ru">Привычка и завершённое событие</span></p>
+    </header>
+
+    <section class="grammar-card" aria-label="Schede sul passato prossimo">
+      <div class="intro-tabs" role="tablist" aria-label="Schede grammaticali">
+        <button class="intro-tab" id="tab-1" type="button" role="tab" aria-label="Scheda 1" aria-selected="true" aria-controls="panel-1">1</button>
+        <button class="intro-tab" id="tab-2" type="button" role="tab" aria-label="Scheda 2" aria-selected="false" aria-controls="panel-2" tabindex="-1">2</button>
+        <button class="intro-tab" id="tab-3" type="button" role="tab" aria-label="Scheda 3" aria-selected="false" aria-controls="panel-3" tabindex="-1">3</button>
+        <button class="intro-tab" id="tab-4" type="button" role="tab" aria-label="Scheda 4" aria-selected="false" aria-controls="panel-4" tabindex="-1">4</button>
+        <button class="intro-tab" id="tab-5" type="button" role="tab" aria-label="Scheda 5" aria-selected="false" aria-controls="panel-5" tabindex="-1">5</button>
+        <button class="intro-tab" id="tab-6" type="button" role="tab" aria-label="Scheda 6" aria-selected="false" aria-controls="panel-6" tabindex="-1">6</button>
+      </div>
+
+      <section class="slide-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+        <h2 class="slide-title">Scheda 1 · Osservazione: routine vs ieri</h2>
+        <p class="slide-lead">Leggi queste frasi tratte dalla storia del signor Mario e confronta le forme in grassetto.</p>
+        <figure class="example" style="text-align:center;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci l’immagine della storia">
+            <img src="img/striscia1.webp" alt="Katya riflette al bar e il signor Mario mostra il biglietto con la vincita di ieri" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+        <div class="observation-list" aria-label="Frasi da confrontare">
+          <div class="observation-card">
+            <p>Tutti i giorni <strong>fa</strong> sempre le stesse cose.</p>
+            <p class="pair-divider">Anche ieri <strong>ha fatto</strong> colazione al bar.</p>
+          </div>
+          <div class="observation-card">
+            <p>A pranzo <strong>va</strong> nella trattoria...</p>
+            <p class="pair-divider">Anche ieri <strong>è andato</strong> in trattoria.</p>
+          </div>
+          <div class="observation-card">
+            <p><strong>Ordina</strong> sempre mezza porzione di spaghetti...</p>
+            <p class="pair-divider">Anche ieri <strong>ha ordinato</strong> mezza porzione di spaghetti.</p>
+          </div>
+          <div class="observation-card">
+            <p>Di solito non <strong>vince</strong> niente; ieri invece... <strong>ha vinto</strong> 250 milioni di euro!</p>
+          </div>
+        </div>
+        <h3>Domande per scoprire l’uso</h3>
+        <p class="ru" lang="ru">Ответь по-русски или по-итальянски:</p>
+        <ol class="question-list" lang="ru">
+          <li>Какие слова в предложениях показывают, что речь идёт о привычке / повторяющемся действии, а какие — о конкретном событии в прошлом?</li>
+          <li>Когда мы используем <em>passato prossimo</em> (<em>ha fatto, è andato, ha vinto</em>): для описания регулярного расписания или для завершённого факта в определённый момент прошлого (<em>ieri</em>)?</li>
+          <li>Посмотрите на «Di solito non vince niente; ieri invece... ha vinto»: какую роль здесь играет <em>passato prossimo</em>?</li>
+        </ol>
+      </section>
+
+      <section class="slide-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+        <h2 class="slide-title">Scheda 2 · Anatomia della forma: due pezzi</h2>
+        <p class="slide-lead">Osserva come sono formate queste voci verbali dal testo.</p>
+        <figure class="example" style="text-align:center;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci l’immagine dei due elementi del passato prossimo">
+            <img src="img/striscia2.webp" alt="Katya e il signor Mario mostrano i due mattoncini del passato prossimo: ausiliare avere o essere e participio passato" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+        <div class="example">
+          <p><strong>Con avere:</strong> <em>ha fatto / ha preso / ha ordinato / ha pagato / ha comprato / ha speso / ha vinto</em></p>
+          <p><strong>Con essere:</strong> <em>è andat-o</em> (il signor Mario) — <em>è andat-a</em> (la signora Maria)</p>
+        </div>
+        <h3 lang="ru">Построй правило</h3>
+        <ol class="question-list" lang="ru">
+          <li>Из каких двух частей состоит <em>passato prossimo</em>?</li>
+          <li>Часть 1: форма глагола __________ или __________ в настоящем времени (<em>presente</em>).</li>
+          <li>Часть 2: ____________________ (причастие прошедшего времени) смыслового глагола.</li>
+        </ol>
+      </section>
+
+      <section class="slide-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+        <h2 class="slide-title">Scheda 3 · Prima esplorazione: avere o essere</h2>
+        <p class="slide-lead">Osserva i verbi al passato prossimo nella storia del signor Mario e nota che cosa succede nell’azione.</p>
+        <figure class="example" style="text-align:center;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci il fumetto sulla scelta tra avere ed essere">
+            <img src="img/striscia3.webp" alt="Tavola a fumetti sul confronto tra azione verso un oggetto con avere e movimento o cambiamento con essere" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+        <div class="observation-list" aria-label="Verbi con avere e con essere">
+          <div class="observation-card">
+            <p><strong>Verso il mondo esterno o su un oggetto · avere</strong></p>
+            <p><em>ha fatto colazione, ha preso un cappuccino, ha salutato i camerieri, ha chiesto il menu, ha ordinato mezza porzione, ha pagato, non ha lasciato la mancia, ha giocato a carte, ha comprato le sigarette, ha speso dodici euro e 50, ha vinto 250 milioni.</em></p>
+          </div>
+          <div class="observation-card">
+            <p><strong>Azione sul soggetto: cambiamento di posizione o stato · essere</strong></p>
+            <p><em>è andato in trattoria, è andato al circolo, è andato a letto.</em></p>
+          </div>
+        </div>
+        <h3 lang="ru">Понаблюдай и ответь</h3>
+        <ol class="question-list" lang="ru">
+          <li>Когда действие направлено на внешний мир или на объект (взять капучино, заказать порцию, заплатить, купить сигареты, выиграть), какой вспомогательный глагол выбирает итальянский?</li>
+          <li>Когда действие замыкается на самом субъекте и меняет его положение или состояние (пойти в тратторию, пойти в клуб, лечь спать), какой вспомогательный глагол используется?</li>
+        </ol>
+        <figure class="example" style="text-align:center;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci la scheda riassuntiva su avere ed essere">
+            <img src="img/tab1.webp" alt="Schema riassuntivo del contrasto tra avere ed essere nel passato prossimo" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+      </section>
+
+      <section class="slide-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+        <h2 class="slide-title">Scheda 4 · Scelta dell’ausiliare e accordo</h2>
+        <p class="slide-lead">Confronta questi esempi e verifica la tua intuizione.</p>
+
+        <figure class="example" style="text-align:center;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci il fumetto sullo specchio dell’accordo">
+            <img src="img/striscia4.webp" alt="Lo specchio dell’accordo con essere: Mario è andato, Maria è tornata, siamo andati, siamo uscite" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+
+        <div class="example">
+          <p><em>Il signor Mario ha comprato un pacchetto di sigarette.</em> / <em>Le sigarette? Le ha comprate.</em></p>
+          <p><em>Il signor Mario è andato al bar.</em> / <em>Anna è andata al bar.</em> / <em>Mario e Anna sono andati al bar.</em></p>
+        </div>
+
+        <figure class="example" style="text-align:center; margin: 18px 0;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci l’infografica sul camaleonte Essere">
+            <img src="img/tab2.webp" alt="Regola del camaleonte con essere: accordo del participio passato" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+
+        <h3 lang="ru">Сформулируй правило</h3>
+        <div class="activity-box" lang="ru">
+          <p><strong>Выбор вспомогательного глагола:</strong></p>
+          <p><em>Avere</em> обычно употребляется с глаголами, направленными на внешний объект (<em>prendere un cappuccino, comprare le sigarette, ordinare gli spaghetti</em>), а также с глаголами, обозначающими деятельность или процесс (<em>giocare a carte, fare i conti</em>).</p>
+          <p><em>Essere</em> обычно употребляется с глаголами движения с направлением (<em>andare, tornare, partire, arrivare</em>), состояния или пребывания (<em>stare, rimanere</em>), изменения состояния, а также с возвратными глаголами (<em>svegliarsi, alzarsi</em>).</p>
+          <p><strong>Согласование причастия (participio passato):</strong></p>
+          <p>С <em>essere</em> причастие согласуется в роде и числе с подлежащим: <em>è andato / è andata / sono andati / sono andate</em>.</p>
+          <p>С <em>avere</em> причастие обычно не меняется (<em>ha ordinato, ha speso</em>). Если перед ним стоит прямое местоимение-объект (<em>lo, la, li, le</em>), причастие согласуется с ним: <em>le sigarette? Le ha comprate.</em></p>
+        </div>
+
+        <figure class="example" style="text-align:center; margin: 18px 0;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci l’immagine della scheda 4">
+            <img src="img/striscia5.webp" alt="Illustrazione della scheda 4 sul passato prossimo" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+
+        <figure class="example" style="text-align:center; margin: 18px 0;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci l’infografica sull’architettura della frase">
+            <img src="img/tab3.webp" alt="Architettura della frase: negazione, riflessivi e parcheggio degli avverbi brevi" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+      </section>
+
+      <section class="slide-panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0" hidden>
+        <h2 class="slide-title">Scheda 5 · Formazione del participio passato</h2>
+        <p class="slide-lead">Osserva come si formano i participi regolari e confrontali con quelli irregolari.</p>
+
+        <figure class="example" style="text-align:center;">
+          <button class="image-zoom-trigger" type="button" aria-label="Ingrandisci la fabbrica dei participi regolari">
+            <img src="img/tab4.webp" alt="Formazione regolare del participio passato: -are in -ato, -ere in -uto, -ire in -ito" style="max-width:100%; height:auto; border-radius:10px; border:1px solid #d7e3d1; box-shadow:0 4px 12px rgba(43,69,46,.08);">
+          </button>
+        </figure>
+
+        <div class="participle-table-wrap">
+          <table class="participle-table">
+            <caption>Formazione del participio passato</caption>
+            <thead>
+              <tr><th scope="col">Tipo</th><th scope="col">Modello</th><th scope="col">Esempi</th></tr>
+            </thead>
+            <tbody>
+              <tr class="table-section"><th colspan="3" scope="colgroup">Participi regolari</th></tr>
+              <tr><td>Regolare</td><td><em>-are → -ato</em></td><td>ordinare → ordinato, pagare → pagato, lasciare → lasciato, giocare → giocato, comprare → comprato</td></tr>
+              <tr><td>Regolare</td><td><em>-ere → -uto</em></td><td>potere → potuto, avere → avuto</td></tr>
+              <tr><td>Regolare</td><td><em>-ire → -ito</em></td><td>finire → finito, capire → capito</td></tr>
+              <tr class="table-section"><th colspan="3" scope="colgroup">Participi irregolari</th></tr>
+              <tr><td>Irregolare</td><td>fare → fatto</td><td>soddisfare → soddisfatto</td></tr>
+              <tr><td>Irregolare</td><td>prendere → preso</td><td>accendere → acceso, spendere → speso</td></tr>
+              <tr><td>Irregolare</td><td>vincere → vinto</td><td>decidere → deciso, ridere → riso</td></tr>
+              <tr><td>Irregolare</td><td>chiedere → chiesto</td><td>—</td></tr>
+              <tr><td>Irregolare</td><td>Altri</td><td>bere → bevuto, essere → stato, dire → detto, leggere → letto, scrivere → scritto, aprire → aperto</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 lang="ru">Открой закономерность</h3>
+        <div class="activity-box inline-exercise" lang="ru">
+          <p>Попробуйте образовать регулярное причастие от <em>salutare</em> и <em>controllare</em>, а затем запишите формы причастий из текста.</p>
+          <div class="exercise-row">
+            <label><em>salutare</em> → <input type="text" data-answer="salutato" autocomplete="off" aria-label="Participio passato di salutare"></label>
+            <label><em>controllare</em> → <input type="text" data-answer="controllato" autocomplete="off" aria-label="Participio passato di controllare"></label>
+            <label><em>fare</em> → <input type="text" data-answer="fatto" autocomplete="off" aria-label="Participio passato di fare"></label>
+            <label><em>prendere</em> → <input type="text" data-answer="preso" autocomplete="off" aria-label="Participio passato di prendere"></label>
+            <label><em>vincere</em> → <input type="text" data-answer="vinto" autocomplete="off" aria-label="Participio passato di vincere"></label>
+          </div>
+          <button class="check-button" id="check-participles" type="button">Проверить ответы</button>
+          <p class="feedback" id="participles-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="slide-panel" id="panel-6" role="tabpanel" aria-labelledby="tab-6" tabindex="0" hidden>
+        <h2 class="slide-title">Scheda 6 · Verifica induttiva prima dell’Esercizio B</h2>
+        <p class="slide-lead">Completa le frasi applicando ciò che hai scoperto su passato prossimo, ausiliari, accordo e participi.</p>
+        <p class="ru" lang="ru">Перед проверкой задай себе три вопроса: 1) действие на объект/процесс (<em>avere</em>) или движение/состояние/возвратность (<em>essere</em>)? 2) нужно ли согласовать причастие по роду и числу? 3) причастие правильное (<em>-ato, -uto, -ito</em>) или неправильное?</p>
+        <div class="activity-box inline-exercise">
+          <div class="exercise-row"><label>1. Ogni mattina fa colazione al bar. → Ieri mattina <input type="text" data-answer="ha fatto" autocomplete="off" aria-label="Passato prossimo di fare colazione"> colazione al bar.</label></div>
+          <div class="exercise-row"><label>2. A pranzo va nella trattoria. → Anche ieri <input type="text" data-answer="è andato" autocomplete="off" aria-label="Passato prossimo di andare, signor Mario"> nella trattoria.</label></div>
+          <div class="exercise-row"><label>3. Maria torna a casa tardi. → Ieri sera Maria <input type="text" data-answer="è tornata" autocomplete="off" aria-label="Passato prossimo di tornare, Maria"> a casa tardi.</label></div>
+          <div class="exercise-row"><label>4. Di solito non vince niente. → Ieri invece non <input type="text" data-answer="ha mai vinto" autocomplete="off" aria-label="Passato prossimo con mai di vincere"> niente!</label></div>
+          <div class="exercise-row"><label>5. La sera beve una tazza di latte. → Ieri sera <input type="text" data-answer="ha bevuto" autocomplete="off" aria-label="Passato prossimo di bere"> una tazza di latte.</label></div>
+          <div class="exercise-row"><label>6. Non lascia la mancia. → Ieri non <input type="text" data-answer="ha lasciato" autocomplete="off" aria-label="Passato prossimo di lasciare"> la mancia.</label></div>
+          <div class="exercise-row"><label>7. Il pomeriggio gioca a carte al circolo. → Ieri pomeriggio <input type="text" data-answer="ha giocato" autocomplete="off" aria-label="Passato prossimo di giocare"> a carte al circolo.</label></div>
+          <div class="exercise-row"><label>8. Anna e Marta escono presto. → Stamattina Anna e Marta <input type="text" data-answer="sono uscite" autocomplete="off" aria-label="Passato prossimo plurale femminile di uscire"> presto.</label></div>
+          <button class="check-button" id="check-answers" type="button">Controlla le risposte</button>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <nav class="slide-navigation" aria-label="Navigazione delle schede">
+        <button class="slide-control" id="previous-slide" type="button" disabled>← Precedente</button>
+        <span class="slide-counter" id="slide-counter" aria-live="polite">Scheda 1 di 6</span>
+        <button class="slide-control" id="next-slide" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+  <dialog class="image-zoom-dialog" id="image-zoom-dialog" aria-label="Immagine ingrandita">
+    <button class="image-zoom-close" id="image-zoom-close" type="button">Chiudi</button>
+    <div class="image-zoom-controls">
+      <label for="image-zoom-range">Zoom</label>
+      <input id="image-zoom-range" type="range" min="1" max="4" step="0.1" value="1" aria-label="Livello di ingrandimento">
+      <output id="image-zoom-value" for="image-zoom-range">100%</output>
+      <button class="image-zoom-reset" id="image-zoom-reset" type="button">Ripristina</button>
+    </div>
+    <div class="image-zoom-viewport" id="image-zoom-viewport">
+      <img id="zoomed-image" src="img/striscia1.webp" alt="Katya riflette al bar e il signor Mario mostra il biglietto con la vincita di ieri">
+    </div>
+  </dialog>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="020_unit-nav.js?v=5"></script>
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('.intro-tab')];
+      const panels = [...document.querySelectorAll('.slide-panel')];
+      const previous = document.getElementById('previous-slide');
+      const next = document.getElementById('next-slide');
+      const counter = document.getElementById('slide-counter');
+      const zoomTriggers = [...document.querySelectorAll('.image-zoom-trigger')];
+      const zoomDialog = document.getElementById('image-zoom-dialog');
+      const zoomClose = document.getElementById('image-zoom-close');
+      const zoomRange = document.getElementById('image-zoom-range');
+      const zoomValue = document.getElementById('image-zoom-value');
+      const zoomReset = document.getElementById('image-zoom-reset');
+      const zoomViewport = document.getElementById('image-zoom-viewport');
+      const zoomedImage = document.getElementById('zoomed-image');
+      let active = 0;
+      const activePointers = new Map();
+      let pinchStartDistance = 0;
+      let pinchStartScale = 1;
+      let lastTouchPoint = null;
+      function updateZoom() {
+        if (!zoomedImage.naturalWidth || !zoomedImage.naturalHeight) return;
+        const scale = Number(zoomRange.value);
+        const fit = Math.min(zoomViewport.clientWidth / zoomedImage.naturalWidth, zoomViewport.clientHeight / zoomedImage.naturalHeight);
+        zoomedImage.style.width = `${zoomedImage.naturalWidth * fit * scale}px`;
+        zoomValue.value = `${Math.round(scale * 100)}%`;
+        zoomValue.textContent = zoomValue.value;
+      }
+      zoomTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const image = trigger.querySelector('img');
+          zoomedImage.src = image.src;
+          zoomedImage.alt = image.alt;
+          zoomRange.value = '1';
+          zoomDialog.showModal();
+          if (zoomedImage.complete) requestAnimationFrame(updateZoom);
+          else zoomedImage.addEventListener('load', updateZoom, { once: true });
+        });
+      });
+      zoomedImage.addEventListener('load', updateZoom);
+      zoomRange.addEventListener('input', updateZoom);
+      zoomViewport.addEventListener('wheel', event => {
+        if (!event.ctrlKey && !event.metaKey) return;
+        event.preventDefault();
+        zoomRange.value = String(Math.max(1, Math.min(4, Number(zoomRange.value) + (event.deltaY < 0 ? 0.2 : -0.2))));
+        updateZoom();
+      }, { passive: false });
+      zoomViewport.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        event.preventDefault();
+        zoomViewport.setPointerCapture(event.pointerId);
+        activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (activePointers.size === 2) {
+          const points = [...activePointers.values()];
+          pinchStartDistance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+          pinchStartScale = Number(zoomRange.value);
+        } else {
+          lastTouchPoint = { x: event.clientX, y: event.clientY };
+        }
+      });
+      zoomViewport.addEventListener('pointermove', event => {
+        if (!activePointers.has(event.pointerId)) return;
+        event.preventDefault();
+        activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (activePointers.size >= 2) {
+          const points = [...activePointers.values()];
+          const distance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+          if (pinchStartDistance) {
+            zoomRange.value = String(Math.max(1, Math.min(4, pinchStartScale * distance / pinchStartDistance)));
+            updateZoom();
+          }
+        } else if (lastTouchPoint && Number(zoomRange.value) > 1) {
+          zoomViewport.scrollLeft -= event.clientX - lastTouchPoint.x;
+          zoomViewport.scrollTop -= event.clientY - lastTouchPoint.y;
+          lastTouchPoint = { x: event.clientX, y: event.clientY };
+        }
+      });
+      function endTouchPointer(event) {
+        activePointers.delete(event.pointerId);
+        pinchStartDistance = 0;
+        lastTouchPoint = activePointers.size === 1 ? [...activePointers.values()][0] : null;
+      }
+      zoomViewport.addEventListener('pointerup', endTouchPointer);
+      zoomViewport.addEventListener('pointercancel', endTouchPointer);
+      zoomReset.addEventListener('click', () => {
+        zoomRange.value = '1';
+        updateZoom();
+        zoomViewport.scrollTo({ top: 0, left: 0 });
+      });
+      zoomClose.addEventListener('click', () => zoomDialog.close());
+      zoomDialog.addEventListener('click', event => {
+        if (event.target === zoomDialog) zoomDialog.close();
+      });
+      function showSlide(index, focusTab = false) {
+        active = Math.max(0, Math.min(index, tabs.length - 1));
+        tabs.forEach((tab, i) => {
+          const selected = i === active;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+        previous.disabled = active === 0;
+        next.disabled = active === tabs.length - 1;
+        counter.textContent = `Scheda ${active + 1} di ${tabs.length}`;
+        if (focusTab) tabs[active].focus();
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showSlide(index));
+        tab.addEventListener('keydown', event => {
+          let target;
+          if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') target = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') target = 0;
+          else if (event.key === 'End') target = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          showSlide(target, true);
+        });
+      });
+      previous.addEventListener('click', () => showSlide(active - 1));
+      next.addEventListener('click', () => showSlide(active + 1));
+      function attachAnswerChecker(buttonId, panelId, feedbackId, message) {
+        document.getElementById(buttonId).addEventListener('click', () => {
+          const fields = [...document.querySelectorAll(`#${panelId} input[data-answer]`)];
+          let correct = 0;
+          fields.forEach(field => {
+            const isCorrect = field.value.trim().toLocaleLowerCase('it') === field.dataset.answer;
+            field.classList.toggle('is-correct', isCorrect);
+            field.classList.toggle('is-incorrect', !isCorrect);
+            if (isCorrect) correct++;
+          });
+          document.getElementById(feedbackId).textContent = `${message}: ${correct} di ${fields.length}.`;
+        });
+      }
+      attachAnswerChecker('check-participles', 'panel-5', 'participles-feedback', 'Risposte corrette');
+      attachAnswerChecker('check-answers', 'panel-6', 'feedback', 'Risposte corrette');
+    })();
+  </script>
+</body>
+</html>

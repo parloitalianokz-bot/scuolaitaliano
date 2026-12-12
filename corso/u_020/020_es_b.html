@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 20 — completa il racconto del signor Mario con i verbi al presente e al passato prossimo.">
+  <title>Unità 20 — La forza dell’abitudine · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .grammar-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      margin: 4px 0;
+      padding: 9px 15px;
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .grammar-link:hover { filter: brightness(.92); }
+    .grammar-link:focus-visible { outline: 3px solid #c47b34; outline-offset: 3px; }
+  </style>
+</head>
+<body data-page-key="020_es_b" data-next-href="020_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 20 · Grammatica</span>
+      <h1>La forza dell’abitudine</h1>
+      <p class="hero-subtitle">Esercizio B · Presente e passato prossimo</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Esercizio B · Грамматика</div>
+      <div class="instruction-text" lang="ru">
+        <p>Перед началом посмотрите грамматическую карточку:</p>
+        <p><a class="grammar-link" href="pp.html">Scheda grammaticale · Passato prossimo →</a></p>
+        <p>Поставьте глаголы в нужную форму (presente или passato prossimo).</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa il racconto La forza dell’abitudine">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="020_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="020_unit-nav.js?v=5"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 20,
+      exercisePath: "020_es_b",
+      itemsLabel: "Frase",
+      selfCorrection: true,
+      sentences: [
+        {
+          id: "mario-inizio",
+          parts: [
+            "1) Il signor Mario / FARE ", { id: "fare-vita", input: true, correct: "fa", placeholder: "FARE" },
+            " / una vita molto monotona. Tutti i giorni / FARE ", { id: "fare-abitudine", input: true, correct: "fa", placeholder: "FARE" },
+            " / le stesse cose."
+          ]
+        },
+        {
+          id: "mario-colazione-abitudine",
+          parts: [
+            "2) Ogni mattina / ANDARE ", { id: "andare-bar", input: true, correct: "va", placeholder: "ANDARE" },
+            " / al bar e / PRENDERE ", { id: "prendere-cappuccino", input: true, correct: "prende", placeholder: "PRENDERE" },
+            " / un cappuccino e un cornetto."
+          ]
+        },
+        {
+          id: "mario-colazione-ieri",
+          parts: [
+            "3) Anche ieri / FARE ", { id: "fare-colazione-ieri", input: true, correct: "ha fatto", placeholder: "FARE" },
+            " / colazione al bar, / PRENDERE ", { id: "prendere-cappuccino-ieri", input: true, correct: "ha preso", placeholder: "PRENDERE" },
+            " / un cappuccino e un cornetto."
+          ]
+        },
+        {
+          id: "mario-trattoria-abitudine",
+          parts: [
+            "4) A pranzo il signor Mario / ANDARE ", { id: "andare-trattoria", input: true, correct: "va", placeholder: "ANDARE" },
+            " / sempre nella trattoria di fronte a casa. / ENTRARE ", { id: "entrare-trattoria", input: true, correct: "entra", placeholder: "ENTRARE" },
+            " / e / SALUTARE ", { id: "salutare-camerieri", input: true, correct: "saluta", placeholder: "SALUTARE" },
+            " / i camerieri."
+          ]
+        },
+        {
+          id: "mario-tavolo-abitudine",
+          parts: [
+            "5) Poi / ANDARE ", { id: "andare-tavolo", input: true, correct: "va", placeholder: "ANDARE" },
+            " / al suo solito tavolo, / SEDERSI ", { id: "sedersi-tavolo", input: true, correct: "si siede", placeholder: "SEDERSI" },
+            " / e / CHIEDERE ", { id: "chiedere-menu", input: true, correct: "chiede", placeholder: "CHIEDERE" },
+            " / il menu."
+          ]
+        },
+        {
+          id: "mario-trattoria-ieri",
+          parts: [
+            "6) Anche ieri / ANDARE ", { id: "andare-trattoria-ieri", input: true, correct: "è andato", placeholder: "ANDARE" },
+            " / in trattoria, / SALUTARE ", { id: "salutare-ieri", input: true, correct: "ha salutato", placeholder: "SALUTARE" },
+            " / i camerieri, / SEDERSI ", { id: "sedersi-ieri", input: true, correct: "si è seduto", placeholder: "SEDERSI" },
+            " / al tavolo e / CHIEDERE ", { id: "chiedere-ieri", input: true, correct: "ha chiesto", placeholder: "CHIEDERE" },
+            " / il menu."
+          ]
+        },
+        {
+          id: "mario-ordinazione-abitudine",
+          parts: [
+            "7) In trattoria lui / ORDINARE ", { id: "ordinare-spaghetti", input: true, correct: "ordina", placeholder: "ORDINARE" },
+            " / sempre mezza porzione di spaghetti, che / COSTARE ", { id: "costare-spaghetti", input: true, correct: "costa", placeholder: "COSTARE" },
+            " / quattro euro."
+          ]
+        },
+        {
+          id: "mario-ordinazione-ieri",
+          parts: [
+            "8) Anche ieri / ORDINARE ", { id: "ordinare-ieri", input: true, correct: "ha ordinato", placeholder: "ORDINARE" },
+            " / mezza porzione di spaghetti e / PAGARE ", { id: "pagare-ieri", input: true, correct: "ha pagato", placeholder: "PAGARE" },
+            " / quattro euro; poi / USCIRE ", { id: "uscire-trattoria", input: true, correct: "è uscito", placeholder: "USCIRE" },
+            " / e non / LASCIARE ", { id: "lasciare-mancia", input: true, correct: "ha lasciato", placeholder: "LASCIARE" },
+            " / la mancia."
+          ]
+        },
+        {
+          id: "mario-soldi",
+          parts: [
+            "9) Il signor Mario non / AVERE ", { id: "avere-soldi", input: true, correct: "ha", placeholder: "AVERE" },
+            " / molti soldi, perché è un pensionato. Non / ANDARE ", { id: "andare-cinema", input: true, correct: "va", placeholder: "ANDARE" },
+            " / mai al cinema, non / COMPRARE ", { id: "comprare-giornali", input: true, correct: "compra", placeholder: "COMPRARE" },
+            " / mai giornali o riviste."
+          ]
+        },
+        {
+          id: "mario-circolo-abitudine",
+          parts: [
+            "10) Per passare il tempo, di solito / ANDARE ", { id: "andare-circolo", input: true, correct: "va", placeholder: "ANDARE" },
+            " / al circolo dei pensionati e / GIOCARE ", { id: "giocare-circolo", input: true, correct: "gioca", placeholder: "GIOCARE" },
+            " / a carte con gli amici."
+          ]
+        },
+        {
+          id: "mario-circolo-ieri",
+          parts: [
+            "11) E infatti anche ieri / ANDARE ", { id: "andare-circolo-ieri", input: true, correct: "è andato", placeholder: "ANDARE" },
+            " / al circolo e / GIOCARE ", { id: "giocare-circolo-ieri", input: true, correct: "ha giocato", placeholder: "GIOCARE" },
+            " / a carte."
+          ]
+        },
+        {
+          id: "mario-tabacchi",
+          parts: [
+            "12) Ogni giorno il signor Mario / COMPRARE ", { id: "comprare-ogni-giorno", input: true, correct: "compra", placeholder: "COMPRARE" },
+            " / un pacchetto di sigarette e un biglietto del gratta e vinci; anche ieri / COMPRARE ", { id: "comprare-ieri", input: true, correct: "ha comprato", placeholder: "COMPRARE" },
+            " / le sigarette e il biglietto, e / PAGARE ", { id: "pagare-tabacchi", input: true, correct: "ha pagato", placeholder: "PAGARE" },
+            " / in tutto cinque euro e 80."
+          ]
+        },
+        {
+          id: "mario-sera",
+          parts: [
+            "13) Ogni sera / BERE ", { id: "bere-sera", input: true, correct: "beve", placeholder: "BERE" },
+            " / una tazza di latte con i biscotti e / ANDARE ", { id: "andare-letto-abitudine", input: true, correct: "va", placeholder: "ANDARE" },
+            " / a letto presto. Anche ieri / BERE ", { id: "bere-sera-ieri", input: true, correct: "ha bevuto", placeholder: "BERE" },
+            " / una tazza di latte con i biscotti e / ANDARE ", { id: "andare-letto-ieri", input: true, correct: "è andato", placeholder: "ANDARE" },
+            " / a letto presto."
+          ]
+        },
+        {
+          id: "mario-conti",
+          parts: [
+            "14) Prima di dormire, di solito / FARE ", { id: "fare-conti", input: true, correct: "fa", placeholder: "FARE" },
+            " / i conti: in tutto, ogni giorno / SPENDERE ", { id: "spendere-ogni-giorno", input: true, correct: "spende", placeholder: "SPENDERE" },
+            " / dodici euro e 50 centesimi. Anche ieri / SPENDERE ", { id: "spendere-ieri", input: true, correct: "ha speso", placeholder: "SPENDERE" },
+            " / proprio dodici euro e 50."
+          ]
+        },
+        {
+          id: "mario-vincita",
+          parts: [
+            "15) Ieri, come ultima cosa, / CONTROLLARE ", { id: "controllare-biglietto", input: true, correct: "ha controllato", placeholder: "CONTROLLARE" },
+            " / il biglietto della lotteria. Di solito non / VINCERE ", { id: "vincere-abitudine", input: true, correct: "vince", placeholder: "VINCERE" },
+            " / niente; ieri invece / VINCERE ", { id: "vincere-ieri", input: true, correct: "ha vinto", placeholder: "VINCERE" },
+            " / 250 milioni di euro."
+          ]
+        },
+        {
+          id: "mario-finale",
+          parts: [
+            "16) Così il signor Mario / ANDARE ", { id: "andare-letto-felice", input: true, correct: "è andato", placeholder: "ANDARE" },
+            " / a letto felice. Il giorno dopo / COMINCIARE ", { id: "cominciare-vita", input: true, correct: "comincia", placeholder: "COMINCIARE" },
+            " / una nuova vita."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
