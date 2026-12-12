@@ -217,6 +217,13 @@
         )
       : () => {};
 
+        function appendGlossaryText(container, text) {
+      text.split(/<br\s*\/?>/i).forEach((part, index) => {
+        if (index > 0) container.appendChild(document.createElement("br"));
+        container.appendChild(document.createTextNode(part));
+      });
+    }
+
     function updateParagraphGlossary(paragraph) {
       glossaryList.replaceChildren();
       if (!paragraph) {
@@ -228,18 +235,29 @@
         glossaryBox.hidden = true;
         return;
       }
-      tips.forEach(tip => {
-        const li = document.createElement("li");
-        const strong = document.createElement("strong");
-        strong.textContent = tip.textContent.trim();
-        let explanation = tip.getAttribute("data-glossary") || tip.getAttribute("data-tip") || "";
-        if (document.body.dataset.pageKey === "009_lettura") {
-          const l1Start = explanation.indexOf(" — ");
-          if (l1Start !== -1) explanation = explanation.slice(l1Start + 3).trim();
-        }
-        li.append(strong, ` — ${explanation}`);
-        glossaryList.appendChild(li);
-      });
+             tips.forEach(tip => {
+         const li = document.createElement("li");
+         const strong = document.createElement("strong");
+         strong.textContent = tip.textContent.trim();
+         const l1 = tip.getAttribute("data-tip") || "";
+         const l2 = tip.getAttribute("data-glossary") || "";
+         if (pageKey === "018_lettura") {
+           const l1Text = document.createElement("span");
+           l1Text.textContent = `Русский: ${l1}`;
+           const l2Text = document.createElement("span");
+           l2Text.textContent = `Italiano: ${l2}`;
+           li.append(strong, l1Text, l2Text);
+         } else {
+           let explanation = l2 || l1;
+           if (document.body.dataset.pageKey === "009_lettura") {
+             const l1Start = explanation.indexOf(" — ");
+             if (l1Start !== -1) explanation = explanation.slice(l1Start + 3).trim();
+           }
+           li.append(strong, document.createTextNode(" — "));
+           appendGlossaryText(li, explanation);
+         }
+         glossaryList.appendChild(li);
+       });
       glossaryBox.hidden = false;
     }
 
@@ -251,11 +269,12 @@
       if (hasVideo && i === 0) {
         btn.textContent = "🎬";
         btn.setAttribute("aria-label", "Vai al video introduttivo");
-      } else {
-        const num = hasVideo ? i : i + 1;
-        btn.textContent = String(num);
-        btn.setAttribute("aria-label", `Vai al paragrafo ${num}`);
-      }
+             } else {
+         const num = hasVideo ? i : i + 1;
+         const isFullText = storyParagraphs[num - 1]?.classList.contains("full-text-paragraph");
+         btn.textContent = String(num);
+         btn.setAttribute("aria-label", isFullText ? "Vai al testo completo" : `Vai al paragrafo ${num}`);
+       }
       btn.addEventListener("click", () => showSlide(i));
       stepsNav.appendChild(btn);
     }
@@ -263,8 +282,9 @@
     function showSlide(index, { fromRemote = false } = {}) {
       stopSpeech(true);
       currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
-      const showingVideo = hasVideo && currentSlide === 0;
-            const paragraphIndex = hasVideo ? currentSlide - 1 : currentSlide;
+             const showingVideo = hasVideo && currentSlide === 0;
+       const paragraphIndex = hasVideo ? currentSlide - 1 : currentSlide;
+       const showingFullText = !showingVideo && storyParagraphs[paragraphIndex]?.classList.contains("full-text-paragraph");
 
       window.ParloNotesScope = {
         group: session.safeGroup || "sconosciuto",
@@ -295,9 +315,12 @@
       nextParagraphButton.disabled = isLastParagraph;
       if (exerciseALink) exerciseALink.hidden = !isLastParagraph;
 
-      readingProgress.textContent = showingVideo
-        ? "Video introduttivo"
-        : `Paragrafo ${paragraphIndex + 1} di ${storyParagraphs.length}`;
+             const storyParagraphCount = storyParagraphs.filter(paragraph => !paragraph.classList.contains("full-text-paragraph")).length;
+       readingProgress.textContent = showingVideo
+         ? "Video introduttivo"
+         : showingFullText
+           ? "Testo completo"
+           : `Paragrafo ${paragraphIndex + 1} di ${storyParagraphCount}`;
 
       if (!fromRemote) {
         mediaSync?.publishSlide(currentSlide);

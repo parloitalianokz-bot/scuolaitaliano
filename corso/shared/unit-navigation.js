@@ -51,7 +51,7 @@
       `Pagine dell’${unitLabel}`,
       "Esercizi"
     );
-    const grammarMenu = createMenu(
+    const grammarMenu = config.hideGrammarMenu ? [] : createMenu(
       "grammar-menu",
       "Seleziona una scheda grammaticale",
       "Schede grammaticali",

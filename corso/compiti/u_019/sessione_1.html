@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 19, Sessione 1: routine domestica, ambienti e qualità del sonno.">
+  <title>Unità 19 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_019/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u019_s1",
+    "title": "Unità 19 · Sessione 1",
+    "eyebrow": "🏠 Compiti a casa · Unità 19 · Sessione 1",
+    "instructions": "Домашний распорядок, жильё и качество сна · После урока 1.\nЗадания посвящены дому и повседневному ритму; сюжет о визите на день рождения и история Микеле не повторяются.\nRoutine domestica, ambienti e qualità del sonno · Dopo la Lezione 1.\nLa sessione lavora sulla casa e sul ritmo quotidiano, senza riprendere la visita per il compleanno o la trama di Michele.",
+    "sections": [
+      {
+        "id": "lessico_casa_sonno",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "1. Esercizio — Completamento a scelta multipla · Lessico della casa e del sonno",
+        "instructions": "Выберите правильный вариант, чтобы дополнить каждое предложение.\nScegli l’opzione corretta per completare ogni frase.",
+        "items": [
+          {"id":"sveglia","prompt":"Quando suono la sveglia al mattino, non mi alzo subito: resto a letto e ________ ancora per dieci minuti.","options":[{"value":"dormo","label":"dormo"},{"value":"mi sveglio","label":"mi sveglio"},{"value":"mi nascondo","label":"mi nascondo"}],"answer":"dormo","hintIt":"La persona resta a letto e continua a dormire.","hintRu":"Человек остаётся в кровати и продолжает спать."},
+          {"id":"appartamento","prompt":"Il mio appartamento è tranquillo perché le finestre non danno sulla strada rumorosa, ma sul ________.","options":[{"value":"cortile","label":"cortile"},{"value":"treno","label":"treno"},{"value":"spumante","label":"spumante"}],"answer":"cortile","hintIt":"È uno spazio interno e più tranquillo rispetto alla strada.","hintRu":"Это внутреннее пространство, более тихое, чем улица."},
+          {"id":"caffe_serale","prompt":"Se bevo due caffè la sera, faccio fatica ad ________ prima di mezzanotte.","options":[{"value":"aprire","label":"aprire"},{"value":"addormentarmi","label":"addormentarmi"},{"value":"festeggiare","label":"festeggiare"}],"answer":"addormentarmi","hintIt":"Il caffè può rendere difficile prendere sonno.","hintRu":"Кофе может мешать заснуть."},
+          {"id":"dorme_orso","prompt":"Luca dorme così profondamente che non sente nemmeno il telefono: dorme come un ________.","options":[{"value":"gatto","label":"gatto"},{"value":"orso","label":"orso"},{"value":"regalo","label":"regalo"}],"answer":"orso","hintIt":"L’espressione italiana è «dormire come un orso».","hintRu":"Итальянское выражение: «спать как медведь»."},
+          {"id":"odore_cucina","prompt":"In cucina c’è un buon profumo di ________ appena fatto.","options":[{"value":"acqua fredda","label":"acqua fredda"},{"value":"caffè","label":"caffè"},{"value":"panettone","label":"panettone"}],"answer":"caffè","hintIt":"È una bevanda che si prepara spesso in cucina e ha un profumo intenso.","hintRu":"Это напиток, который часто готовят на кухне и который обладает насыщенным ароматом."},
+          {"id":"stanza_luminosa","prompt":"La mattina presto apro sempre le tende per far entrare la luce e rendere ________ la stanza.","options":[{"value":"luminosa","label":"luminosa"},{"value":"rumorosa","label":"rumorosa"},{"value":"surreale","label":"surreale"}],"answer":"luminosa","hintIt":"La luce rende la stanza piena di luce.","hintRu":"Свет делает комнату светлой."}
+        ]
+      },
+      {
+        "id": "trasformazione_plurale",
+        "title": "2. Esercizio — Trasformazione di numero · Dal singolare al plurale",
+        "instructions": "Перепишите предложения во множественном числе, сохраняя то же время глагола и изменяя артикли и прилагательные.\nRiscrivi le frasi al plurale mantenendo lo stesso tempo verbale e adattando articoli e aggettivi.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"finestra_cortile","prompt":"La finestra dà sul cortile. →","placeholder":"Riscrivi la frase al plurale…"},
+          {"id":"gatto_divano","prompt":"Il gatto dorme sul divano. →","placeholder":"Riscrivi la frase al plurale…"},
+          {"id":"appartamento_luminoso","prompt":"L’appartamento è molto luminoso. →","placeholder":"Riscrivi la frase al plurale…"},
+          {"id":"treno_casa","prompt":"Il treno passa vicino alla casa. →","placeholder":"Riscrivi la frase al plurale…"},
+          {"id":"porta_chiave","prompt":"La porta si apre con la chiave. →","placeholder":"Riscrivi la frase al plurale…"}
+        ]
+      },
+      {
+        "id": "micro_descrizioni",
+        "title": "3. Esercizio — Scrittura di micro-descrizioni da dati · Cinque frasi guidate",
+        "instructions": "Составьте полное предложение по каждой паре ключевых слов. Проспрягайте глаголы и добавьте необходимые слова.\nScrivi una frase completa per ogni coppia di parole chiave. Coniuga i verbi e aggiungi le parole necessarie.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"rumore_sonno","prompt":"io / non addormentarsi presto / quando esserci rumore →","placeholder":"Scrivi una frase completa…"},
+          {"id":"camera_finestra","prompt":"la mia camera / avere / finestra luminosa →","placeholder":"Scrivi una frase completa…"},
+          {"id":"odore_casa","prompt":"in casa / esserci / odore di caffè →","placeholder":"Scrivi una frase completa…"},
+          {"id":"vicini_rumore","prompt":"i vicini / fare rumore / la sera →","placeholder":"Scrivi una frase completa…"},
+          {"id":"noi_riposo","prompt":"noi / andare a dormire presto / quando essere stanchi →","placeholder":"Scrivi una frase completa…"}
+        ]
+      },
+      {
+        "id": "produzione_scritta",
+        "title": "4. Esercizio — Produzione scritta autonoma",
+        "instructions": "Scrivi 4–5 frasi in italiano. Descrivi com’è la stanza in cui ti rilassi di solito e come dormi quando sei molto stanco.\nНапишите 4–5 предложений по-итальянски. Опишите комнату, в которой вы обычно отдыхаете, и расскажите, как вы спите, когда очень устали.",
+        "textareaRows": 6,
+        "items": [
+          {"id":"descrizione_stanza_sonno","prompt":"La mia stanza e il mio sonno","placeholder":"Scrivi qui 4–5 frasi in italiano…","textareaRows":6}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

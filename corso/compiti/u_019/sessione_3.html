@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 19, Sessione 3: azioni in corso, istruzioni pratiche e atti comunicativi.">
+  <title>Unità 19 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_019/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-chat { max-width: 720px; margin: 18px auto; padding: 14px; border: 1px solid #c7d7c3; border-radius: 18px; background-color: #e8e2d7; background-image: radial-gradient(rgba(75,95,76,.08) 1px, transparent 1px); background-size: 18px 18px; box-shadow: inset 0 0 30px rgba(255,255,255,.35); }
+    .session-chat-header { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 62px; margin: -14px -14px 16px; padding: 10px 16px 10px 68px; border-radius: 17px 17px 0 0; background: #075e54; }
+    .session-chat-header::before { position: absolute; left: 16px; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #d7eee7; color: #075e54; content: "💬"; font-size: 1.2rem; }
+    .session-chat-title, .session-chat-meta { display: block; color: #fff; }
+    .session-chat-title { font-weight: 800; }
+    .session-chat-meta { color: rgba(255,255,255,.78); font-size: .84rem; }
+    .session-chat-message { width: fit-content; max-width: 90%; margin: 10px 0; padding: 9px 12px; border: 1px solid rgba(0,0,0,.06); border-radius: 5px 15px 15px 15px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .session-chat-message.is-self { margin-left: auto; border-color: #c5e5bc; border-radius: 15px 5px 15px 15px; background: #d9fdd3; }
+    .session-chat-author { display: block; margin-bottom: 3px; color: #128c7e; font-size: .82rem; font-weight: 800; }
+    .session-chat-text { margin: 0; white-space: pre-line; }
+    .session-chat-message textarea { min-height: 180px; margin-top: 6px; border-color: #c4d9c0; background: rgba(255,255,255,.92); }
+    #session-section-1 .session-chat-message.is-self { width: min(100%, 680px); max-width: 100%; }
+    #session-section-0 .session-item { padding: clamp(14px, 2.5vw, 20px); border-color: #dce8dc; border-radius: 16px; background: linear-gradient(135deg,#fff 0%,#f5f9f2 100%); box-shadow: 0 5px 16px rgba(43,69,46,.06); }
+    #session-section-0 .session-inline-row { display: grid; grid-template-columns: 2rem minmax(0,1fr); align-items: start; gap: 12px; }
+    #session-section-0 .session-inline-number { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: #e7f1e5; color: var(--green); font-size: .9rem; font-weight: 800; }
+    #session-section-0 .session-inline-sentence { margin: 0; color: #29392d; font-size: clamp(1rem,2.2vw,1.08rem); font-weight: 600; line-height: 2.5; }
+    #session-section-0 .session-gap-input { display: inline-block; width: 20ch; field-sizing: content; min-width: 20ch; max-width: 100%; min-height: 2.45rem; margin: 0 .18rem; padding: 4px 8px; vertical-align: middle; border: 1.5px solid #c6d9c6; border-radius: 11px; background: #fff; color: var(--green); font: 800 .98rem 'Segoe UI',Inter,system-ui,sans-serif; text-align: center; box-shadow: 0 2px 5px rgba(43,69,46,.05); transition: border-color .18s ease,box-shadow .18s ease,background .18s ease; }
+    #session-section-0 .session-gap-input:focus { border-color: #4c8057; box-shadow: 0 0 0 4px rgba(76,128,87,.14); }
+    #session-section-0 .session-gap-input.is-correct { border-color: #267346; background: #e7f4e9; color: #185b35; }
+    #session-section-0 .session-gap-input.is-incorrect { border-color: #b3443d; background: #fff0ed; color: #842f29; }
+    #session-section-0 .session-auto-feedback { margin-left: calc(2rem + 12px); }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { min-height: 44px; max-width: 100%; padding: 8px 34px 8px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background-color: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background-color: #fff0ed; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width:520px) { body { padding: 16px 10px 32px; } .session-heading,.session-section,.session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } .session-chat { padding: 10px; border-radius: 14px; } .session-chat-header { margin: -10px -10px 14px; border-radius: 13px 13px 0 0; } .session-chat-message { max-width: 96%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u019_s3",
+    "title": "Unità 19 · Sessione 3",
+    "eyebrow": "🏠 Compiti a casa · Unità 19 · Sessione 3",
+    "instructions": "Действия в процессе, практические инструкции и коммуникативные намерения · После урока 3. Что происходит сейчас и как давать понятные инструкции дома, на работе или во время учёбы; без повторения советов из упражнения J и замены косвенных дополнений местоимениями из упражнения I.\nAzioni in corso, istruzioni pratiche e atti comunicativi · Dopo la Lezione 3. Cosa succede sul momento e come dare istruzioni chiare in casa, al lavoro o nello studio, senza riprendere i consigli di vita dell’Es. J o la sostituzione con pronomi indiretti dell’Es. I.",
+    "sections": [
+      {
+        "id": "stare_gerundio",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "1. Esercizio — Completamento con stare + gerundio",
+        "instructions": "Дополните предложения формой настоящего времени stare + герундий глаголов ascoltare, preparare, scrivere, cercare, fare.\nCompleta le frasi con il presente di stare + gerundio dei verbi ascoltare, preparare, scrivere, cercare, fare.",
+        "items": [
+          {"id":"marta_messaggio","prompt":"Non fare rumore: Marta ___ un messaggio importante.","answer":"sta scrivendo","answers":["sta scrivendo","sta leggendo","sta ascoltando"],"maxLength":1000},
+          {"id":"ragazzi_colazione","prompt":"In questo momento i ragazzi ___ colazione in cucina.","answer":"stanno facendo","maxLength":1000},
+          {"id":"fare_doccia","prompt":"Scusa, non posso uscire subito: ___ la doccia.","answer":"sto facendo","maxLength":1000},
+          {"id":"cercare_forbici","prompt":"Dove sono le forbici? Le ___ da dieci minuti.","answer":"sto cercando","maxLength":1000},
+          {"id":"musica_salotto","prompt":"Che musica ___ voi adesso in salotto?","answer":"state ascoltando","maxLength":1000}
+        ]
+      },
+      {
+        "id": "istruzioni_studio",
+        "presentation": "whatsapp",
+        "chatTitle": "Chat WhatsApp · Tu e un amico",
+        "chatMeta": "Istruzioni per il computer e lo studio",
+        "title": "2. Esercizio — Scrittura di istruzioni all’imperativo (voi o Lei)",
+        "instructions": "Напиши пять практических инструкций для человека, который пользуется твоим компьютером или входит в твой кабинет/рабочее пространство. Используй imperativo voi или Lei и включи не менее двух отрицательных фраз.\nScrivi 5 istruzioni pratiche per chi usa il tuo computer o entra nel tuo studio. Usa l’imperativo voi o Lei e inserisci almeno due frasi negative.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"cinque_istruzioni","prompt":"Ciao! Domani posso usare il tuo computer e lavorare nel tuo studio?","promptAuthor":"Amico","author":"Tu","placeholder":"Scrivi qui le cinque istruzioni…","textareaRows":8}
+        ]
+      },
+      {
+        "id": "intenzioni_comunicative",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "title": "3. Esercizio — Classificazione funzionale · Intenzione comunicativa",
+        "instructions": "Выбери в выпадающем меню коммуникативную функцию каждой фразы: спросить разрешение, предупредить, пригласить/принять гостя или успокоить.\nAssocia a ciascuna frase la sua funzione scegliendo un’opzione dal menu a tendina: chiedere permesso, mettere in guardia, accogliere o rassicurare.",
+        "options": [
+          {"value":"rassicurare","label":"успокоить"},
+          {"value":"guardia","label":"предупредить"},
+          {"value":"permesso","label":"попросить разрешения"},
+          {"value":"accogliere","label":"принять гостя"}
+        ],
+        "items": [
+          {"id":"posso_entrare","prompt":"«Posso entrare un attimo?»","answer":"permesso"},
+          {"id":"bicchiere_caldo","prompt":"«Non toccare quel bicchiere, è caldo!»","answer":"guardia"},
+          {"id":"accomodatevi","prompt":"«Accomodatevi pure, la casa è vostra.»","answer":"accogliere"},
+          {"id":"ci_penso_io","prompt":"«Non preoccuparti, ci penso io.»","answer":"rassicurare"}
+        ]
+      },
+      {
+        "id": "trasformazioni_imperativo_tu",
+        "title": "4. Esercizio — Trasformazione da affermazione a imperativo diretto (tu)",
+        "instructions": "Преобразуй каждую фразу в прямое приглашение или инструкцию другу, используя форму tu.\nTrasforma ogni frase in un invito o un’istruzione diretta all’amico, usando la forma tu.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"finestra_caldo","prompt":"Fa caldo e la finestra è chiusa. →","placeholder":"Scrivi un invito o un’istruzione…"},
+          {"id":"telefono_studio","prompt":"Guardare continuamente il telefono mentre studi. →","placeholder":"Scrivi un invito o un’istruzione…"},
+          {"id":"cena_dolce","prompt":"Vieni a cena a casa tua e non hai il dolce. →","placeholder":"Scrivi un invito o un’istruzione…"},
+          {"id":"chiavi_uscire","prompt":"Quando esci dimentichi sempre di prendere le chiavi. →","placeholder":"Scrivi un invito o un’istruzione…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

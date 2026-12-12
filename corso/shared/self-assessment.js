@@ -27,6 +27,20 @@
   }
 
   config.objectives.forEach((objective, index) => {
+    if (objective.group) {
+      const heading = document.createElement("h2");
+      heading.className = "goal-group-heading";
+      heading.append(document.createTextNode(objective.group.it));
+      if (objective.group.ru) {
+        const translation = document.createElement("span");
+        translation.className = "goal-translation";
+        translation.lang = "ru";
+        translation.textContent = objective.group.ru;
+        heading.appendChild(translation);
+      }
+      goalList.appendChild(heading);
+    }
+
     const item = document.createElement("section");
     item.className = "goal-item";
     item.setAttribute("aria-labelledby", `goal-title-${index}`);

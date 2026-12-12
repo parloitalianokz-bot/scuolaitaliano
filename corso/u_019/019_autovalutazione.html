@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guarda.js?v=3"></script>
+  <meta name="description" content="Autovalutazione finale bilingue dell’Unità 19: Il compleanno di Michele.">
+  <title>Unità 19 — Autovalutazione</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=1">
+  <link rel="stylesheet" href="../shared/self-assessment.css?v=1">
+  <style>
+    .goal-group-heading { margin: 1.25rem 0 0; color: var(--primary-dark); font-size: 1.2rem; line-height: 1.4; }
+    .goal-group-heading:first-child { margin-top: 0; }
+    .reflection { margin-top: 20px; }
+    .reflection label { display: block; margin-bottom: 8px; color: var(--primary-dark); font-weight: 800; line-height: 1.5; }
+    .reflection textarea { display: block; width: 100%; min-height: 90px; margin: 8px 0 16px; padding: 12px 14px; border: 1px solid #cbdacb; border-radius: 12px; background: #fff; color: inherit; font: inherit; line-height: 1.55; resize: vertical; box-sizing: border-box; }
+    .reflection-note { margin: 7px 0 0; color: var(--text-muted); font-size: .85rem; }
+  </style>
+</head>
+<body data-page-key="019_autovalutazione">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 19 · Autovalutazione finale</span>
+      <h1>✅ Il tuo bilancio dell’Unità 19 <span class="title-translation" lang="ru">/ Самооценка</span></h1>
+      <p class="hero-subtitle assessment-subtitle">
+        <span>Segna ciò che sai già fare con sicurezza e individua che cosa vuoi ripassare.</span>
+        <span lang="ru">Отметь, что уже получается уверенно, и подумай, что хочется повторить.</span>
+      </p>
+    </header>
+
+    <section class="card self-assessment" aria-label="Autovalutazione finale">
+      <p class="assessment-intro">
+        Hai completato il percorso dell’Unità 19 («Il compleanno di Michele»). Non è un voto, ma un’occasione per riconoscere i tuoi progressi e capire che cosa vuoi ripassare.
+        <span class="goal-translation" lang="ru">Ты завершил(а) работу над Уроком 19 («День рождения Микеле»). Это не оценка, а возможность увидеть свой прогресс и понять, что стоит повторить.</span>
+      </p>
+
+      <div id="assessment-form">
+        <div id="goal-list" class="goal-list"></div>
+        <section class="reflection" aria-label="Il mio bilancio personale / Мой личный итог">
+          <label for="reflection-learned">Cosa ho imparato o ripassato di più in questa unità:
+            <span lang="ru">Что нового я узнал(а) или лучше всего повторил(а) в этом разделе:</span>
+          </label>
+          <textarea id="reflection-learned" maxlength="2000" placeholder="Scrivi qui… / Напиши здесь…"></textarea>
+          <label for="reflection-review">Il punto che voglio ripassare ancora un po’:
+            <span lang="ru">Что мне хотелось бы ещё немного повторить:</span>
+          </label>
+          <textarea id="reflection-review" maxlength="2000" placeholder="Scrivi qui… / Напиши здесь…"></textarea>
+          <p class="reflection-note">Queste riflessioni sono personali e non vengono inviate insieme all’autovalutazione.</p>
+        </section>
+        <button id="submit-assessment" class="assessment-submit" type="button" disabled>
+          <span class="submit-label">Invia il mio bilancio · Отправить результат</span>
+        </button>
+      </div>
+
+      <div id="assessment-status" class="assessment-status" role="status" aria-live="polite" hidden></div>
+      <section id="assessment-results" class="assessment-feedback" aria-live="polite" hidden>
+        <h2>Il tuo prossimo passo / Твой следующий шаг</h2>
+        <p id="feedback-it"></p>
+        <p id="feedback-ru" lang="ru"></p>
+      </section>
+      <p class="assessment-closing"><strong>Hai terminato l’Unità 19!</strong></p>
+      <p class="assessment-closing" lang="ru">Ты завершил(а) Урок 19!</p>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_SELF_ASSESSMENT = {
+      voteKey: "parlo_autovalutazione_unita_19_v1",
+      localStatsKey: "parlo_autovalutazione_unita_19_stats_v1",
+      statsPath: "statistiche/unita_19_autovalutazione_v1",
+      objectives: [
+        {
+          group: { it: "1. Comprensione, narrazione e dialogo" },
+          it: "So capire un racconto quotidiano e scherzoso su un compleanno e un equivoco temporale (il compleanno è fra tre mesi).",
+          ru: "1. Понимание, пересказ и диалог — Понимаю бытовой рассказ с юмором и неожиданным финалом о том, что день рождения будет через три месяца."
+        },
+        {
+          it: "So formulare domande a partire da indizi o opzioni in un dialogo in coppia e rispondere in modo pertinente.",
+          ru: "Умею задавать вопросы по подсказке в паре и отвечать на них по смыслу."
+        },
+        {
+          it: "So riassumere una storia seguendo una traccia e parlare delle mie abitudini legate alle feste e alle ricorrenze.",
+          ru: "Могу пересказать историю по опорам и рассказать о своих традициях празднования."
+        },
+        {
+          group: { it: "2. Grammatica e strutture dell’unità" },
+          it: "So coniugare i verbi al presente indicativo e usare le preposizioni semplici e articolate corrette (a casa di Michele, sulla strada, vicino alla stazione, fra tre mesi).",
+          ru: "2. Грамматика и конструкции урока — Уверенно использую настоящее время и простые/сочленённые предлоги (a casa di Michele, sulla strada, vicino alla stazione, fra tre mesi)."
+        },
+        {
+          it: "So descrivere un’azione in corso usando stare + gerundio (sta dormendo, sta facendo la doccia, stanno guardando).",
+          ru: "Умею описывать действие в процессе с помощью конструкции stare + герундий (sta dormendo, sta facendo la doccia, stanno guardando)."
+        },
+        {
+          it: "So formare l’imperativo (tu affermativo e negativo con non + infinito, noi, voi, Lei) per dare istruzioni o consigli a un amico.",
+          ru: "Умею образовывать повелительное наклонение (утвердительная и отрицательная форма tu с non + инфинитив, noi, voi, Lei), чтобы давать инструкции или советы другу."
+        },
+        {
+          it: "So usare i pronomi indiretti atoni (mi, ti, gli, le, ci, vi, gli) uniti all’imperativo (portargli, comprale, scrivetevi/scrivetegli, passami).",
+          ru: "Умею использовать безударные косвенные местоимения (mi, ti, gli, le, ci, vi, gli) с повелительным наклонением (portargli, comprale, scrivetevi/scrivetegli, passami)."
+        }
+      ],
+      choices: [
+        { key: "happy", emoji: "😊", it: "Sì, senza problemi!", ru: "Да, уверенно!" },
+        { key: "neutral", emoji: "😐", it: "Così così, devo ripassare", ru: "Не совсем уверенно, нужно повторить" },
+        { key: "thinking", emoji: "🤔", it: "Non ancora", ru: "Пока нет" }
+      ]
+    };
+  </script>
+  <script src="../shared/self-assessment.js?v=1"></script>
+  <script src="019_unit-nav.js?v=1"></script>
+</body>
+</html>
