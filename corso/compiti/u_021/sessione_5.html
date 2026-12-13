@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 21, Sessione 5: consolidamento e produzione scritta.">
+  <title>Unità 21 · Sessione 5</title>
+  <link rel="stylesheet" href="../../u_021/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-match-select { min-height: 46px; padding: 0 42px 0 15px; border: 1px solid #c7d4c8; border-radius: 13px; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232f5739' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; color: #28342c; font: 600 .96rem 'Segoe UI', Inter, system-ui, sans-serif; box-shadow: 0 2px 5px rgba(43,69,46,.06); cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+    .session-match-select:hover:not(:disabled) { border-color: #7d9c80; background-color: #fbfdf9; }
+    .session-match-select:focus-visible { border-color: #2f7044; box-shadow: 0 0 0 4px rgba(47,112,68,.14); outline: none; }
+    .session-match-select:disabled { opacity: .65; cursor: not-allowed; }
+    .session-match-select.is-inline { display: inline-block; width: 9.5rem; max-width: 100%; margin: 0 .2em; vertical-align: middle; }
+    .session-match-select.is-correct { border-color: #267346; background-color: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background-color: #fff0ed; }
+    .session-match-select option { background: #fff; color: #28342c; }
+    .session-gap-input.long-answer { width: min(100%, 22rem); text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-blog-post { position: relative; max-width: 760px; margin: 22px auto 0; padding: clamp(22px,5vw,38px); overflow: hidden; border: 1px solid #dce8dc; border-radius: 22px; background: linear-gradient(145deg,#fff 0%,#fbfdf9 100%); color: #28342c; box-shadow: 0 14px 36px rgba(43,69,46,.12); }
+    .session-blog-post::before { position: absolute; top: 0; right: 0; left: 0; height: 7px; background: linear-gradient(90deg,#2f5739,#87a77a,#d8b07a); content: ""; }
+    .session-blog-kicker { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 14px; padding: 5px 12px; border: 1px solid #d6e8d7; border-radius: 999px; background: #eff7ee; color: #386143; font-size: .76rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-blog-title { margin: 0 0 9px; color: #243d2b; font-size: clamp(1.6rem,4vw,2.15rem); line-height: 1.2; }
+    .session-blog-subtitle, .session-blog-byline { margin: 0 0 12px; color: #68776a; }
+    .session-blog-byline { padding-bottom: 18px; border-bottom: 1px solid #e8eee6; font-size: .9rem; }
+    .session-blog-body { padding-top: 18px; }
+    .session-blog-body .session-item { margin: 0; padding: clamp(17px,4vw,24px); border: 1px solid #e3ebe0; border-radius: 15px; background: #f7faf5; }
+    .session-blog-body .session-prompt { color: #35523a; font-size: 1.05rem; }
+    .session-blog-answer { min-height: 300px; border-color: #cbdacb; border-radius: 12px; background: #fff; line-height: 1.7; }
+    @media (max-width: 600px) { .session-blog-post { margin-top: 16px; border-radius: 17px; } .session-blog-body { padding-top: 14px; } }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u021_s5",
+    "title": "Unità 21 · Sessione 5 · Consolidamento",
+    "eyebrow": "🧳 Compiti a casa · Unità 21 · Sessione 5",
+    "instructions": "Sessione di consolidamento: integra grammatica, comprensione e produzione scritta. Da svolgere prima dell’autovalutazione finale 021_autovalutazione.html.\nПовторение и закрепление: объединяем грамматику, понимание и письменную речь. Выполните до итоговой самооценки 021_autovalutazione.html.",
+    "sections": [
+      {
+        "id": "diario_viaggio_spezzato",
+        "type": "select_match",
+        "presentation": "blog",
+        "blogKicker": "Diario di viaggio · Sabato in montagna",
+        "blogTitle": "Una giornata al Big Almaty Lake",
+        "blogSubtitle": "Sei momenti da ricostruire, una gita da ricordare",
+        "blogByline": "Dal diario di viaggio · Completa le tappe",
+        "inlineSelects": true,
+        "title": "1 · Ricostruisci il diario di viaggio", 
+        "instructions": "🇮🇹 Completa i sei snodi coniugando i verbi al passato prossimo e inserendo le preposizioni mancanti. Per le forme con essere, scegli la forma che concorda con la tua voce narrante.\n🇷🇺 Дополните шесть фрагментов, поставив глаголы в passato prossimo и вставив пропущенные предлоги. В формах с essere выберите согласование с рассказчиком.",
+        "items": [
+          {"id":"diario_partiti","prompt":"Sabato ___ io e mia sorella ___ ___ Almaty alle sette.","selects":[{"options":["prossimo","scorso"],"answer":"scorso"},{"options":["siamo partite","siamo partiti"],"answer":["siamo partiti","siamo partite"]},{"options":["in","da","a"],"answer":"da"}],"hintIt":"Con partire si usa essere; si parte da un luogo.","hintRu":"С partire используется essere; отправляются da какого-либо места."},
+          {"id":"diario_arrivo","prompt":"___ ___ Big Almaty Lake dopo circa un’ora.","selects":[{"options":["Abbiamo arrivato","Siamo arrivate","Siamo arrivati"],"answer":["Siamo arrivati","Siamo arrivate"]},{"options":["in","al","a"],"answer":"al"}],"hintIt":"Arrivare vuole essere; davanti al nome del lago usiamo al.","hintRu":"Arrivare употребляется с essere; перед названием озера используем al."},
+          {"id":"diario_foto","prompt":"Appena ___ dalla macchina, ___ molte foto.","selects":[{"options":["siamo scese","siamo scesi","abbiamo sceso"],"answer":["siamo scesi","siamo scese"]},{"options":["siamo fatti","abbiamo fatto","abbiamo fatti"],"answer":"abbiamo fatto"}],"hintIt":"Scendere dalla macchina vuole essere; fare le foto vuole avere.","hintRu":"Scendere dalla macchina употребляется с essere; fare le foto — с avere."},
+          {"id":"diario_camminata","prompt":"Mia sorella ___ vicino al lago, mentre io ___ ___ sentiero.","selects":[{"options":["ha restata","è restata","è restato"],"answer":"è restata"},{"options":["sono camminato","ho camminata","ho camminato"],"answer":"ho camminato"},{"options":["sul","lungo il","per il"],"answer":"lungo il"}],"hintIt":"Restare vuole essere e concorda con mia sorella; camminare vuole avere. Si dice lungo il sentiero.","hintRu":"Restare употребляется с essere и согласуется с mia sorella; camminare — с avere. Говорим lungo il sentiero."},
+          {"id":"diario_pranzo","prompt":"A mezzogiorno ___ i panini che ___ a casa.","selects":[{"options":["siamo mangiati","abbiamo mangiato","abbiamo mangiata"],"answer":"abbiamo mangiato"},{"options":["siamo preparati","abbiamo preparato","abbiamo preparata"],"answer":"abbiamo preparato"}],"hintIt":"Mangiare e preparare si costruiscono qui con avere.","hintRu":"Здесь mangiare и preparare употребляются с avere."},
+          {"id":"diario_ritorno","prompt":"___ in città ___ pomeriggio, stanchi ma felici.","selects":[{"options":["Siamo tornate","Abbiamo tornato","Siamo tornati"],"answer":["Siamo tornati","Siamo tornate"]},{"options":["in","nel","al"],"answer":"nel"}],"hintIt":"Tornare vuole essere; si dice nel pomeriggio.","hintRu":"Tornare употребляется с essere; говорят nel pomeriggio."}
+        ]
+      },
+      {
+        "id": "revisione_testo",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "2 · Revisione del testo · Trova e correggi",
+        "instructions": "🇮🇹 Riscrivi correttamente le frasi sbagliate. Attenzione una frase è già corretto: scrivi «corretto».\n🇷🇺 Исправьте ошибочные предложения. Внимание: одно предложение уже правильное — напишите «corretto».",
+        "items": [
+          {"id":"errore_domenica","prompt":"(1) Domenica prossimo →","answer":"Domenica scorsa","maxLength":50,"hintIt":"Domenica è femminile; prossimo indica il futuro, mentre il racconto è al passato.","hintRu":"Domenica — женского рода; prossimo указывает на будущее, а рассказ ведётся о прошлом."},
+          {"id":"errore_andate","prompt":"(2) abbiamo andate →","answers":["siamo andate","siamo andati"],"maxLength":50,"hintIt":"Andare vuole essere; il participio concorda con io e la mia amica.","hintRu":"Andare употребляется с essere; причастие согласуется с io e la mia amica."},
+          {"id":"errore_macchina","prompt":"(3) con macchina di mio fratello →","answer":"con la macchina di mio fratello","maxLength":70,"hintIt":"Con il nome macchina serve l’articolo: con la macchina.","hintRu":"Перед существительным macchina нужен артикль: con la macchina."},
+          {"id":"controllo_bagno","prompt":"(4) abbiamo fatto il bagno →","answer":"corretto","maxLength":20,"hintIt":"La frase è già corretta: scrivi corretto.","hintRu":"Предложение уже правильное: напишите corretto."},
+          {"id":"errore_prenduto","prompt":"(5) abbiamo prenduto il sole →","answer":"abbiamo preso il sole","maxLength":60,"hintIt":"Il participio passato di prendere è preso.","hintRu":"Причастие прошедшего времени от prendere — preso."},
+          {"id":"errore_in_casa","prompt":"(6) siamo tornate in casa →","answer":"siamo tornate a casa","answers":["siamo tornate a casa","siamo tornati a casa"],"maxLength":60,"hintIt":"Per indicare il rientro a casa si dice tornare a casa.","hintRu":"Чтобы сказать «вернуться домой», используют tornare a casa."}
+        ]
+      },
+      {
+        "id": "reazioni_fine_gita",
+        "type": "select_match",
+        "title": "3 · Reazioni ed emozioni a fine gita",
+        "instructions": "🇮🇹 Abbina ogni situazione alla battuta più naturale.\n🇷🇺 Соедините каждую ситуацию с наиболее естественной репликой.",
+        "options": [
+          {"value":"a","label":"a. «Non dovete essere tristi: domenica prossima ci torniamo!»"},
+          {"value":"b","label":"b. «Sono tornato a casa molto tardi, un po’ ubriaco.»"},
+          {"value":"c","label":"c. «Il viaggio non è stato lungo, è durato solo tre ore.»"},
+          {"value":"d","label":"d. «Non ho risposto niente perché ero troppo arrabbiata!»"},
+          {"value":"e","label":"e. «Appena siamo arrivati, ci siamo tuffati in acqua!»"},
+          {"value":"f","label":"f. «Siamo tornati in città stanchi ma felici.»"}
+        ],
+        "items": [
+          {"id":"situazione_festa","prompt":"Hai ballato tutta la notte e hai bevuto troppo.","answer":"b","hintIt":"La battuta racconta un rientro tardi e un po’ ubriaco.","hintRu":"Реплика рассказывает о позднем возвращении домой в состоянии опьянения."},
+          {"id":"situazione_casa","prompt":"Hai pulito casa e cucinato tutto il giorno mentre gli altri si divertivano.","answer":"d","hintIt":"La battuta esprime rabbia e il fatto di non aver risposto.","hintRu":"Реплика выражает злость и говорит о том, что человек ничего не ответил."},
+          {"id":"situazione_delusione","prompt":"I tuoi amici sono delusi dopo la gita e vuoi consolarli.","answer":"a","hintIt":"La battuta consola gli amici proponendo di tornare domenica prossima.","hintRu":"Реплика утешает друзей предложением вернуться в следующее воскресенье."},
+          {"id":"situazione_viaggio_breve","prompt":"Il viaggio in macchina è passato velocemente.","answer":"c","hintIt":"La battuta dice che il viaggio è durato solo tre ore.","hintRu":"В реплике говорится, что поездка длилась всего три часа."},
+          {"id":"situazione_montagna","prompt":"Avete camminato in montagna per otto ore sotto il sole.","answer":"f","hintIt":"Dopo una camminata così lunga, siete stanchi ma felici.","hintRu":"После такого долгого похода вы устали, но счастливы."},
+          {"id":"situazione_caldo","prompt":"Faceva molto caldo appena siete arrivati in spiaggia.","answer":"e","hintIt":"La battuta racconta che vi siete tuffati appena arrivati.","hintRu":"В реплике говорится, что вы нырнули сразу по прибытии."}
+        ]
+      },
+      {
+        "id": "racconto_gita_completo",
+        "type": "textarea",
+        "presentation": "blog",
+        "blogKicker": "Diario di viaggio · Una gita da ricordare",
+        "blogTitle": "Una gita speciale",
+        "blogSubtitle": "Tre momenti, un ricordo tutto da raccontare",
+        "blogByline": "Il tuo racconto · 110–140 parole",
+        "title": "4 · Produzione scritta · Racconto completo di una gita",
+        "instructions": "🇮🇹 Scrivi un testo di 110–140 parole, strutturato in 3 brevi paragrafi.\n1. Partenza e viaggio: quando è stata la gita (usa scorso/scorsa), con chi sei andato/a, come ci siete andati (in… / con il/la…) e quanto è durato il viaggio.\n2. Attività e contrasti: racconta che cosa avete fatto appena arrivati, durante la giornata e la sera; inserisci almeno un contrasto con invece, come nel racconto di Rimini.\n3. Ritorno e bilancio: quando siete tornati, come vi sentivate, un piccolo consiglio per chi vuole fare la stessa gita e un’idea per la prossima uscita.\n🇷🇺 Напишите текст из 110–140 слов, разделив его на три коротких абзаца.\n1. Отправление и дорога: когда состоялась поездка, с кем вы поехали, на чём и сколько длилась дорога.\n2. Занятия и контрасты: расскажите, что вы делали по прибытии, днём и вечером; используйте invece для противопоставления.\n3. Возвращение и впечатления: когда вы вернулись, что чувствовали, дайте совет и предложите идею для следующей поездки.",
+        "textareaRows": 12,
+        "items": [
+          {"id":"testo_gita","prompt":"La mia gita…","textareaRows":12,"placeholder":"Scrivi qui i tre paragrafi (110–140 parole)…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 21, Sessione 4: espressioni temporali e negazione.">
+  <title>Unità 21 · Sessione 4</title>
+  <link rel="stylesheet" href="../../u_021/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-match-select { min-height: 46px; padding: 0 42px 0 15px; border: 1px solid #c7d4c8; border-radius: 13px; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232f5739' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; color: #28342c; font: 600 .96rem 'Segoe UI', Inter, system-ui, sans-serif; box-shadow: 0 2px 5px rgba(43,69,46,.06); cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+    .session-match-select:hover:not(:disabled) { border-color: #7d9c80; background-color: #fbfdf9; }
+    .session-match-select:focus-visible { border-color: #2f7044; box-shadow: 0 0 0 4px rgba(47,112,68,.14); outline: none; }
+    .session-match-select:disabled { opacity: .65; cursor: not-allowed; }
+    .session-match-select.is-inline { display: inline-block; width: 9.5rem; max-width: 100%; margin: 0 .2em; vertical-align: middle; }
+    .session-match-select.is-correct { border-color: #267346; background-color: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background-color: #fff0ed; }
+    .session-match-select option { background: #fff; color: #28342c; }
+    .session-gap-input.long-answer { width: min(100%, 22rem); text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .session-true-false-option { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 13px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-blog-post { position: relative; max-width: 760px; margin: 22px auto 0; padding: clamp(22px,5vw,38px); overflow: hidden; border: 1px solid #dce8dc; border-radius: 22px; background: linear-gradient(145deg,#fff 0%,#fbfdf9 100%); color: #28342c; box-shadow: 0 14px 36px rgba(43,69,46,.12); }
+    .session-blog-post::before { position: absolute; top: 0; right: 0; left: 0; height: 7px; background: linear-gradient(90deg,#2f5739,#87a77a,#d8b07a); content: ""; }
+    .session-blog-kicker { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 14px; padding: 5px 12px; border: 1px solid #d6e8d7; border-radius: 999px; background: #eff7ee; color: #386143; font-size: .76rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-blog-title { margin: 0 0 9px; color: #243d2b; font-size: clamp(1.6rem,4vw,2.15rem); line-height: 1.2; }
+    .session-blog-subtitle, .session-blog-byline { margin: 0 0 12px; color: #68776a; }
+    .session-blog-byline { padding-bottom: 18px; border-bottom: 1px solid #e8eee6; font-size: .9rem; }
+    .session-blog-body { padding-top: 18px; }
+    .session-blog-body .session-item { margin: 0; padding: clamp(17px,4vw,24px); border: 1px solid #e3ebe0; border-radius: 15px; background: #f7faf5; }
+    .session-blog-body .session-prompt { color: #35523a; font-size: 1.05rem; }
+    .session-blog-answer { min-height: 220px; border-color: #cbdacb; border-radius: 12px; background: #fff; line-height: 1.7; }
+    @media (max-width: 600px) { .session-blog-post { margin-top: 16px; border-radius: 17px; } .session-blog-body { padding-top: 14px; } }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u021_s4",
+    "title": "Unità 21 · Sessione 4 · Tempo e negazione",
+    "eyebrow": "🕰️ Compiti a casa · Unità 21 · Sessione 4",
+    "instructions": "Da svolgere dopo la Lezione 4: espressioni temporali e negazione.\nВыполните после Урока 4: временные выражения и отрицание.",
+    "sections": [
+      {
+        "id": "trasformazione_temporale",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1 · Scelta a tendina · Scorso o prossimo",
+        "instructions": "🇮🇹 Scegli la forma corretta in base al tempo del verbo e all’accordo con il nome.\n🇷🇺 Выберите правильную форму с учетом времени глагола и рода и числа существительного.",
+        "items": [
+          {"id":"anno_scorso_cominciato","prompt":"1. L’anno ___ ho cominciato a studiare l’italiano all’università.","selects":[{"options":["scorso","scorsa","prossimo","prossima"],"answer":"scorso"}],"hintIt":"Anno è maschile singolare e ho cominciato indica il passato: scorso.","hintRu":"Anno — мужского рода, единственного числа; ho cominciato указывает на прошлое: scorso."},
+          {"id":"mese_prossimo_esame","prompt":"2. Il mese ___ faremo un esame importante di grammatica.","selects":[{"options":["scorso","scorsa","prossimo","prossima"],"answer":"prossimo"}],"hintIt":"Mese è maschile singolare e faremo indica il futuro: prossimo.","hintRu":"Mese — мужского рода, единственного числа; faremo указывает на будущее: prossimo."},
+          {"id":"martedi_scorso_lezione","prompt":"3. Martedì ___ non sono venuto a lezione perché avevo la febbre.","selects":[{"options":["scorso","scorsa","prossimo","prossima"],"answer":"scorso"}],"hintIt":"Martedì è maschile singolare e non sono venuto indica il passato: scorso.","hintRu":"Martedì — мужского рода, единственного числа; non sono venuto указывает на прошлое: scorso."},
+          {"id":"settimana_prossima_astana","prompt":"4. La settimana ___ partiamo per Astana in treno.","selects":[{"options":["scorso","scorsa","prossimo","prossima"],"answer":"prossima"}],"hintIt":"Settimana è femminile singolare; partiamo qui ha valore di futuro: prossima.","hintRu":"Settimana — женского рода, единственного числа; partiamo здесь имеет значение будущего: prossima."},
+          {"id":"mesi_scorsi_letti","prompt":"5. Nei ___ mesi abbiamo letto molti testi interessanti in classe.","selects":[{"options":["scorsi","scorse","prossimi","prossime"],"answer":"scorsi"}],"hintIt":"Mesi è maschile plurale e abbiamo letto indica il passato: scorsi.","hintRu":"Mesi — мужского рода, множественного числа; abbiamo letto указывает на прошлое: scorsi."},
+          {"id":"settimane_prossime_ripassare","prompt":"6. Nelle ___ settimane avremo molto tempo per ripassare tutto.","selects":[{"options":["scorsi","scorse","prossimi","prossime"],"answer":"prossime"}],"hintIt":"Settimane è femminile plurale e avremo indica il futuro: prossime.","hintRu":"Settimane — женского рода, множественного числа; avremo указывает на будущее: prossime."}
+        ]
+      },
+      {
+        "id": "negazione_cloze",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "2 · Completa con la doppia negazione",
+        "instructions": "🇮🇹 Scegli l’elemento negativo più adatto: niente, mai, ancora oppure nessuno.\n🇷🇺 Выберите подходящее отрицательное слово: niente, mai, ancora или nessuno.",
+        "items": [
+          {"id":"ragazze_non_risposto","prompt":"Cesare ha fatto una domanda, ma le ragazze non hanno risposto ___.","selects":[{"options":["mai","nessuno","niente","ancora"],"answer":"niente"}],"hintIt":"Per dire che non hanno dato alcuna risposta si usa niente.","hintRu":"Чтобы сказать, что они ничего не ответили, используйте niente."},
+          {"id":"mai_rimini","prompt":"Non sono ___ stato a Rimini, ma vorrei andarci quest’estate.","selects":[{"options":["ancora","niente","mai","nessuno"],"answer":"mai"}],"hintIt":"Mai indica che l’esperienza non è avvenuta in nessun momento.","hintRu":"Mai означает, что это никогда не происходило."},
+          {"id":"ancora_tornato","prompt":"Sono le dieci di sera e Carlo non è ___ tornato dalla discoteca.","selects":[{"options":["nessuno","ancora","mai","niente"],"answer":"ancora"}],"hintIt":"Ancora indica che Carlo non è tornato fino a questo momento.","hintRu":"Ancora показывает, что Карло пока не вернулся."},
+          {"id":"nessuno_spiaggia","prompt":"In spiaggia alle sette di mattina non c’era ___: era completamente vuota.","selects":[{"options":["niente","ancora","nessuno","mai"],"answer":"nessuno"}],"hintIt":"Si parla di persone: non c’era nessuno.","hintRu":"Речь о людях: non c’era nessuno."},
+          {"id":"niente_da_fare","prompt":"Oggi non ho ___ da fare, quindi resto a casa a riposare.","selects":[{"options":["nessuno","mai","niente","ancora"],"answer":"niente"}],"hintIt":"Niente significa ‘nessuna cosa’.","hintRu":"Niente означает «ничего»."},
+          {"id":"aigerim_mai_sciato","prompt":"Aigerim non ha ___ provato a sciare di notte a Shymbulak.","selects":[{"options":["mai","ancora","niente","nessuno"],"answer":"mai"}],"hintIt":"Con un’esperienza mai avvenuta si usa non ... mai.","hintRu":"Для опыта, которого никогда не было, используется non ... mai."}
+        ]
+      },
+      {
+        "id": "coerenza_temporale",
+        "type": "true_false",
+        "title": "3 · Coerenza temporale",
+        "instructions": "🇮🇹 Indica se ogni frase è corretta oppure sbagliata sul piano grammaticale e logico.\n🇷🇺 Укажите, верно или неверно каждое предложение с грамматической и логической точки зрения.",
+        "options": [{"value":"corretta","label":"Corretta"},{"value":"sbagliata","label":"Sbagliata"}],
+        "items": [
+          {"id":"domenica_prossima_fatto","prompt":"Domenica prossima abbiamo fatto una bella gita al lago.","answer":"sbagliata","hintIt":"Domenica prossima indica il futuro, ma abbiamo fatto è passato.","hintRu":"Domenica prossima указывает на будущее, а abbiamo fatto — прошедшее время."},
+          {"id":"estate_scorsa_andati","prompt":"L’estate scorsa siamo andati in Italia per due settimane.","answer":"corretta","hintIt":"L’estate scorsa è un’espressione passata e siamo andati è al passato prossimo.","hintRu":"L’estate scorsa указывает на прошлое, и siamo andati стоит в passato prossimo."},
+          {"id":"venerdi_scorso_parto","prompt":"Venerdì scorso parto per Astana con il treno delle otto.","answer":"sbagliata","hintIt":"Venerdì scorso indica il passato; parto è presente. Serve, per esempio, sono partito/partita.","hintRu":"Venerdì scorso указывает на прошлое, а parto — настоящее время. Например, нужно sono partito/partita."},
+          {"id":"settimana_prossima_faremo","prompt":"La settimana prossima faremo una festa a casa di Marco.","answer":"corretta","hintIt":"La settimana prossima e faremo sono coerenti: entrambi indicano il futuro.","hintRu":"La settimana prossima и faremo согласуются: оба указывают на будущее."},
+          {"id":"prossimi_giorni_lavorato","prompt":"Nei prossimi giorni ho lavorato moltissimo.","answer":"sbagliata","hintIt":"Nei prossimi giorni indica il futuro, mentre ho lavorato è passato.","hintRu":"Nei prossimi giorni указывает на будущее, а ho lavorato — прошедшее время."},
+          {"id":"anno_scorso_viaggio","prompt":"L’anno scorso non abbiamo fatto nessun viaggio all’estero.","answer":"corretta","hintIt":"L’anno scorso concorda con il passato prossimo non abbiamo fatto.","hintRu":"L’anno scorso согласуется с passato prossimo non abbiamo fatto."}
+        ]
+      },
+      {
+        "id": "weekend_ieri_domani",
+        "presentation": "blog",
+        "blogKicker": "Diario personale · Fine settimana",
+        "blogTitle": "Ieri e domani: il mio weekend",
+        "blogSubtitle": "Un piccolo racconto tra passato e futuro",
+        "blogByline": "Un post personale · 80–100 parole",
+        "title": "4 · Produzione scritta · Ieri e domani: il mio weekend",
+        "instructions": "🇮🇹 Scrivi due brevi paragrafi (80–100 parole in totale). Nel primo racconta che cosa hai fatto il fine settimana scorso (o domenica scorsa) e che cosa non hai fatto; nel secondo spiega che cosa vuoi fare il prossimo fine settimana.\n🇷🇺 Напишите два коротких абзаца (всего 80–100 слов). В первом расскажите, что вы делали в прошлые выходные (или в прошлое воскресенье) и чего не делали; во втором объясните, что хотите делать в следующие выходные.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"racconto_weekend","prompt":"Ciao! Ecco il mio fine settimana…","textareaRows":7,"placeholder":"Scrivi qui i due paragrafi (80–100 parole)…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

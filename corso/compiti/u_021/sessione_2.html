@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 21, Sessione 2: ausiliari, accordi e participi irregolari.">
+  <title>Unità 21 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_021/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.7; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-email { overflow: hidden; max-width: 760px; margin: 22px auto 0; border: 1px solid #e1e3e1; border-radius: 16px; background: #fff; color: #1f1f1f; box-shadow: 0 2px 10px rgba(0,0,0,.06); font-family: Arial, sans-serif; }
+    .session-email-toolbar { display: flex; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid #f1f3f4; color: #444746; }
+    .session-email-toolbar-group { display: flex; gap: 18px; }
+    .session-email-subject-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 20px 28px 12px 76px; }
+    .session-email-subject { margin: 0; color: #1f1f1f; font-size: 22px; font-weight: 400; }
+    .session-email-tag { padding: 2px 8px; border-radius: 4px; background: #e8eaed; color: #444746; font-size: 12px; }
+    .session-email-sender { display: flex; align-items: flex-start; gap: 16px; padding: 12px 28px 16px; }
+    .session-email-avatar { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: #1a73e8; color: white; font-size: 18px; }
+    .session-email-sender-details { flex: 1; min-width: 0; }
+    .session-email-sender-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; }
+    .session-email-sender-name { font-weight: 700; }
+    .session-email-address, .session-email-recipient { color: #5e5e5e; font-size: 12.5px; }
+    .session-email-recipient { margin-top: 2px; }
+    .session-email-body { padding: 10px 32px 28px 76px; color: #222; font-size: 14.5px; line-height: 1.65; }
+    .session-email .session-item { margin: 0; padding: 0; border: 0; background: transparent; }
+    .session-email .session-prompt { margin: 0 0 12px; font-weight: 400; }
+    .session-email textarea { min-height: 210px; border-color: #dadce0; border-radius: 4px; font: 14.5px/1.65 Arial, sans-serif; }
+    .session-email .session-auto-feedback { margin-top: 12px; }
+    @media (max-width: 600px) { .session-email-subject-row, .session-email-body { padding-left: 24px; padding-right: 24px; } .session-email-sender { padding-left: 24px; padding-right: 24px; } }
+    .session-submit { display: grid; gap: 12px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u021_s2",
+    "title": "Unità 21 · Sessione 2 · Ausiliari avere / essere, accordi e participi irregolari",
+    "eyebrow": "🌊 Compiti a casa · Unità 21 · Sessione 2",
+    "instructions": "Da svolgere dopo la Lezione 2: Esercizi B–D. Ripassa la scelta dell’ausiliare, l’accordo del participio passato e i participi irregolari.\nВыполните после Урока 2: упражнений B–D. Повторите выбор вспомогательного глагола, согласование причастия прошедшего времени и неправильные причастия.",
+    "sections": [
+      {
+        "id": "scelta_ausiliare",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1 · Scegli l’ausiliare",
+        "instructions": "🇮🇹 Scegli la forma corretta in base al verbo e al soggetto.\n🇷🇺 Выберите правильный вспомогательный глагол с учётом глагола и подлежащего.",
+        "items": [
+          {"id":"amiche_restate","prompt":"Le mie amiche ___ restate a casa tutto il pomeriggio.","answer":"sono","options":["hanno","sono"],"hintIt":"Restare forma il passato prossimo con essere.","hintRu":"Глагол restare образует passato prossimo с essere."},
+          {"id":"marco_luca_corso","prompt":"Marco e Luca ___ corso sulla spiaggia per mezz’ora.","answer":"hanno","options":["hanno","sono"],"hintIt":"Correre, quando indica un’attività, usa avere.","hintRu":"Correre в значении действия употребляется с avere."},
+          {"id":"viaggio_durato","prompt":"Il viaggio in autobus ___ durato quasi quattro ore.","answer":"è","options":["ha","è"],"hintIt":"Durare è un verbo intransitivo e usa essere.","hintRu":"Durare — непереходный глагол, он употребляется с essere."},
+          {"id":"giulia_partita","prompt":"Giulia ___ partita da sola alle otto di mattina.","answer":"è","options":["ha","è"],"hintIt":"Partire usa essere; il participio concorda con Giulia.","hintRu":"Partire употребляется с essere; причастие согласуется с Giulia."},
+          {"id":"ragazzi_preso_sole","prompt":"I ragazzi ___ preso il sole fino a mezzogiorno.","answer":"hanno","options":["hanno","sono"],"hintIt":"Prendere il sole è un’azione transitiva e usa avere.","hintRu":"Prendere il sole — переходный глагол, употребляется с avere."},
+          {"id":"ragazze_risposto","prompt":"Alla fine le ragazze non ___ risposto alla domanda di Cesare.","answer":"hanno","options":["hanno","sono"],"hintIt":"Rispondere usa avere.","hintRu":"Rispondere употребляется с avere."}
+        ]
+      },
+      {
+        "id": "caccia_errore",
+        "type": "inline_gap_fill",
+        "presentation": "whatsapp",
+        "hideChatHeader": true,
+        "hideStudentAuthor": true,
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "2 · Caccia all’errore",
+        "instructions": "🇮🇹 Leggi ogni messaggio e riscrivi nel box l’intera frase corretta. Ogni frase contiene un solo errore nell’ausiliare o nell’accordo del participio.\n🇷🇺 Прочитайте каждое сообщение и перепишите в поле всё предложение правильно. В каждом предложении одна ошибка во вспомогательном глаголе или согласовании причастия.",
+        "items": [
+          {"id":"elena_sofia_andate","prompt":"Domenica scorsa Elena e Sofia sono andati al lago.","answer":"Domenica scorsa Elena e Sofia sono andate al lago.","maxLength":140,"hintIt":"Con andare si usa essere; Elena e Sofia sono femminili plurali.","hintRu":"Andare употребляется с essere; Elena e Sofia — женский род, множественное число."},
+          {"id":"noi_arrivati_rimini","prompt":"Noi abbiamo arrivati a Rimini verso le dieci.","answer":"Noi siamo arrivati a Rimini verso le dieci.","maxLength":140,"hintIt":"Arrivare richiede essere, non avere.","hintRu":"Arrivare требует essere, а не avere."},
+          {"id":"fratello_tornato","prompt":"Ieri sera mio fratello ha tornato a casa molto tardi.","answer":"Ieri sera mio fratello è tornato a casa molto tardi.","maxLength":140,"hintIt":"Tornare si coniuga con essere.","hintRu":"Tornare спрягается с essere."},
+          {"id":"ragazze_pulito","prompt":"Le ragazze hanno pulite tutta la cucina prima di pranzo.","answer":"Le ragazze hanno pulito tutta la cucina prima di pranzo.","maxLength":140,"hintIt":"Con avere, senza un pronome diretto prima del verbo, il participio resta invariato.","hintRu":"С avere, если перед глаголом нет прямого местоимения, причастие не согласуется."},
+          {"id":"tutti_ballato","prompt":"La festa è durata fino a mezzanotte e tutti hanno ballati.","answer":"La festa è durata fino a mezzanotte e tutti hanno ballato.","maxLength":140,"hintIt":"Con avere il participio di ballare termina in -ato.","hintRu":"С avere причастие ballare оканчивается на -ato."},
+          {"id":"io_femminile_uscita","prompt":"Stamattina io (femminile) ho uscita di casa alle sette.","answer":"Stamattina io (femminile) sono uscita di casa alle sette.","maxLength":140,"hintIt":"Uscire usa essere: scegli l’ausiliare adatto al participio uscita.","hintRu":"Uscire употребляется с essere: выберите вспомогательный глагол для причастия uscita."}
+        ]
+      },
+      {
+        "id": "participi_irregolari",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "3 · Participi irregolari in contesto",
+        "instructions": "🇮🇹 Completa le frasi scegliendo la forma corretta del passato prossimo del verbo tra parentesi.\n🇷🇺 Дополните предложения, выбрав правильную форму passato prossimo для глагола в скобках.",
+        "items": [
+          {"id":"correre_parco","prompt":"Ieri mattina io e Paolo ___ (correre) nel parco per quaranta minuti.","answer":"abbiamo corso","options":["siamo corsi","abbiamo corso"],"hintIt":"Correre indica un’attività; qui vuole avere.","hintRu":"Correre обозначает действие; здесь требуется avere."},
+          {"id":"chiedere_rispondere","prompt":"Quando io ___ (chiedere) l’ora al signore, lui non ___ (rispondere) niente.","selects":[{"answer":"ho chiesto","options":["sono chiesto","ho chiesto"]},{"answer":"ha risposto","options":["ha risposto","è risposto"]}],"hintIt":"Chiedere e rispondere si coniugano con avere.","hintRu":"Chiedere и rispondere спрягаются с avere."},
+          {"id":"madre_rimasta","prompt":"Mia madre ___ (rimanere) in ufficio fino alle sette di sera.","answer":"è rimasta","options":["ha rimanuto","è rimasta"],"hintIt":"Rimanere usa essere e ha il participio irregolare rimasto.","hintRu":"Rimanere употребляется с essere и имеет неправильное причастие rimasto."},
+          {"id":"prendere_caffe","prompt":"Prima di partire, noi ___ (prendere) un caffè al bar della stazione.","answer":"abbiamo preso","options":["siamo prenduti","abbiamo preso"],"hintIt":"Prendere usa avere e il participio irregolare è preso.","hintRu":"Prendere употребляется с avere; неправильное причастие — preso."},
+          {"id":"anna_detto","prompt":"Alla fine del film, Anna ___ (dire): «È stato davvero bellissimo!».","answer":"ha detto","options":["è dicata","ha detto"],"hintIt":"Dire usa avere e il participio irregolare è detto.","hintRu":"Dire употребляется с avere; неправильное причастие — detto."},
+          {"id":"tu_femminile_rimasta","prompt":"Perché (tu, femminile) ___ (rimanere) a casa domenica scorsa?","answer":"sei rimasta","options":["sei rimasta","hai rimanuto"],"hintIt":"Rimanere usa essere e il participio concorda con tu femminile.","hintRu":"Rimanere употребляется с essere; причастие согласуется с tu женского рода."}
+        ]
+      },
+      {
+        "id": "messaggio_giornata",
+        "presentation": "email",
+        "emailSubject": "Una giornata davvero piena",
+        "emailSender": "Tu",
+        "emailAddress": "studente",
+        "emailRecipient": "a un amico / a un’amica",
+        "title": "4 · Produzione scritta · Un messaggio a un amico",
+        "instructions": "🇮🇹 Scrivi un messaggio di 70–90 parole a un amico o a un’amica per raccontare una giornata in cui hai fatto molte cose mentre qualcun altro si è riposato. Usa almeno 3 verbi con essere (con l’accordo corretto) e 3 verbi con avere, di cui almeno due irregolari, per esempio fatto, preso, detto, risposto o corso.\n🇷🇺 Напишите сообщение другу или подруге (70–90 слов) о дне, когда вы многое сделали, пока кто-то другой отдыхал. Используйте не менее 3 глаголов с essere (с правильным согласованием) и 3 глаголов с avere, включая не менее 2 неправильных причастий, например fatto, preso, detto, risposto или corso.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"messaggio_amico","prompt":"Il mio messaggio dopo una giornata faticosa","textareaRows":7,"placeholder":"Scrivi qui il tuo messaggio di 70–90 parole…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
