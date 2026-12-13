@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 20, Sessione 2: scelta dell’ausiliare e accordo del participio con essere.">
+  <title>Unità 20 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_020/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u020_s2",
+    "title": "Unità 20 · Sessione 2 · Ausiliare e accordo del participio",
+    "eyebrow": "🕰️ Compiti a casa · Unità 20 · Sessione 2",
+    "instructions": "Scelta dell’ausiliare nel passato prossimo e accordo del participio con essere: forme al maschile e al femminile, al singolare e al plurale.\nВыбор вспомогательного глагола в passato prossimo и согласование причастия с essere: мужской и женский род, единственное и множественное число.",
+    "sections": [
+      {
+        "id": "classifica_ausiliari",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "Classifica i verbi per ausiliare",
+        "instructions": "🇮🇹 Per ogni verbo, scegli l’ausiliare che si usa normalmente nel passato prossimo.\n🇷🇺 Распределите глаголы по вспомогательному глаголу, который обычно используется в passato prossimo.",
+        "items": [
+          {"id":"camminare","prompt":"camminare →","options":[{"value":"avere","label":"avere"},{"value":"essere","label":"essere"}],"answer":"avere","hintIt":"Camminare si usa normalmente con avere.","hintRu":"Camminare обычно используется с avere."},
+          {"id":"arrivare","prompt":"arrivare →","options":[{"value":"avere","label":"avere"},{"value":"essere","label":"essere"}],"answer":"essere","hintIt":"Arrivare richiede essere.","hintRu":"Arrivare требует essere."},
+          {"id":"nuotare","prompt":"nuotare →","options":[{"value":"avere","label":"avere"},{"value":"essere","label":"essere"}],"answer":"avere","hintIt":"Nuotare si usa normalmente con avere.","hintRu":"Nuotare обычно используется с avere."},
+          {"id":"uscire","prompt":"uscire →","options":[{"value":"avere","label":"avere"},{"value":"essere","label":"essere"}],"answer":"essere","hintIt":"Uscire richiede essere.","hintRu":"Uscire требует essere."},
+          {"id":"telefonare","prompt":"telefonare →","options":[{"value":"avere","label":"avere"},{"value":"essere","label":"essere"}],"answer":"avere","hintIt":"Telefonare si usa con avere.","hintRu":"Telefonare используется с avere."},
+          {"id":"rimanere","prompt":"rimanere →","options":[{"value":"avere","label":"avere"},{"value":"essere","label":"essere"}],"answer":"essere","hintIt":"Rimanere richiede essere.","hintRu":"Rimanere требует essere."},
+          {"id":"viaggiare","prompt":"viaggiare →","options":[{"value":"avere","label":"avere"},{"value":"essere","label":"essere"}],"answer":"avere","hintIt":"Viaggiare si usa normalmente con avere.","hintRu":"Viaggiare обычно используется с avere."},
+          {"id":"svegliarsi","prompt":"svegliarsi →","options":[{"value":"avere","label":"avere"},{"value":"essere","label":"essere"}],"answer":"essere","hintIt":"I verbi riflessivi formano il passato prossimo con essere.","hintRu":"Возвратные глаголы образуют passato prossimo с essere."}
+        ]
+      },
+      {
+        "id": "accordo_essere",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "Scegli la desinenza del participio",
+        "instructions": "🇮🇹 Scegli la forma corretta del participio passato con essere: osserva il genere e il numero del soggetto.\n🇷🇺 Выберите правильное окончание причастия с essere, ориентируясь на род и число подлежащего.",
+        "items": [
+          {"id":"ragazze_tornate","prompt":"Ieri sera le ragazze sono ___ dal concerto a mezzanotte.","options":[{"value":"tornato","label":"tornato"},{"value":"tornati","label":"tornati"},{"value":"tornate","label":"tornate"}],"answer":"tornate","hintIt":"Le ragazze è femminile plurale: il participio termina in -e.","hintRu":"Le ragazze — женский род, множественное число: окончание причастия -e."},
+          {"id":"matteo_alzato","prompt":"Stamattina Matteo si è ___ alle sei e mezza.","options":[{"value":"alzato","label":"alzato"},{"value":"alzata","label":"alzata"},{"value":"alzati","label":"alzati"}],"answer":"alzato","hintIt":"Matteo è maschile singolare: usa alzato.","hintRu":"Matteo — мужской род, единственное число: alzato."},
+          {"id":"ragazze_andate","prompt":"Dove siete ___, ragazze?","options":[{"value":"andato","label":"andato"},{"value":"andati","label":"andati"},{"value":"andate","label":"andate"}],"answer":"andate","hintIt":"Il soggetto sottinteso è «voi», cioè le ragazze: femminile plurale.","hintRu":"Подразумевается «voi», то есть девушки: женский род, множественное число."},
+          {"id":"sofia_rimasta","prompt":"La mia amica Sofia è ___ a casa perché aveva la febbre.","options":[{"value":"rimasto","label":"rimasto"},{"value":"rimasta","label":"rimasta"},{"value":"rimaste","label":"rimaste"}],"answer":"rimasta","hintIt":"Sofia è femminile singolare: usa rimasta.","hintRu":"Sofia — женский род, единственное число: rimasta."},
+          {"id":"io_paolo_usciti","prompt":"Ieri io e Paolo siamo ___ presto dall’ufficio.","options":[{"value":"uscito","label":"uscito"},{"value":"usciti","label":"usciti"},{"value":"uscite","label":"uscite"}],"answer":"usciti","hintIt":"Un gruppo misto al plurale concorda al maschile: usciti.","hintRu":"В смешанной группе во множественном числе используется мужской род: usciti."},
+          {"id":"zie_partite","prompt":"Le mie zie sono ___ per Napoli stamattina.","options":[{"value":"partito","label":"partito"},{"value":"partiti","label":"partiti"},{"value":"partite","label":"partite"}],"answer":"partite","hintIt":"Le zie è femminile plurale: usa partite.","hintRu":"Le zie — женский род, множественное число: partite."}
+        ]
+      },
+      {
+        "id": "correggi_ausiliare_accordo",
+        "title": "Correggi l’ausiliare o l’accordo",
+        "instructions": "🇮🇹 In ogni frase c’è un errore nell’ausiliare o nell’accordo del participio. Riscrivi la frase corretta per intero.\n🇷🇺 В каждом предложении есть ошибка во вспомогательном глаголе или согласовании причастия. Перепишите предложение целиком в исправленном виде.",
+        "autoCorrection": "exact",
+        "textareaRows": 2,
+        "items": [
+          {"id":"maria_andata","prompt":"Ieri Maria ha andata in biblioteca con una collega.","answer":"Ieri Maria è andata in biblioteca con una collega.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"studenti_entrati","prompt":"Gli studenti hanno entrati in classe alle nove in punto.","answer":"Gli studenti sono entrati in classe alle nove in punto.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"noi_svegliati","prompt":"Stamattina noi abbiamo svegliati molto tardi.","answer":"Stamattina noi ci siamo svegliati molto tardi.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"marta_comprato","prompt":"La settimana scorsa io sono comprata una giacca nuova.","answer":"La settimana scorsa io (Marta) ho comprato una giacca nuova.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"franco_lucia_tornati","prompt":"Ieri sera Franco e Lucia sono tornate insieme.","answer":"Ieri sera Franco e Lucia sono tornati insieme.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"noi_rimasti","prompt":"Domenica scorsa abbiamo rimasti in giardino tutto il pomeriggio.","answer":"Domenica scorsa siamo rimasti in giardino tutto il pomeriggio.","placeholder":"Riscrivi la frase corretta…"}
+        ]
+      },
+      {
+        "id": "riflessivi_passato_prossimo",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "Completa le mini-battute con i verbi riflessivi",
+        "instructions": "🇮🇹 Completa ogni mini-battuta con il verbo riflessivo al passato prossimo. Fai attenzione all’accordo del participio.\n🇷🇺 Дополните мини-диалоги возвратным глаголом в passato prossimo. Обратите внимание на согласование причастия.",
+        "items": [
+          {"id":"anna_svegliata","prompt":"— Perché sei così stanca, Anna? — Perché stamattina ___ alle cinque! (svegliarsi)","answer":"mi sono svegliata","maxLength":32,"hintIt":"Anna parla di sé: mi sono svegliata. Il participio è femminile singolare.","hintRu":"Анна говорит о себе: mi sono svegliata. Причастие — женский род, единственное число."},
+          {"id":"bambini_divertiti","prompt":"— Ieri i bambini ___ molto alla festa di compleanno. (divertirsi)","answer":"si sono divertiti","maxLength":32,"hintIt":"I bambini è maschile plurale: si sono divertiti.","hintRu":"I bambini — мужской род, множественное число: si sono divertiti."},
+          {"id":"ragazze_addormentate","prompt":"— Ragazze, a che ora ___ ieri sera? (addormentarsi)","answer":"vi siete addormentate","maxLength":32,"hintIt":"Con voi si usa vi siete; ragazze richiede il femminile plurale.","hintRu":"С voi используйте vi siete; ragazze требует женский род, множественное число."},
+          {"id":"marco_vestito","prompt":"— Marco ha avuto fretta e ___ in due minuti. (vestirsi)","answer":"si è vestito","maxLength":32,"hintIt":"Marco è maschile singolare: si è vestito.","hintRu":"Marco — мужской род, единственное число: si è vestito."},
+          {"id":"noi_incontrate","prompt":"— Io e Giulia ___ davanti alla stazione alle 18:00. (incontrarsi)","answer":"ci siamo incontrate","answers":["ci siamo incontrate","ci siamo incontrati"],"maxLength":32,"hintIt":"Sono possibili incontrate (gruppo tutto femminile) e incontrati (gruppo misto).","hintRu":"Возможны incontrate (только женская группа) и incontrati (смешанная группа)."},
+          {"id":"luca_preparato","prompt":"— Tu (Luca) ___ bene per l’esame di domani? (prepararsi)","answer":"ti sei preparato","maxLength":32,"hintIt":"Luca è maschile singolare: ti sei preparato.","hintRu":"Luca — мужской род, единственное число: ti sei preparato."}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

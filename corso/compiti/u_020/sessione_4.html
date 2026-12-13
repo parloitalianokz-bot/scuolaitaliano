@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 20, Sessione 4: negazione, avverbi brevi e stesso.">
+  <title>Unità 20 · Sessione 4</title>
+  <link rel="stylesheet" href="../../u_020/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    .session-gap-input { width: 12rem; max-width: 100%; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-position-gap { width: 5.5rem; flex: 0 0 5.5rem; }
+    .session-gap-input.is-acceptable { border: 2px solid #b17a24; background: #fff4d9; }
+    .session-auto-feedback.is-acceptable { background: #fff4d9; color: #704b12; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u020_s4",
+    "title": "Unità 20 · Sessione 4 · Negazione, avverbi brevi e stesso",
+    "eyebrow": "🕰️ Compiti a casa · Unità 20 · Sessione 4",
+    "instructions": "Negazione e posizione degli avverbi brevi nel passato prossimo; accordo di stesso.\nОтрицание и место кратких наречий в passato prossimo; согласование stesso.",
+    "sections": [
+      {
+        "id": "posizione_avverbi",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "Dove va l’avverbio breve?",
+        "instructions": "🇮🇹 Scegli la frase con il corretto ordine delle parole: considera la posizione dell’avverbio rispetto all’ausiliare e al participio.\n🇷🇺 Выберите вариант с правильным порядком слов (место короткого наречия в passato prossimo).",
+        "items": [
+          {"id":"gia_finito","prompt":"Quale frase è corretta?","options":[{"value":"a","label":"a) Ho già finito il compito."},{"value":"b","label":"b) Ho finito già il compito."}],"answer":"a","hintIt":"Già si colloca normalmente tra l’ausiliare ho e il participio finito.","hintRu":"Già обычно ставится между вспомогательным глаголом ho и причастием finito."},
+          {"id":"appena_arrivato","prompt":"Quale frase è corretta?","options":[{"value":"a","label":"a) Il treno è arrivato appena."},{"value":"b","label":"b) Il treno è appena arrivato."}],"answer":"b","hintIt":"Appena, con il significato di ‘da pochissimo’, precede il participio: è appena arrivato.","hintRu":"Appena в значении «только что» ставится перед причастием: è appena arrivato."},
+          {"id":"mai_visitato","prompt":"Quale frase è corretta?","options":[{"value":"a","label":"a) Non ho mai visitato Venezia."},{"value":"b","label":"b) Non ho visitato mai Venezia."}],"answer":"a","hintIt":"Con non ... mai, mai si mette normalmente tra l’ausiliare e il participio: non ho mai visitato.","hintRu":"В конструкции non ... mai слово mai обычно ставится между вспомогательным глаголом и причастием: non ho mai visitato."},
+          {"id":"sempre_vissuto","prompt":"Quale frase è corretta?","options":[{"value":"a","label":"a) Abbiamo sempre vissuto in questa città."},{"value":"b","label":"b) Abbiamo vissuto sempre in questa città."}],"answer":"a","hintIt":"Sempre si colloca normalmente tra l’ausiliare abbiamo e il participio vissuto.","hintRu":"Sempre обычно ставится между вспомогательным глаголом abbiamo и причастием vissuto."},
+          {"id":"ancora_letto","prompt":"Quale frase è corretta?","options":[{"value":"a","label":"a) Hai ancora non letto il messaggio?"},{"value":"b","label":"b) Non hai ancora letto il messaggio?"}],"answer":"b","hintIt":"La negazione non va prima dell’ausiliare; ancora si mette tra l’ausiliare e il participio.","hintRu":"Отрицание non ставится перед вспомогательным глаголом, а ancora — между вспомогательным глаголом и причастием."},
+          {"id":"appena_usciti","prompt":"Quale frase è corretta?","options":[{"value":"a","label":"a) Sono appena usciti di casa."},{"value":"b","label":"b) Sono usciti appena di casa."}],"answer":"a","hintIt":"Appena precede il participio: sono appena usciti.","hintRu":"Appena ставится перед причастием: sono appena usciti."}
+        ]
+      },
+      {
+        "id": "inserisci_avverbio",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "Inserisci l’avverbio nel punto giusto",
+        "instructions": "🇮🇹 Inserisci nel vuoto l’avverbio indicato tra parentesi.\n🇷🇺 Вставьте слово в скобках в нужное место предложения.",
+        "items": [
+          {"id":"documenti_gia","prompt":"Ho ___ consegnato ___ i documenti ___ in segreteria. (già)","answer":"già","positionSlots":true,"bestSlot":1,"maxLength":12,"hintIt":"Già è accettabile anche in altre posizioni, ma qui la collocazione più naturale è tra l’ausiliare ho e il participio consegnato.","hintRu":"Già возможно и в других позициях, но здесь естественнее всего поставить его между вспомогательным глаголом ho и причастием consegnato."},
+          {"id":"sicilia_mai","prompt":"Non siamo ___ stati ___ in Sicilia ___. (mai)","answer":"mai","positionSlots":true,"bestSlot":1,"maxLength":12,"hintIt":"Con non ... mai, mai è possibile anche dopo il participio o alla fine, ma la posizione più naturale è tra siamo e stati.","hintRu":"В конструкции non ... mai слово mai возможно и после причастия или в конце, но естественнее всего поставить его между siamo и stati."},
+          {"id":"lezione_appena","prompt":"La lezione è ___ cominciata ___ ___. (appena)","answer":"appena","positionSlots":true,"bestSlot":1,"maxLength":12,"hintIt":"Appena nel senso di ‘da pochissimo’ è possibile anche dopo il participio; la posizione più naturale è tra è e cominciata.","hintRu":"Appena в значении «только что» возможно и после причастия; естественнее всего поставить его между è и cominciata."},
+          {"id":"colazione_gia","prompt":"Hai ___ fatto ___ colazione ___? (già)","answer":"già","positionSlots":true,"bestSlot":1,"maxLength":12,"hintIt":"Già può comparire anche dopo il participio o dopo colazione, ma la posizione più naturale è tra hai e fatto.","hintRu":"Già возможно и после причастия или после colazione, но естественнее всего поставить его между hai и fatto."},
+          {"id":"domanda_ancora","prompt":"Non ha ___ risposto ___ alla mia domanda ___. (ancora)","answer":"ancora","positionSlots":true,"bestSlot":1,"maxLength":12,"hintIt":"Non precede l’ausiliare; ancora può stare anche dopo il participio o alla fine, ma la posizione più naturale è tra ha e risposto.","hintRu":"Non ставится перед вспомогательным глаголом; ancora возможно и после причастия или в конце, но естественнее всего поставить его между ha и risposto."},
+          {"id":"team_sempre","prompt":"Ho ___ lavorato ___ con piacere in questo team ___. (sempre)","answer":"sempre","positionSlots":true,"bestSlot":1,"maxLength":12,"hintIt":"Sempre può spostarsi dopo il participio o verso la fine della frase, ma la posizione più naturale è tra ho e lavorato.","hintRu":"Sempre может стоять после причастия или ближе к концу предложения, но естественнее всего поставить его между ho и lavorato."}
+        ]
+      },
+      {
+        "id": "stesso_articoli",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "Completa con articolo o preposizione articolata + stesso",
+        "instructions": "🇮🇹 Inserisci l’articolo o la preposizione articolata e la forma corretta di stesso.\n🇷🇺 Вставьте правильный артикль или слитный предлог и нужную форму слова stesso.",
+        "items": [
+          {"id":"stessa_universita","prompt":"Io e mio fratello studiamo ___ università. (in + stesso)","answer":"nella stessa","maxLength":24,"hintIt":"Università è femminile singolare. In + la diventa nella, e stesso concorda: nella stessa università.","hintRu":"Università — существительное женского рода в единственном числе. In + la дает nella, а stesso согласуется: nella stessa università."},
+          {"id":"stesso_appartamento","prompt":"Anche quest’anno abbiamo prenotato ___ appartamento al mare. (stesso)","answer":"lo stesso","maxLength":24,"hintIt":"Appartamento è maschile singolare: usa l’articolo lo.","hintRu":"Appartamento — существительное мужского рода в единственном числе: используй артикль lo."},
+          {"id":"stesse_scarpe","prompt":"Le due gemelle portano sempre ___ scarpe. (stesso)","answer":"le stesse","maxLength":24,"hintIt":"Scarpe è femminile plurale: servono l’articolo le e la forma stesse.","hintRu":"Scarpe — существительное женского рода во множественном числе: нужны артикль le и форма stesse."},
+          {"id":"stesso_bar","prompt":"Ogni mattina prendiamo il caffè ___ bar vicino all’ufficio. (in + stesso)","answer":"nello stesso","maxLength":24,"hintIt":"Bar è maschile singolare. In + lo diventa nello: nello stesso bar.","hintRu":"Bar — существительное мужского рода в единственном числе. In + lo дает nello: nello stesso bar."},
+          {"id":"stesso_orario","prompt":"I miei colleghi vanno in palestra ___ orario. (a + stesso)","answer":"allo stesso","maxLength":24,"hintIt":"Orario è maschile singolare e richiede lo: a + lo diventa allo, quindi allo stesso orario.","hintRu":"Orario — существительное мужского рода в единственном числе и требует lo: a + lo дает allo, значит allo stesso orario."},
+          {"id":"stessi_libri","prompt":"Abbiamo comprato ___ libri per il corso d’italiano. (stesso)","answer":"gli stessi","maxLength":24,"hintIt":"Libri è maschile plurale: usa gli stessi.","hintRu":"Libri — существительное мужского рода во множественном числе: используйте gli stessi."},
+          {"id":"stesso_parrucchiere","prompt":"Vado sempre ___ parrucchiere da cinque anni. (da + stesso)","answer":"dallo stesso","maxLength":24,"hintIt":"Parrucchiere è maschile singolare e prende lo: da + lo diventa dallo.","hintRu":"Parrucchiere — существительное мужского рода в единственном числе и требует lo: da + lo дает dallo."}
+        ]
+      },
+      {
+        "id": "risposte_negative",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "Rispondi negativamente: non ... mai / non ... ancora",
+        "instructions": "🇮🇹 Completa le risposte negative usando non ... mai oppure non ... ancora. Puoi scegliere una delle formulazioni indicate.\n🇷🇺 Дайте отрицательные ответы, используя конструкцию non ... mai или non ... ancora.",
+        "items": [
+          {"id":"film_non_ancora","prompt":"Hai già visto l’ultimo film di questo regista? → No, ___.","answer":"non l’ho ancora visto","answers":["non l’ho ancora visto","non ho ancora visto questo film","non ho ancora visto l’ultimo film"],"maxLength":64,"hintIt":"Usa non ... ancora. Con il pronome lo, scrivi non l’ho ancora visto; puoi anche ripetere il nome: non ho ancora visto questo film.","hintRu":"Используйте non ... ancora. С местоимением lo: non l’ho ancora visto; можно повторить существительное: non ho ancora visto questo film."},
+          {"id":"firenze_non_mai","prompt":"Siete mai stati a Firenze in primavera? → No, ___.","answer":"non ci siamo mai stati","answers":["non ci siamo mai stati","non ci siamo mai state","non siamo mai stati a Firenze","non siamo mai state a Firenze"],"maxLength":64,"hintIt":"Rispondi con non ... mai. Puoi usare ci: non ci siamo mai stati; oppure ripetere il luogo: non siamo mai stati a Firenze.","hintRu":"Ответьте с non ... mai. Можно использовать ci: non ci siamo mai stati; или повторить место: non siamo mai stati a Firenze."},
+          {"id":"email_non_ancora","prompt":"La segretaria ha già mandato l’email? → No, ___.","answer":"non l’ha ancora mandata","answers":["non l’ha ancora mandata","non ha ancora mandato l’email"],"maxLength":64,"hintIt":"Usa non ... ancora. Con il pronome la, il participio concorda al femminile: non l’ha ancora mandata.","hintRu":"Используйте non ... ancora. С местоимением la причастие согласуется в женском роде: non l’ha ancora mandata."},
+          {"id":"carbonara_non_mai","prompt":"Hai mai provato a cucinare la carbonara? → No, ___.","answer":"non ho mai provato a cucinarla","answers":["non ho mai provato a cucinarla","non ho mai provato a cucinare la carbonara"],"maxLength":64,"hintIt":"Con mai usa non ho mai provato. Puoi unire il pronome la all’infinito: cucinarla.","hintRu":"С mai используйте non ho mai provato. Местоимение la можно присоединить к инфинитиву: cucinarla."},
+          {"id":"affitto_non_ancora","prompt":"I ragazzi hanno già pagato l’affitto di questo mese? → No, ___.","answer":"non l’hanno ancora pagato","answers":["non l’hanno ancora pagato","non hanno ancora pagato l’affitto di questo mese"],"maxLength":72,"hintIt":"Usa non ... ancora. Con il pronome lo: non l’hanno ancora pagato; oppure ripeti l’affitto dopo il participio.","hintRu":"Используйте non ... ancora. С местоимением lo: non l’hanno ancora pagato; или повторите affitto после причастия."},
+          {"id":"fratello_non_mai","prompt":"Tuo fratello è mai venuto in Kazakistan? → No, ___.","answer":"non è mai venuto in Kazakistan","maxLength":64,"hintIt":"Mai va tra l’ausiliare è e il participio venuto: non è mai venuto.","hintRu":"Mai ставится между вспомогательным глаголом è и причастием venuto: non è mai venuto."}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

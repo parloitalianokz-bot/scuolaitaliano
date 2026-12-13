@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 20, Sessione 3: participi passati regolari e irregolari.">
+  <title>Unità 20 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_020/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-blog-word-bank { display: block; margin-top: 10px; padding: 11px 14px; border: 1px solid #d8e3d5; border-radius: 10px; background: #f3f7ef; color: #344b38; font-weight: 700; line-height: 1.55; }
+    .session-blog-word-bank::before { content: "Verbi da usare: "; color: var(--accent); }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { min-height: 44px; max-width: 100%; padding: 8px 34px 8px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background-color: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background-color: #fff0ed; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    .session-gap-input { width: 10rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    #session-section-3 .session-gap-input { width: 12rem; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u020_s3",
+    "title": "Unità 20 · Sessione 3 · Participi passati regolari e irregolari",
+    "eyebrow": "🕰️ Compiti a casa · Unità 20 · Sessione 3",
+    "instructions": "Participi passati regolari in -ato, -uto, -ito e participi irregolari frequenti.\nПричастия прошедшего времени: правильные формы на -ato, -uto, -ito и частотные неправильные формы.",
+    "sections": [
+      {
+        "id": "intruso_famiglie_participi",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "Trova l’intruso nella famiglia del participio",
+        "instructions": "🇮🇹 In ogni gruppo trova il verbo il cui participio passato segue un modello diverso dagli altri. Scrivi l’infinito del verbo intruso.\n🇷🇺 Найдите в каждом ряду глагол, причастие которого образуется не по той же модели, что у остальных. Запишите инфинитив лишнего глагола.",
+        "items": [
+          {"id":"intruso_fare","prompt":"parlare · ascoltare · fare · guardare → ___","answer":"fare","maxLength":20,"hintIt":"Confronta i participi: parlare → parlato, ascoltare → ascoltato e guardare → guardato terminano tutti in -ato. Fare forma fatto, quindi l’intruso è fare.","hintRu":"Сравните причастия: parlare → parlato, ascoltare → ascoltato и guardare → guardato заканчиваются на -ato. У fare причастие fatto, поэтому лишний глагол — fare."},
+          {"id":"intruso_vendere","prompt":"prendere · vendere · spendere · accendere → ___","answer":"vendere","maxLength":20,"hintIt":"Tre participi terminano in -so: prendere → preso, spendere → speso, accendere → acceso. Vendere forma venduto, quindi è l’intruso.","hintRu":"Три причастия заканчиваются на -so: prendere → preso, spendere → speso, accendere → acceso. У vendere форма venduto, поэтому это лишний глагол."},
+          {"id":"intruso_sapere","prompt":"leggere · scrivere · sapere · dire → ___","answer":"sapere","maxLength":20,"hintIt":"Leggere → letto, scrivere → scritto e dire → detto hanno il gruppo -tto. Sapere forma saputo, quindi è l’intruso.","hintRu":"У leggere → letto, scrivere → scritto и dire → detto есть окончание -tto. У sapere причастие saputo, поэтому это лишний глагол."},
+          {"id":"intruso_aprire","prompt":"finire · capire · preferire · aprire → ___","answer":"aprire","maxLength":20,"hintIt":"Finire → finito, capire → capito e preferire → preferito sono regolari in -ito. Aprire forma aperto, quindi è l’intruso.","hintRu":"Finire → finito, capire → capito и preferire → preferito образуют правильные формы на -ito. У aprire форма aperto, поэтому это лишний глагол."},
+          {"id":"intruso_ricevere","prompt":"vincere · ricevere · decidere · ridere → ___","answer":"ricevere","maxLength":20,"hintIt":"Vincere → vinto, decidere → deciso e ridere → riso hanno participi irregolari. Ricevere forma ricevuto secondo il modello regolare in -uto, quindi è l’intruso.","hintRu":"Vincere → vinto, decidere → deciso и ridere → riso имеют неправильные причастия. Ricevere образует правильную форму ricevuto на -uto, поэтому это лишний глагол."},
+          {"id":"intruso_bere","prompt":"potere · avere · dovere · bere → ___","answer":"bere","maxLength":20,"hintIt":"Potere → potuto, avere → avuto e dovere → dovuto seguono il modello in -uto. Bere forma bevuto con il cambiamento della radice, quindi è l’intruso.","hintRu":"Potere → potuto, avere → avuto и dovere → dovuto следуют модели на -uto. У bere форма bevuto с изменением основы, поэтому это лишний глагол."}
+        ]
+      },
+      {
+        "id": "abbina_participi_irregolari",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "shuffleOptions": true,
+        "title": "Abbina infinito e participio passato irregolare",
+        "instructions": "🇮🇹 Per ogni infinito scegli il participio passato irregolare corrispondente.\n🇷🇺 Для каждого инфинитива выберите соответствующее неправильное причастие прошедшего времени.",
+        "options": [
+          {"value":"chiesto","label":"chiesto"},
+          {"value":"aperto","label":"aperto"},
+          {"value":"scritto","label":"scritto"},
+          {"value":"detto","label":"detto"},
+          {"value":"letto","label":"letto"},
+          {"value":"stato","label":"stato"},
+          {"value":"acceso","label":"acceso"},
+          {"value":"deciso","label":"deciso"}
+        ],
+        "items": [
+          {"id":"chiedere_chiesto","prompt":"chiedere →","answer":"chiesto","hintIt":"Chiedere ha il participio irregolare chiesto: non aggiungere semplicemente -uto all’infinito.","hintRu":"У chiedere неправильное причастие chiesto: не образуйте его простым добавлением -uto к инфинитиву."},
+          {"id":"aprire_aperto","prompt":"aprire →","answer":"aperto","hintIt":"Il participio passato di aprire è aperto, non *apruto.","hintRu":"Причастие прошедшего времени от aprire — aperto, а не *apruto."},
+          {"id":"scrivere_scritto","prompt":"scrivere →","answer":"scritto","hintIt":"Scrivere forma scritto: nota il gruppo irregolare -tt-.","hintRu":"Scrivere образует форму scritto: обратите внимание на неправильное сочетание -tt-."},
+          {"id":"dire_detto","prompt":"dire →","answer":"detto","hintIt":"Dire ha il participio irregolare detto, con due t.","hintRu":"У dire неправильное причастие detto с двумя буквами t."},
+          {"id":"leggere_letto","prompt":"leggere →","answer":"letto","hintIt":"Leggere forma letto: nel participio il gruppo -gg- dell’infinito diventa -tt-.","hintRu":"Leggere образует форму letto: сочетание -gg- в инфинитиве меняется на -tt-."},
+          {"id":"essere_stato","prompt":"essere →","answer":"stato","hintIt":"Il participio passato di essere è stato.","hintRu":"Причастие прошедшего времени от essere — stato."},
+          {"id":"accendere_acceso","prompt":"accendere →","answer":"acceso","hintIt":"Accendere forma acceso: il participio termina in -eso, non conserva -nd-.","hintRu":"Accendere образует форму acceso: причастие заканчивается на -eso, сочетание -nd- не сохраняется."},
+          {"id":"decidere_deciso","prompt":"decidere →","answer":"deciso","hintIt":"Decidere ha il participio irregolare deciso, che termina in -iso.","hintRu":"У decidere неправильное причастие deciso, которое заканчивается на -iso."}
+        ]
+      },
+      {
+        "id": "racconto_pioggia",
+        "type": "inline_story",
+        "autoCorrection": "exact",
+        "title": "Completa il racconto di una giornata di pioggia",
+        "postMeta": "Racconto · Passato prossimo",
+        "postWordBank": "accendere · aprire · finire · leggere · preparare · rimanere · scrivere",
+        "postTitle": "Una giornata di pioggia",
+        "instructions": "🇮🇹 Completa il racconto con i verbi al passato prossimo. Per rimanere, sono corrette entrambe le forme: maschile e femminile.\n🇷🇺 Заполните рассказ глаголами в passato prossimo. Для rimanere подходят обе формы: мужского и женского рода.",
+        "items": [
+          {"id":"pioggia_rimanere","prompt":"Ieri ha piovuto tutto il giorno, così io ___ a casa. La mattina ","answer":"sono rimasto","answers":["sono rimasto","sono rimasta"],"maxLength":32,"hintIt":"Con rimanere si usa essere: scrivi sono + rimasto se chi parla è un uomo, oppure sono + rimasta se chi parla è una donna.","hintRu":"С rimanere используется essere: напишите sono + rimasto, если говорит мужчина, или sono + rimasta, если говорит женщина."},
+          {"id":"pioggia_leggere","prompt":"___ un articolo interessante e ","answer":"ho letto","maxLength":24,"hintIt":"Il soggetto sottinteso è io. Leggere vuole avere e ha il participio irregolare letto: completa con ho letto.","hintRu":"Подразумеваемое подлежащее — io. Leggere требует avere и имеет неправильное причастие letto: вставьте ho letto."},
+          {"id":"pioggia_scrivere","prompt":"___ due email di lavoro. A mezzogiorno ","answer":"ho scritto","maxLength":24,"hintIt":"Continua con lo stesso soggetto, io: scrivere vuole avere e il suo participio irregolare è scritto. La forma è ho scritto.","hintRu":"Продолжайте с тем же подлежащим io: scrivere требует avere, а его неправильное причастие — scritto. Нужная форма — ho scritto."},
+          {"id":"pioggia_aprire","prompt":"___ il frigorifero e ","answer":"ho aperto","maxLength":24,"hintIt":"Il soggetto resta io. Aprire si coniuga qui con avere e il participio irregolare è aperto: scrivi ho aperto.","hintRu":"Подлежащее по-прежнему io. Здесь aprire спрягается с avere, а неправильное причастие — aperto: напишите ho aperto."},
+          {"id":"pioggia_preparare","prompt":"___ un’insalata veloce. Il pomeriggio ","answer":"ho preparato","maxLength":28,"hintIt":"Con io usa ho. Preparare è regolare: togli -are e aggiungi -ato, ottenendo preparato. La forma completa è ho preparato.","hintRu":"С io используйте ho. Preparare — правильный глагол: замените -are на -ato, получится preparato. Полная форма — ho preparato."},
+          {"id":"pioggia_accendere","prompt":"___ la lampada sulla scrivania e ","answer":"ho acceso","maxLength":24,"hintIt":"Il soggetto è ancora io, quindi serve ho. Accendere ha il participio irregolare acceso: la forma è ho acceso.","hintRu":"Подлежащее по-прежнему io, поэтому нужно ho. У accendere неправильное причастие acceso: форма — ho acceso."},
+          {"id":"pioggia_finire","prompt":"___ di tradurre un testo.","answer":"ho finito","maxLength":24,"hintIt":"Con io usa ho. Finire è regolare in -ito: il participio è finito. Completa con ho finito.","hintRu":"С io используйте ho. Finire — правильный глагол с окончанием причастия -ito: finito. Вставьте ho finito."}
+        ]
+      },
+      {
+        "id": "micro_trasformazioni_pp",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "Trasforma i verbi al passato prossimo",
+        "instructions": "🇮🇹 Scrivi la forma corretta del passato prossimo per ogni verbo, rispettando il soggetto indicato.\n🇷🇺 Запишите правильную форму passato prossimo каждого глагола с указанным подлежащим.",
+        "items": [
+          {"id":"noi_decidere","prompt":"(noi / decidere) di partire venerdì sera → ___","answer":"abbiamo deciso","maxLength":32,"hintIt":"Con il soggetto noi l’ausiliare avere diventa abbiamo. Decidere ha il participio irregolare deciso: scrivi abbiamo deciso.","hintRu":"С подлежащим noi вспомогательный avere принимает форму abbiamo. У decidere неправильное причастие deciso: напишите abbiamo deciso."},
+          {"id":"commessa_chiedere","prompt":"(la commessa / chiedere) lo scontrino al cliente → ___","answer":"ha chiesto","maxLength":32,"hintIt":"La commessa è singolare, quindi usa ha. Chiedere forma il participio irregolare chiesto: la risposta è ha chiesto.","hintRu":"La commessa стоит в единственном числе, поэтому используйте ha. Chiedere образует неправильное причастие chiesto: ответ — ha chiesto."},
+          {"id":"tu_spegnere","prompt":"(tu / spegnere) la luce prima di uscire? → ___","answer":"hai spento","maxLength":32,"hintIt":"Con tu l’ausiliare avere è hai. Spegnere ha il participio irregolare spento: completa con hai spento.","hintRu":"С tu вспомогательный avere имеет форму hai. У spegnere неправильное причастие spento: вставьте hai spento."},
+          {"id":"viaggio_essere","prompt":"(il viaggio / essere) molto lungo ma piacevole → ___","answer":"è stato","maxLength":32,"hintIt":"Essere usa sé stesso come ausiliare. Il viaggio è singolare; il participio è stato: scrivi è stato.","hintRu":"Глагол essere использует в качестве вспомогательного самого себя. Il viaggio стоит в единственном числе; причастие — stato: напишите è stato."},
+          {"id":"giornalisti_scrivere","prompt":"(i giornalisti / scrivere) molti articoli sull’evento → ___","answer":"hanno scritto","maxLength":32,"hintIt":"I giornalisti è plurale: con avere usa hanno. Scrivere ha il participio irregolare scritto, quindi la forma è hanno scritto.","hintRu":"I giornalisti стоит во множественном числе: с avere используйте hanno. У scrivere неправильное причастие scritto, поэтому форма — hanno scritto."},
+          {"id":"chi_dire","prompt":"(chi / dire) questa cosa? → ___","answer":"ha detto","maxLength":32,"hintIt":"Nella domanda chi è il soggetto e richiede la terza persona singolare: ha. Dire forma detto, quindi scrivi ha detto.","hintRu":"В вопросе chi является подлежащим и требует третьего лица единственного числа: ha. Dire образует форму detto, поэтому напишите ha detto."}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

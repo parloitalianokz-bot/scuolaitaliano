@@ -358,58 +358,121 @@
         row.appendChild(image);
       }
 
-      const sentence = element(isStory ? "span" : "p", isStory ? "" : "session-inline-sentence");
+            const sentence = element(isStory ? "span" : "p", isStory ? "" : "session-inline-sentence");
       const parts = String(item.prompt || "").split("___");
-      sentence.appendChild(document.createTextNode(parts[0]));
-             const input = document.createElement(item.multiline ? "textarea" : "input");
-       input.className = "session-gap-input";
-       if (item.multiline) {
-         input.rows = item.rows || 2;
-         input.classList.add("multiline-answer");
-       } else {
-         input.type = "text";
-       }
-       input.value = current;
-       input.maxLength = item.maxLength || (isStory ? 24 : 8);
-       if (!item.multiline && input.maxLength > 8) input.classList.add("long-answer");
-       input.autocomplete = "off";
-      input.autocapitalize = "off";
-      input.spellcheck = false;
-      input.disabled = !canStudentEdit();
-      input.setAttribute("aria-label", isStory ? `Forma verbale per ${item.id}` : `Preposizione per ${item.place || item.id}`);
-      input.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, input.value.trim()));
-      input.addEventListener("change", () => scheduleAnswerSave(section.id, item.id, input.value.trim(), true));
-      sentence.append(input, document.createTextNode(parts.slice(1).join("___")));
-      row.appendChild(sentence);
-      if (section.autoCorrection) {
+
+      if (item.positionSlots) {
+        let savedPosition = null;
+        try { savedPosition = current ? JSON.parse(current) : null; } catch (_) {}
+        if (!savedPosition || typeof savedPosition !== "object") {
+          savedPosition = current ? { slot: item.bestSlot || 1, value: current } : null;
+        }
+        const inputs = [];
         const feedback = element("p", "session-auto-feedback");
         feedback.setAttribute("role", "status");
         feedback.setAttribute("aria-live", "polite");
         feedback.hidden = true;
-        const check = () => {
-          const value = normalizedForComparison(section, input.value);
-          if (!value) {
-            input.classList.remove("is-correct", "is-incorrect");
+
+        const checkPosition = () => {
+          const activeIndex = inputs.findIndex(slot => slot.value.trim());
+          inputs.forEach(slot => slot.classList.remove("is-correct", "is-incorrect", "is-acceptable"));
+          if (activeIndex < 0) {
             feedback.hidden = true;
+            scheduleAnswerSave(section.id, item.id, "", true);
             return;
           }
-                     const accepted = (item.answers || [item.answer]).filter(Boolean)
-             .map(answer => normalizedForComparison(section, answer));
-           const correct = accepted.includes(value);
-          input.classList.toggle("is-correct", correct);
-          input.classList.toggle("is-incorrect", !correct);
-          feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
-          feedback.textContent = autoFeedbackText(section, item.answer || "", correct, item);
-          feedback.hidden = correct;
+          const entered = inputs[activeIndex].value.trim();
+          const valueMatches = normalizedForComparison(section, entered) === normalizedForComparison(section, item.answer || "");
+          const isBest = activeIndex + 1 === (item.bestSlot || 1);
+          const correct = valueMatches && isBest;
+          inputs[activeIndex].classList.add(correct ? "is-correct" : valueMatches ? "is-acceptable" : "is-incorrect");
+          feedback.className = `session-auto-feedback ${correct ? "is-correct" : valueMatches ? "is-acceptable" : "is-incorrect"}`;
+          feedback.textContent = correct
+            ? "✓ Posizione migliore! / Лучшее место!"
+            : valueMatches
+              ? `🇮🇹 Questa posizione è possibile, ma il posto migliore è tra l’ausiliare e il participio. ${item.hintIt || ""}\n🇷🇺 Это положение возможно, но лучшее место — между вспомогательным глаголом и причастием. ${item.hintRu || ""}`
+              : `🇮🇹 ${item.hintIt || "Inserisci l’avverbio in uno degli spazi."}\n🇷🇺 ${item.hintRu || "Вставьте наречие в один из пропусков."}`;
+          feedback.hidden = false;
+          scheduleAnswerSave(section.id, item.id, JSON.stringify({ slot: activeIndex + 1, value: entered }), true);
         };
-        input.addEventListener("change", check);
-        input.addEventListener("blur", check);
-        input.addEventListener("input", () => {
-          input.classList.remove("is-correct", "is-incorrect");
-          feedback.hidden = true;
-        });
+
+        for (let index = 0; index < 3; index += 1) {
+          sentence.appendChild(document.createTextNode(parts[index] || ""));
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "session-gap-input session-position-gap";
+          input.maxLength = item.maxLength || 12;
+          input.autocomplete = "off";
+          input.autocapitalize = "off";
+          input.spellcheck = false;
+          input.disabled = !canStudentEdit();
+          input.setAttribute("aria-label", `Posizione ${index + 1} per ${item.id}`);
+          if (savedPosition?.slot === index + 1) input.value = savedPosition.value || "";
+          input.addEventListener("input", () => {
+            if (input.value.trim()) inputs.forEach(other => { if (other !== input) other.value = ""; });
+            checkPosition();
+          });
+          input.addEventListener("change", checkPosition);
+          input.addEventListener("blur", checkPosition);
+          inputs.push(input);
+          sentence.appendChild(input);
+        }
+        sentence.appendChild(document.createTextNode(parts[3] || ""));
+        row.appendChild(sentence);
         card.appendChild(feedback);
-        if (current) check();
+        if (savedPosition?.value) checkPosition();
+      } else {
+        sentence.appendChild(document.createTextNode(parts[0]));
+        const input = document.createElement(item.multiline ? "textarea" : "input");
+        input.className = "session-gap-input";
+        if (item.multiline) {
+          input.rows = item.rows || 2;
+          input.classList.add("multiline-answer");
+        } else {
+          input.type = "text";
+        }
+        input.value = current;
+        input.maxLength = item.maxLength || (isStory ? 24 : 8);
+        if (!item.multiline && input.maxLength > 8) input.classList.add("long-answer");
+        input.autocomplete = "off";
+        input.autocapitalize = "off";
+        input.spellcheck = false;
+        input.disabled = !canStudentEdit();
+        input.setAttribute("aria-label", isStory ? `Forma verbale per ${item.id}` : `Preposizione per ${item.place || item.id}`);
+        input.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, input.value.trim()));
+        input.addEventListener("change", () => scheduleAnswerSave(section.id, item.id, input.value.trim(), true));
+        sentence.append(input, document.createTextNode(parts.slice(1).join("___")));
+        row.appendChild(sentence);
+        if (section.autoCorrection) {
+          const feedback = element("p", "session-auto-feedback");
+          feedback.setAttribute("role", "status");
+          feedback.setAttribute("aria-live", "polite");
+          feedback.hidden = true;
+          const check = () => {
+            const value = normalizedForComparison(section, input.value);
+            if (!value) {
+              input.classList.remove("is-correct", "is-incorrect");
+              feedback.hidden = true;
+              return;
+            }
+            const accepted = (item.answers || [item.answer]).filter(Boolean)
+              .map(answer => normalizedForComparison(section, answer));
+            const correct = accepted.includes(value);
+            input.classList.toggle("is-correct", correct);
+            input.classList.toggle("is-incorrect", !correct);
+            feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+            feedback.textContent = autoFeedbackText(section, item.answer || "", correct, item);
+            feedback.hidden = correct;
+          };
+          input.addEventListener("change", check);
+          input.addEventListener("blur", check);
+          input.addEventListener("input", () => {
+            input.classList.remove("is-correct", "is-incorrect");
+            feedback.hidden = true;
+          });
+          card.appendChild(feedback);
+          if (current) check();
+        }
       }
       if (!isStory) card.appendChild(row);
     } else {
@@ -1419,6 +1482,7 @@
         const post = element("article", "session-blog-post");
         const postHeader = element("header", "session-blog-header");
         postHeader.append(element("p", "session-blog-meta", section.postMeta || "Dal diario personale"));
+        if (section.postWordBank) postHeader.append(element("div", "session-blog-word-bank", section.postWordBank));
         postHeader.append(element("h3", "session-blog-title", section.postTitle || section.title));
         const postBody = element("div", "session-blog-body");
         const story = element("p", "session-blog-story");

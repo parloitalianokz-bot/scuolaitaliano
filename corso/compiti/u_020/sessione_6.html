@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 20, Sessione 6: consolidamento globale del passato prossimo.">
+  <title>Unità 20 · Sessione 6</title>
+  <link rel="stylesheet" href="../../u_020/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    .session-gap-input { width: 12rem; max-width: 100%; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-section-2 .session-blog-post {
+      position: relative;
+      width: min(100%, 720px);
+      margin: 20px auto 4px;
+      padding: 32px 34px 38px 76px;
+      overflow: hidden;
+      border: 1px solid #e4ddd2;
+      border-left: 10px solid #8c3b2b;
+      border-radius: 4px 12px 12px 4px;
+      background-color: #fdfbf7;
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #dce4ec 31px, #dce4ec 32px);
+      box-shadow: -5px 0 10px rgba(0,0,0,.06), 0 12px 28px rgba(43,45,38,.12);
+      color: #2c2825;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    #session-section-2 .session-blog-post::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 55px;
+      width: 2px;
+      background: rgba(220,80,80,.4);
+      content: "";
+    }
+    #session-section-2 .session-blog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 5px 12px;
+      margin-bottom: 20px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid rgba(140,59,43,.22);
+    }
+    #session-section-2 .session-blog-meta { margin: 0; color: #8c3b2b; font-size: 1.12rem; font-weight: 700; }
+    #session-section-2 .session-blog-word-bank { flex-basis: 100%; color: #6b635b; font-size: .82rem; font-style: italic; line-height: 1.5; }
+    #session-section-2 .session-blog-title { margin: 4px 0 0; color: #2f5739; font-family: Georgia, 'Times New Roman', serif; font-size: 1.3rem; }
+    #session-section-2 .session-blog-body { min-width: 0; }
+    #session-section-2 .session-blog-story { margin: 0; font-size: 1.08rem; line-height: 2rem; }
+    #session-section-2 .session-blog-gap { display: inline; }
+    #session-section-2 .session-blog-gap .session-gap-input { width: 10.5rem; min-height: 36px; padding: 2px 6px; border-color: #a9bda9; background: rgba(255,255,255,.88); font-family: inherit; font-size: .98rem; }
+    @media (max-width: 540px) {
+      #session-section-2 .session-blog-post { padding: 26px 18px 30px 54px; }
+      #session-section-2 .session-blog-post::before { left: 39px; }
+      #session-section-2 .session-blog-story { font-size: 1rem; line-height: 2rem; }
+      #session-section-2 .session-blog-gap .session-gap-input { width: 9.5rem; }
+    }
+    #session-section-1 .session-chat-sortable { width: min(100%, 650px); margin: 18px auto; overflow: hidden; border: 1px solid #dbe2e8; border-radius: 24px; background: #fff; box-shadow: 0 12px 30px rgba(15,23,42,.12); }
+    #session-section-1 .session-chat-header { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 17px 20px; background: linear-gradient(135deg,#1e293b,#334155); color: #fff; text-align: center; }
+    #session-section-1 .session-chat-title { font-size: 1rem; font-weight: 700; }
+    #session-section-1 .session-chat-meta { color: #cbd5e1; font-size: .82rem; }
+    #session-section-1 .session-sortable-dialogue { display: flex; flex-direction: column; gap: 16px; padding: 20px; background: #f8fafc; }
+    #session-section-1 .session-sortable-turn-chat { display: flex; align-items: flex-end; gap: 9px; width: 100%; padding: 0; border: 0; background: transparent; box-shadow: none; }
+    #session-section-1 .session-sortable-turn-chat.is-self { justify-content: flex-end; }
+    #session-section-1 .session-chat-avatar { display: flex; flex: 0 0 36px; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #3b82f6; color: #fff; font-size: .85rem; font-weight: 800; }
+    #session-section-1 .session-sortable-turn-chat.is-self .session-chat-avatar { order: 3; background: #10b981; }
+    #session-section-1 .session-chat-bubble-content { display: flex; flex: 0 1 78%; flex-direction: column; min-width: 0; }
+    #session-section-1 .session-sortable-turn-chat.is-self .session-chat-bubble-content { order: 2; }
+    #session-section-1 .session-chat-author { margin: 0 0 4px; color: #64748b; font-size: .76rem; font-weight: 700; }
+    #session-section-1 .session-sortable-turn-chat.is-self .session-chat-author { text-align: right; }
+    #session-section-1 .session-sortable-turn-text { margin: 0; padding: 11px 14px; border: 1px solid #e2e8f0; border-radius: 15px 15px 15px 4px; background: #fff; color: #1e293b; font-size: .92rem; font-weight: 500; line-height: 1.5; }
+    #session-section-1 .session-sortable-turn-chat.is-self .session-sortable-turn-text { border-color: #a7f3d0; border-radius: 15px 15px 4px 15px; background: #ecfdf5; }
+    #session-section-1 .session-sortable-turn-chat.is-self .session-sortable-controls { order: 1; }
+    #session-section-1 .session-sortable-controls { display: flex; flex: 0 0 auto; flex-direction: column; gap: 4px; }
+    #session-section-1 .session-sortable-controls button { min-width: 32px; min-height: 32px; padding: 2px; border: 1px solid #dbe2e8; border-radius: 50%; background: #fff; color: #475569; font-size: .9rem; }
+    #session-section-1 .session-sortable-check { display: block; margin: 0 auto 12px; }
+    #session-section-1 .session-sortable-result { margin: 0 20px 18px; padding: 10px 14px; border-radius: 10px; font-weight: 700; line-height: 1.55; white-space: pre-line; }
+    #session-section-1 .session-sortable-result.is-correct { border: 1px solid #267346; background: #e7f4e9; color: #185b35; }
+    #session-section-1 .session-sortable-result.is-incorrect { border: 1px solid #b3443d; background: #fff0ed; color: #842f29; }
+    @media (max-width: 520px) {
+      #session-section-1 .session-chat-sortable { border-radius: 18px; }
+      #session-section-1 .session-sortable-dialogue { gap: 13px; padding: 14px 10px; }
+      #session-section-1 .session-chat-bubble-content { flex-basis: 78%; }
+      #session-section-1 .session-chat-avatar { flex-basis: 32px; width: 32px; height: 32px; }
+      #session-section-1 .session-sortable-turn-chat { gap: 6px; }
+      #session-section-1 .session-sortable-turn-text { padding: 9px 11px; font-size: .87rem; }
+    }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u020_s6",
+    "title": "Unità 20 · Sessione 6 · Consolidamento globale",
+    "eyebrow": "🕰️ Compiti a casa · Unità 20 · Sessione 6",
+    "instructions": "Ripasso integrato del passato prossimo: tempi, ausiliari, participi, pronomi, negazione e produzione personale.\nИтоговое повторение passato prossimo: время, вспомогательные глаголы, причастия, местоимения, отрицание и собственные высказывания.",
+    "sections": [
+      {
+        "id": "quiz_diagnostico",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "Quiz diagnostico misto",
+        "instructions": "🇮🇹 Scegli l’unica forma corretta per completare ogni frase.\n🇷🇺 Выберите единственный правильный вариант для каждого предложения.",
+        "items": [
+          {"id":"rimasti_riunione","prompt":"Ieri sera non ___ a casa, perché abbiamo avuto una riunione.","options":[{"value":"a","label":"siamo rimasti"},{"value":"b","label":"abbiamo rimasti"},{"value":"c","label":"siamo rimaste"}],"answer":"a","hintIt":"Rimanere si coniuga con essere. Per un noi maschile o misto, il participio è rimasti.","hintRu":"Rimanere спрягается с essere. Для noi мужского или смешанного состава причастие — rimasti."},
+          {"id":"riviste_lette","prompt":"Le riviste italiane? Non ___ ancora ___.","options":[{"value":"a","label":"le ho / lette"},{"value":"b","label":"li ho / letti"},{"value":"c","label":"le ho / letto"}],"answer":"a","hintIt":"Le riprende le riviste, femminile plurale: il pronome è le e il participio letto concorda in lette.","hintRu":"Le заменяет le riviste, женский род, множественное число: местоимение le, а причастие letto согласуется в форме lette."},
+          {"id":"stessa_azienda","prompt":"Da dieci anni Giulia e Marco lavorano ___ azienda.","options":[{"value":"a","label":"nella stessa"},{"value":"b","label":"nello stesso"},{"value":"c","label":"alla stessa"}],"answer":"a","hintIt":"Azienda è femminile singolare: in + la diventa nella e stesso diventa stessa.","hintRu":"Azienda — существительное женского рода в единственном числе: in + la дает nella, а stesso принимает форму stessa."},
+          {"id":"negozio_aperto","prompt":"Stamattina il negozio ___ alle nove in punto.","options":[{"value":"a","label":"ha aperto"},{"value":"b","label":"è aperto"},{"value":"c","label":"ha aprito"}],"answer":"a","hintIt":"Qui aprire è transitivo («ha aperto» il negozio) e il participio passato irregolare è aperto.","hintRu":"Здесь aprire — переходный глагол («ha aperto» il negozio), а его неправильное причастие — aperto."},
+          {"id":"luca_notizia","prompt":"Quando ho visto Luca, ___ subito la notizia.","options":[{"value":"a","label":"gli ho detto"},{"value":"b","label":"l’ho detto"},{"value":"c","label":"gli ho dicto"}],"answer":"a","hintIt":"Luca è la persona a cui comunico la notizia: serve il pronome indiretto gli. Il participio irregolare di dire è detto.","hintRu":"Luca — лицо, которому сообщают новость: нужно косвенное местоимение gli. Неправильное причастие от dire — detto."},
+          {"id":"madre_andata","prompt":"Ieri mia madre ___ in centro a fare compere.","options":[{"value":"a","label":"è andata"},{"value":"b","label":"ha andata"},{"value":"c","label":"è andato"}],"answer":"a","hintIt":"Andare vuole essere; con mia madre, femminile singolare, si dice è andata.","hintRu":"Andare требует essere; с mia madre, женский род, единственное число, правильно è andata."},
+          {"id":"sci_montagna","prompt":"Non ___ mai ___ a sciare in montagna.","options":[{"value":"a","label":"siamo / andati"},{"value":"b","label":"abbiamo / andati"},{"value":"c","label":"siamo / andato"}],"answer":"a","hintIt":"Andare vuole essere; con noi maschile o misto il participio è andati. Mai si trova tra ausiliare e participio.","hintRu":"Andare требует essere; с noi мужского или смешанного состава причастие — andati. Mai ставится между вспомогательным глаголом и причастием."},
+          {"id":"bambini_bevuto","prompt":"Prima di dormire, i bambini ___ una tazza di camomilla.","options":[{"value":"a","label":"hanno bevuto"},{"value":"b","label":"sono bevuti"},{"value":"c","label":"hanno beuto"}],"answer":"a","hintIt":"Bere vuole avere e ha il participio irregolare bevuto: i bambini hanno bevuto.","hintRu":"Bere требует avere и имеет неправильное причастие bevuto: i bambini hanno bevuto."}
+        ]
+      },
+      {
+        "id": "riordina_telefonata",
+        "type": "sortable_dialogue",
+        "presentation": "whatsapp",
+        "chatTitle": "📞 Chiamata in corso",
+        "chatMeta": "Davide · Chiara",
+        "verifyOrder": true,
+        "title": "Riordina il mini-dialogo telefonico",
+        "instructions": "🇮🇹 Sposta le battute con le frecce per ricostruire la telefonata, poi verifica l’ordine.\n🇷🇺 Расставьте реплики телефонного разговора с помощью стрелок и проверьте порядок.",
+        "turns": [
+          {"id":"t4","author":"Chiara","avatar":"C","side":"self","text":"Sì, abbiamo fatto una passeggiata e abbiamo comprato un regalo per la laurea di Marco."},
+          {"id":"t1","author":"Davide","avatar":"D","text":"Pronto, Chiara? Ciao, sono Davide! Che hai fatto di bello ieri?"},
+          {"id":"t6","author":"Chiara","avatar":"C","side":"self","text":"Gli abbiamo preso uno zaino da viaggio: secondo me gli piacerà tantissimo!"},
+          {"id":"t2","author":"Chiara","avatar":"C","side":"self","text":"Ciao Davide! Ieri mattina ho lavorato da casa, poi il pomeriggio sono uscita con Elena."},
+          {"id":"t5","author":"Davide","avatar":"D","text":"Che bello! E cosa gli avete preso?"},
+          {"id":"t3","author":"Davide","avatar":"D","text":"Siete andate in centro?"}
+        ],
+        "items": [
+          {"id":"ordine_telefonata","prompt":"Ordine delle sei battute della telefonata","answer":"t1,t2,t3,t4,t5,t6"}
+        ]
+      },
+      {
+        "id": "diario_marta",
+        "type": "inline_story",
+        "autoCorrection": "exact",
+        "title": "Completa il diario di Marta",
+        "postMeta": "Diario · Passato prossimo",
+        "postWordBank": "arrivare · essere · fermarsi · partire · prendere · scegliere · camminare",
+        "postTitle": "Una giornata al lago",
+        "instructions": "🇮🇹 Completa il diario con il passato prossimo. La narratrice è Marta: fai attenzione all’accordo dei participi con essere.\n🇷🇺 Заполните запись в дневнике, используя passato prossimo. Рассказчица — Марта: обратите внимание на согласование причастий с essere.",
+        "items": [
+          {"id":"diario_essere","prompt":"Sabato scorso ___ una giornata speciale! La mattina io e mia sorella ","answer":"è stata","maxLength":24,"hintIt":"Il soggetto è «una giornata», femminile singolare: essere diventa è stata.","hintRu":"Подлежащее — «una giornata», женский род, единственное число: essere принимает форму è stata."},
+          {"id":"diario_partire","prompt":"___ presto per andare al lago. Quando ","answer":"siamo partite","maxLength":28,"hintIt":"Il soggetto è io e mia sorella, un gruppo tutto femminile: partire usa essere e il participio è partite.","hintRu":"Подлежащее — я и моя сестра, женская группа: partire требует essere, причастие — partite."},
+          {"id":"diario_arrivare","prompt":"___, il tempo era splendido. Noi ","answer":"siamo arrivate","maxLength":28,"hintIt":"Arrivare vuole essere; Marta e sua sorella sono un gruppo femminile: siamo arrivate.","hintRu":"Arrivare требует essere; Марта и ее сестра — женская группа: siamo arrivate."},
+          {"id":"diario_camminare","prompt":"___ lungo la riva per due ore e poi ","answer":"abbiamo camminato","maxLength":28,"hintIt":"Camminare vuole avere: con noi si usa abbiamo camminato.","hintRu":"Camminare требует avere: с noi используется abbiamo camminato."},
+          {"id":"diario_fermarsi","prompt":"___ in una piccola osteria. Io ","answer":"ci siamo fermate","maxLength":28,"hintIt":"Fermarsi è riflessivo e vuole essere; il soggetto noi è tutto femminile: ci siamo fermate.","hintRu":"Fermarsi — возвратный глагол, он требует essere; подлежащее noi — женская группа: ci siamo fermate."},
+          {"id":"diario_scegliere","prompt":"___ il pesce alla griglia, mentre mia sorella ","answer":"ho scelto","maxLength":24,"hintIt":"Con io si usa ho; il participio irregolare di scegliere è scelto.","hintRu":"С io используется ho; неправильное причастие от scegliere — scelto."},
+          {"id":"diario_prendere","prompt":"___ un piatto di pasta fatta in casa.","answer":"ha preso","maxLength":24,"hintIt":"Mia sorella è terza persona singolare: ha. Prendere ha il participio irregolare preso.","hintRu":"Mia sorella — третье лицо единственного числа: ha. У prendere неправильное причастие preso."}
+        ]
+      },
+      {
+        "id": "produzione_personale",
+        "type": "open_response",
+        "title": "Preparati al racconto finale: il tuo passato prossimo",
+        "instructions": "🇮🇹 Completa ogni spunto con informazioni vere su di te. Scrivi una frase completa in italiano e controlla ausiliare, participio, accordo e posizione degli avverbi.\n🇷🇺 Дополните каждую подсказку правдивой информацией о себе. Напишите полное предложение по-итальянски и проверьте вспомогательный глагол, причастие, согласование и место наречий.",
+        "items": [
+          {"id":"produzione_colazione","prompt":"Обычно я завтракаю дома, но вчера утром я…\nDi solito faccio colazione a casa, ma ieri mattina…","textareaRows":2,"placeholder":"Completa la frase in italiano…"},
+          {"id":"produzione_negozio","prompt":"Вчера я (не) ходил(а) в магазин и (не) купил(а)…\nIeri (non) sono andato/a al negozio e (non) ho comprato…","textareaRows":2,"placeholder":"Completa la frase in italiano…"},
+          {"id":"produzione_telefonata","prompt":"Вчера вечером я позвонил(а) другу / подруге и…\nIeri sera ho telefonato a un amico / a un’amica e…","textareaRows":2,"placeholder":"Continua la frase in italiano…"},
+          {"id":"produzione_finito","prompt":"На прошлой неделе я уже закончил(а)…\nLa settimana scorsa ho già finito…","textareaRows":2,"placeholder":"Completa la frase in italiano…"},
+          {"id":"produzione_provato","prompt":"Я никогда не пробовал(а)…\nNon ho mai provato…","textareaRows":2,"placeholder":"Completa la frase in italiano…"},
+          {"id":"produzione_letto","prompt":"Вчера я лёг / легла спать в…\nIeri sono andato/a a letto alle…","textareaRows":2,"placeholder":"Completa la frase in italiano…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

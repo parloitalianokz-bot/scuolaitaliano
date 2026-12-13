@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 20, Sessione 1: presente, passato prossimo e ausiliari.">
+  <title>Unità 20 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_020/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 5.5em; text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-word-order-answer { display: flex; flex-wrap: wrap; gap: 8px; min-height: 58px; margin: 10px 0 16px; padding: 12px; border: 2px dashed #a9bda9; border-radius: 12px; background: #f6f8f2; }
+    .session-word-order-answer.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-word-order-answer.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-word-order-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; border: 1px solid #e6d8c6; border-radius: 12px; background: #fffaf2; }
+    .session-word-order-label { margin: 12px 0 6px; font-weight: 700; color: #526454; }
+    button.session-word-order-token { min-height: 40px; padding: 7px 13px; border: 1px solid #b9cbb9; border-radius: 9px; background: white; color: #35483a; font-weight: 600; box-shadow: 0 2px 4px rgba(43,69,46,.07); }
+    button.session-word-order-token.in-answer { border-color: #7e9d80; background: #eaf1e7; color: #284c33; }
+    .session-word-order-controls { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .session-word-order-controls button { min-width: 170px; background: var(--accent); box-shadow: 0 4px 10px rgba(173,96,72,.22); }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u020_s1",
+    "title": "Unità 20 · Sessione 1 · Presente e passato prossimo",
+    "eyebrow": "🕰️ Compiti a casa · Unità 20 · Sessione 1",
+    "instructions": "Contrasto temporale: abitudini e fatti conclusi nel passato. Riconosci i marcatori temporali e ricostruisci il passato prossimo con ausiliare + participio.\nВыберите время по смыслу: привычка или завершённое действие в прошлом. Повторите структуру passato prossimo: вспомогательный глагол + причастие.",
+    "sections": [
+      {
+        "id": "abitudine_o_passato",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "1 · Abitudine o fatto compiuto?",
+        "instructions": "🇷🇺 Выберите форму глагола в зависимости от показателя времени: привычка или завершённое действие в прошлом.",
+        "items": [
+          {"id":"giulia_treno","prompt":"Di solito Giulia ___ il treno delle 8:15.","options":[{"value":"prende","label":"prende"},{"value":"ha preso","label":"ha preso"}],"answer":"prende","hintIt":"«Di solito» indica un’abitudine: usa il presente.","hintRu":"«Di solito» указывает на привычку: используйте presente."},
+          {"id":"museo_scienza","prompt":"Domenica scorsa noi ___ il museo della scienza.","options":[{"value":"visitiamo","label":"visitiamo"},{"value":"abbiamo visitato","label":"abbiamo visitato"}],"answer":"abbiamo visitato","hintIt":"«Domenica scorsa» indica un momento concluso nel passato.","hintRu":"«Domenica scorsa» указывает на завершённое действие в прошлом."},
+          {"id":"nonni_mare","prompt":"Ogni estate i miei nonni ___ due settimane al mare.","options":[{"value":"passano","label":"passano"},{"value":"hanno passato","label":"hanno passato"}],"answer":"passano","hintIt":"«Ogni estate» presenta un’azione abituale.","hintRu":"«Ogni estate» обозначает повторяющееся действие."},
+          {"id":"direttore_ufficio","prompt":"Stamattina il direttore ___ in ufficio con venti minuti di ritardo.","options":[{"value":"arriva","label":"arriva"},{"value":"è arrivato","label":"è arrivato"}],"answer":"è arrivato","hintIt":"Qui «stamattina» indica un fatto già avvenuto; arrivare vuole essere.","hintRu":"Здесь «stamattina» обозначает уже случившееся событие; arrivare образует passato prossimo с essere."},
+          {"id":"marco_pizza","prompt":"Il venerdì sera Marco ___ quasi sempre una pizza.","options":[{"value":"ordina","label":"ordina"},{"value":"ha ordinato","label":"ha ordinato"}],"answer":"ordina","hintIt":"«Quasi sempre» indica un’abitudine.","hintRu":"«Quasi sempre» указывает на привычку."},
+          {"id":"laura_pacco","prompt":"Due giorni fa Laura ___ un pacco importante.","options":[{"value":"riceve","label":"riceve"},{"value":"ha ricevuto","label":"ha ricevuto"}],"answer":"ha ricevuto","hintIt":"«Due giorni fa» colloca l’azione in un momento concluso nel passato.","hintRu":"«Due giorni fa» указывает на завершённое действие в прошлом."}
+        ]
+      },
+      {
+        "id": "abbina_tempi",
+        "type": "inline_gap_fill",
+        "title": "2 · Inbox · Scrivete frasi usando le tracce date",
+        "instructions": "🇮🇹 Per ogni coppia, scrivete due frasi complete usando le tracce: una al presente per descrivere un’abitudine e una al passato prossimo per raccontare un fatto concluso. Separate le frasi con un punto e virgola.\n🇷🇺 Для каждой пары составьте два полных предложения по данным подсказкам: одно в presente для описания привычки и одно в passato prossimo для завершённого действия. Разделите предложения точкой с запятой.",
+        "items": [
+          {"id":"coppia_pulizie","prompt":"Ogni lunedì mattina... / Ieri mattina alle nove... → ___","maxLength":120,"multiline":true,"rows":3},
+          {"id":"coppia_palestra","prompt":"Di solito in palestra... / Sabato scorso in palestra... → ___","maxLength":120,"multiline":true,"rows":3},
+          {"id":"coppia_domenica","prompt":"Spesso la domenica sera... / Ieri sera invece... → ___","maxLength":120,"multiline":true,"rows":3}
+        ]
+      },
+      {
+        "id": "ricostruisci_passato",
+        "type": "word_order",
+        "title": "3 · Anatomia del passato prossimo: ricostruisci le frasi",
+        "instructions": "🇷🇺 Расставьте слова в правильном порядке, чтобы получить предложения в passato prossimo. Нажимайте на слова, чтобы собрать фразу, затем проверьте порядок.",
+        "items": [
+          {"id":"ristorante_nuovo","prompt":"Ieri abbiamo prenotato un nuovo ristorante.","words":["abbiamo","Ieri","un","prenotato","ristorante.","nuovo"],"correctOrder":[1,0,3,2,5,4],"hintIt":"Metti il marcatore temporale all’inizio, poi ausiliare e participio.","hintRu":"Поставьте указатель времени в начало, затем вспомогательный глагол и причастие."},
+          {"id":"chiara_partita","prompt":"Chiara è partita questa mattina presto.","words":["presto.","è","Chiara","partita","mattina","questa"],"correctOrder":[2,1,3,5,4,0],"hintIt":"Con partire si usa essere; il participio concorda con Chiara.","hintRu":"С partire используется essere; причастие согласуется с Chiara."},
+          {"id":"studenti_studiato","prompt":"Gli studenti hanno finito di studiare tardi.","words":["finito","hanno","tardi.","Gli","di","studiare","studenti"],"correctOrder":[3,6,1,0,4,5,2],"hintIt":"Con finire si usa avere: ausiliare + participio.","hintRu":"С finire используется avere: вспомогательный глагол + причастие."},
+          {"id":"regalo_luca","prompt":"Abbiamo comprato un regalo per Luca.","words":["regalo","Abbiamo","per","comprato","Luca.","un"],"correctOrder":[1,3,5,0,2,4],"hintIt":"Ricostruisci il passato prossimo: ausiliare, participio e complementi.","hintRu":"Соберите passato prossimo: вспомогательный глагол, причастие и дополнения."},
+          {"id":"ragazzi_aula","prompt":"I ragazzi sono entrati in aula in silenzio.","words":["entrati","sono","silenzio.","in","aula","I","ragazzi","in"],"correctOrder":[5,6,1,0,3,4,7,2],"hintIt":"Con entrare si usa essere; il participio è al plurale.","hintRu":"С entrare используется essere; причастие стоит во множественном числе."},
+          {"id":"biglietti_treno","prompt":"Hai già stampato i biglietti del treno?","words":["biglietti","Hai","treno?","stampato","del","già","i"],"correctOrder":[1,5,3,6,0,4,2],"hintIt":"Con stampare si usa avere. Ricorda il punto interrogativo finale.","hintRu":"С stampare используется avere. Не забудьте вопросительный знак в конце."}
+        ]
+      },
+      {
+        "id": "ausiliare_passato",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "4 · Completa solo l’ausiliare: avere o essere",
+        "instructions": "🇷🇺 Впишите только нужную форму вспомогательного глагола avere или essere в настоящем времени.",
+        "items": [
+          {"id":"torta_mele","prompt":"Ieri sera io e mia sorella ___ cucinato una torta alle mele.","answer":"abbiamo","maxLength":12,"hintIt":"Il soggetto è «io e mia sorella» (noi); cucinare usa avere.","hintRu":"Подлежащее «я и моя сестра» (noi); с cucinare используется avere."},
+          {"id":"genitori_tornati","prompt":"A che ora ___ tornati i tuoi genitori dalla montagna?","answer":"sono","maxLength":12,"hintIt":"Tornare usa essere; «i tuoi genitori» è plurale.","hintRu":"С tornare используется essere; «i tuoi genitori» — множественное число."},
+          {"id":"tu_dormito","prompt":"Stamattina tu ___ dormito fino a mezzogiorno!","answer":"hai","maxLength":12,"hintIt":"Dormire usa avere; con tu la forma è hai.","hintRu":"С dormire используется avere; с tu форма hai."},
+          {"id":"elena_andata","prompt":"La settimana scorsa Elena ___ andata dal dentista.","answer":"è","maxLength":12,"hintIt":"Andare usa essere; Elena è femminile singolare.","hintRu":"С andare используется essere; Elena — женский род, единственное число."},
+          {"id":"voi_visitato","prompt":"Voi ___ già visitato questa mostra fotografica?","answer":"avete","maxLength":12,"hintIt":"Visitare usa avere; con voi la forma è avete.","hintRu":"С visitare используется avere; с voi форма avete."},
+          {"id":"treno_arrivato","prompt":"Ieri pomeriggio il treno ___ arrivato in perfetto orario.","answer":"è","maxLength":12,"hintIt":"Arrivare usa essere; «il treno» è singolare.","hintRu":"С arrivare используется essere; «il treno» стоит в единственном числе."}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

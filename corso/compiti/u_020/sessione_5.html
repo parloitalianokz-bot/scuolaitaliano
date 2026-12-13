@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 20, Sessione 5: pronomi clitici e accordo del participio.">
+  <title>Unità 20 · Sessione 5</title>
+  <link rel="stylesheet" href="../../u_020/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { min-height: 44px; max-width: 100%; padding: 8px 34px 8px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background-color: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background-color: #fff0ed; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    .session-gap-input { width: 12rem; max-width: 100%; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    #session-section-2 .session-gap-input { width: 28rem; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u020_s5",
+    "title": "Unità 20 · Sessione 5 · Pronomi clitici con il passato prossimo",
+    "eyebrow": "🕰️ Compiti a casa · Unità 20 · Sessione 5",
+    "instructions": "Pronomi clitici diretti e indiretti nel passato prossimo: accordo del participio con lo, la, li, le; nessun accordo con gli, le, mi, ti.\nЛичные местоимения-дополнения в passato prossimo: согласование причастия с прямыми местоимениями lo, la, li, le; без согласования с косвенными gli, le, mi, ti.",
+    "sections": [
+      {
+        "id": "diretto_o_indiretto",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "Pronome diretto o indiretto?",
+        "instructions": "🇮🇹 Scegli la risposta corretta, facendo attenzione alla funzione del pronome e all’accordo del participio.\n🇷🇺 Выберите правильный ответ, обращая внимание на прямое или косвенное дополнение и согласование причастия.",
+        "items": [
+          {"id":"mele_comprate","prompt":"— Hai comprato le mele al mercato? — Sì, ___ stamattina.","options":[{"value":"a","label":"a) le ho comprate"},{"value":"b","label":"b) li ho comprati"},{"value":"c","label":"c) gli ho comprato"}],"answer":"a","hintIt":"Le riprende le mele: è un pronome diretto femminile plurale, quindi il participio concorda: comprate.","hintRu":"Le заменяет le mele: это прямое местоимение женского рода множественного числа, поэтому причастие согласуется: comprate."},
+          {"id":"anna_parlato","prompt":"— Hai parlato con Anna ieri? — Sì, ___ al telefono per dieci minuti.","options":[{"value":"a","label":"a) l’ho parlata"},{"value":"b","label":"b) le ho parlato"},{"value":"c","label":"c) la ho parlato"}],"answer":"b","hintIt":"Parlare con una persona richiede la preposizione a: con Anna → le. È un pronome indiretto, quindi parlato non cambia.","hintRu":"Parlare с человеком употребляется с предлогом a: con Anna → le. Это косвенное местоимение, поэтому причастие parlato не меняется."},
+          {"id":"occhiali_messi","prompt":"— Dove hai messo i miei occhiali? — ___ sul tavolo in cucina.","options":[{"value":"a","label":"a) Li ho messi"},{"value":"b","label":"b) Le ho messe"},{"value":"c","label":"c) Gli ho messo"}],"answer":"a","hintIt":"Li sostituisce i miei occhiali: pronome diretto maschile plurale; il participio diventa messi.","hintRu":"Li заменяет i miei occhiali: прямое местоимение мужского рода множественного числа; причастие принимает форму messi."},
+          {"id":"marco_risposto","prompt":"— Hai risposto a Marco? — No, non ___ ancora ___.","options":[{"value":"a","label":"a) l’ho / risposto"},{"value":"b","label":"b) gli ho / risposto"},{"value":"c","label":"c) lo ho / risposto"}],"answer":"b","hintIt":"Rispondere a qualcuno richiede un pronome indiretto: a Marco → gli. Il participio resta risposto.","hintRu":"Rispondere a qualcuno требует косвенного местоимения: a Marco → gli. Причастие остается risposto."},
+          {"id":"lettera_spedita","prompt":"— Avete già spedito la lettera? — Sì, ___ ieri pomeriggio.","options":[{"value":"a","label":"a) l’abbiamo spedita"},{"value":"b","label":"b) le abbiamo spedite"},{"value":"c","label":"c) l’abbiamo spedito"}],"answer":"a","hintIt":"La riprende la lettera: è un pronome diretto femminile singolare e il participio concorda: spedita.","hintRu":"La заменяет la lettera: это прямое местоимение женского рода единственного числа, причастие согласуется: spedita."},
+          {"id":"luisa_offerto","prompt":"— Chi ha offerto il caffè a Luisa? — ___ Matteo!","options":[{"value":"a","label":"a) L’ha offerta"},{"value":"b","label":"b) Le ha offerto"},{"value":"c","label":"c) Gli ha offerto"}],"answer":"b","hintIt":"A Luisa è un complemento indiretto: si usa le. Il participio offerto concorda con il caffè, non con Luisa.","hintRu":"A Luisa — косвенное дополнение, поэтому используется le. Причастие offerto согласуется с il caffè, а не с Luisa."}
+        ]
+      },
+      {
+        "id": "clitici_e_accordo",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "inlineSelects": true,
+        "title": "Completa con il pronome diretto e il participio concordato",
+        "instructions": "🇮🇹 Scegli il pronome diretto e la forma corretta del participio per completare ogni dialogo.\n🇷🇺 Выберите прямое местоимение и правильную форму причастия, чтобы завершить каждый диалог.",
+        "items": [
+          {"id":"chiavi_lasciate","prompt":"— Dove sono le chiavi di casa? — ___ ho ___ dentro la borsa.","selects":[{"answer":"le","options":[{"value":"gli","label":"gli"},{"value":"le","label":"le"},{"value":"la","label":"la"}]},{"answer":"lasciate","options":[{"value":"lasciato","label":"lasciato"},{"value":"lasciate","label":"lasciate"},{"value":"lasciati","label":"lasciati"}]}],"hintIt":"Le chiavi è femminile plurale: usa le e concorda il participio al femminile plurale: lasciate.","hintRu":"Le chiavi — женский род, множественное число: используйте le и согласуйте причастие в женском роде множественного числа: lasciate."},
+          {"id":"libro_finito","prompt":"— Hai letto il libro che ti ho prestato? — Sì, ___ ho ___ ieri sera!","selects":[{"answer":"l’","options":[{"value":"la","label":"la"},{"value":"l’","label":"l’ (lo)"},{"value":"gli","label":"gli"}]},{"answer":"finito","options":[{"value":"finita","label":"finita"},{"value":"finiti","label":"finiti"},{"value":"finito","label":"finito"}]}],"hintIt":"Il libro è maschile singolare: lo davanti a ho si elide in l’; il participio è finito.","hintRu":"Il libro — мужской род, единственное число: lo перед ho сокращается до l’; причастие — finito."},
+          {"id":"giulia_chiamate","prompt":"— Avete invitato anche Giulia e Chiara? — Sì, ___ abbiamo ___ stamattina.","selects":[{"answer":"le","options":[{"value":"gli","label":"gli"},{"value":"le","label":"le"},{"value":"li","label":"li"}]},{"answer":"chiamate","options":[{"value":"chiamato","label":"chiamato"},{"value":"chiamate","label":"chiamate"},{"value":"chiamati","label":"chiamati"}]}],"hintIt":"Giulia e Chiara è femminile plurale: usa le e il participio chiamate.","hintRu":"Giulia e Chiara — женский род, множественное число: используйте le и причастие chiamate."},
+          {"id":"biscotti_mangiati","prompt":"— Chi ha mangiato tutti i biscotti? — ___ ha ___ mio fratello!","selects":[{"answer":"li","options":[{"value":"le","label":"le"},{"value":"li","label":"li"},{"value":"gli","label":"gli"}]},{"answer":"mangiati","options":[{"value":"mangiate","label":"mangiate"},{"value":"mangiato","label":"mangiato"},{"value":"mangiati","label":"mangiati"}]}],"hintIt":"I biscotti è maschile plurale: il pronome è li e il participio concorda: mangiati.","hintRu":"I biscotti — мужской род, множественное число: местоимение li, причастие согласуется: mangiati."},
+          {"id":"macchina_lavata","prompt":"— Hai già lavato la macchina? — No, non ___ ho ancora ___.","selects":[{"answer":"l’","options":[{"value":"lo","label":"lo"},{"value":"le","label":"le"},{"value":"l’","label":"l’ (la)"}]},{"answer":"lavata","options":[{"value":"lavate","label":"lavate"},{"value":"lavata","label":"lavata"},{"value":"lavato","label":"lavato"}]}],"hintIt":"La macchina è femminile singolare: la davanti a ho si elide in l’; il participio concorda: lavata.","hintRu":"La macchina — женский род, единственное число: la перед ho сокращается до l’; причастие согласуется: lavata."},
+          {"id":"guanti_trovati","prompt":"— Dove hai trovato questi guanti? — ___ ho ___ vicino all’ingresso.","selects":[{"answer":"li","options":[{"value":"gli","label":"gli"},{"value":"li","label":"li"},{"value":"le","label":"le"}]},{"answer":"trovati","options":[{"value":"trovato","label":"trovato"},{"value":"trovati","label":"trovati"},{"value":"trovate","label":"trovate"}]}],"hintIt":"Questi guanti è maschile plurale: usa li e concorda il participio: trovati.","hintRu":"Questi guanti — мужской род, множественное число: используйте li и согласуйте причастие: trovati."}
+        ]
+      },
+      {
+        "id": "correggi_accordo_pronomi",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "Correggi l’errore di accordo o di pronome",
+        "instructions": "🇮🇹 Riscrivi correttamente ogni frase: correggi l’accordo del participio o la scelta del pronome.\n🇷🇺 Исправьте каждое предложение: исправьте согласование причастия или выбор местоимения.",
+        "items": [
+          {"id":"foto_stampate","prompt":"Le foto delle vacanze? Le ho stampato ieri. → ___","answer":"Le ho stampate ieri","maxLength":60,"hintIt":"Le riprende le foto, femminile plurale: il participio deve essere stampate.","hintRu":"Le заменяет le foto, женский род, множественное число: причастие должно быть stampate."},
+          {"id":"sofia_salutata","prompt":"Ho incontrato Sofia e le ho salutata subito. → ___","answer":"Ho incontrato Sofia e l’ho salutata subito","answers":["Ho incontrato Sofia e l’ho salutata subito","Ho incontrato Sofia e le ho detto ciao subito"],"maxLength":80,"hintIt":"Sofia è l’oggetto diretto di salutare: usa l’ e concorda salutata. In alternativa: le ho detto ciao.","hintRu":"Sofia — прямое дополнение при salutare: используйте l’ и согласуйте salutata. Возможен вариант: le ho detto ciao."},
+          {"id":"documenti_controllati","prompt":"I documenti sono pronti: li abbiamo controllato stamattina. → ___","answer":"I documenti sono pronti: li abbiamo controllati stamattina","maxLength":80,"hintIt":"Li riprende i documenti, maschile plurale: scrivi controllati.","hintRu":"Li заменяет i documenti, мужской род, множественное число: напишите controllati."},
+          {"id":"madre_chiesto","prompt":"Ho telefonato a mia madre e l’ho chiesto un consiglio. → ___","answer":"Ho telefonato a mia madre e le ho chiesto un consiglio","maxLength":80,"hintIt":"Chiedere qualcosa a qualcuno: a mia madre è complemento indiretto, quindi usa le; chiesto non cambia.","hintRu":"Chiedere qualcosa a qualcuno: a mia madre — косвенное дополнение, поэтому используйте le; chiesto не меняется."},
+          {"id":"torta_finita","prompt":"La torta era buonissima e l’abbiamo finito in cinque minuti. → ___","answer":"La torta era buonissima e l’abbiamo finita in cinque minuti","maxLength":80,"hintIt":"La riprende la torta, femminile singolare: il participio è finita.","hintRu":"La заменяет la torta, женский род, единственное число: причастие — finita."},
+          {"id":"studenti_conosciuti","prompt":"Hai visto i nuovi studenti? Sì, le ho conosciute oggi. → ___","answer":"Hai visto i nuovi studenti? Sì, li ho conosciuti oggi","maxLength":80,"hintIt":"I nuovi studenti è maschile plurale: usa li e conosciuti.","hintRu":"I nuovi studenti — мужской род, множественное число: используйте li и conosciuti."}
+        ]
+      },
+      {
+        "id": "abbina_domande_risposte",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "shuffleOptions": true,
+        "title": "Abbina domanda e risposta",
+        "instructions": "🇮🇹 Per ogni domanda scegli la risposta corrispondente con il pronome diretto o indiretto corretto.\n🇷🇺 Для каждого вопроса выберите подходящий ответ с правильным прямым или косвенным местоимением.",
+        "options": [
+          {"value":"camera","label":"Sì, l’ho prenotata online ieri sera."},
+          {"value":"amici","label":"Sì, gli ho scritto una lunga email."},
+          {"value":"scarpe","label":"Le ho comprate in un negozio in centro."},
+          {"value":"sara","label":"Sì, le ho spiegato tutto con calma."},
+          {"value":"bagagli","label":"Sì, li abbiamo preparati stamattina."},
+          {"value":"tecnico","label":"Sì, l’ho chiamato un’ora fa."}
+        ],
+        "items": [
+          {"id":"match_camera","prompt":"Hai già prenotato la camera d’albergo?","answer":"camera","hintIt":"La camera è femminile singolare: l’ho prenotata.","hintRu":"La camera — женский род, единственное число: l’ho prenotata."},
+          {"id":"match_amici","prompt":"Hai già scritto ai tuoi amici italiani?","answer":"amici","hintIt":"Scrivere a qualcuno richiede un pronome indiretto: ai tuoi amici → gli.","hintRu":"Scrivere a qualcuno требует косвенного местоимения: ai tuoi amici → gli."},
+          {"id":"match_scarpe","prompt":"Dove hai comprato queste scarpe?","answer":"scarpe","hintIt":"Queste scarpe è femminile plurale: le ho comprate.","hintRu":"Queste scarpe — женский род, множественное число: le ho comprate."},
+          {"id":"match_sara","prompt":"Hai spiegato l’esercizio a Sara?","answer":"sara","hintIt":"A Sara è un complemento indiretto: si usa le; spiegato non cambia.","hintRu":"A Sara — косвенное дополнение: используйте le; spiegato не меняется."},
+          {"id":"match_bagagli","prompt":"Avete già preparato i bagagli?","answer":"bagagli","hintIt":"I bagagli è maschile plurale: li abbiamo preparati.","hintRu":"I bagagli — мужской род, множественное число: li abbiamo preparati."},
+          {"id":"match_tecnico","prompt":"Hai già chiamato il tecnico?","answer":"tecnico","hintIt":"Il tecnico è maschile singolare: l’ho chiamato.","hintRu":"Il tecnico — мужской род, единственное число: l’ho chiamato."}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
