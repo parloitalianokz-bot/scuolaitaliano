@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 21, Sessione 1: collocazioni della gita e sequenza temporale.">
+  <title>Unità 21 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_021/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    #session-section-1 .session-blog-post {
+      position: relative;
+      width: min(100%, 760px);
+      margin: 20px auto 4px;
+      padding: 26px 32px 0;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 28px rgba(30,41,59,.10);
+      color: #1e293b;
+      font-family: 'Segoe UI', Inter, system-ui, sans-serif;
+    }
+    #session-section-1 .session-blog-kicker {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 4px 12px;
+      border: 1px solid #a7f3d0;
+      border-radius: 20px;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    #session-section-1 .session-blog-title { margin: 0 0 10px; color: #0f172a; font-family: inherit; font-size: clamp(1.55rem,4vw,2rem); line-height: 1.25; }
+    #session-section-1 .session-blog-subtitle, #session-section-1 .session-blog-byline { margin: 0 0 16px; color: #64748b; font-size: 1rem; }
+    #session-section-1 .session-blog-body { min-width: 0; }
+    #session-section-1 .session-blog-body::before {
+      content: "🌅  Da Almaty al lago di Issyk · diario di viaggio";
+      display: flex;
+      min-height: 145px;
+      align-items: center;
+      justify-content: center;
+      margin: 0 -32px 24px;
+      padding: 20px;
+      background: linear-gradient(120deg,#e0f2fe 0%,#f0fdf4 52%,#fef2f2 100%);
+      color: #475569;
+      font-size: 1rem;
+      font-style: italic;
+      text-align: center;
+    }
+    #session-section-1 .session-blog-body .session-item { margin: 0 -32px; padding: 24px 32px 30px; border: 0; border-top: 1px solid #e2e8f0; border-radius: 0; background: #f8fafc; }
+    #session-section-1 .session-prompt { font-size: 1.1rem; }
+    #session-section-1 .session-order-block { grid-template-columns: minmax(0,1fr) auto; gap: 18px; align-items: center; padding: 16px 18px; font-size: 1.1rem; line-height: 1.55; }
+    #session-section-1 .session-order-block > span { min-width: 0; }
+    #session-section-1 .session-order-controls { justify-self: end; gap: 8px; }
+    #session-section-1 .session-order-controls button { flex: 0 0 48px; width: 48px; min-width: 48px; min-height: 48px; padding: 6px; font-size: 1.25rem; }
+    #session-section-1 .session-order-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+    @media (max-width: 520px) {
+      #session-section-1 .session-blog-post { padding: 22px 20px 0; }
+      #session-section-1 .session-blog-body::before { min-height: 120px; margin: 0 -20px 18px; }
+      #session-section-1 .session-blog-body .session-item { margin: 0 -20px; padding: 18px 20px 24px; }
+      #session-section-1 .session-order-block { grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 12px; font-size: 1rem; }
+      #session-section-1 .session-order-controls button { flex-basis: 44px; width: 44px; min-width: 44px; min-height: 44px; }
+    }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 5.5em; text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-word-order-answer { display: flex; flex-wrap: wrap; gap: 8px; min-height: 58px; margin: 10px 0 16px; padding: 12px; border: 2px dashed #a9bda9; border-radius: 12px; background: #f6f8f2; }
+    .session-word-order-answer.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-word-order-answer.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-word-order-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; border: 1px solid #e6d8c6; border-radius: 12px; background: #fffaf2; }
+    .session-word-order-label { margin: 12px 0 6px; font-weight: 700; color: #526454; }
+    button.session-word-order-token { min-height: 40px; padding: 7px 13px; border: 1px solid #b9cbb9; border-radius: 9px; background: white; color: #35483a; font-weight: 600; box-shadow: 0 2px 4px rgba(43,69,46,.07); }
+    button.session-word-order-token.in-answer { border-color: #7e9d80; background: #eaf1e7; color: #284c33; }
+    .session-word-order-controls { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .session-word-order-controls button { min-width: 170px; background: var(--accent); box-shadow: 0 4px 10px rgba(173,96,72,.22); }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u021_s1",
+    "title": "Unità 21 · Sessione 1 · Collocazioni della gita e sequenza temporale",
+    "eyebrow": "🌊 Compiti a casa · Unità 21 · Sessione 1",
+    "instructions": "Da svolgere dopo la Lezione 1: lettura/video ed Esercizio A. Ripassa le collocazioni della gita, la sequenza degli eventi e i connettivi temporali.\nВыполните после Урока 1: чтения/видео и упражнения A. Повторите выражения о поездке, последовательность событий и временные связки.",
+    "sections": [
+      {
+        "id": "collocazioni_gita",
+        "type": "select_match",
+        "shuffleOptions": false,
+        "title": "1 · Abbinamento · Collocazioni della gita",
+        "instructions": "🇮🇹 Abbina ogni espressione alla definizione corretta.\n🇷🇺 Соотнесите каждое выражение с подходящим значением.",
+        "options": [
+          {"value":"nuotare al mare o al lago","label":"nuotare al mare o al lago"},
+          {"value":"camminare in centro osservando i negozi senza comprare per forza","label":"camminare in centro osservando i negozi senza comprare per forza"},
+          {"value":"stendersi in spiaggia per abbronzarsi","label":"stendersi in spiaggia per abbronzarsi"},
+          {"value":"andare a letto immediatamente perché si è molto stanchi","label":"andare a letto immediatamente perché si è molto stanchi"},
+          {"value":"fare una breve passeggiata rilassante","label":"fare una breve passeggiata rilassante"},
+          {"value":"fare un breve viaggio di svago fuori città","label":"fare un breve viaggio di svago fuori città"}
+        ],
+        "items": [
+          {"id":"fare_due_passi","prompt":"fare due passi","answer":"fare una breve passeggiata rilassante","hintRu":"Это короткая спокойная прогулка."},
+          {"id":"prendere_il_sole","prompt":"prendere il sole","answer":"stendersi in spiaggia per abbronzarsi","hintRu":"Подумайте, что делают, лёжа на пляже, чтобы загореть."},
+          {"id":"fare_il_bagno","prompt":"fare il bagno","answer":"nuotare al mare o al lago","hintRu":"В этом контексте речь идёт о том, чтобы войти в воду и плавать."},
+          {"id":"fare_una_gita","prompt":"fare una gita","answer":"fare un breve viaggio di svago fuori città","hintRu":"Это короткая поездка для отдыха или посещения места, часто за пределами города."},
+          {"id":"guardare_vetrine","prompt":"guardare le vetrine","answer":"camminare in centro osservando i negozi senza comprare per forza","hintRu":"Рассматривают товары в витринах, даже если ничего не покупают."},
+          {"id":"subito_dormire","prompt":"andare subito a dormire","answer":"andare a letto immediatamente perché si è molto stanchi","hintRu":"Подумайте, что делают, когда очень устали и сразу ложатся спать."}
+        ]
+      },
+      {
+        "id": "sequenza_giornata",
+        "type": "order_blocks",
+        "presentation": "blog",
+        "blogKicker": "Diario di viaggio · Kirghizistan",
+        "blogTitle": "Una giornata al lago di Issyk",
+        "blogSubtitle": "Dall’alba al giorno dopo: ricostruisci il racconto della gita.",
+        "shuffleBlocks": true,
+        "hideBlockNumbers": true,
+        "title": "2 · Riordino logico · Una giornata al lago di Issyk",
+        "instructions": "🇮🇹 Metti gli eventi in ordine cronologico, dalla partenza all’alba al giorno dopo. Sposta i blocchi con le frecce e poi verifica l’ordine.\n🇷🇺 Расположите события по времени: от раннего выезда до следующего дня. Перемещайте блоки стрелками и проверьте порядок.",
+        "items": [
+          {"id":"giornata_issyk","prompt":"Ordina le sei azioni della gita:","blocks":[
+            "Appena siamo arrivati al lago, abbiamo fatto una passeggiata lungo la riva.",
+            "Il giorno dopo, lunedì mattina, siamo tornati al lavoro.",
+            "Siamo partiti da Almaty alle sei e mezza di mattina.",
+            "La sera siamo tornati in città molto stanchi ma contenti.",
+            "A mezzogiorno abbiamo mangiato qualcosa all’aperto.",
+            "Nel pomeriggio abbiamo scattato molte foto e ci siamo riposati."
+          ],"correctOrder":[2,0,4,5,3,1],"hintIt":"Partite dall’orario di partenza; poi considerate l’arrivo, il pranzo, il pomeriggio, il rientro serale e il lunedì mattina.","hintRu":"Начните со времени отправления, затем расположите прибытие, обед, события дня, вечернее возвращение и утро понедельника."}
+        ]
+      },
+      {
+        "id": "connettivi_temporali",
+        "type": "select_match",
+        "inlineSelects": true,
+        "shuffleOptions": true,
+        "autoCorrection": "color-feedback",
+        "title": "3 · Connettivi temporali · Scegli la parola adatta",
+        "instructions": "🇮🇹 Completa ogni frase scegliendo il connettivo più adatto dal menu a tendina.\n🇷🇺 Дополните каждое предложение, выбрав подходящую временную связку из выпадающего списка.",
+        "items": [
+          {"id":"arrivo_spiaggia","prompt":"___ sono arrivati in spiaggia, hanno tolto le scarpe e sono corsi verso l’acqua.","answer":"appena","options":[{"value":"appena","label":"Appena"},{"value":"tardi","label":"Tardi"},{"value":"dopo","label":"Dopo"}],"hintRu":"Действие происходит сразу после прибытия на пляж: «как только»."},
+          {"id":"ragazzi_ragazze","prompt":"I ragazzi erano in centro; ___, le ragazze preparavano il pranzo a casa.","answer":"intanto","options":[{"value":"intanto","label":"intanto"},{"value":"appena","label":"appena"},{"value":"subito","label":"subito"}],"hintRu":"Два действия происходят одновременно: «тем временем»."},
+          {"id":"stanchi_dormire","prompt":"Erano molto stanchi e sono andati ___ a dormire.","answer":"subito","options":[{"value":"subito","label":"subito"},{"value":"appena","label":"appena"},{"value":"dopo","label":"dopo"}],"hintRu":"Из-за усталости они легли спать немедленно: «сразу»."},
+          {"id":"dopo_cena","prompt":"___ cena sono usciti per bere qualcosa al bar.","answer":"dopo","options":[{"value":"dopo","label":"Dopo"},{"value":"appena","label":"Appena"},{"value":"intanto","label":"Intanto"}],"hintRu":"Перед существительным «cena» употребляется «после»."},
+          {"id":"rientro_tardi","prompt":"Sono rientrati a casa molto ___, verso le quattro di notte.","answer":"tardi","options":[{"value":"tardi","label":"tardi"},{"value":"subito","label":"subito"},{"value":"appena","label":"appena"}],"hintRu":"Четыре часа ночи — очень позднее время."},
+          {"id":"giorno_dopo","prompt":"La gita è finita domenica sera; ___, lunedì, sono tornati al lavoro.","answer":"il giorno dopo","options":[{"value":"il giorno dopo","label":"il giorno dopo"},{"value":"subito","label":"subito"},{"value":"intanto","label":"intanto"}],"hintRu":"Понедельник наступает после воскресенья: «на следующий день»."}
+        ]
+      },
+      {
+        "id": "post_viaggio",
+        "title": "4 · Produzione scritta · Un post di viaggio",
+        "instructions": "🇮🇹 Scrivi un breve post di 60–80 parole per raccontare una gita di un giorno che hai fatto o che immagini di fare al mare o al lago. Usa almeno quattro espressioni tra: partire presto, appena, fare una passeggiata, prendere il sole, fare il bagno, tornare tardi, il giorno dopo.\n🇷🇺 Напишите короткий пост (60–80 слов) о поездке на один день, которую вы совершили или представляете себе: на море или озеро. Используйте не менее четырёх выражений из списка: partire presto, appena, fare una passeggiata, prendere il sole, fare il bagno, tornare tardi, il giorno dopo.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"post_gita","prompt":"Il mio post sulla gita","textareaRows":7,"placeholder":"Scrivi qui il tuo post di 60–80 parole…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
