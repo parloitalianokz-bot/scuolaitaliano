@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 21 — crea dialoghi in coppia sul viaggio, usando il passato prossimo.">
+  <title>Unità 21 — Una gita al mare · Esercizio F</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/speech-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .teacher-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; padding: 13px 16px; border: 1px solid #d8e5d8; border-radius: 15px; background: rgba(255, 254, 250, .96); box-shadow: 0 6px 18px rgba(43, 69, 46, .04); }
+    .teacher-controls[hidden] { display: none !important; }
+    .assignment-field { display: grid; gap: 6px; color: var(--primary-dark); font-size: .9rem; font-weight: 800; }
+    .assignment-select { width: 100%; min-height: 42px; padding: 7px 12px; border: 1px solid #d8e5d8; border-radius: 10px; background: #fff; color: var(--text); font: inherit; } 
+    .s2s-chat-avatars { display: flex; align-items: center; padding-left: 5px; }
+         .s2s-chat-avatars .s2s-chat-avatar { width: auto; min-width: 38px; height: 32px; margin-left: -5px; padding: 0 10px; border: 2px solid #fff; border-radius: 999px; color: #315b3d; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+    .bubble-speaker { display: flex; align-items: center; gap: 6px; }
+    .bubble-speaker-avatar { display: inline-grid; flex: 0 0 24px; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: #d8e7d5; color: #315b3d; font-size: .68rem; font-weight: 800; } 
+    .card { margin-bottom: 24px; padding: clamp(18px, 4vw, 30px); border: 1px solid var(--border); border-radius: 26px; background: var(--card-bg); box-shadow: 0 22px 60px rgba(43, 69, 46, .11); }
+    .dialogue-slide[hidden] { display: none; }
+    .person-header { padding-bottom: 12px; border-bottom: 1px solid #eef2ee; }
+    .person-title { color: var(--primary-dark); font-size: 1.08rem; font-weight: 800; line-height: 1.5; }
+    .answer-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; margin-top: 14px; padding: 14px; border-radius: 18px; background: #e9f2e7; }
+    .s2s-chat-header { display: flex; align-items: center; gap: 10px; padding: 4px 4px 12px; color: #334155; }
+    .s2s-chat-avatar { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #d8e7d5; font-size: 1.2rem; }
+    .s2s-chat-header strong, .s2s-chat-header span { display: block; }
+    .s2s-chat-header span { color: #64748b; font-size: .82rem; }
+    .answer-panel { width: min(100%, 600px); min-width: 0; padding: 13px; border: 1px solid #dce5dc; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .06); }
+    .answer-panel.chat-message-left { margin-right: auto; border-top-left-radius: 5px; }
+    .answer-panel.chat-message-right { margin-left: auto; border-color: #c9e8c5; background: #d9fdd3; border-top-right-radius: 5px; }
+    .s2s-message-thread { display: grid; gap: 10px; }
+    .dialogue-bubble { width: min(88%, 520px); padding: 10px 12px; border: 1px solid #dce5dc; border-radius: 15px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .06); }
+    .dialogue-bubble.question-bubble { justify-self: start; border-top-left-radius: 5px; }
+    .dialogue-bubble.answer-bubble { justify-self: end; border-color: #c9e8c5; border-top-right-radius: 5px; background: #d9fdd3; }
+    .bubble-speaker { display: block; margin-bottom: 5px; color: #52705a; font-size: .78rem; font-weight: 800; }
+    .dialogue-bubble .bubble-input { display: block; min-height: 54px; }
+    .dialogue-bubble .bubble-input:focus { outline: 2px solid #4b8b5b; outline-offset: 1px; }
+    .answer-panel h2 { margin: 0 0 9px; color: var(--primary-dark); font-size: .98rem; line-height: 1.4; }
+    .answer-input, .bubble-input { width: 100%; min-height: 70px; padding: 10px 12px; border: 1.5px solid #d4e1d5; border-radius: 10px; background: #fff; color: var(--text); font: inherit; line-height: 1.5; resize: vertical; }
+    .bubble-cue { margin: 0 0 8px; color: #475569; font-size: .9rem; line-height: 1.45; }
+    .bubble-label { display: block; margin-bottom: 5px; color: var(--primary-dark); font-size: .86rem; font-weight: 800; }
+    .answer-input:disabled, .answer-input[readonly] { background: #f1f4f0; color: #475569; }
+    .accent-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .accent-toolbar button { min-width: 34px; min-height: 32px; padding: 3px 8px; border: 1px solid #d4e1d5; border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .assignment-status { margin: 0; padding: 9px 12px; border-radius: 9px; background: var(--primary-light); color: var(--primary-dark); font-size: .9rem; font-weight: 700; line-height: 1.45; }
+    .submit-answer { min-height: 39px; margin: 9px 0 0 auto; padding: 8px 14px; border: 0; border-radius: 9px; background: var(--primary); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+    .submit-answer:disabled { opacity: .5; cursor: not-allowed; }
+    .contributions { display: grid; gap: 8px; margin-top: 13px; }
+    .contributions h3 { margin: 0; color: var(--primary-dark); font-size: .95rem; }
+    .contribution-list { display: grid; gap: 8px; }
+    .contribution { padding: 10px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .contribution-meta { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: .8rem; font-weight: 700; }
+    .contribution-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+    .suggestion { margin-top: 12px; padding: 10px 14px; border: 1px solid #dfe7df; border-radius: 14px; background: #fafcf9; }
+    .suggestion summary { color: var(--primary-dark); font-size: .9rem; font-weight: 800; cursor: pointer; }
+    .suggestion p { margin: 8px 0 0; line-height: 1.5; }
+    .teacher-suggestion { border-left: 4px solid var(--accent); }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .slide-navigation button, .slide-navigation a { min-height: 42px; padding: 8px 15px; border: 1px solid #d8e5d8; border-radius: 9px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .slide-navigation button:disabled { opacity: .45; cursor: not-allowed; }
+    .slide-progress { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .save-status { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #e1f1e5; color: #17623c; font-size: .9rem; font-weight: 700; }
+    .save-status.error { background: #fde8e7; color: #991b1b; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .next-exercise-link { display: inline-flex; min-height: 42px; align-items: center; margin: 14px 0 0 auto; padding: 8px 14px; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; }
+    @media (max-width: 650px) { .teacher-controls { grid-template-columns: 1fr; } .slide-navigation { flex-wrap: wrap; } .slide-navigation > * { flex: 1; text-align: center; } }
+  </style>
+</head>
+<body data-page-key="021_es_f" data-next-href="021_es_g.html" data-next-label="Vai all’esercizio G →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 21 · Produzione scritta in coppia</span>
+      <h1>Una gita al mare</h1>
+      <p class="hero-subtitle">Esercizio F · Dialoghi in chat</p>
+    </header>
+
+    <section id="teacher-controls" class="teacher-controls" hidden aria-label="Assegnazione dei turni">
+      <label class="assignment-field" for="question-writer-select">🗣️ Studente A · Formula le domande
+        <select id="question-writer-select" class="assignment-select"><option value="">— Nessuno assegnato —</option></select>
+      </label>
+      <label class="assignment-field" for="answer-writer-select">💬 Studente B · Scrivi le risposte
+        <select id="answer-writer-select" class="assignment-select"><option value="">— Nessuno assegnato —</option></select>
+      </label>
+    </section>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💬 Esercizio F · Работа в парах</div>
+      <div class="instruction-text">
+        <p lang="ru">В парах составьте диалоги вопросов и ответов по образцу, используя данную информацию. Студент A задаёт вопросы, студент B отвечает полными фразами в <em>passato prossimo</em>.</p>
+        <p lang="it">A coppie, componete dialoghi di domande e risposte seguendo il modello e usando le informazioni date. Lo studente A formula le domande; lo studente B risponde con frasi complete al <em>passato prossimo</em>.</p>
+        <p><strong>Modello:</strong> <span lang="it"><em>I ragazzi — Rimini — mattina — sera</em><br>— Dove sono andati i ragazzi? — Sono andati a Rimini.<br>— Quando sono partiti? — Sono partiti la mattina.<br>— Quando sono arrivati? — Sono arrivati la sera.</span></p>
+        <p lang="ru">Обращайте внимание на выбор <em>avere</em> / <em>essere</em> и согласование причастия: <em>siamo andati/andate, sono tornate</em>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Dialoghi in chat sul passato prossimo">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona una situazione"></nav>
+      <div id="slides-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle situazioni">
+        <button id="previous-slide" type="button">← Precedente</button>
+        <span id="slide-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-slide" type="button">Successiva →</button>
+      </nav>
+      <p id="save-status" class="save-status" role="status" aria-live="polite" hidden></p>
+      <a class="next-exercise-link" href="021_es_g.html">Vai all’esercizio G →</a>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="021_unit-nav.js?v=2"></script>
+     <script src="../shared/s2s.js?v=4"></script>
+  <script>
+    ParloS2S.init({
+      unitNumber: 21,
+      exercisePath: "021_es_f",
+      whatsappStyle: true,
+      dialogueBubbles: true,
+      interleaveDialogueBubbles: true,
+      hideBubbleLabels: true,
+             assignmentNameHeadings: true,
+       hideBubblePanels: true,
+       hideStudentHint: true,
+      assignmentLabels: ["🗣️ Studente A · Formula le domande", "💬 Studente B · Scrivi le risposte"],
+      firstPanelHeading: "🗣️ Turno domande",
+      secondPanelHeading: "💬 Turno risposte",
+      firstPanelPlaceholder: "Scrivi le domande in italiano...",
+      secondPanelPlaceholder: "Rispondi con frasi complete in italiano...",
+      teacherHint: "Verificate che le domande chiedano le informazioni fornite e che le risposte siano complete. Osservate scelta dell’ausiliare, persona verbale e accordo del participio con il soggetto.",
+      cards: [
+        {
+          id: "f1", name: "1 · Valeria — Roma — 11.00 — macchina",
+          questionPrompts: [
+            { placeholder: "Спроси, куда Валерия поехала." },
+            { placeholder: "Спроси, во сколько она выехала." },
+            { placeholder: "Спроси, на чём она добралась." }
+          ],
+          answerPrompts: [
+            { placeholder: "Ответь, указав город." },
+            { placeholder: "Укажи время отправления." },
+            { placeholder: "Укажи транспорт." }
+          ]
+        },
+        {
+          id: "f2", name: "2 · Voi — Sicilia — Palermo — il giorno dopo",
+          questionPrompts: [
+            { placeholder: "Спроси, в какой регион вы поехали." },
+            { placeholder: "Уточни, в какой город вы приехали." },
+            { placeholder: "Спроси, когда вы вернулись." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови регион; отвечай от лица группы «мы»." },
+            { placeholder: "Назови город; используй siamo andati/andate." },
+            { placeholder: "Укажи, что вы вернулись на следующий день." }
+          ]
+        },
+        {
+          id: "f3", name: "3 · Carlo — Svizzera — treno — con gli amici",
+          questionPrompts: [
+            { placeholder: "Спроси, куда поехал Карло." },
+            { placeholder: "Спроси, на чём он поехал." },
+            { placeholder: "Спроси, с кем он поехал." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови страну; согласуй причастие с подлежащим." },
+            { placeholder: "Укажи транспорт." },
+            { placeholder: "Назови, с кем он поехал." }
+          ]
+        },
+        {
+          id: "f4", name: "4 · I tuoi amici — Londra — aereo — visitare il Big Ben",
+          questionPrompts: [
+            { placeholder: "Спроси, в какой город поехали твои друзья." },
+            { placeholder: "Спроси, на чём они туда добрались." },
+            { placeholder: "Спроси, что они посмотрели." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови город; используй passato prossimo." },
+            { placeholder: "Укажи транспорт." },
+            { placeholder: "Ответь, используя visitare il Big Ben." }
+          ]
+        },
+        {
+          id: "f5", name: "5 · Tu — Milano — 9.00 — fare shopping",
+          questionPrompts: [
+            { placeholder: "Спроси, в какой город ты поехал(а)." },
+            { placeholder: "Спроси, во сколько ты выехал(а)." },
+            { placeholder: "Спроси, чем ты занимался(лась) в поездке." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови город и ответь от первого лица." },
+            { placeholder: "Укажи время отправления." },
+            { placeholder: "Ответь, используя fare shopping." }
+          ]
+        },
+        {
+          id: "f6", name: "6 · Voi — Berlino — albergo — due giorni",
+          questionPrompts: [
+            { placeholder: "Спроси, в какой город вы поехали." },
+            { placeholder: "Спроси, где вы остановились." },
+            { placeholder: "Спроси, сколько времени вы там пробыли." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови город; отвечай от лица группы «мы»." },
+            { placeholder: "Укажи, что вы остановились в гостинице." },
+            { placeholder: "Назови продолжительность поездки." }
+          ]
+        },
+        {
+          id: "f7", name: "7 · Le ragazze — Francia — martedì — mercoledì",
+          questionPrompts: [
+            { placeholder: "Спроси, в какую страну поехали девушки." },
+            { placeholder: "Спроси, когда они уехали." },
+            { placeholder: "Спроси, когда они приехали." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови страну; используй женский род множественного числа." },
+            { placeholder: "Укажи день отъезда; причастие оканчивается на -e." },
+            { placeholder: "Укажи день приезда; причастие оканчивается на -e." }
+          ]
+        },
+        {
+          id: "f8", name: "8 · Tuo padre — Mosca — aereo — affari",
+          questionPrompts: [
+            { placeholder: "Спроси, в какой город поехал твой отец." },
+            { placeholder: "Спроси, на чём он туда добрался." },
+            { placeholder: "Спроси, зачем он поехал." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови город." },
+            { placeholder: "Укажи транспорт." },
+            { placeholder: "Ответь: по делам." }
+          ]
+        },
+        {
+          id: "f9", name: "9 · Tu — Grecia — nave — da solo/a",
+          questionPrompts: [
+            { placeholder: "Спроси, в какую страну ты поехал(а)." },
+            { placeholder: "Спроси, на чём ты туда добрался(лась)." },
+            { placeholder: "Спроси, поехал(а) ли ты один/одна." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови страну; отвечай от первого лица." },
+            { placeholder: "Укажи транспорт." },
+            { placeholder: "Ответь, согласуя solo/sola и причастие со своим родом." }
+          ]
+        },
+        {
+          id: "f10", name: "10 · Tua sorella — Parigi — treno — 15.00",
+          questionPrompts: [
+            { placeholder: "Спроси, в какой город поехала твоя сестра." },
+            { placeholder: "Спроси, на чём она поехала." },
+            { placeholder: "Спроси, во сколько она выехала." }
+          ],
+          answerPrompts: [
+            { placeholder: "Назови город; третье лицо, женский род." },
+            { placeholder: "Укажи транспорт." },
+            { placeholder: "Укажи время отправления." }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

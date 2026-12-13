@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 21 — completa le frasi con scorso o prossimo, concordando l’aggettivo con il nome.">
+  <title>Unità 21 — Una gita al mare · Esercizio K</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=2">
+</head>
+<body data-page-key="021_es_k" data-next-href="021_es_l.html" data-next-label="Vai all’esercizio L →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 21 · Grammatica</span>
+      <h1>Una gita al mare</h1>
+      <p class="hero-subtitle">Esercizio K · Completa le frasi</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Esercizio K · Completa con «scorso» o «prossimo»</div>
+      <div class="instruction-text">
+        <p lang="ru">Дополните фразы прилагательными <em>scorso</em> или <em>prossimo</em> в нужной форме. Согласуйте их с существительным по роду и числу и обратите внимание, относится ли действие к прошлому или будущему.</p>
+        <p lang="it">Completa le frasi con <em>scorso</em> o <em>prossimo</em> nella forma corretta. Concorda l’aggettivo con il nome e fai attenzione al riferimento al passato o al futuro.</p>
+      </div>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento rapida per la correzione</summary>
+      <ol>
+        <li>scorsa (domenica, femminile singolare)</li>
+        <li>prossimo (venerdì, maschile singolare; futuro)</li>
+        <li>scorsa (settimana, femminile singolare)</li>
+        <li>prossimo (sabato, maschile singolare; futuro)</li>
+        <li>prossimo (fine settimana, maschile singolare; futuro; è possibile anche «fine settimana prossimo»)</li>
+        <li>scorso (giovedì, maschile singolare)</li>
+        <li>scorsa (estate, femminile singolare)</li>
+        <li>prossima (estate, femminile singolare; futuro)</li>
+        <li>prossime (settimane, femminile plurale; futuro)</li>
+        <li>scorsi (giorni, maschile plurale)</li>
+        <li>prossimo (anno, maschile singolare; futuro)</li>
+        <li>scorso · prossimo (anno, maschile singolare; passato e futuro)</li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Frasi da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="021_es_l.html" hidden>Vai all’esercizio L →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="021_unit-nav.js?v=2"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const field = (id, correct, placeholder = "scorso / prossimo") => ({ id, input: true, correct, placeholder });
+
+    ParloInlineFillExercise.init({
+      unitNumber: 21,
+      exercisePath: "021_es_k",
+      itemsLabel: "Frase",
+      selfCorrection: true,
+      sentences: [
+        { id: "scorso-prossimo-k-01", parts: ["Domenica ", field("k1", "scorsa"), " abbiamo fatto una gita in campagna."] },
+        { id: "scorso-prossimo-k-02", parts: ["Vuoi venire al cinema venerdì ", field("k2", "prossimo"), "?"] },
+        { id: "scorso-prossimo-k-03", parts: ["La settimana ", field("k3", "scorsa"), " ho lavorato molto."] },
+        { id: "scorso-prossimo-k-04", parts: ["Sabato ", field("k4", "prossimo"), " cominciano le vacanze: finalmente!"] },
+        { id: "scorso-prossimo-k-05", parts: ["Il ", field("k5", "prossimo"), " fine settimana voglio lavare la macchina."] },
+        { id: "scorso-prossimo-k-06", parts: ["Sono tornato dagli Stati Uniti giovedì ", field("k6", "scorso"), "."] },
+        { id: "scorso-prossimo-k-07", parts: ["Anche l’estate ", field("k7", "scorsa"), " siamo stati al mare, come ogni estate."] },
+        { id: "scorso-prossimo-k-08", parts: ["Dove andate in vacanza l’estate ", field("k8", "prossima"), "?"] },
+        { id: "scorso-prossimo-k-09", parts: ["Le ", field("k9", "prossime"), " settimane avremo molti esami, quindi non potremo partire."] },
+        { id: "scorso-prossimo-k-10", parts: ["Nei ", field("k10", "scorsi"), " giorni abbiamo lavorato tutti i giorni fino alle otto."] },
+        { id: "scorso-prossimo-k-11", parts: ["L’anno ", field("k11", "prossimo"), " voglio studiare l’italiano ancora di più."] },
+        { id: "scorso-prossimo-k-12", parts: ["L’anno ", field("k12a", "scorso"), " siamo andati in montagna, mentre l’anno ", field("k12b", "prossimo"), " andremo al mare."] }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 21 — rispondi alle domande sul racconto Una gita al mare usando il passato prossimo.">
+  <title>Unità 21 — Una gita al mare · Esercizio D</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=2">
+</head>
+<body data-page-key="021_es_d" data-next-href="021_es_e.html" data-next-label="Vai all’esercizio E →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 21 · Lettura e comprensione</span>
+      <h1>Una gita al mare</h1>
+      <p class="hero-subtitle">Esercizio D · Rispondi con frasi complete</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Esercizio D · Понимание текста</div>
+      <div class="instruction-text">
+        <p lang="ru">Ответьте на вопросы полными предложениями, используя passato prossimo. Следите за согласованием причастия с essere.</p>
+        <p lang="it">Rispondi alle domande con frasi complete, usando il passato prossimo e facendo attenzione all’accordo del participio con essere.</p>
+      </div>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento rapida per la correzione</summary>
+      <ol>
+        <li>Domenica scorsa Carlo e Cesare hanno fatto una gita al mare, a Rimini.</li>
+        <li>No, non sono andati da soli: sono andati con le loro ragazze.</li>
+        <li>Sono andati a Rimini perché Cesare ha una casa lì e per fare una gita al mare.</li>
+        <li>Ci sono andati in macchina, con la macchina di Carlo.</li>
+        <li>Sono partiti alle sette di mattina e sono arrivati verso le dieci, circa tre ore dopo.</li>
+        <li>Il viaggio è durato circa tre ore.</li>
+        <li>Appena sono arrivati, sono andati sulla spiaggia, dove hanno corso, giocato a pallone, fatto il bagno e preso il sole.</li>
+        <li>Dopo pranzo hanno fatto due passi in centro: hanno camminato, guardato le vetrine e mangiato un gelato.</li>
+        <li>Dopo cena sono andati al bar e poi in discoteca a ballare tutta la notte.</li>
+        <li>Le ragazze non hanno fatto niente di particolarmente divertente: sono restate a casa a pulire, preparare il pranzo e la cena e lavare i piatti.</li>
+        <li>Sono restati a Rimini fino al giorno dopo, lunedì: per un giorno e una notte.</li>
+        <li>No, non hanno dormito in albergo, ma nella casa di Cesare a Rimini.</li>
+        <li>Carlo ha proposto di fare di nuovo una gita insieme domenica prossima.</li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Domande sul racconto Una gita al mare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una domanda:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle domande"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle domande">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="021_es_e.html" hidden>Vai all’esercizio E →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="021_unit-nav.js?v=2"></script>
+  <script src="../shared/inbox-exercise.js?v=1"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    ParloInboxExercise.init({
+      unitNumber: 21,
+      exercisePath: "021_es_d",
+      itemsLabel: "Domanda",
+      hintsLang: "it",
+      answerRows: 4,
+      questions: [
+        {
+          title: "Che cosa hanno fatto Carlo e Cesare domenica scorsa?",
+          modelAnswer: "Domenica scorsa Carlo e Cesare hanno fatto una gita al mare, a Rimini."
+        },
+        {
+          title: "Sono andati da soli?",
+          modelAnswer: "No, non sono andati da soli: sono andati con le loro ragazze."
+        },
+        {
+          title: "Perché sono andati a Rimini?",
+          modelAnswer: "Sono andati a Rimini perché Cesare ha una casa lì e per fare una gita al mare."
+        },
+        {
+          title: "Come ci sono andati?",
+          modelAnswer: "Ci sono andati in macchina, con la macchina di Carlo."
+        },
+        {
+          title: "A che ora sono partiti e a che ora sono arrivati?",
+          modelAnswer: "Sono partiti alle sette di mattina e sono arrivati verso le dieci, circa tre ore dopo."
+        },
+        {
+          title: "Quanto è durato il viaggio?",
+          modelAnswer: "Il viaggio è durato circa tre ore."
+        },
+        {
+          title: "Cosa hanno fatto quando sono arrivati?",
+          modelAnswer: "Appena sono arrivati, sono andati sulla spiaggia, dove hanno corso, giocato a pallone, fatto il bagno e preso il sole."
+        },
+        {
+          title: "Cosa hanno fatto dopo pranzo?",
+          modelAnswer: "Dopo pranzo hanno fatto due passi in centro: hanno camminato, guardato le vetrine e mangiato un gelato."
+        },
+        {
+          title: "Cosa hanno fatto dopo cena?",
+          modelAnswer: "Dopo cena sono andati al bar e poi in discoteca a ballare tutta la notte."
+        },
+        {
+          title: "Cosa hanno fatto di interessante le ragazze?",
+          modelAnswer: "Le ragazze non hanno fatto niente di particolarmente divertente: sono restate a casa a pulire, preparare il pranzo e la cena e lavare i piatti."
+        },
+        {
+          title: "Quanto tempo sono restati a Rimini?",
+          modelAnswer: "Sono restati a Rimini fino al giorno dopo, lunedì: per un giorno e una notte."
+        },
+        {
+          title: "Hanno dormito in albergo?",
+          modelAnswer: "No, non hanno dormito in albergo, ma nella casa di Cesare a Rimini."
+        },
+        {
+          title: "Che progetti hanno per domenica prossima?",
+          modelAnswer: "Carlo ha proposto di fare di nuovo una gita insieme domenica prossima."
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

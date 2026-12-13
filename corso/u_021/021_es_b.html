@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 21 — completa il racconto Una gita al mare con i verbi al passato prossimo.">
+  <title>Unità 21 — Una gita al mare · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=2">
+</head>
+<body data-page-key="021_es_b" data-next-href="021_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 21 · Grammatica</span>
+      <h1>Una gita al mare</h1>
+      <p class="hero-subtitle">Esercizio B · Passato prossimo</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Esercizio B · Грамматика</div>
+      <div class="instruction-text">
+        <p lang="ru">Поставьте глаголы в нужную форму passato prossimo. Следите за сменой действующих лиц и согласуйте причастие с essere по роду и числу.</p>
+        <p lang="it">Completa ogni parte del racconto con il passato prossimo. Fai attenzione ai cambi di soggetto e all’accordo del participio con essere.</p>
+      </div>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento per la correzione</summary>
+      <ol>
+        <li>hanno fatto · sono andati</li>
+        <li>sono partiti · è stato · è durato</li>
+        <li>sono arrivati · sono andati · hanno passato</li>
+        <li>hanno corso · hanno fatto · hanno preso</li>
+        <li>sono restate · hanno pulito · hanno preparato</li>
+        <li>hanno fatto · hanno camminato</li>
+        <li>hanno guardato · hanno mangiato</li>
+        <li>sono restate · hanno preparato</li>
+        <li>sono andati · sono andati</li>
+        <li>hanno ballato · sono restate</li>
+        <li>sono tornati · sono andati</li>
+        <li>sono tornati · ha chiesto</li>
+        <li>hanno risposto · ha detto</li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Completa il racconto Una gita al mare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="021_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="021_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const field = (id, correct, placeholder) => ({ id, input: true, correct, placeholder });
+
+    const sentences = [
+      {
+        id: "una-gita-b-01",
+        parts: ["1) Domenica scorsa Cesare, Carlo e le loro ragazze ", field("fare", "hanno fatto", "FARE"), " una gita al mare. ", field("andare", "sono andati", "ANDARE"), " a Rimini, dove Cesare ha una casa."]
+      },
+      {
+        id: "una-gita-b-02",
+        parts: ["2) ", field("partire", "sono partiti", "PARTIRE"), " alle sette di mattina con la macchina di Carlo. Il viaggio fino a Rimini non ", field("essere", "è stato", "ESSERE"), " lungo; ", field("durare", "è durato", "DURARE"), " circa tre ore."]
+      },
+      {
+        id: "una-gita-b-03",
+        parts: ["3) Appena ", field("arrivare", "sono arrivati", "ARRIVARE"), ", Cesare e Carlo ", field("andare", "sono andati", "ANDARE"), " sulla spiaggia. ", field("passare", "hanno passato", "PASSARE"), " tutta la mattina sulla spiaggia."]
+      },
+      {
+        id: "una-gita-b-04",
+        parts: ["4) Sulla spiaggia Cesare e Carlo ", field("correre", "hanno corso", "CORRERE"), ", ", field("fare", "hanno fatto", "FARE"), " il bagno e ", field("prendere", "hanno preso", "PRENDERE"), " il sole."]
+      },
+      {
+        id: "una-gita-b-05",
+        parts: ["5) Le ragazze invece ", field("restare", "sono restate", "RESTARE"), " a casa. ", field("pulire", "hanno pulito", "PULIRE"), " la casa e ", field("preparare", "hanno preparato", "PREPARARE"), " il pranzo."]
+      },
+      {
+        id: "una-gita-b-06",
+        parts: ["6) Il pomeriggio Carlo e Cesare ", field("fare", "hanno fatto", "FARE"), " due passi in centro: ", field("camminare", "hanno camminato", "CAMMINARE"), " molto."]
+      },
+      {
+        id: "una-gita-b-07",
+        parts: ["7) ", field("guardare", "hanno guardato", "GUARDARE"), " le vetrine e ", field("mangiare", "hanno mangiato", "MANGIARE"), " un gelato."]
+      },
+      {
+        id: "una-gita-b-08",
+        parts: ["8) Le ragazze invece ", field("restare", "sono restate", "RESTARE"), " a casa e ", field("preparare", "hanno preparato", "PREPARARE"), " la cena."]
+      },
+      {
+        id: "una-gita-b-09",
+        parts: ["9) La sera, dopo cena, Cesare e Carlo ", field("andare-bar", "sono andati", "ANDARE"), " al bar e poi ", field("andare-discoteca", "sono andati", "ANDARE"), " in discoteca a ballare."]
+      },
+      {
+        id: "una-gita-b-10",
+        parts: ["10) Cesare e Carlo ", field("ballare", "hanno ballato", "BALLARE"), " tutta la notte. Le ragazze, naturalmente, ", field("restare", "sono restate", "RESTARE"), " a casa a lavare i piatti."]
+      },
+      {
+        id: "una-gita-b-11",
+        parts: ["11) Cesare e Carlo ", field("tornare", "sono tornati", "TORNARE"), " a casa molto tardi, un po’ ubriachi, e ", field("andare", "sono andati", "ANDARE"), " subito a dormire."]
+      },
+      {
+        id: "una-gita-b-12",
+        parts: ["12) Il giorno dopo ", field("tornare", "sono tornati", "TORNARE"), " in città. In macchina, Cesare ", field("chiedere", "ha chiesto", "CHIEDERE"), " alle ragazze: «È stata una bella gita, vero?»."]
+      },
+      {
+        id: "una-gita-b-13",
+        parts: ["13) Le ragazze non ", field("rispondere", "hanno risposto", "RISPONDERE"), " niente. Allora Carlo ", field("dire", "ha detto", "DIRE"), ": «Non dovete essere tristi: domenica prossima facciamo di nuovo una gita insieme!»"]
+      }
+    ];
+
+    const sentencesWithInputs = sentences.map(sentence => ({
+      ...sentence,
+      itemsLabel: "Parte"
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 21,
+      exercisePath: "021_es_b",
+      itemsLabel: "Parte",
+      selfCorrection: true,
+      sentences: sentencesWithInputs
+    });
+  </script>
+</body>
+</html>

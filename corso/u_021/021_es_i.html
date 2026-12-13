@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 21 — completa i dialoghi formulando domande al passato prossimo.">
+  <title>Unità 21 — Una gita al mare · Esercizio I</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <style>
+    .container { width: min(100% - 24px, 900px); margin: 0 auto; padding: 20px 0 36px; }
+    .hero { margin: 8px 0 18px; padding: 22px 18px; text-align: center; border: 1px solid var(--border); border-radius: 22px; background: rgba(255,255,255,.92); box-shadow: 0 12px 32px rgba(43,69,46,.08); }
+    .eyebrow { display: inline-block; margin-bottom: 7px; padding: 6px 12px; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark); font-size: .8rem; font-weight: 800; }
+    h1 { margin: 3px 0; color: var(--primary-dark); font-size: clamp(1.8rem, 5vw, 2.5rem); }
+    .hero-subtitle { margin: 6px 0 0; color: var(--text-muted); }
+    .instruction-box { margin-bottom: 18px; padding: 14px 18px; border: 1px solid #d8e5d8; border-left: 5px solid var(--accent); border-radius: 15px; background: #fff; line-height: 1.5; }
+    .instruction-box p { margin: 5px 0; }
+    .card { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--border); border-radius: 24px; background: var(--card-bg); box-shadow: 0 18px 48px rgba(43,69,46,.1); }
+    .connection-banner { margin-bottom: 14px; padding: 10px 13px; border-radius: 10px; background: #fde8e7; color: #991b1b; font-weight: 700; }
+    .connection-banner[hidden], .section-box[hidden], .next-exercise-link[hidden] { display: none; }
+    .overall-progress { display: flex; gap: 7px; overflow-x: auto; margin: 0 0 16px; padding: 2px 1px 8px; }
+    .progress-step { flex: 0 0 40px; min-height: 40px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 800; cursor: pointer; }
+    .progress-step[aria-current="step"] { border-color: var(--primary-dark); background: var(--primary-dark); color: #fff; }
+    .progress-step.done { border-color: #6ab082; background: #e5f5ea; color: #17623c; }
+    .section-box { padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 1px solid #eef2ee; }
+    .section-title { display: flex; align-items: center; gap: 10px; color: var(--primary-dark); font-size: 1.08rem; font-weight: 800; }
+    .number { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--primary); color: #fff; }
+    .turn-pill { margin-left: auto; color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+    .turn-pill.is-me { color: var(--accent); }
+    .turn-assignment-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .turn-assignment-bar label { color: var(--primary-dark); font-weight: 700; }
+    .turn-assignment-bar select { min-height: 38px; padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .worksheet-card { padding: 14px; border: 1px solid #dce8dc; border-radius: 14px; background: #f8faf6; }
+    .worksheet-card.active-turn { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(189,105,77,.13); }
+    .worksheet-header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .worksheet-label { color: var(--primary-dark); font-weight: 800; }
+    .turn-hint-tag { color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+    .accent-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .accent-toolbar button { min-width: 34px; min-height: 32px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .accent-toolbar button:disabled { opacity: .45; cursor: not-allowed; }
+    .dialogue-turns-list { display: grid; gap: 11px; }
+    .dialogue-turn { display: flex; }
+    .dialogue-turn.speaker-agent { justify-content: flex-start; }
+    .dialogue-turn.speaker-caller { justify-content: flex-end; }
+    .dialogue-line-bubble { width: min(88%, 620px); padding: 10px 12px; border: 1px solid #dce5dc; border-radius: 13px; background: #fff; line-height: 1.5; overflow-wrap: anywhere; }
+    .speaker-caller .dialogue-line-bubble { border-color: #cfe3cf; background: #eaf5e8; }
+    .student-reply { display: inline-block; width: min(100%, 480px); min-height: 50px; margin: 5px 0 0; padding: 9px 11px; border: 1.5px solid #cbd9cb; border-radius: 9px; background: #fff; color: var(--text); font: inherit; line-height: 1.45; resize: vertical; vertical-align: middle; }
+    .student-reply:disabled { background: #f1f4f0; color: #475569; }
+    .dialogue-question-mark { padding-left: 3px; font-weight: 800; }
+    .actions-row { min-height: 1.3em; margin-top: 9px; text-align: right; }
+    .sync-feedback { color: var(--text-muted); font-size: .84rem; font-weight: 700; }
+    .sync-feedback.saved { color: #17623c; }
+    .sync-feedback.error { color: #991b1b; }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .slide-navigation button, .next-exercise-link { min-height: 42px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .next-exercise-link { display: inline-flex; align-items: center; margin-top: 12px; }
+    .slide-navigation button:disabled { opacity: .45; cursor: not-allowed; }
+    .slide-progress { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .teacher-answer-key { margin-bottom: 18px; padding: 14px 18px; border: 1px solid #e4d9a6; border-radius: 14px; background: #fffdf2; line-height: 1.55; }
+    .teacher-answer-key summary { color: var(--primary-dark); font-weight: 800; cursor: pointer; }
+    .teacher-answer-key li { margin: 7px 0; }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 16px, 900px); padding-top: 12px; }
+      .section-box { padding: 13px; }
+      .section-header { align-items: flex-start; flex-wrap: wrap; }
+      .turn-pill { width: 100%; margin-left: 44px; }
+      .dialogue-line-bubble { width: 96%; }
+      .slide-navigation { flex-wrap: wrap; }
+      .slide-navigation button { flex: 1; }
+      .slide-progress { order: -1; width: 100%; }
+    }
+  </style>
+</head>
+<body data-page-key="021_es_i" data-next-href="021_es_j.html" data-next-label="Vai all’esercizio J →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 21 · Grammatica e produzione scritta</span>
+      <h1>Una gita al mare</h1>
+      <p class="hero-subtitle">Esercizio I · Completa i dialoghi</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <strong>I) Дополните диалоги, вставив пропущенные реплики:</strong>
+      <p lang="ru">Сформулируйте вопросы к ответам, ориентируясь на подсказки. Используйте passato prossimo и следите за лицом собеседника и согласованием причастия.</p>
+      <p lang="it">Completa i dialoghi formulando le domande adatte alle risposte. Segui gli indizi, usa il <em>passato prossimo</em> e fai attenzione alla persona e all’accordo del participio.</p>
+      <p>Le indicazioni dentro i campi sono suggerimenti: scrivi la domanda completa, compreso il punto interrogativo.</p>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento rapida per la correzione</summary>
+      <ol>
+        <li><strong>Marco:</strong> Dove sei andato? · Come ci sei andato? · Sei andato da solo? / Con chi sei andato? · Cosa hai fatto? · Quando sei tornato?</li>
+        <li><strong>Ragazzi:</strong> Dove siete andati? · Come ci siete andati? · Cosa avete fatto? · Dove avete mangiato? · Quando siete tornati?</li>
+        <li><strong>Ragazze:</strong> Dove siete andate? · Quando siete partite? · Cosa avete fatto sulla spiaggia? · Cosa avete mangiato? / Dove avete mangiato? · Dove avete dormito?</li>
+        <li><strong>Gulnara e Assel:</strong> Dove siete andate? · Quando siete partite? · Con chi siete andate? · Cosa avete fatto lì? · Quando siete tornate in città?</li>
+      </ol>
+      <p>Sono accettabili varianti equivalenti, ad esempio «Che cosa avete fatto?» o «A che ora siete partite?», purché persona e accordo siano corretti.</p>
+    </details>
+
+    <section class="card" aria-label="Dialoghi da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona un dialogo"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei dialoghi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+      <a id="next-exercise" class="next-exercise-link" href="021_es_j.html" hidden>Vai all’esercizio J →</a>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/dialogue-completion-exercise.js?v=1"></script>
+  <script src="021_unit-nav.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const question = (hint, q) => ({ q, questionMark: true });
+
+    ParloDialogueCompletionExercise.init({
+      unitNumber: 21,
+      exercisePath: "021_es_i",
+      dialogues: [
+        {
+          id: "i1",
+          title: "Marco · Una giornata a Viareggio",
+          questions: [
+            question("Chiedi dove è andato", "Formula una domanda sul luogo raggiunto da Marco."),
+            question("Chiedi con quale mezzo", "Formula una domanda sul mezzo di trasporto."),
+            question("Chiedi se è andato da solo / con chi", "Chiedi se Marco è andato da solo oppure con chi è partito."),
+            question("Chiedi cosa ha fatto", "Formula una domanda sulle attività della giornata."),
+            question("Chiedi quando è tornato", "Formula una domanda sul momento del rientro.")
+          ],
+          script: [
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Sono andato a Viareggio." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Ci sono andato in treno." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Sono andato da solo." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Ho passato tutta la giornata sulla spiaggia." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Sono tornato la sera." }
+          ]
+        },
+        {
+          id: "i2",
+          title: "Ragazzi · Un fine settimana a Venezia",
+          questions: [
+            question("Chiedi dove sono andati", "Formula una domanda sul luogo raggiunto dai ragazzi."),
+            question("Chiedi con quale mezzo", "Formula una domanda sul mezzo di trasporto."),
+            question("Chiedi cosa hanno fatto / visitato", "Formula una domanda sulle attività svolte."),
+            question("Chiedi dove hanno mangiato", "Formula una domanda sul luogo del pasto."),
+            question("Chiedi quando sono tornati", "Formula una domanda sul momento del rientro.")
+          ],
+          script: [
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Siamo andati a Venezia." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Ci siamo andati in macchina." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Abbiamo visitato la città." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Abbiamo mangiato al ristorante." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Siamo tornati il giorno dopo." }
+          ]
+        },
+        {
+          id: "i3",
+          title: "Ragazze · Una giornata al mare",
+          questions: [
+            question("Chiedi dove sono andate", "Formula una domanda sul luogo raggiunto dalle ragazze."),
+            question("Chiedi quando sono partite", "Formula una domanda sull’ora o sul momento della partenza."),
+            question("Chiedi cosa hanno fatto in spiaggia", "Formula una domanda sulle attività al mare o in spiaggia."),
+            question("Chiedi cosa / dove hanno mangiato", "Formula una domanda sul cibo o sul luogo del pasto."),
+            question("Chiedi dove hanno dormito", "Formula una domanda sul luogo in cui hanno pernottato.")
+          ],
+          script: [
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Siamo andate al mare." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Siamo partite la mattina presto." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Abbiamo fatto il bagno e abbiamo preso il sole." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Abbiamo mangiato qualcosa sulla spiaggia." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Abbiamo dormito in albergo." }
+          ]
+        },
+        {
+          id: "i4",
+          title: "Gulnara e Assel · Charyn Canyon",
+          questions: [
+            question("Chiedi dove sono andate", "Formula una domanda sul luogo visitato."),
+            question("Chiedi quando sono partite", "Formula una domanda sull’ora o sul momento della partenza."),
+            question("Chiedi con chi sono andate", "Formula una domanda sulla persona che le ha accompagnate."),
+            question("Chiedi cosa hanno fatto", "Formula una domanda sulle attività svolte lì."),
+            question("Chiedi quando sono tornate in città", "Formula una domanda sul momento del rientro in città.")
+          ],
+          script: [
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Siamo andate a Charyn Canyon." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Siamo partite la mattina presto." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Siamo andate con una guida locale." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Abbiamo fatto un’escursione tra le gole e abbiamo fatto un picnic sulla riva del fiume." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Siamo tornate in città alla sera, stanche ma felici." }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
