@@ -1226,18 +1226,20 @@
      function renderWhatsAppGapFill(section, sectionNode) {
        const chat = element("div", "session-chat");
        chat.setAttribute("aria-label", section.chatTitle || "Chat WhatsApp");
-       const header = element("header", "session-chat-header");
-       header.appendChild(element("span", "session-chat-title", section.chatTitle || "Chat WhatsApp"));
-       if (section.chatMeta) header.appendChild(element("span", "session-chat-meta", section.chatMeta));
-       chat.appendChild(header);
-
-       (section.items || []).forEach((item, index) => {
+               if (!section.hideChatHeader) {
+          const header = element("header", "session-chat-header");
+          header.appendChild(element("span", "session-chat-title", section.chatTitle || "Chat WhatsApp"));
+          if (section.chatMeta) header.appendChild(element("span", "session-chat-meta", section.chatMeta));
+          chat.appendChild(header);
+        }
+ 
+        (section.items || []).forEach((item, index) => {
          const bubble = element("article", "session-chat-message");
          const prompt = String(item.prompt || "");
          const speaker = prompt.match(/^\s*([^:]{1,30}):\s*/);
-         const author = item.author || (speaker ? speaker[1].trim() : (index % 2 === 0 ? "Amico" : "Tu"));
-         const self = item.side ? item.side === "self" : author.toLowerCase() === "tu";
-         if (author) bubble.appendChild(element("span", "session-chat-author", author));
+                   const author = item.author || (speaker ? speaker[1].trim() : (index % 2 === 0 ? "Amico" : "Tu"));
+          const self = item.side ? item.side === "self" : author.toLowerCase() === "tu";
+          if (author && !section.hideStudentAuthor) bubble.appendChild(element("span", "session-chat-author", author));
          const chatItem = speaker && !item.author ? { ...item, prompt: prompt.slice(speaker[0].length) } : item;
          bubble.appendChild(renderStudentItem(section, chatItem, index));
          if (self) bubble.classList.add("is-self");
@@ -1464,6 +1466,39 @@
          if (!whatsappSortable) sectionNode.appendChild(chat);
        }
        let itemContainer = sectionNode;
+      if (section.presentation === "email") {
+        const email = element("article", "session-email");
+        const toolbar = element("div", "session-email-toolbar");
+        const toolbarLeft = element("div", "session-email-toolbar-group");
+        ["←", "📥", "🗑️", "✉️"].forEach(icon => toolbarLeft.appendChild(element("span", "", icon)));
+        const toolbarRight = element("div", "session-email-toolbar-group");
+        toolbarRight.appendChild(element("span", "", "🖨️"));
+        toolbar.append(toolbarLeft, toolbarRight);
+
+        const subjectRow = element("div", "session-email-subject-row");
+        subjectRow.append(
+          element("h3", "session-email-subject", section.emailSubject || "Nuovo messaggio"),
+          element("span", "session-email-tag", "Posta in arrivo")
+        );
+
+        const sender = element("div", "session-email-sender");
+        sender.appendChild(element("span", "session-email-avatar", String(section.emailSender || "Tu").slice(0, 1).toUpperCase()));
+        const senderDetails = element("div", "session-email-sender-details");
+        const senderLine = element("div", "session-email-sender-line");
+        const senderIdentity = element("div");
+        senderIdentity.append(
+          element("span", "session-email-sender-name", section.emailSender || "Tu"),
+          element("span", "session-email-address", ` <${section.emailAddress || "studente"}>`)
+        );
+        senderLine.append(senderIdentity, element("span", "session-email-address", "oggi"));
+        senderDetails.append(senderLine, element("div", "session-email-recipient", `a ${section.emailRecipient || "un amico / un’amica"} ▾`));
+        sender.appendChild(senderDetails);
+
+        const emailBody = element("div", "session-email-body");
+        email.append(toolbar, subjectRow, sender, emailBody);
+        sectionNode.appendChild(email);
+        itemContainer = emailBody;
+      }
       if (section.presentation === "blog" && !isTeacher) {
         const post = element("article", "session-blog-post");
         post.appendChild(element("p", "session-blog-kicker", section.blogKicker || "Diario personale"));
