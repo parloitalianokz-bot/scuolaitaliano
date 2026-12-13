@@ -23,8 +23,10 @@
     const teacherControls = document.getElementById("teacher-controls");
     const questionSelect = document.getElementById("question-writer-select");
     const answerSelect = document.getElementById("answer-writer-select");
+    const thirdSelect = document.getElementById("third-writer-select");
+    const fields = config.thirdPanelHeading ? ["ans1", "ans2", "ans3"] : ["ans1", "ans2"];
     const assignmentLabels = Array.isArray(config.assignmentLabels) ? config.assignmentLabels : [];
-    [[questionSelect, assignmentLabels[0]], [answerSelect, assignmentLabels[1]]].forEach(([select, text]) => {
+    [[questionSelect, assignmentLabels[0]], [answerSelect, assignmentLabels[1]], [thirdSelect, assignmentLabels[2]]].forEach(([select, text]) => {
       if (!select || !text) return;
       const label = select.closest("label");
       const textNode = [...(label?.childNodes || [])].find(node => node.nodeType === Node.TEXT_NODE);
@@ -32,10 +34,10 @@
     });
     const identity = session.name ? { role: isTeacher ? "teacher" : "student", name: String(isTeacher ? (session.teacherName || session.name) : session.name) } : null;
     const group = cleanKey(session.safeGroup || "sconosciuto");
-    const slots = cards.flatMap((card, index) => [
-      { id: `${cleanKey(card.id || `card_${index + 1}`)}_ans1`, label: `${card.name || `Scheda ${index + 1}`} · domande` },
-      { id: `${cleanKey(card.id || `card_${index + 1}`)}_ans2`, label: `${card.name || `Scheda ${index + 1}`} · risposte` }
-    ]);
+    const slots = cards.flatMap((card, index) => fields.map(field => ({
+      id: `${cleanKey(card.id || `card_${index + 1}`)}_${field}`,
+      label: `${card.name || `Scheda ${index + 1}`} · ${field === "ans1" ? "turno 1" : field === "ans2" ? "turno 2" : "turno 3"}`
+    })));
 
     let sync = null;
     let active = 0;
@@ -93,7 +95,18 @@
     function createPanel(index, field, heading, placeholder) {
       const card = cards[index];
       const panel = document.createElement("section");
-      panel.className = "answer-panel";
+      panel.className = `answer-panel${config.whatsappStyle ? ` chat-message ${field === "ans2" ? "chat-message-right" : "chat-message-left"}` : ""}`;
+      panel.hidden = Boolean(config.hideBubblePanels && config.dialogueBubbles);
+      const chatAvatar = config.chatAvatars?.[field] || config.chatAvatar;
+      if (config.whatsappStyle && chatAvatar) {
+        const avatar = document.createElement("img");
+        avatar.className = "chat-profile-avatar";
+        avatar.src = chatAvatar;
+        avatar.alt = "";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.loading = "lazy";
+        panel.appendChild(avatar);
+      }
       const title = document.createElement("h2");
       title.textContent = heading;
       const input = document.createElement("textarea");
@@ -109,7 +122,10 @@
       const bubblePrompts = config.dialogueBubbles
         ? (field === "ans1" ? card.questionPrompts : card.answerPrompts) || []
         : [];
-      const bubbleInputs = [];
+             const bubbleInputs = [];
+       const bubbleElements = [];
+       const bubbleSpeakers = [];
+       const bubbleSpeakerAvatars = [];
       let bubbleGroup = null;
       if (bubblePrompts.length) {
         input.hidden = true;
@@ -117,6 +133,7 @@
         bubbleGroup = document.createElement("div");
         bubbleGroup.className = `dialogue-bubbles ${field === "ans1" ? "question-bubbles" : "answer-bubbles"}`;
         bubblePrompts.forEach((cue, bubbleIndex) => {
+          const prompt = cue && typeof cue === "object" ? cue : { cue: String(cue || "") };
           const bubble = document.createElement("div");
           bubble.className = `dialogue-bubble ${field === "ans1" ? "question-bubble" : "answer-bubble"}`;
           const bubbleLabel = document.createElement("label");
@@ -124,21 +141,35 @@
           bubbleInput.id = `bubble-${field}-${index}-${bubbleIndex}`;
           bubbleInput.className = "bubble-input";
           bubbleInput.rows = 2;
+          bubbleInput.placeholder = String(prompt.placeholder || "");
           bubbleLabel.htmlFor = bubbleInput.id;
           bubbleLabel.textContent = `${field === "ans1" ? "Domanda" : "Risposta"} ${bubbleIndex + 1}`;
+          if (config.hideBubbleLabels) bubbleLabel.className = "visually-hidden";
+                     const speaker = document.createElement("span");
+           speaker.className = "bubble-speaker";
+           const speakerAvatar = document.createElement("span");
+           speakerAvatar.className = "bubble-speaker-avatar";
+           speakerAvatar.setAttribute("aria-hidden", "true");
+           const speakerName = document.createElement("span");
+           speakerName.className = "bubble-speaker-name";
+           speaker.append(speakerAvatar, speakerName);
+           if (config.interleaveDialogueBubbles) bubble.appendChild(speaker);
           bubble.appendChild(bubbleLabel);
-          if (String(cue || "").trim()) {
+          if (String(prompt.cue || "").trim()) {
             const cueText = document.createElement("p");
             cueText.className = "bubble-cue";
-            cueText.lang = field === "ans1" ? "ru" : "it";
-            cueText.textContent = String(cue);
+            cueText.lang = prompt.lang || (field === "ans1" ? "ru" : "it");
+            cueText.textContent = String(prompt.cue);
             bubble.appendChild(cueText);
           }
           bubble.appendChild(bubbleInput);
           bubbleGroup.appendChild(bubble);
-          bubbleInputs.push(bubbleInput);
+                     bubbleInputs.push(bubbleInput);
+           bubbleElements.push(bubble);
+           bubbleSpeakers.push(speakerName);
+           bubbleSpeakerAvatars.push(speakerAvatar);
           bubbleInput.addEventListener("input", () => {
-            input.value = bubbleInputs.map(item => item.value).join("\\n");
+            input.value = bubbleInputs.map(item => item.value).join("\n");
             input.dispatchEvent(new Event("input", { bubbles: true }));
           });
           bubbleInput.addEventListener("blur", () => input.dispatchEvent(new Event("blur")));
@@ -198,7 +229,7 @@
         submit.hidden = true;
         contributions.hidden = true;
       }
-      return { panel, input, toolbar, bubbleInputs, writerStatus, submit, contributionList, contributions };
+             return { panel, input, toolbar, bubbleInputs, bubbleElements, bubbleSpeakers, bubbleSpeakerAvatars, title, heading, writerStatus, submit, contributionList, contributions };
     }
 
     function makeImageHeader(card, index) {
@@ -238,25 +269,70 @@
       assignmentStatus.hidden = independent;
       slide.appendChild(assignmentStatus);
 
-      const reviewGroup = document.createElement("div");
-      reviewGroup.className = "answer-review-group";
+             const chatHeaderAvatars = {};
+       const reviewGroup = document.createElement("div");
+       reviewGroup.className = "answer-review-group";
       const columns = document.createElement("div");
-      columns.className = "answer-columns";
-      const first = createPanel(index, "ans1", card.firstPanelHeading || config.firstPanelHeading || "🗣️ Box sinistro · Formula le domande", card.firstPanelPlaceholder || config.firstPanelPlaceholder || "Es.: Chi è? Di dov’è? Quanti anni ha?");
-      const second = createPanel(index, "ans2", card.secondPanelHeading || config.secondPanelHeading || "💬 Box destro · Scrivi le risposte", card.secondPanelPlaceholder || config.secondPanelPlaceholder || "Scrivi risposte complete in italiano...");
-      columns.append(first.panel, second.panel);
+      columns.className = config.thirdPanelHeading ? `chat-thread${config.whatsappStyle ? " whatsapp-chat" : ""}` : "answer-columns";
+      if (config.whatsappStyle) {
+        const chatHeader = document.createElement("div");
+        chatHeader.className = "s2s-chat-header";
+                 const avatar = document.createElement("div");
+         avatar.className = "s2s-chat-avatars";
+         avatar.setAttribute("aria-label", "Studenti assegnati ai turni");
+         ["ans1", "ans2"].forEach(field => {
+           const personAvatar = document.createElement("span");
+           personAvatar.className = "s2s-chat-avatar";
+           personAvatar.setAttribute("aria-hidden", "true");
+           personAvatar.textContent = "?";
+           avatar.appendChild(personAvatar);
+           chatHeaderAvatars[field] = personAvatar;
+         });
+         const headerText = document.createElement("div");
+                 const chatTitle = document.createElement("strong");
+         chatTitle.textContent = config.chatHeaderTitle || "Mini-dialogo · tre turni";
+        const chatSubtitle = document.createElement("span");
+        chatSubtitle.textContent = card.name || `Situazione ${index + 1}`;
+        headerText.append(chatTitle, chatSubtitle);
+        chatHeader.append(avatar, headerText);
+        columns.appendChild(chatHeader);
+      }
+             const first = createPanel(index, "ans1", card.firstPanelHeading || config.firstPanelHeading || "🗣️ Box sinistro · Formula le domande", card.firstPanelPlaceholder ?? config.firstPanelPlaceholder ?? "Es.: Chi è? Di dov’è? Quanti anni ha?");
+       const second = createPanel(index, "ans2", card.secondPanelHeading || config.secondPanelHeading || "💬 Box destro · Scrivi le risposte", card.secondPanelPlaceholder ?? config.secondPanelPlaceholder ?? "Scrivi risposte complete in italiano...");
+
+             const panels = { ans1: first, ans2: second };
+       if (config.interleaveDialogueBubbles && first.bubbleElements.length && second.bubbleElements.length) {
+         const thread = document.createElement("div");
+         thread.className = "s2s-message-thread";
+         const turnCount = Math.max(first.bubbleElements.length, second.bubbleElements.length);
+         for (let turn = 0; turn < turnCount; turn += 1) {
+           if (first.bubbleElements[turn]) thread.appendChild(first.bubbleElements[turn]);
+           if (second.bubbleElements[turn]) thread.appendChild(second.bubbleElements[turn]);
+         }
+         columns.append(thread, first.panel, second.panel);
+       } else {
+         columns.append(first.panel, second.panel);
+       }
+      if (fields.includes("ans3")) {
+                 const third = createPanel(index, "ans3", card.thirdPanelHeading || config.thirdPanelHeading, card.thirdPanelPlaceholder ?? config.thirdPanelPlaceholder ?? "Scrivi la terza battuta del dialogo...");
+
+        columns.appendChild(third.panel);
+        panels.ans3 = third;
+      }
       reviewGroup.appendChild(columns);
       slide.appendChild(reviewGroup);
 
-      const studentHints = document.createElement("details");
-      studentHints.className = "suggestion";
-      const studentSummary = document.createElement("summary");
-      studentSummary.textContent = "Suggerimenti";
-      const studentText = document.createElement("p");
-      studentText.lang = "ru";
-      studentText.textContent = config.studentHint || "Посмотри на имя, страну и возраст. Какие вопросы помогут узнать эти сведения? Как можно построить полный вопрос и полный ответ? Какие слова изменятся, если речь идёт о двух людях? Проверь, звучит ли диалог естественно.";
-      studentHints.append(studentSummary, studentText);
-      slide.appendChild(studentHints);
+      if (!config.hideStudentHint) {
+        const studentHints = document.createElement("details");
+        studentHints.className = "suggestion";
+        const studentSummary = document.createElement("summary");
+        studentSummary.textContent = "Suggerimenti";
+        const studentText = document.createElement("p");
+        studentText.lang = "ru";
+        studentText.textContent = config.studentHint || "Посмотри на имя, страну и возраст. Какие вопросы помогут узнать эти сведения? Как можно построить полный вопрос и полный ответ? Какие слова изменятся, если речь идёт о двух людях? Проверь, звучит ли диалог естественно.";
+        studentHints.append(studentSummary, studentText);
+        slide.appendChild(studentHints);
+      }
 
       if (isTeacher && config.teacherHint) {
         const teacherHints = document.createElement("details");
@@ -269,7 +345,7 @@
         slide.appendChild(teacherHints);
       }
       container.appendChild(slide);
-      ui.push({ slide, assignmentStatus, fields: { ans1: first, ans2: second } });
+             ui.push({ slide, assignmentStatus, fields: panels, chatHeaderAvatars });
 
       const step = document.createElement("button");
       step.type = "button";
@@ -290,8 +366,9 @@
       const slot = slotId(active, field);
       const assigned = sync?.assignmentFor(slot) || null;
       const current = identityKey(assigned);
-      const otherField = field === "ans1" ? "ans2" : "ans1";
-      const other = sync?.assignmentFor(slotId(active, otherField)) || null;
+      const otherAssignees = fields.filter(otherField => otherField !== field)
+        .map(otherField => sync?.assignmentFor(slotId(active, otherField)) || null)
+        .filter(Boolean);
       const options = [new Option("— Nessuno assegnato —", "")];
       const people = [...new Map(roster.map(person => {
         const name = String(person?.nome || person?.name || "").trim();
@@ -304,7 +381,7 @@
         const groupOption = document.createElement("optgroup");
         groupOption.label = label;
         list.forEach(person => {
-          if (config.allowSameAssignee !== true && other?.role === person.role && other?.name === person.name && current !== identityKey(person)) return;
+          if (config.allowSameAssignee !== true && otherAssignees.some(other => other.role === person.role && other.name === person.name) && current !== identityKey(person)) return;
           groupOption.appendChild(new Option(`${onlineStudents.has(person.name) ? "🟢 " : ""}${person.name}`, identityKey(person)));
         });
         if (groupOption.children.length) options.push(groupOption);
@@ -329,15 +406,17 @@
       currentAssignmentBindings.forEach(({ select, handler }) => select.removeEventListener("change", handler));
       currentAssignmentBindings = [];
       if (!isTeacher || activityMode !== "online" || !sync) return;
-      [[questionSelect, "ans1"], [answerSelect, "ans2"]].forEach(([select, field]) => {
+      [[questionSelect, "ans1"], [answerSelect, "ans2"], [thirdSelect, "ans3"]].filter(([select]) => select).forEach(([select, field]) => {
         if (!select) return;
         fillAssignmentMenu(select, field);
         const handler = () => {
           let target = null;
           try { target = select.value ? JSON.parse(select.value) : null; } catch (_) {}
-          const other = sync.assignmentFor(slotId(active, field === "ans1" ? "ans2" : "ans1"));
-          if (config.allowSameAssignee !== true && target && other && target.role === other.role && target.name === other.name) {
-            setStatus("Assegna i due turni a studenti diversi.", true);
+          const other = fields.filter(otherField => otherField !== field)
+            .map(otherField => sync.assignmentFor(slotId(active, otherField)))
+            .find(person => person && target && person.role === target.role && person.name === target.name);
+          if (config.allowSameAssignee !== true && target && other) {
+            setStatus("Assegna ogni turno a uno studente diverso.", true);
             updateUI();
             return;
           }
@@ -379,14 +458,14 @@
       const item = ui[index];
       const card = cards[index];
       const writerNames = [];
-      ["ans1", "ans2"].forEach(field => {
+      fields.forEach(field => {
         const fieldUI = item.fields[field];
         const input = fieldUI.input;
         const editable = canEdit(index, field);
         const currentDraft = draft(index, field);
         if (document.activeElement !== input && input.value !== currentDraft) input.value = currentDraft;
         if (fieldUI.bubbleInputs?.length) {
-          const values = input.value.split("\\n");
+          const values = input.value.split(/\n|\\\\n/);
           fieldUI.bubbleInputs.forEach((bubbleInput, bubbleIndex) => {
             if (document.activeElement !== bubbleInput && bubbleInput.value !== (values[bubbleIndex] || "")) {
               bubbleInput.value = values[bubbleIndex] || "";
@@ -400,10 +479,22 @@
         fieldUI.toolbar.querySelectorAll("button").forEach(button => { button.disabled = !editable; });
         fieldUI.submit.disabled = !editable || !input.value.trim();
         fieldUI.submit.title = editable ? "Invia un contributo" : "Il turno per questo box non è assegnato a te";
-        const assignee = sync?.assignmentFor(slotId(index, field));
-        fieldUI.writerStatus.textContent = independent ? (isTeacher ? "Risposta personale dello studente." : "La risposta viene salvata nel tuo spazio personale.")
-          : assignee ? (editable ? "✍️ Il turno è tuo: puoi scrivere." : `Turno assegnato a ${assignee.name}.`) : "Turno non assegnato: chiedi all’insegnante.";
-        if (assignee) writerNames.push(assignee.name);
+                           const assignee = sync?.assignmentFor(slotId(index, field));
+          const speakerName = assignee?.name || "Turno non assegnato";
+          const initials = assignee?.name ? assignee.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() : "?";
+          fieldUI.title.textContent = config.assignmentNameHeadings && assignee ? assignee.name : fieldUI.heading;
+          fieldUI.bubbleSpeakers?.forEach(speaker => { speaker.textContent = speakerName; });
+          fieldUI.bubbleSpeakerAvatars?.forEach(avatar => {
+            avatar.textContent = initials;
+            avatar.title = speakerName;
+          });
+          if (item.chatHeaderAvatars?.[field]) {
+            item.chatHeaderAvatars[field].textContent = assignee?.name || "Non assegnato";
+            item.chatHeaderAvatars[field].setAttribute("aria-label", `${field === "ans1" ? "Turno domande" : "Turno risposte"}: ${assignee?.name || "non assegnato"}`);
+          }
+         fieldUI.writerStatus.textContent = independent ? (isTeacher ? "Risposta personale dello studente." : "La risposta viene salvata nel tuo spazio personale.")
+           : assignee ? (editable ? "✍️ Il turno è tuo: puoi scrivere." : `Turno assegnato a ${assignee.name}.`) : "Turno non assegnato: chiedi all’insegnante.";
+         if (assignee) writerNames.push(assignee.name);
         renderContributions(fieldUI, index, field);
       });
       const status = item.assignmentStatus;
@@ -412,8 +503,8 @@
       item.slide.classList.toggle("active", index === active);
       const step = progress.children[index];
       const completed = independent
-        ? Boolean(draft(index, "ans1").trim() && draft(index, "ans2").trim())
-        : ["ans1", "ans2"].some(field => Object.keys(sync?.read("contributions", slotId(index, field)) || {}).length || draft(index, field).trim());
+        ? fields.every(field => Boolean(draft(index, field).trim()))
+        : fields.some(field => Object.keys(sync?.read("contributions", slotId(index, field)) || {}).length || draft(index, field).trim());
       step.classList.toggle("done", completed);
       step.setAttribute("aria-current", index === active ? "step" : "false");
     }
@@ -439,6 +530,7 @@
       next.disabled = active === cards.length - 1;
       if (questionSelect) fillAssignmentMenu(questionSelect, "ans1");
       if (answerSelect) fillAssignmentMenu(answerSelect, "ans2");
+      if (thirdSelect) fillAssignmentMenu(thirdSelect, "ans3");
     }
 
     function showCard(index, scroll = true) {

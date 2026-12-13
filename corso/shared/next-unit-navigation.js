@@ -46,6 +46,7 @@
   }
 
   const groupRef = database.ref(`configurazioneScuola/gruppi/${groupKey}`);
+  const entries = value => Array.isArray(value) ? value : Object.values(value || {});
   groupRef.on("value", snapshot => {
     const group = snapshot.val();
     if (!group) {
@@ -54,17 +55,29 @@
       setStatus("Gruppo non trovato: chiedi all’insegnante di verificare l’accesso.", "Группа не найдена: попроси преподавателя проверить доступ.");
       return;
     }
-    const allowedThrough = Number(group.unitNumber ?? 1);
-    const allowed = Number.isFinite(allowedThrough) && allowedThrough >= nextUnit;
+
+    let allowedThrough = Number(group.unitNumber ?? 1);
+    let studentIsRegistered = true;
+    if (!isTeacher) {
+      const studentName = String(session.name || "").trim();
+      const activeStudent = entries(group.studenti).find(student => student?.nome === studentName);
+      const inactiveStudent = entries(group.studentiInattivi).find(student => student?.nome === studentName);
+      studentIsRegistered = Boolean(activeStudent || inactiveStudent);
+      if (inactiveStudent) allowedThrough = Number(inactiveStudent.unitNumber ?? group.unitNumber ?? 1);
+    }
+
+    const allowed = studentIsRegistered && Number.isFinite(allowedThrough) && allowedThrough >= nextUnit;
     setLinkEnabled(allowed);
     enableButton.hidden = !isTeacher || allowedThrough > currentUnit;
     enableButton.disabled = !isTeacher || allowedThrough > currentUnit;
     if (allowed) {
       setStatus(`Puoi proseguire all’Unità ${nextUnit}.`, `Доступен переход к разделу ${nextUnit}.`);
+    } else if (!studentIsRegistered) {
+      setStatus("Il tuo accesso non risulta associato a questo gruppo. Chiedi aiuto all’insegnante.", "Твой доступ не связан с этой группой. Обратись к преподавателю.");
     } else if (isTeacher && allowedThrough <= currentUnit) {
       setStatus(`Il gruppo è abilitato fino all’Unità ${allowedThrough}: puoi sbloccare l’Unità ${nextUnit}.`, `Группе открыт доступ до раздела ${allowedThrough}: ты можешь открыть раздел ${nextUnit}.`);
     } else {
-      setStatus(`L’Unità ${nextUnit} non è ancora abilitata per il gruppo.`, `Раздел ${nextUnit} пока не открыт для группы.`);
+      setStatus(`L’Unità ${nextUnit} non è ancora abilitata per il tuo accesso.`, `Раздел ${nextUnit} пока недоступен для твоего аккаунта.`);
     }
   }, () => {
     setLinkEnabled(false);
