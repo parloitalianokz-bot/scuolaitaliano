@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guarda.js?v=3"></script>
+  <meta name="description" content="Autovalutazione finale bilingue dell’Unità 22: Le vacanze dello zio Pino e della zia Pina.">
+  <title>Unità 22 — Autovalutazione</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=2">
+  <link rel="stylesheet" href="../shared/self-assessment.css?v=1">
+  <link rel="stylesheet" href="../shared/next-unit-navigation.css?v=1">
+
+  <style>
+    .goal-group-heading { margin: 1.25rem 0 0; color: var(--primary-dark); font-size: 1.2rem; line-height: 1.4; }
+    .goal-group-heading:first-child { margin-top: 0; }
+    .reflection { margin-top: 20px; }
+    .reflection label { display: block; margin-bottom: 8px; color: var(--primary-dark); font-weight: 800; line-height: 1.5; }
+    .reflection textarea { display: block; width: 100%; min-height: 90px; margin: 8px 0 16px; padding: 12px 14px; border: 1px solid #cbdacb; border-radius: 12px; background: #fff; color: inherit; font: inherit; line-height: 1.55; resize: vertical; box-sizing: border-box; }
+    .reflection-note { margin: 7px 0 0; color: var(--text-muted); font-size: .85rem; }
+  </style>
+</head>
+<body data-page-key="022_autovalutazione">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 22 · Autovalutazione finale</span>
+      <h1>✅ Il tuo bilancio dell’Unità 22 <span class="title-translation" lang="ru">/ Самооценка</span></h1>
+      <p class="hero-subtitle assessment-subtitle">
+        <span>Segna ciò che sai già fare con sicurezza e individua che cosa vuoi ripassare.</span>
+        <span lang="ru">Отметь, что уже получается уверенно, и подумай, что хочется повторить.</span>
+      </p>
+    </header>
+
+    <section class="card self-assessment" aria-label="Autovalutazione finale">
+      <p class="assessment-intro">
+        Hai completato il percorso dell’Unità 22 («Le vacanze dello zio Pino e della zia Pina»). Non è un voto, ma un’occasione per riconoscere i tuoi progressi e capire che cosa vuoi ripassare.
+        <span class="goal-translation" lang="ru">Ты завершил(а) работу над Уроком 22 («Каникулы дяди Пино и тёти Пины»). Это не оценка, а возможность увидеть свой прогресс и понять, что стоит повторить.</span>
+      </p>
+
+      <div id="assessment-form">
+        <div id="goal-list" class="goal-list"></div>
+        <section class="reflection" aria-label="Il mio bilancio personale / Мой личный итог">
+          <label for="reflection-learned">Cosa ho imparato o ripassato di più in questa unità:
+            <span lang="ru">Что нового я узнал(а) или лучше всего повторил(а) в этом разделе:</span>
+          </label>
+          <textarea id="reflection-learned" maxlength="2000" placeholder="Scrivi qui… / Напиши здесь…"></textarea>
+          <label for="reflection-review">Il punto che voglio ripassare ancora un po’:
+            <span lang="ru">Что мне хотелось бы ещё немного повторить:</span>
+          </label>
+          <textarea id="reflection-review" maxlength="2000" placeholder="Scrivi qui… / Напиши здесь…"></textarea>
+          <p class="reflection-note">Queste riflessioni sono personali e non vengono inviate insieme all’autovalutazione.</p>
+        </section>
+        <button id="submit-assessment" class="assessment-submit" type="button" disabled>
+          <span class="submit-label">Invia il mio bilancio · Отправить результат</span>
+        </button>
+      </div>
+
+      <div id="assessment-status" class="assessment-status" role="status" aria-live="polite" hidden></div>
+      <section id="assessment-results" class="assessment-feedback" aria-live="polite" hidden>
+        <h2>Il tuo prossimo passo / Твой следующий шаг</h2>
+        <p id="feedback-it"></p>
+        <p id="feedback-ru" lang="ru"></p>
+      </section>
+      <p class="assessment-closing"><strong>Hai terminato l’Unità 22!</strong> Puoi passare all’Unità 23 quando sarà abilitata per il tuo gruppo.</p>
+      <p class="assessment-closing" lang="ru">Ты завершил(а) Урок 22! Перейти к Уроку 23 можно, когда преподаватель откроет его для группы.</p>
+      <section id="next-unit-navigation" class="next-unit-navigation" data-current-unit="22" data-next-unit="23" data-href="../u_023/023_intro.html" aria-label="Unità successiva">
+        <a class="next-unit-link" aria-disabled="true" tabindex="-1">Vai all’Unità 23 / Перейти к разделу 23</a>
+        <button class="next-unit-enable" type="button" hidden>Abilita l’Unità 23 per il gruppo / Открыть группе раздел 23</button>
+        <p class="next-unit-status" role="status" aria-live="polite">Verifica dei permessi… / Проверка доступа…</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script>
+    window.PARLO_SELF_ASSESSMENT = {
+      voteKey: "parlo_autovalutazione_unita_22_v1",
+      localStatsKey: "parlo_autovalutazione_unita_22_stats_v1",
+      statsPath: "statistiche/unita_22_autovalutazione_v1",
+      objectives: [
+        {
+          group: { it: "1. Comprensione, narrazione e dialogo" },
+          it: "So seguire la cronologia degli anni e degli imprevisti nel racconto «Le vacanze dello zio Pino e della zia Pina», rispondere a domande sul testo e riassumere la storia al passato prossimo.",
+          ru: "1. Понимание, пересказ и диалог — Умею следить за хронологией лет и неожиданностей в рассказе «Le vacanze dello zio Pino e della zia Pina», отвечать на вопросы по тексту и пересказывать сюжет в passato prossimo."
+        },
+        {
+          it: "So formulare domande e risposte su viaggi e vacanze (dove, come, con chi, perché, quanto tempo, dove hai/ha dormito, cosa è successo) adattando tu, voi e Lei.",
+          ru: "Умею задавать вопросы и отвечать на них о поездках и отпуске (где, как, с кем, почему, сколько времени, где ночевал(а)/ночевали, что случилось), учитывая обращение tu, voi и Lei."
+        },
+        {
+          it: "So sostenere un mini-dialogo o parlare delle mie vacanze e dei miei viaggi passati o futuri in modo chiaro e naturale.",
+          ru: "Могу поддержать мини-диалог или рассказать о своих прошлых или будущих поездках и каникулах понятно и естественно."
+        },
+        {
+          group: { it: "2. Grammatica, verbi ed eventi al passato" },
+          it: "So usare il passato prossimo con avere ed essere, concordare il participio passato per genere e numero e usare i participi irregolari più frequenti (andato, rimasto, uscito, venuto, fatto, preso, visto).",
+          ru: "2. Грамматика, глаголы и события в прошлом — Умею использовать passato prossimo с avere и essere, согласовывать причастие по роду и числу и употреблять частые неправильные причастия (andato, rimasto, uscito, venuto, fatto, preso, visto)."
+        },
+        {
+          it: "So distinguere e usare al passato prossimo esserci (c’è stato / c’è stata / ci sono stati) e scoppiare (è scoppiata / è scoppiato) con eventi improvvisi o imprevisti (rivoluzione, alluvione, terremoto, incendio, sciopero, temporale).",
+          ru: "Умею различать и употреблять в passato prossimo esserci (c’è stato / c’è stata / ci sono stati) и scoppiare (è scoppiata / è scoppiato) для описания внезапных событий или происшествий (революция, наводнение, землетрясение, пожар, забастовка, гроза)."
+        },
+        {
+          it: "So usare espressioni di tempo e durata (cinque anni fa, quattro anni fa, l’anno scorso, quest’anno, per due settimane) e i verbi di soggiorno o movimento (restare, rimanere, tornare, partire, dormire, prenotare).",
+          ru: "Умею использовать обозначения времени и длительности (cinque anni fa, quattro anni fa, l’anno scorso, quest’anno, per due settimane) и глаголы пребывания или движения (restare, rimanere, tornare, partire, dormire, prenotare)."
+        }
+      ],
+      choices: [
+        { key: "happy", emoji: "😊", it: "Sì, senza problemi!", ru: "Да, уверенно!" },
+        { key: "neutral", emoji: "😐", it: "Così così, devo ripassare", ru: "Не совсем уверенно, нужно повторить" },
+        { key: "thinking", emoji: "🤔", it: "Non ancora", ru: "Пока нет" }
+      ]
+    };
+  </script>
+  <script src="../shared/self-assessment.js?v=1"></script>
+  <script src="../shared/next-unit-navigation.js?v=1"></script>
+  <script src="022_unit-nav.js?v=1"></script>
+</body>
+</html>

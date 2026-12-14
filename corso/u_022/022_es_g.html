@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 22 — completa le chat sulle vacanze formulando domande al passato prossimo.">
+  <title>Unità 22 — Le vacanze dello zio Pino e della zia Pina · Esercizio G</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=3">
+  <style>
+    .container { width: min(100% - 24px, 900px); margin: 0 auto; padding: 20px 0 36px; }
+    .hero { margin: 8px 0 18px; padding: 22px 18px; text-align: center; border: 1px solid var(--border); border-radius: 22px; background: rgba(255,255,255,.92); box-shadow: 0 12px 32px rgba(43,69,46,.08); }
+    .eyebrow { display: inline-block; margin-bottom: 7px; padding: 6px 12px; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark); font-size: .8rem; font-weight: 800; }
+    h1 { margin: 3px 0; color: var(--primary-dark); font-size: clamp(1.8rem, 5vw, 2.5rem); }
+    .hero-subtitle { margin: 6px 0 0; color: var(--text-muted); }
+    .instruction-box { margin-bottom: 18px; padding: 14px 18px; border: 1px solid #d8e5d8; border-left: 5px solid var(--accent); border-radius: 15px; background: #fff; line-height: 1.5; }
+    .instruction-box p { margin: 5px 0; }
+    .card { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--border); border-radius: 24px; background: var(--card-bg); box-shadow: 0 18px 48px rgba(43,69,46,.1); }
+    .connection-banner { margin-bottom: 14px; padding: 10px 13px; border-radius: 10px; background: #fde8e7; color: #991b1b; font-weight: 700; }
+    .connection-banner[hidden], .section-box[hidden], .next-exercise-link[hidden] { display: none; }
+    .overall-progress { display: flex; gap: 7px; overflow-x: auto; margin: 0 0 16px; padding: 2px 1px 8px; }
+    .progress-step { flex: 0 0 40px; min-height: 40px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 800; cursor: pointer; }
+    .progress-step[aria-current="step"] { border-color: var(--primary-dark); background: var(--primary-dark); color: #fff; }
+    .progress-step.done { border-color: #6ab082; background: #e5f5ea; color: #17623c; }
+    .section-box { padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 1px solid #eef2ee; }
+    .section-title { display: flex; align-items: center; gap: 10px; color: var(--primary-dark); font-size: 1.08rem; font-weight: 800; }
+    .number { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--primary); color: #fff; }
+    .turn-pill { margin-left: auto; color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+    .turn-pill.is-me { color: var(--accent); }
+    .turn-assignment-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .turn-assignment-bar label { color: var(--primary-dark); font-weight: 700; }
+    .turn-assignment-bar select { min-height: 38px; padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .worksheet-card { padding: 14px; border: 1px solid #cdd8cf; border-radius: 16px; background: #efeae2; }
+    .worksheet-card.active-turn { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(189,105,77,.13); }
+    .worksheet-header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .worksheet-label { color: var(--primary-dark); font-weight: 800; }
+    .turn-hint-tag { color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+    .accent-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .accent-toolbar button { min-width: 34px; min-height: 32px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .accent-toolbar button:disabled { opacity: .45; cursor: not-allowed; }
+    .dialogue-turns-list { display: grid; gap: 11px; }
+    .dialogue-turn { display: flex; }
+    .dialogue-turn.speaker-agent { justify-content: flex-start; }
+    .dialogue-turn.speaker-caller { justify-content: flex-end; }
+    .dialogue-line-bubble { width: min(88%, 620px); padding: 10px 12px; border: 1px solid #dce5dc; border-radius: 4px 16px 16px 16px; background: #fff; line-height: 1.5; overflow-wrap: anywhere; }
+    .speaker-caller .dialogue-line-bubble { border-color: #b9e5b0; border-radius: 16px 4px 16px 16px; background: #d9fdd3; }
+    .student-reply { display: inline-block; width: min(100%, 480px); min-height: 50px; margin: 5px 0 0; padding: 9px 11px; border: 1.5px solid #cbd9cb; border-radius: 9px; background: #fff; color: var(--text); font: inherit; line-height: 1.45; resize: vertical; vertical-align: middle; }
+    .student-reply:disabled { background: #f1f4f0; color: #475569; }
+    .dialogue-question-mark { padding-left: 3px; font-weight: 800; }
+    .actions-row { min-height: 1.3em; margin-top: 9px; text-align: right; }
+    .sync-feedback { color: var(--text-muted); font-size: .84rem; font-weight: 700; }
+    .sync-feedback.saved { color: #17623c; }
+    .sync-feedback.error { color: #991b1b; }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .slide-navigation button, .next-exercise-link { min-height: 42px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .next-exercise-link { display: inline-flex; align-items: center; margin-top: 12px; }
+    .slide-navigation button:disabled { opacity: .45; cursor: not-allowed; }
+    .slide-progress { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .teacher-answer-key { margin-bottom: 18px; padding: 14px 18px; border: 1px solid #e4d9a6; border-radius: 14px; background: #fffdf2; line-height: 1.55; }
+    .teacher-answer-key summary { color: var(--primary-dark); font-weight: 800; cursor: pointer; }
+    .teacher-answer-key li { margin: 7px 0; }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 16px, 900px); padding-top: 12px; }
+      .section-box { padding: 13px; }
+      .section-header { align-items: flex-start; flex-wrap: wrap; }
+      .turn-pill { width: 100%; margin-left: 44px; }
+      .dialogue-line-bubble { width: 96%; }
+      .slide-navigation { flex-wrap: wrap; }
+      .slide-navigation button { flex: 1; }
+      .slide-progress { order: -1; width: 100%; }
+    }
+  </style>
+</head>
+<body data-page-key="022_es_g" data-next-href="022_es_h.html" data-next-label="Vai all’esercizio H →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 22 · Produzione scritta</span>
+      <h1>Le vacanze dello zio Pino e della zia Pina</h1>
+      <p class="hero-subtitle">Esercizio G · Completa le chat</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <strong>💬 Esercizio G · Вопросы в чате</strong>
+      <p>В каждой карточке вы — собеседник A: ваша реплика и пропущенные вопросы показаны зелёными облачками. Вставьте подходящий вопрос в каждое поле. Ответы собеседника B уже даны в белых облачках. Используйте passato prossimo и учитывайте обращение (tu, voi или Lei), род и число.</p>
+      <p>Выберите номер карточки. Подсказки на русском языке находятся внутри полей для ответа.</p>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento rapida per la correzione</summary>
+      <ol>
+        <li><em>Dove siete andati in vacanza?</em> · <em>Come ci siete andati?</em> · <em>Cosa è successo?</em> · <em>Perché?</em> · <em>Quanto tempo siete stati lì?</em></li>
+        <li><em>Dove sei andato?</em> · <em>Come ci sei andato?</em> · <em>Con chi ci sei andato?</em> · <em>Dove avete dormito?</em> · <em>Quanto tempo ci siete stati?</em></li>
+        <li><em>Dove è andata?</em> · <em>Quanto tempo ci è stata?</em> · <em>Con chi ci è andata?</em> · <em>Come siete andati?</em> · <em>Dove avete dormito?</em></li>
+        <li><em>Dove siete andati?</em> · <em>Cosa avete preso in affitto?</em> (oppure <em>Dove avete abitato?</em>) · <em>Quanto tempo ci siete restati?</em> · <em>Con chi siete andati?</em></li>
+        <li><em>Dove è andato?</em> · <em>È andato da solo?</em> (oppure <em>Con chi è andato?</em>) · <em>Quanto tempo ci è rimasto?</em> · <em>Dove ha dormito?</em></li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Dialoghi da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona una chat"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle chat">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+      <a id="next-exercise" class="next-exercise-link" href="022_es_h.html" hidden>Vai all’esercizio H →</a>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/dialogue-completion-exercise.js?v=1"></script>
+  <script src="022_unit-nav.js?v=1"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const question = (q) => ({ q, questionMark: true });
+
+    ParloDialogueCompletionExercise.init({
+      unitNumber: 22,
+      exercisePath: "022_es_g",
+      dialogues: [
+        {
+          id: "g1",
+          title: "Chat 1 · Signor Pino e Signora Pina",
+          questions: [
+            question("Domanda sul luogo delle vacanze", "Спросите, куда они ездили в отпуск (voi)."),
+            question("Domanda sul mezzo di trasporto", "Спросите, на чём они туда добирались (voi)."),
+            question("Domanda su ciò che è successo", "Спросите, что там произошло."),
+            question("Domanda sul motivo", "Спросите, почему так произошло."),
+            question("Domanda sulla durata del soggiorno", "Спросите, сколько времени они там пробыли; можно также спросить, где остановились и когда вернулись.")
+          ],
+          script: [
+            { speaker: "caller", text: "Signor Pino, Signora Pina," },
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Siamo andati al lago." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Ci siamo andati in pullman." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "C’è stata un’alluvione! Che paura!" },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Perché ha piovuto molto." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Siamo stati in albergo per due settimane, e poi siamo tornati a casa." }
+          ]
+        },
+        {
+          id: "g2",
+          title: "Chat 2 · Marco",
+          questions: [
+            question("Domanda sulla destinazione", "Спроси Марко, куда он ездил (tu)."),
+            question("Domanda sul mezzo di trasporto", "Спроси, на чём он добрался."),
+            question("Domanda sulle persone che lo accompagnavano", "Спроси, с кем он ездил."),
+            question("Domanda sul luogo in cui hanno dormito", "Спроси, где они ночевали; ответ относится к Марко и его друзьям."),
+            question("Domanda sulla durata del soggiorno", "Спроси, сколько времени они там пробыли (voi для группы).")
+          ],
+          script: [
+            { speaker: "caller", text: "Marco," },
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Sono andato al mare." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Ci sono andato in macchina." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Ci sono andato con i miei amici." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Abbiamo dormito in tenda." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Ci siamo stati due settimane." }
+          ]
+        },
+        {
+          id: "g3",
+          title: "Chat 3 · Signora Cini",
+          questions: [
+            question("Domanda formale sulla destinazione", "Спросите вежливо, куда она ездила (Lei)."),
+            question("Domanda formale sulla durata del soggiorno", "Спросите вежливо, сколько времени она там пробыла."),
+            question("Domanda formale sulla compagnia", "Спросите вежливо, с кем она ездила."),
+            question("Domanda sul mezzo di trasporto", "Спросите, на чём они добирались; ответ от первого лица множественного числа."),
+            question("Domanda sul luogo in cui hanno dormito", "Спросите, где они ночевали.")
+          ],
+          script: [
+            { speaker: "caller", text: "Signora Cini," },
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Sono andata a Nizza, in Francia." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Ci sono stata una settimana." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Ci sono andata con mio marito." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Siamo andati in aereo." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Abbiamo dormito in albergo." }
+          ]
+        },
+        {
+          id: "g4",
+          title: "Chat 4 · I ragazzi",
+          questions: [
+            question("Domanda sulla destinazione", "Спросите ребят, куда они ездили (voi)."),
+            question("Domanda sull’alloggio preso in affitto", "Спросите, что они сняли в аренду или где жили."),
+            question("Domanda sulla durata del soggiorno", "Спросите, сколько времени они там пробыли."),
+            question("Domanda sulle persone che li accompagnavano", "Спросите, с кем они ездили.")
+          ],
+          script: [
+            { speaker: "caller", text: "Ragazzi," },
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Siamo andati in Sicilia." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Abbiamo preso in affitto un appartamento." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Ci siamo restati per due settimane." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Siamo andati con i nostri genitori." }
+          ]
+        },
+        {
+          id: "g5",
+          title: "Chat 5 · Signor Renzi",
+          questions: [
+            question("Domanda formale sulla destinazione", "Спросите вежливо, куда он ездил (Lei)."),
+            question("Domanda formale se è andato da solo", "Спросите вежливо, один ли он ездил или с кем."),
+            question("Domanda formale sulla durata del soggiorno", "Спросите вежливо, сколько времени он там пробыл."),
+            question("Domanda formale sul luogo in cui ha dormito", "Спросите вежливо, где он ночевал.")
+          ],
+          script: [
+            { speaker: "caller", text: "Signor Renzi," },
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Sono stato in montagna, a Canazei." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Ci sono andato da solo." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Ci sono rimasto per una settimana." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Ho dormito in albergo." }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

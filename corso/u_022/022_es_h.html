@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 22 — completa le frasi con il passato prossimo e l’ausiliare corretto.">
+  <title>Unità 22 — Le vacanze dello zio Pino e della zia Pina · Esercizio H</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=3">
+</head>
+<body data-page-key="022_es_h" data-next-href="022_es_i.html" data-next-label="Vai all’esercizio I →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 22 · Grammatica</span>
+      <h1>Le vacanze dello zio Pino e della zia Pina</h1>
+      <p class="hero-subtitle">Esercizio H · Completa le frasi al passato prossimo</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <strong>H) Дополните фразы глаголом в нужной форме (passato prossimo; обратите внимание на выбор вспомогательного глагола avere / essere и согласование причастия):</strong>
+      <p>Впишите в каждый пропуск правильную форму глагола в passato prossimo. Обратите внимание на выбор вспомогательного глагола и согласование причастия.</p>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento rapida per la correzione</summary>
+      <ol>
+        <li><em>sono andato / sono andata</em> (a seconda del genere di chi scrive)</li>
+        <li><em>hanno visitato</em></li>
+        <li><em>sei partito / sei partita</em> (a seconda del genere di chi risponde)</li>
+        <li><em>abbiamo trascorso</em></li>
+        <li><em>avete visitato</em></li>
+        <li><em>sono andato / sono andata</em></li>
+        <li><em>ha trascorso</em></li>
+        <li><em>abbiamo fatto</em></li>
+        <li><em>hai visitato</em></li>
+        <li><em>sono andati</em></li>
+        <li><em>è tornata</em></li>
+        <li><em>abbiamo preso</em></li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Frasi da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento dell’esercizio"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="022_es_i.html" hidden>Vai all’esercizio I →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script src="022_unit-nav.js?v=1"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const items = [
+      { text: "1) L’estate scorsa io {{0}} in montagna con la mia famiglia.", infinitives: ["andare"], answers: [["sono andato", "sono andata"]] },
+      { text: "2) I miei amici {{0}} Parigi due anni fa.", infinitives: ["visitare"], answers: ["hanno visitato"] },
+      { text: "3) Quando {{0}} per le vacanze quest’anno?", infinitives: ["partire"], answers: [["sei partito", "sei partita"]] },
+      { text: "4) Noi lo scorso mese {{0}} una settimana al mare.", infinitives: ["trascorrere"], answers: ["abbiamo trascorso"] },
+      { text: "5) Voi {{0}} la città vecchia durante il vostro ultimo viaggio?", infinitives: ["visitare"], answers: ["avete visitato"] },
+      { text: "6) L’anno scorso io {{0}} in campeggio con i miei amici.", infinitives: ["andare"], answers: [["sono andato", "sono andata"]] },
+      { text: "7) Lei {{0}} il Natale con la sua famiglia in montagna.", infinitives: ["trascorrere"], answers: ["ha trascorso"] },
+      { text: "8) Io e mio fratello {{0}} un viaggio in Asia l’anno scorso.", infinitives: ["fare"], answers: ["abbiamo fatto"] },
+      { text: "9) Tu {{0}} il museo durante la tua ultima gita fuori porta?", infinitives: ["visitare"], answers: ["hai visitato"] },
+      { text: "10) I miei genitori {{0}} in crociera quest’estate.", infinitives: ["andare"], answers: ["sono andati"] },
+      { text: "11) Domenica scorsa mia sorella {{0}} a casa molto presto.", infinitives: ["tornare"], answers: ["è tornata"] },
+      { text: "12) Durante le vacanze noi {{0}} il treno quasi tutti i giorni.", infinitives: ["prendere"], answers: ["abbiamo preso"] }
+    ];
+
+    const sentences = items.map((item, sentenceIndex) => ({
+      id: `h${sentenceIndex + 1}`,
+      parts: item.text.split(/(\{\{\d+\}\})/g).map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return part;
+        const fieldIndex = Number(match[1]);
+        return {
+          id: `h${sentenceIndex + 1}-${fieldIndex}`,
+          input: true,
+          correct: item.answers[fieldIndex],
+          placeholder: item.infinitives[fieldIndex]
+        };
+      })
+    }));
+
+    ParloInlineFillExercise.init({
+      unitNumber: 22,
+      exercisePath: "022_es_h",
+      sentences
+    });
+  </script>
+</body>
+</html>
