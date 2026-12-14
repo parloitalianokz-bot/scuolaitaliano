@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 22, Sessione 2: ausiliari essere e avere, accordi e participi irregolari.">
+  <title>Unità 22 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_022/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 5.5em; text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u022_s2",
+    "title": "Unità 22 · Sessione 2 · Ausiliari essere e avere, accordi e participi irregolari",
+    "eyebrow": "🌿 Compiti a casa · Unità 22 · Sessione 2",
+    "instructions": "Da svolgere dopo la Lezione 2: Esercizi B, C e D. Ripassa la scelta dell’ausiliare, l’accordo del participio passato e i participi irregolari.",
+    "sections": [
+      {
+        "id": "scelta_ausiliare_accordo",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1 · Ausiliare e accordo",
+        "instructions": "🇮🇹 Scegli la forma corretta del passato prossimo.\n🇷🇺 Выберите правильную форму глагола.",
+        "items": [
+          {"id":"zia_rimasta","prompt":"Mia zia ___ in albergo tutto il pomeriggio per il brutto tempo.","answer":"è rimasta","options":["ha rimasta","è rimasta","sono rimaste"],"hintIt":"Rimanere usa essere; il participio concorda con «mia zia».","hintRu":"Rimanere употребляется с essere; причастие согласуется с «mia zia»."},
+          {"id":"sorella_uscite","prompt":"Io e mia sorella ___ presto per comprare i biglietti.","answer":"siamo uscite","options":["abbiamo uscite","siamo usciti","siamo uscite"],"hintIt":"Uscire usa essere; qui il soggetto è femminile plurale.","hintRu":"Uscire употребляется с essere; здесь подлежащее — женский род, множественное число."},
+          {"id":"turisti_deciso","prompt":"Alla fine i turisti ___ di cambiare città.","answer":"hanno deciso","options":["hanno deciso","sono decisi","sono decise"],"hintIt":"Decidere usa avere; il participio resta deciso.","hintRu":"Decidere употребляется с avere; причастие — deciso."},
+          {"id":"nessuno_venuto","prompt":"Quando abbiamo chiamato la reception, non ___ nessuno.","answer":"è venuto","options":["ha venuto","è venuto","è venuta"],"hintIt":"Venire usa essere; «nessuno» è maschile singolare.","hintRu":"Venire употребляется с essere; «nessuno» — мужской род, единственное число."},
+          {"id":"noi_preso","prompt":"Durante il viaggio noi ___ tre treni diversi.","answer":"abbiamo preso","options":["abbiamo preso","siamo presi","abbiamo prenduto"],"hintIt":"Prendere è transitivo e usa avere; il participio irregolare è preso.","hintRu":"Prendere — переходный глагол и употребляется с avere; неправильное причастие — preso."},
+          {"id":"nonni_tornati","prompt":"I miei nonni ___ dalle vacanze ieri sera.","answer":"sono tornati","options":["hanno tornati","sono tornati","sono tornate"],"hintIt":"Tornare usa essere; «i miei nonni» è maschile plurale.","hintRu":"Tornare употребляется с essere; «i miei nonni» — мужской род, множественное число."}
+        ]
+      },
+      {
+        "id": "caccia_errore",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "2 · Caccia all’errore",
+        "instructions": "Ogni frase contiene una forma verbale sbagliata. Inserisci nel campo soltanto la forma corretta del verbo.",
+        "items": [
+          {"id":"elena_giulia_partite","prompt":"L’anno scorso Elena e Giulia sono partiti per la Sicilia in aereo. → ___","answer":"sono partite","maxLength":30,"hintIt":"Partire usa essere; Elena e Giulia sono femminili plurali.","hintRu":"Partire употребляется с essere; Elena e Giulia — женский род, множественное число."},
+          {"id":"neve_crollata","prompt":"Quando siamo arrivati in montagna, abbiamo visto che la neve ha crollato sul sentiero. → ___","answer":"è crollata","maxLength":30,"hintIt":"Crollare usa essere; il participio concorda con «la neve».","hintRu":"Crollare употребляется с essere; причастие согласуется с «la neve»."},
+          {"id":"zio_rimasto","prompt":"Ieri sera mio zio ha rimasto alla stazione fino a mezzanotte. → ___","answer":"è rimasto","maxLength":30,"hintIt":"Rimanere usa essere.","hintRu":"Rimanere употребляется с essere."},
+          {"id":"noi_deciso","prompt":"Noi abbiamo deciduto di restare in città durante il mese di agosto. → ___","answer":"abbiamo deciso","maxLength":30,"hintIt":"Il participio passato irregolare di decidere è deciso.","hintRu":"Неправильное причастие decidere — deciso."},
+          {"id":"madre_uscita","prompt":"La settimana scorsa mia madre ha uscita di casa senza ombrello. → ___","answer":"è uscita","maxLength":30,"hintIt":"Uscire usa essere; il participio concorda con «mia madre».","hintRu":"Uscire употребляется с essere; причастие согласуется с «mia madre»."},
+          {"id":"passeggeri_scesi","prompt":"Alla fine del viaggio tutti i passeggeri hanno scesi dal pullman molto stanchi. → ___","answer":"sono scesi","maxLength":30,"hintIt":"Scendere usa essere; «tutti i passeggeri» è maschile plurale.","hintRu":"Scendere употребляется с essere; «tutti i passeggeri» — мужской род, множественное число."}
+        ]
+      },
+      {
+        "id": "gita_vesuvio",
+        "type": "inline_gap_fill",
+        "title": "3 · Cloze · Una gita vicino al Vesuvio",
+        "instructions": "Completa le frasi coniugando al passato prossimo il verbo tra parentesi.\nДополните предложения, поставив глаголы в скобках в passato prossimo.",
+        "items": [
+          {"id":"andare_napoli","prompt":"La primavera scorsa io e Paolo ___ (andare) a Napoli per quattro giorni.","answer":"siamo andati","maxLength":30,"hintIt":"Andare usa essere; con «io e Paolo» si usa il maschile plurale.","hintRu":"Andare употребляется с essere; с «io e Paolo» используется мужской род множественного числа."},
+          {"id":"prendere_treno","prompt":"Il secondo giorno ___ (prendere) il treno locale per visitare Pompei.","answer":"abbiamo preso","maxLength":30,"hintIt":"Prendere usa avere e ha il participio irregolare preso.","hintRu":"Prendere употребляется с avere; неправильное причастие — preso."},
+          {"id":"arrivare_scavi","prompt":"Appena ___ (arrivare) vicino agli scavi, ha cominciato a piovere.","answer":"siamo arrivati","maxLength":30,"hintIt":"Arrivare usa essere; il soggetto sottinteso è «noi».","hintRu":"Arrivare употребляется с essere; подразумеваемое подлежащее — «noi»."},
+          {"id":"cominciare_pioggia","prompt":"Appena siamo arrivati vicino agli scavi, ___ (cominciare) a piovere.","answer":"ha cominciato","maxLength":30,"hintIt":"Cominciare, qui usato con «a piovere», forma il passato prossimo con avere.","hintRu":"Cominciare в сочетании «a piovere» образует passato prossimo с avere."},
+          {"id":"rimanere_portico","prompt":"Noi ___ (rimanere) sotto un portico per venti minuti con altri turisti.","answer":"siamo rimasti","maxLength":30,"hintIt":"Rimanere usa essere e ha il participio irregolare rimasto.","hintRu":"Rimanere употребляется с essere; неправильное причастие — rimasto."},
+          {"id":"tornare_sole","prompt":"Quando ___ (tornare) il sole, abbiamo visto il Vesuvio senza neanche una nuvola.","answer":"è tornato","maxLength":30,"hintIt":"Tornare usa essere; «il sole» è maschile singolare.","hintRu":"Tornare употребляется с essere; «il sole» — мужской род, единственное число."},
+          {"id":"vedere_vesuvio","prompt":"Quando è tornato il sole, ___ (vedere) il Vesuvio senza neanche una nuvola.","answer":"abbiamo visto","maxLength":30,"hintIt":"Vedere usa avere e ha il participio irregolare visto.","hintRu":"Vedere употребляется с avere; неправильное причастие — visto."},
+          {"id":"uscire_pizza","prompt":"La sera ___ (uscire) a mangiare una pizza e siamo tornati in albergo felici.","answer":"siamo usciti","maxLength":30,"hintIt":"Uscire usa essere; il soggetto sottinteso è «noi».","hintRu":"Uscire употребляется с essere; подразумеваемое подлежащее — «noi»."},
+          {"id":"tornare_albergo","prompt":"La sera siamo usciti a mangiare una pizza e ___ (tornare) in albergo felici.","answer":"siamo tornati","maxLength":30,"hintIt":"Tornare usa essere; il soggetto sottinteso è «noi».","hintRu":"Tornare употребляется с essere; подразумеваемое подлежащее — «noi»."}
+        ]
+      },
+      {
+        "id": "giornata_fuori_programma",
+        "title": "4 · Produzione scritta · Una giornata fuori programma",
+        "instructions": "Scrivi un breve racconto in prima persona (75–95 parole) su una giornata o una gita in cui qualcosa non è andato come avevi previsto. Usa almeno 3 verbi con essere, facendo attenzione all’accordo con il tuo genere o con il plurale, e almeno 3 participi irregolari (per esempio: deciso, rimasto, preso, visto, uscito, fatto).\nНапишите короткий рассказ от первого лица (75–95 слов) о дне или поездке, когда что-то пошло не по плану. Используйте не менее 3 глаголов с essere (согласуйте причастия с родом и числом) и не менее 3 неправильных причастий.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"racconto_imprevisto","prompt":"Il mio racconto","placeholder":"Scrivi qui il tuo racconto di 75–95 parole…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

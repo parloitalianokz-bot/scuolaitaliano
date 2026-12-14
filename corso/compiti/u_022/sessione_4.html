@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 22, Sessione 4: espressioni di tempo, esserci e scoppiare al passato prossimo.">
+  <title>Unità 22 · Sessione 4</title>
+  <link rel="stylesheet" href="../../u_022/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-chat { display: grid; gap: 10px; }
+    .session-chat-writing { gap: 12px; padding: 16px; border: 1px solid #d4e4d0; border-radius: 16px; background: #eaf2e5; }
+    .session-chat-writing .session-chat-header { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; background: #f8fbf5; }
+    .session-chat-writing .session-chat-title { color: #355d3d; font-weight: 800; }
+    .session-chat-writing .session-chat-meta { color: #637566; font-size: .85rem; }
+    .session-chat-writing .session-chat-message { width: fit-content; max-width: min(88%, 620px); padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+    .session-chat-writing .session-chat-message.is-self { justify-self: end; width: min(100%, 700px); max-width: 100%; border-radius: 14px 14px 4px 14px; background: #d9f3cf; }
+    .session-chat-writing .session-chat-author { display: block; margin-bottom: 4px; color: #486b4c; font-size: .78rem; font-weight: 800; }
+    .session-chat-writing .session-chat-message textarea { min-height: 220px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; resize: vertical; }
+    .session-chat-writing .session-chat-message textarea:focus-visible { outline-offset: 2px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u022_s4",
+    "title": "Unità 22 · Sessione 4 · Espressioni di tempo e imprevisti",
+    "eyebrow": "🌿 Compiti a casa · Unità 22 · Sessione 4",
+    "instructions": "Da svolgere dopo la Lezione 4: Esercizi H, I, J e K. Ripassa le espressioni di tempo e l’uso di esserci e scoppiare al passato prossimo.",
+    "sections": [
+      {
+        "id": "espressioni_tempo",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1 · Espressioni di tempo · fa / scorso / quest’",
+        "instructions": "Выберите правильное выражение времени из выпадающего списка.",
+        "items": [
+          {"id":"tre_anni","prompt":"Tre anni ___ siamo andati in vacanza in Uzbekistan.","selects":[{"answer":"fa","options":["fa","scorso","scorsi"]}]},
+          {"id":"estate_scorsa","prompt":"L’estate ___ non abbiamo fatto viaggi perché abbiamo lavorato.","selects":[{"answer":"scorsa","options":["fa","scorso","scorsa"]}]},
+          {"id":"quest_anno","prompt":"___ anno invece vogliamo prenotare un appartamento al mare.","selects":[{"answer":"Quest’","options":["Fa","Scorso","Quest’"]}]},
+          {"id":"due_settimane","prompt":"Due settimane ___ c’è stato uno sciopero dei trasporti in città.","selects":[{"answer":"fa","options":["fa","scorsa","scorse"]}]},
+          {"id":"mese_scorso","prompt":"Il mese ___ i miei amici hanno visitato Samarcanda.","selects":[{"answer":"scorso","options":["fa","scorso","scorsa"]}]},
+          {"id":"cinque_mesi","prompt":"Cinque mesi ___ abbiamo comprato i biglietti aerei con grande anticipo.","selects":[{"answer":"fa","options":["fa","scorsi","scorse"]}]}
+        ]
+      },
+      {
+        "id": "esserci_scoppiare",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "title": "2 · Esserci o scoppiare · Passato prossimo",
+        "instructions": "Completa le frasi scegliendo la forma corretta di esserci o scoppiare al passato prossimo.",
+        "items": [
+          {"id":"temporale","prompt":"Ieri sera in centro ___ un grande temporale estivo.","answer":"è scoppiato","options":["è scoppiato","c’è stata"]},
+          {"id":"ritardi","prompt":"La settimana scorsa all’aeroporto ___ molti ritardi per il vento forte.","answer":"ci sono stati","options":["ci sono stati","è scoppiata"]},
+          {"id":"incendio","prompt":"Nel bosco vicino all’albergo ___ un incendio, ma i pompieri lo hanno spento subito.","answer":"è scoppiato","options":["è scoppiato","c’è stata"]},
+          {"id":"gente_festa","prompt":"Durante la festa in piazza ___ tantissima gente e musica fino a mezzanotte.","answer":"c’è stata","options":["c’è stata","sono scoppiate"]},
+          {"id":"lite","prompt":"All’improvviso ___ una lite tra due automobilisti davanti alla stazione.","answer":"è scoppiata","options":["è scoppiata","ci sono stati"]},
+          {"id":"traffico","prompt":"Domenica scorsa sulla strada per la montagna ___ molto traffico.","answer":"c’è stato","options":["c’è stato","sono scoppiate"]}
+        ]
+      },
+      {
+        "id": "coerenza_temporale",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "shuffleOptions": true,
+        "title": "3 · Corretta o sbagliata?",
+        "instructions": "Indica se la frase è corretta o sbagliata.",
+        "options": [
+          {"value":"corretta","label":"Corretta"},
+          {"value":"sbagliata","label":"Sbagliata"}
+        ],
+        "items": [
+          {"id":"due_anni_scorsi","prompt":"Due anni scorsi sono andato in montagna con la mia famiglia.","answer":"sbagliata"},
+          {"id":"anno_bloccati","prompt":"L’anno scorso siamo rimasti bloccati in ascensore per due ore.","answer":"corretta"},
+          {"id":"incendio_ospiti","prompt":"Quando è scoppiato l’incendio, tutti gli ospiti sono usciti dall’albergo.","answer":"corretta"},
+          {"id":"questanno_camera","prompt":"Quest’anno abbiamo prenotato una camera vicino al Vesuvio.","answer":"corretta"},
+          {"id":"alluvione","prompt":"Quattro anni fa c’è stato una grande alluvione nella regione.","answer":"sbagliata"},
+          {"id":"agosto_vuota","prompt":"In agosto la città era vuota e non è venuto nessuno.","answer":"corretta"}
+        ]
+      },
+      {
+        "id": "vacanze_confronto",
+        "type": "chat_dialogue",
+        "presentation": "whatsapp",
+        "chatComposer": true,
+        "chatTitle": "WhatsApp · Tre anni di vacanze",
+        "chatMeta": "Giorgio · Tu · oggi",
+        "title": "4 · Produzione scritta · Tre anni di vacanze a confronto",
+        "instructions": "Scrivi un testo di 85–105 parole diviso in tre brevi momenti: racconta dove sei andato/a e che cosa hai fatto due o tre anni fa, com’è andata l’anno scorso e quali programmi hai per quest’anno.",
+        "items": [
+          {"id":"racconto_vacanze","prompt":"Ciao! Mi racconti le tue vacanze di questi ultimi anni? Che programmi hai per quest’anno?","promptAuthor":"Giorgio","author":"Tu","answerLabel":"Scrivi qui il testo di 85–105 parole, diviso in tre brevi momenti.","placeholder":"Due/tre anni fa: …\nL’anno scorso: …\nQuest’anno: …"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

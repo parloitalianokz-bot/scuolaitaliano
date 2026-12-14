@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 22, Sessione 3: interrogativi, registri e dialoghi al passato prossimo.">
+  <title>Unità 22 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_022/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 5.5em; text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-order-blocks { display: grid; gap: 9px; }
+    .session-order-block { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .session-order-block.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-order-block.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-order-controls { display: flex; gap: 5px; }
+    .session-order-controls button { min-width: 40px; min-height: 40px; padding: 5px; }
+    .session-order-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .session-order-actions button { background: var(--accent); }
+    .session-chat { display: grid; gap: 10px; }
+    .session-chat-writing { gap: 12px; padding: 16px; border: 1px solid #d4e4d0; border-radius: 16px; background: #eaf2e5; }
+    .session-chat-writing .session-chat-header { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; background: #f8fbf5; }
+    .session-chat-writing .session-chat-title { color: #355d3d; font-weight: 800; }
+    .session-chat-writing .session-chat-meta { color: #637566; font-size: .85rem; }
+    .session-chat-writing .session-chat-message { width: fit-content; max-width: min(88%, 620px); padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+    .session-chat-writing .session-chat-message.is-self { justify-self: end; width: min(100%, 700px); max-width: 100%; border-radius: 14px 14px 4px 14px; background: #d9f3cf; }
+    .session-chat-writing .session-chat-author { display: block; margin-bottom: 4px; color: #486b4c; font-size: .78rem; font-weight: 800; }
+    .session-chat-writing .session-chat-message textarea { min-height: 220px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; resize: vertical; }
+    .session-chat-writing .session-chat-message textarea:focus-visible { outline-offset: 2px; }
+    .msg-avatar { display: flex; flex: 0 0 36px; width: 36px; height: 36px; overflow: hidden; align-items: center; justify-content: center; border-radius: 50%; background: #e6ece5; }
+    .msg-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .session-sortable-turn { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .session-sortable-turn-text { margin: 0; }
+    .session-chat-sortable { gap: 14px; padding: 16px; border: 1px solid #d4e4d0; border-radius: 16px; background: #eaf2e5; }
+    .session-chat-sortable .session-chat-header { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; background: #f8fbf5; }
+    .session-chat-sortable .session-chat-title { color: #355d3d; font-weight: 800; }
+    .session-chat-sortable .session-chat-meta { color: #637566; font-size: .85rem; }
+    .session-chat-sortable .session-sortable-dialogue { display: grid; gap: 12px; }
+    .session-sortable-turn-chat { display: flex; align-items: flex-end; gap: 8px; padding: 0; border: 0; background: transparent; }
+    .session-sortable-turn-chat.is-self { justify-content: flex-end; }
+    .session-sortable-turn-chat .session-chat-bubble-content { position: relative; width: fit-content; max-width: min(76%, 560px); padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+    .session-sortable-turn-chat.is-self .session-chat-bubble-content { order: 1; border-radius: 14px 14px 4px 14px; background: #d9f3cf; }
+    .session-sortable-turn-chat.is-self .msg-avatar { order: 2; }
+    .session-sortable-turn-chat .session-chat-author { display: block; margin-bottom: 2px; color: #486b4c; font-size: .78rem; font-weight: 800; }
+    .session-sortable-turn-chat .session-sortable-turn-text { white-space: normal; overflow-wrap: anywhere; }
+    .session-sortable-turn-chat .session-sortable-controls { flex: 0 0 auto; }
+    .session-sortable-controls { display: flex; gap: 5px; }
+    .session-sortable-controls button { min-width: 38px; min-height: 38px; padding: 4px; }
+    .session-sortable-check { display: block; margin: 12px 0 0 auto; }
+    .session-sortable-result { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; white-space: pre-line; }
+    .session-sortable-result.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-sortable-result.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } .session-order-block { grid-template-columns: minmax(0,1fr) auto; gap: 8px; } .session-order-controls button { min-width: 36px; min-height: 36px; } .session-sortable-turn { grid-template-columns: minmax(0,1fr) auto; gap: 8px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u022_s3",
+    "title": "Unità 22 · Sessione 3 · Interrogativi, registri e strutture di dialogo",
+    "eyebrow": "🌿 Compiti a casa · Unità 22 · Sessione 3",
+    "instructions": "Da svolgere dopo la Lezione 3: Esercizi E, F e G. Ripassa gli interrogativi, i registri tu / voi / Lei e il passato prossimo nei dialoghi.",
+    "sections": [
+      {
+        "id": "interrogativi_vacanze",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1 · Interrogativi · Scegli la domanda corretta",
+        "instructions": "Выберите подходящее вопросительное слово из выпадающего списка.",
+        "items": [
+          {"id":"dove_vacanze","prompt":"___ avete passato le vacanze l’anno scorso? — In montagna, vicino a Trento.","selects":[{"answer":"Dove","options":["Dove","Come","Quanto tempo"]}],"hintIt":"La risposta indica un luogo.","hintRu":"В ответе указано место."},
+          {"id":"quanto_stazione","prompt":"___ siete rimasti alla stazione due settimane? — Perché c’era lo sciopero dei treni.","selects":[{"answer":"Perché","options":["Con chi","Perché","Dove"]}],"hintIt":"La risposta spiega il motivo.","hintRu":"В ответе объясняется причина."},
+          {"id":"quanto_madrid","prompt":"___ è rimasta a Madrid la signora Cini? — Solo cinque giorni.","selects":[{"answer":"Quanto tempo","options":["Quanto tempo","Come","Che cosa"]}],"hintIt":"La risposta indica una durata.","hintRu":"В ответе указана продолжительность."},
+          {"id":"come_isola","prompt":"___ siete andati sull’isola del Pacifico? — Ci siamo andati in aereo.","selects":[{"answer":"Come","options":["Come","Dove","Con chi"]}],"hintIt":"La risposta indica il mezzo di trasporto.","hintRu":"В ответе указан вид транспорта."},
+          {"id":"con_chi_albergo","prompt":"___ hai prenotato l’albergo vicino al mare? — Con i miei genitori.","selects":[{"answer":"Con chi","options":["Con chi","Quanto tempo","Perché"]}],"hintIt":"La risposta indica le persone che erano con te.","hintRu":"В ответе указаны люди, которые были с тобой."},
+          {"id":"che_cosa_luce","prompt":"___ è successo appena siete arrivati in albergo? — È andata via la luce!","selects":[{"answer":"Che cosa","options":["Che cosa","Dove","Come"]}],"hintIt":"La risposta descrive un avvenimento.","hintRu":"В ответе описывается событие."}
+        ]
+      },
+      {
+        "id": "registri_interlocutori",
+        "type": "select_match",
+        "shuffleOptions": true,
+        "title": "2 · Registri · Domanda e interlocutore",
+        "instructions": "Collega ciascuna domanda all’interlocutore e al registro corretti.",
+        "options": [
+          {"value":"lei_maschile","label":"a. Lei formale · maschile singolare"},
+          {"value":"tu_maschile","label":"b. tu · maschile singolare"},
+          {"value":"voi_ragazzi","label":"c. voi · gruppo di ragazzi"},
+          {"value":"lei_femminile","label":"d. Lei formale · femminile singolare"},
+          {"value":"voi_signori","label":"e. voi · coppia / plurale (Signori Rossi)"},
+          {"value":"tu_femminile","label":"f. tu · femminile singolare"}
+        ],
+        "items": [
+          {"id":"signorina","prompt":"«Signorina, dove è andata in vacanza quest’estate?»","answer":"lei_femminile","hintIt":"La forma «è andata» è di cortesia e concorda al femminile.","hintRu":"Форма «è andata» — вежливое обращение; причастие согласовано с женским родом."},
+          {"id":"ragazzi","prompt":"«Ragazzi, quanto tempo siete rimasti in campeggio?»","answer":"voi_ragazzi","hintIt":"«Ragazzi» si rivolge a più persone con il voi.","hintRu":"«Ragazzi» — обращение к нескольким людям на voi."},
+          {"id":"marco","prompt":"«Marco, con chi sei partito per la Sardegna?»","answer":"tu_maschile","hintIt":"«Sei partito» è la forma tu al maschile singolare.","hintRu":"«Sei partito» — форма tu, мужской род, единственное число."},
+          {"id":"professore","prompt":"«Professore, ha dormito in albergo o in appartamento?»","answer":"lei_maschile","hintIt":"«Ha dormito» è la forma di cortesia Lei.","hintRu":"«Ha dormito» — вежливая форма Lei."},
+          {"id":"sofia","prompt":"«Sofia, quando sei tornata dal viaggio in Asia?»","answer":"tu_femminile","hintIt":"«Sei tornata» è la forma tu al femminile singolare.","hintRu":"«Sei tornata» — форма tu, женский род, единственное число."},
+          {"id":"signori_rossi","prompt":"«Signori Rossi, come siete arrivati fino a Napoli?»","answer":"voi_signori","hintIt":"«Signori Rossi» si rivolge a una coppia o a più persone con il voi.","hintRu":"«Signori Rossi» — обращение на voi к паре или нескольким людям."}
+        ]
+      },
+      {
+        "id": "chat_prenotazione",
+        "type": "sortable_dialogue",
+        "presentation": "whatsapp",
+        "chatTitle": "WhatsApp · Un problema con l’albergo",
+        "chatMeta": "Giorgio · Luca · questo weekend",
+        "verifyOrder": true,
+        "title": "3 · Riordino · Una chat su una prenotazione",
+        "instructions": "Metti in ordine le sei battute della conversazione. Sposta i messaggi con le frecce e poi verifica l’ordine.",
+        "turns": [
+          {"id":"davvero","author":"Giorgio","avatar":"G","avatarImage":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dcebd7'/%3E%3Cpath d='M8 64c2-15 11-22 24-22s22 7 24 22' fill='%234d7958'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23edc6a4'/%3E%3Cpath d='M16 26c-1-14 6-21 17-21 10 0 17 8 15 21l-5-8c-8 3-15 2-22-2z' fill='%2344332d'/%3E%3Ccircle cx='26' cy='29' r='1.5' fill='%23332b28'/%3E%3Ccircle cx='38' cy='29' r='1.5' fill='%23332b28'/%3E%3Cpath d='M27 36q5 4 10 0' fill='none' stroke='%23985950' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E","side":"self","text":"Davvero? E come avete fatto a trovare un altro posto?"},
+          {"id":"ciao","author":"Giorgio","avatar":"G","avatarImage":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dcebd7'/%3E%3Cpath d='M8 64c2-15 11-22 24-22s22 7 24 22' fill='%234d7958'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23edc6a4'/%3E%3Cpath d='M16 26c-1-14 6-21 17-21 10 0 17 8 15 21l-5-8c-8 3-15 2-22-2z' fill='%2344332d'/%3E%3Ccircle cx='26' cy='29' r='1.5' fill='%23332b28'/%3E%3Ccircle cx='38' cy='29' r='1.5' fill='%23332b28'/%3E%3Cpath d='M27 36q5 4 10 0' fill='none' stroke='%23985950' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E","side":"self","text":"Ciao Luca! Dove siete stati alla fine questo weekend?"},
+          {"id":"pensione","author":"Luca","avatar":"L","avatarImage":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dce8f3'/%3E%3Cpath d='M8 64c2-15 11-22 24-22s22 7 24 22' fill='%234e7697'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23d9a982'/%3E%3Cpath d='M15 25c0-14 7-21 18-21 10 0 17 8 16 21l-5-7c-8 3-16 2-23-2z' fill='%235b4030'/%3E%3Ccircle cx='26' cy='29' r='1.5' fill='%23332b28'/%3E%3Ccircle cx='38' cy='29' r='1.5' fill='%23332b28'/%3E%3Cpath d='M27 36q5 4 10 0' fill='none' stroke='%23985950' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E","side":"other","text":"Abbiamo cercato subito online e abbiamo trovato una piccola pensione vicino al porto."},
+          {"id":"lago","author":"Luca","avatar":"L","avatarImage":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dce8f3'/%3E%3Cpath d='M8 64c2-15 11-22 24-22s22 7 24 22' fill='%234e7697'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23d9a982'/%3E%3Cpath d='M15 25c0-14 7-21 18-21 10 0 17 8 16 21l-5-7c-8 3-16 2-23-2z' fill='%235b4030'/%3E%3Ccircle cx='26' cy='29' r='1.5' fill='%23332b28'/%3E%3Ccircle cx='38' cy='29' r='1.5' fill='%23332b28'/%3E%3Cpath d='M27 36q5 4 10 0' fill='none' stroke='%23985950' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E","side":"other","text":"Siamo andati al lago di Garda, ma abbiamo avuto un problema con l’albergo."},
+          {"id":"perche","author":"Luca","avatar":"L","avatarImage":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dce8f3'/%3E%3Cpath d='M8 64c2-15 11-22 24-22s22 7 24 22' fill='%234e7697'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23d9a982'/%3E%3Cpath d='M15 25c0-14 7-21 18-21 10 0 17 8 16 21l-5-7c-8 3-16 2-23-2z' fill='%235b4030'/%3E%3Ccircle cx='26' cy='29' r='1.5' fill='%23332b28'/%3E%3Ccircle cx='38' cy='29' r='1.5' fill='%23332b28'/%3E%3Cpath d='M27 36q5 4 10 0' fill='none' stroke='%23985950' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E","side":"other","text":"Perché quando siamo arrivati la nostra prenotazione non c’era!"},
+          {"id":"successo","author":"Giorgio","avatar":"G","avatarImage":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dcebd7'/%3E%3Cpath d='M8 64c2-15 11-22 24-22s22 7 24 22' fill='%234d7958'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23edc6a4'/%3E%3Cpath d='M16 26c-1-14 6-21 17-21 10 0 17 8 15 21l-5-8c-8 3-15 2-22-2z' fill='%2344332d'/%3E%3Ccircle cx='26' cy='29' r='1.5' fill='%23332b28'/%3E%3Ccircle cx='38' cy='29' r='1.5' fill='%23332b28'/%3E%3Cpath d='M27 36q5 4 10 0' fill='none' stroke='%23985950' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E","side":"self","text":"Che cosa è successo?"}
+        ],
+        "items": [
+          {"id":"ordine_chat","prompt":"Riordina la conversazione.","answer":"ciao,lago,successo,perche,davvero,pensione"}
+        ]
+      },
+      {
+        "id": "intervista_viaggio",
+        "presentation": "whatsapp",
+        "chatComposer": true,
+        "chatTitle": "WhatsApp · Un viaggio da raccontare",
+        "chatMeta": "Giorgio · Tu · oggi",
+        "title": "4 · Produzione scritta · Mini-intervista in chat",
+        "instructions": "Immagina una breve conversazione su WhatsApp (80–100 parole, 6–8 battute) in cui chiedi a un amico o a un’amica com’è andato il suo ultimo viaggio. Inserisci almeno 4 domande diverse (su luogo, mezzo di trasporto, durata, compagnia o un piccolo imprevisto) e le relative risposte al passato prossimo.",
+        "items": [
+          {"id":"chat_ultimo_viaggio","prompt":"Ciao! Com’è andato il tuo ultimo viaggio?","promptAuthor":"Giorgio","author":"Tu","answerLabel":"Scrivi qui la mini-intervista completa, in 80–100 parole e 6–8 battute.","placeholder":"— Dove sei andato/a?\n— Sono andato/a…\n— Come ci sei andato/a?\n— …"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

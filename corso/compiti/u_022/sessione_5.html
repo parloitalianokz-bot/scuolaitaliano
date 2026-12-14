@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 22, Sessione 5: consolidamento del passato prossimo e racconto di un viaggio con imprevisto.">
+  <title>Unità 22 · Sessione 5 · Consolidamento</title>
+  <link rel="stylesheet" href="../../u_022/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct, .session-gap-input.is-correct { border-color: #267346; background: #e7f4e9; color: #14532d; }
+    .session-match-select.is-incorrect, .session-gap-input.is-incorrect { border-color: #b3443d; background: #fff0ed; color: #8f2722; }
+    .session-gap-input { width: min(100%, 22rem); min-height: 42px; padding: 7px 10px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-chat { display: grid; gap: 10px; }
+    .session-chat-writing { gap: 12px; padding: 16px; border: 1px solid #d4e4d0; border-radius: 16px; background: #eaf2e5; }
+    .session-chat-writing .session-chat-header { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; background: #f8fbf5; }
+    .session-chat-writing .session-chat-title { color: #355d3d; font-weight: 800; }
+    .session-chat-writing .session-chat-meta { color: #637566; font-size: .85rem; }
+    .session-chat-writing .session-chat-message { width: fit-content; max-width: min(88%, 620px); padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+    .session-chat-writing .session-chat-message.is-self { justify-self: end; width: min(100%, 700px); max-width: 100%; border-radius: 14px 14px 4px 14px; background: #d9f3cf; }
+    .session-chat-writing .session-chat-author { display: block; margin-bottom: 4px; color: #486b4c; font-size: .78rem; font-weight: 800; }
+    .session-chat-writing .session-chat-message textarea { min-height: 280px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; resize: vertical; }
+    .session-chat-writing .session-chat-message textarea:focus-visible { outline-offset: 2px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u022_s5",
+    "title": "Unità 22 · Sessione 5 · Consolidamento",
+    "eyebrow": "🌿 Compiti a casa · Unità 22 · Sessione 5",
+    "instructions": "Consolidamento finale: integra il passato prossimo, correggi gli errori, collega imprevisti e soluzioni e racconta un viaggio. Da svolgere prima dell’autovalutazione finale 022_autovalutazione.html e del passaggio all’Unità 23.",
+    "sections": [
+      {
+        "id": "cronaca_viaggio",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1 · Ricostruzione di una cronaca di viaggio",
+        "instructions": "Completa i sei snodi coniugando i verbi al passato prossimo e inserendo gli elementi mancanti.",
+        "items": [
+          {"id":"partenza_sicilia","prompt":"Due anni ___ io e mio marito ___ per la Sicilia in aereo.","selects":[{"answer":"fa","options":["fa","scorso","scorsi"]},{"answer":"siamo partiti","options":["siamo partiti","abbiamo partito","è partito"]}]},
+          {"id":"arrivo_catania","prompt":"Appena ___ a Catania, ___ una macchina a noleggio.","selects":[{"answer":"siamo arrivati","options":["siamo arrivati","abbiamo arrivato","è arrivato"]},{"answer":"abbiamo preso","options":["abbiamo preso","siamo presi","abbiamo prenduto"]}]},
+          {"id":"temporale_sicilia","prompt":"Il terzo giorno ___ un temporale fortissimo e ___ fino a sera.","selects":[{"answer":"c’è stato","options":["c’è stato","è scoppiata","ci sono stati"]},{"answer":"ha piovuto","options":["ha piovuto","è piovuto","abbiamo piovuto"]}]},
+          {"id":"agriturismo_libro","prompt":"Noi ___ in agriturismo e ___ un libro davanti al camino.","selects":[{"answer":"siamo rimasti","options":["siamo rimasti","abbiamo rimasti","siamo rimaste"]},{"answer":"abbiamo letto","options":["abbiamo letto","siamo letti","abbiamo legguto"]}]},
+          {"id":"sole_taormina","prompt":"Il giorno dopo ___ il sole e noi ___ Taormina.","selects":[{"answer":"è tornato","options":["è tornato","ha tornato","sono tornati"]},{"answer":"abbiamo visitato","options":["abbiamo visitato","siamo visitati","abbiamo visitata"]}]},
+          {"id":"ritorno_casa","prompt":"Alla fine ___ a casa dopo dieci giorni con tantissime foto.","selects":[{"answer":"siamo tornati","options":["siamo tornati","abbiamo tornato","siamo tornate"]}]}
+        ]
+      },
+      {
+        "id": "revisione_racconto",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "2 · Revisione del testo · Trova e correggi",
+        "instructions": "Riscrivi correttamente le sei parti numerate. Una è già corretta: scrivi «corretta» come controllo.",
+        "items": [
+          {"id":"errore_anno","prompt":"(1) L’anno fa →","answer":"L’anno scorso","maxLength":50},
+          {"id":"errore_andate","prompt":"(2) abbiamo andate al lago →","answer":"siamo andate al lago","maxLength":70},
+          {"id":"errore_scoppiare","prompt":"(3) ha scoppiato un temporale →","answer":"è scoppiato un temporale","maxLength":70},
+          {"id":"controllo_alluvione","prompt":"(4) c’è stata un’alluvione sulla strada →","answer":"corretta","maxLength":30},
+          {"id":"errore_rimaste","prompt":"(5) abbiamo rimaste in albergo per tre giorni →","answer":"siamo rimaste in albergo per tre giorni","maxLength":100},
+          {"id":"errore_tornate","prompt":"(6) abbiamo tornate in treno →","answer":"siamo tornate in treno","maxLength":80}
+        ]
+      },
+      {
+        "id": "imprevisti_soluzioni",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "shuffleOptions": true,
+        "title": "3 · Problema di viaggio · Reazione e soluzione",
+        "instructions": "Collega ciascuna situazione alla reazione più appropriata.",
+        "options": [
+          {"value":"a","label":"a. «Abbiamo chiamato e gridato, ma nel palazzo non c’era nessuno.»"},
+          {"value":"b","label":"b. «Abbiamo dormito in macchina per tutto il fine settimana.»"},
+          {"value":"c","label":"c. «Abbiamo cercato subito un appartamento in affitto in centro.»"},
+          {"value":"d","label":"d. «Siamo restati in stazione ad aspettare il primo autobus sostitutivo.»"},
+          {"value":"e","label":"e. «Abbiamo prenotato un albergo vicino al vulcano per quest’anno!»"},
+          {"value":"f","label":"f. «Siamo rimasti in albergo a giocare a carte e a leggere.»"}
+        ],
+        "items": [
+          {"id":"albergo_chiuso","prompt":"L’albergo prenotato ha chiuso per un guasto.","answer":"c"},
+          {"id":"sciopero_treni","prompt":"C’è uno sciopero nazionale dei treni.","answer":"d"},
+          {"id":"ascensore_bloccato","prompt":"L’ascensore si blocca in pieno agosto.","answer":"a"},
+          {"id":"pioggia_lago","prompt":"Piove senza fermarsi per quattro giorni al lago.","answer":"f"},
+          {"id":"terremoto_casa","prompt":"C’è stato un terremoto e la casa non è sicura.","answer":"b"},
+          {"id":"entusiasmo_viaggi","prompt":"Nonostante tutte le disavventure passate, non perdi l’entusiasmo.","answer":"e"}
+        ]
+      },
+      {
+        "id": "racconto_viaggio_imprevisto",
+        "type": "chat_dialogue",
+        "presentation": "whatsapp",
+        "chatComposer": true,
+        "chatTitle": "WhatsApp · Un viaggio con un imprevisto",
+        "chatMeta": "Giorgio · Tu · oggi",
+        "title": "4 · Produzione scritta · Racconto completo di un viaggio",
+        "instructions": "Scrivi un testo di 120–150 parole, strutturato in tre paragrafi.\nParagrafo 1 — Quando, dove e come: indica quando è stato il viaggio (... anni fa / l’anno scorso / l’estate scorsa), dove sei andato/a, con chi e con quale mezzo di trasporto.\nParagrafo 2 — L’imprevisto e la soluzione: racconta che cosa è successo appena sei arrivato/a o durante il soggiorno. Usa almeno una struttura con c’è stato / c’è stata oppure è scoppiato / è scoppiata e spiega dove sei rimasto/a o che cosa hai fatto per risolvere il problema.\nParagrafo 3 — Il ritorno e i piani futuri: racconta quando e come sei tornato/a a casa, com’è stato il bilancio finale e dove vuoi andare quest’anno o nelle prossime vacanze.",
+        "items": [
+          {"id":"racconto_viaggio","prompt":"Ciao! Mi racconti un viaggio o una vacanza in cui è successo qualcosa di inaspettato?","promptAuthor":"Giorgio","author":"Tu","answerLabel":"Scrivi qui il racconto in tre paragrafi (120–150 parole).","placeholder":"L’anno scorso…\n\nAppena siamo arrivati… c’è stato / è scoppiato…\n\nAlla fine… Quest’anno…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

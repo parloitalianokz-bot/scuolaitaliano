@@ -1187,8 +1187,17 @@
         down.addEventListener("click", () => move(1));
         controls.append(up, down);
         if (section.presentation === "whatsapp") {
-          const avatar = element("span", "session-chat-avatar", turn.avatar || String(turn.author || "?").slice(0, 1).toUpperCase());
-          avatar.setAttribute("aria-hidden", "true");
+          let avatar;
+          if (turn.avatarImage) {
+            avatar = element("div", "msg-avatar");
+            const image = element("img");
+            image.src = turn.avatarImage;
+            image.alt = turn.author || "Avatar";
+            avatar.appendChild(image);
+          } else {
+            avatar = element("span", "session-chat-avatar", turn.avatar || String(turn.author || "?").slice(0, 1).toUpperCase());
+            avatar.setAttribute("aria-hidden", "true");
+          }
           const content = element("div", "session-chat-bubble-content");
           content.append(element("span", "session-chat-author", turn.author || ""), text);
           row.append(avatar, content, controls);
@@ -1250,9 +1259,10 @@
        return chat;
      }
 
-     function renderWhatsAppResponses(section, sectionNode) {
-           const chat = element("div", "session-chat");
-      if (section.id === "dialogo_weekend") chat.classList.add("session-chat-wide-bubbles");
+         function renderWhatsAppResponses(section, sectionNode) {
+            const chat = element("div", "session-chat");
+       if (section.chatComposer) chat.classList.add("session-chat-writing");
+       if (section.id === "dialogo_weekend") chat.classList.add("session-chat-wide-bubbles");
       chat.setAttribute("aria-label", section.chatTitle || "Chat WhatsApp");
       const header = element("header", "session-chat-header");
      header.appendChild(element("span", "session-chat-title", section.chatTitle || "Chat WhatsApp"));
@@ -1280,7 +1290,7 @@
                textarea.maxLength = 3000;
         textarea.placeholder = item.placeholder || "Scrivi la tua risposta…";
         textarea.disabled = !canStudentEdit();
-        textarea.setAttribute("aria-label", item.prompt || item.placeholder || author);
+        textarea.setAttribute("aria-label", item.answerLabel || item.prompt || item.placeholder || author);
        if (section.aiCorrectionMode === "section") textarea.dataset.aiCorrectionItem = String(item.id);
        textarea.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, textarea.value));
        textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
@@ -1452,11 +1462,20 @@
          }
          section.chat.forEach(message => {
            const bubble = element("article", `session-chat-message${message.side === "self" ? " is-self" : ""}`);
-           if (whatsappSortable) {
-             const avatar = element("span", "session-chat-avatar", message.avatar || String(message.name || "?").slice(0, 1).toUpperCase());
-             avatar.setAttribute("aria-hidden", "true");
-             bubble.appendChild(avatar);
-           }
+                       if (whatsappSortable) {
+              let avatar;
+              if (message.avatarImage) {
+                avatar = element("div", "msg-avatar");
+                const image = element("img");
+                image.src = message.avatarImage;
+                image.alt = message.name || "Avatar";
+                avatar.appendChild(image);
+              } else {
+                avatar = element("span", "session-chat-avatar", message.avatar || String(message.name || "?").slice(0, 1).toUpperCase());
+                avatar.setAttribute("aria-hidden", "true");
+              }
+              bubble.appendChild(avatar);
+            }
            const content = element("div", whatsappSortable ? "session-chat-bubble-content" : "");
            content.append(element("span", "session-chat-author", message.name || ""));
            content.append(element("p", "session-chat-text", message.text || ""));
