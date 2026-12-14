@@ -127,7 +127,11 @@
           <label for="pdf-url">Link condivisibile del PDF su Google Drive (facoltativo)</label>
           <input id="pdf-url" type="url" placeholder="https://drive.google.com/file/d/…/view?usp=sharing">
         </div>
-        <button type="submit" style="margin-top:12px">Aggiungi videolezione e link PDF</button>
+        <div class="field" style="margin-top:12px">
+          <label for="comic-pdf-url">Link condivisibile del PDF del fumetto su Google Drive (facoltativo)</label>
+          <input id="comic-pdf-url" type="url" placeholder="https://drive.google.com/file/d/…/view?usp=sharing">
+        </div>
+        <button type="submit" style="margin-top:12px">Aggiungi videolezione e materiali PDF</button>
         <p class="note">Ogni salvataggio aggiunge una nuova voce all’archivio, senza sovrascrivere quelle già presenti. Su Google Drive imposta l’accesso su “Chiunque abbia il link” come visualizzatore.</p>
       </form>
     </section>
@@ -153,6 +157,7 @@
     const videoForm = document.getElementById("video-form");
     const youtubeUrl = document.getElementById("youtube-url");
     const pdfUrlInput = document.getElementById("pdf-url");
+    const comicPdfUrlInput = document.getElementById("comic-pdf-url");
     const archive = document.getElementById("archive");
 
     let session = null;
@@ -297,6 +302,22 @@
             pdfLink.rel = "noopener noreferrer";
             lesson.appendChild(pdfLink);
           }
+          if (video.comicPdfUrl) {
+            const comicHeading = makeElement("h3", "", "PDF del fumetto");
+            comicHeading.style.marginTop = "20px";
+            lesson.appendChild(comicHeading);
+            const comicFrame = document.createElement("iframe");
+            comicFrame.className = "pdf-preview";
+            comicFrame.src = video.comicPdfPreviewUrl || googleDrivePreviewUrl(video.comicPdfUrl) || video.comicPdfUrl;
+            comicFrame.title = `PDF del fumetto dell’unità ${unit}`;
+            comicFrame.loading = "lazy";
+            lesson.appendChild(comicFrame);
+            const comicLink = makeElement("a", "pdf-link", "Apri il PDF del fumetto in una nuova scheda");
+            comicLink.href = video.comicPdfUrl;
+            comicLink.target = "_blank";
+            comicLink.rel = "noopener noreferrer";
+            lesson.appendChild(comicLink);
+          }
           if (session.isTeacher) {
             const actions = makeElement("div", "lesson-actions");
             const remove = makeElement("button", "secondary", "Elimina videolezione");
@@ -390,6 +411,12 @@
         showMessage("Inserisci un link Google Drive valido al file PDF.");
         return;
       }
+      const enteredComicPdfUrl = comicPdfUrlInput.value.trim();
+      const comicPdfPreviewUrl = enteredComicPdfUrl ? googleDrivePreviewUrl(enteredComicPdfUrl) : "";
+      if (enteredComicPdfUrl && !comicPdfPreviewUrl) {
+        showMessage("Inserisci un link Google Drive valido al PDF del fumetto.");
+        return;
+      }
       const button = videoForm.querySelector('button[type="submit"]');
       button.disabled = true;
       try {
@@ -400,6 +427,8 @@
           url: youtubeUrl.value.trim(),
           pdfUrl: enteredPdfUrl,
           pdfPreviewUrl,
+          comicPdfUrl: enteredComicPdfUrl,
+          comicPdfPreviewUrl,
           unitNumber: unit,
           updatedAt: Date.now(),
           updatedBy: session.teacher
@@ -408,6 +437,7 @@
         await lessonRef.set(lessonData);
         youtubeUrl.value = "";
         if (enteredPdfUrl) pdfUrlInput.value = "";
+        if (enteredComicPdfUrl) comicPdfUrlInput.value = "";
         showMessage(`Videolezione salvata per ${groupName(groupId)}, unità ${unit}.`, "success");
       } catch (error) {
         const reason = error.code || error.message || "errore non specificato";
