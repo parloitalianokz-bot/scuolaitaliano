@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 23, Sessione 4: tranne, oltre a, preposizioni e gusti personali.">
+  <title>Unità 23 · Sessione 4</title>
+  <link rel="stylesheet" href="../../u_023/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    .session-gap-input { width: 8ch; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-section-3 .session-blog-post { position: relative; width: min(100%, 720px); margin: 20px auto 4px; padding: 28px clamp(20px,5vw,38px); overflow: hidden; border: 1px solid #ead8cb; border-top: 6px solid #bf7958; border-radius: 18px; background: linear-gradient(145deg,#fffefa,#fff6ed); box-shadow: 0 12px 30px rgba(110,72,52,.12); }
+    #session-section-3 .session-blog-kicker { margin: 0 0 7px; color: #ad6048; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    #session-section-3 .session-blog-title { margin: 0; color: #2f5739; font-family: Georgia, 'Times New Roman', serif; font-size: 1.55rem; }
+    #session-section-3 .session-blog-subtitle { margin: 7px 0 0; color: #59675b; font-style: italic; }
+    #session-section-3 .session-blog-byline { margin: 12px 0 0; color: #8b7566; font-size: .88rem; }
+    #session-section-3 .session-blog-body .session-item { margin-top: 18px; padding: 0; border: 0; background: transparent; }
+    #session-section-3 .session-blog-answer { min-height: 220px; padding: 16px; border: 1px solid #e5d9cd; border-radius: 12px; background: rgba(255,255,255,.88); font-family: Georgia, 'Times New Roman', serif; line-height: 1.8; box-shadow: inset 0 2px 5px rgba(84,67,53,.04); }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u023_s4",
+    "title": "Unità 23 · Sessione 4 · Tranne, oltre a, preposizioni e gusti personali",
+    "eyebrow": "🌿 Compiti a casa · Unità 23 · Sessione 4",
+    "instructions": "Da svolgere dopo la Lezione 4: Esercizi H, I, J, K e L. Ripassa tranne, oltre a, le preposizioni e il lessico dei gusti personali.\nВыполните после Урока 4: упражнения H, I, J, K и L. Повторите tranne, oltre a, предлоги и лексику о личных предпочтениях.",
+    "sections": [
+      {
+        "id": "tranne_oltre_a",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1 · Tranne o oltre a?",
+        "instructions": "🇮🇹 Scegli l’espressione corretta.\n🇷🇺 Выберите правильный вариант: tranne или oltre a с подходящим артиклем.",
+        "items": [
+          {"id":"lorenzo_festa","prompt":"Ho invitato alla festa tutti i miei compagni di classe, ___ Lorenzo.","selects":[{"answer":"tranne","options":["Oltre ai","tranne","oltre a"]}],"hintIt":"Tranne introduce l’unica persona esclusa dall’invito.","hintRu":"Tranne указывает на единственного человека, которого не пригласили."},
+          {"id":"borsa_lucia","prompt":"___ borsa rosa, Lucia ha ricevuto anche le scarpe da ginnastica.","selects":[{"answer":"Oltre alla","options":["Oltre a la","Tranne la","Oltre alla"]}],"hintIt":"Si dice oltre alla borsa: oltre a + la diventa alla.","hintRu":"Перед borsa используется oltre alla: oltre a + la сливаются в alla."},
+          {"id":"biblioteca_lunedi","prompt":"La biblioteca è aperta tutta la settimana, ___ il lunedì mattina.","selects":[{"answer":"tranne","options":["oltre alla","tranne","oltre al"]}],"hintIt":"Tranne il lunedì indica il giorno escluso.","hintRu":"Tranne il lunedì указывает на исключённый день."},
+          {"id":"biscotti_nonno","prompt":"___ biscotti al cioccolato, il nonno ha ricevuto anche una bilancia.","selects":[{"answer":"Oltre ai","options":["Tranne i","Oltre a i","Oltre ai"]}],"hintIt":"Biscotti è maschile plurale: oltre ai biscotti.","hintRu":"Biscotti — мужской род, множественное число: oltre ai biscotti."},
+          {"id":"ombrello_valigia","prompt":"In valigia ho messo tutto il necessario, ___ l’ombrello.","selects":[{"answer":"tranne","options":["oltre all’","tranne","oltre allo"]}],"hintIt":"Tranne l’ombrello indica l’oggetto escluso da ciò che hai messo in valigia.","hintRu":"Tranne l’ombrello указывает на предмет, который не положили в чемодан."},
+          {"id":"andrea_cinema","prompt":"___ Andrea, stasera vengono al cinema anche Sofia e Marco.","selects":[{"answer":"Oltre ad","options":["Tranne","Oltre a","Oltre ad"]}],"hintIt":"Davanti al nome Andrea si usa la forma eufonica oltre ad Andrea.","hintRu":"Перед именем Andrea употребляется благозвучная форма oltre ad Andrea."}
+        ]
+      },
+      {
+        "id": "preposizioni_dialogo",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "2 · Completa il dialogo · Le preposizioni",
+        "instructions": "🇮🇹 Completa ogni battuta con la preposizione semplice o articolata adatta.\n🇷🇺 Дополните каждую реплику подходящим простым или слитным предлогом.",
+        "items": [
+          {"id":"dialogo_cinema","prompt":"— Ciao Gabriele! Vuoi venire ___ cinema stasera?","answer":"al","maxLength":8,"hintIt":"Si dice andare al cinema.","hintRu":"Говорят andare al cinema."},
+          {"id":"dialogo_con_me","prompt":"— Vuoi venire al cinema ___ me stasera?","answer":"con","maxLength":8,"hintIt":"Con introduce la persona che ti accompagna.","hintRu":"Con вводит человека, который идёт вместе с тобой."},
+          {"id":"dialogo_lavorare","prompt":"— Finisco ___ lavorare prima del film.","answer":"di","maxLength":8,"hintIt":"Dopo finire si usa di + infinito: finire di lavorare.","hintRu":"После finire используется di + инфинитив: finire di lavorare."},
+          {"id":"dialogo_1830","prompt":"— Finisco di lavorare ___ 18.30.","answer":"alle","maxLength":8,"hintIt":"Con l’ora si usa alle: alle 18.30.","hintRu":"С указанием времени используется alle: alle 18.30."},
+          {"id":"dialogo_2000","prompt":"— Il film comincia ___ 20.00.","answer":"alle","maxLength":8,"hintIt":"Con l’ora si usa alle: alle 20.00.","hintRu":"С указанием времени используется alle: alle 20.00."},
+          {"id":"dialogo_bar","prompt":"— Prima possiamo prendere un caffè ___ bar.","answer":"al","maxLength":8,"hintIt":"Si dice prendere un caffè al bar.","hintRu":"Говорят prendere un caffè al bar."},
+          {"id":"dialogo_stazione","prompt":"— Al bar vicino ___ stazione.","answer":"alla","maxLength":8,"hintIt":"Stazione è femminile: vicino alla stazione.","hintRu":"Stazione — существительное женского рода: vicino alla stazione."},
+          {"id":"dialogo_macchina","prompt":"— Vengo ___ macchina perché abito in campagna.","answer":"in","maxLength":8,"hintIt":"Per il mezzo di trasporto si dice in macchina.","hintRu":"Для этого вида транспорта говорят in macchina."},
+          {"id":"dialogo_campagna","prompt":"— Vengo in macchina perché abito ___ campagna.","answer":"in","maxLength":8,"hintIt":"L’espressione è in campagna.","hintRu":"Устойчивое выражение: in campagna."},
+          {"id":"dialogo_1915","prompt":"— Ci vediamo ___ 19.15.","answer":"alle","maxLength":8,"hintIt":"Con l’ora si usa alle: alle 19.15.","hintRu":"С указанием времени используется alle: alle 19.15."},
+          {"id":"dialogo_ingresso","prompt":"— Ci vediamo alle 19.15 davanti ___ ingresso!","answer":"all’","answers":["all’","all'"],"maxLength":8,"hintIt":"Davanti a + l’ingresso diventa davanti all’ingresso.","hintRu":"Davanti a + l’ingresso сливаются в davanti all’ingresso."},
+          {"id":"dialogo_geografia","prompt":"— Porto anche il libro ___ geografia.","answer":"di","maxLength":8,"hintIt":"Di indica l’argomento del libro: un libro di geografia.","hintRu":"Di указывает тему книги: un libro di geografia."},
+          {"id":"dialogo_domani","prompt":"— Porto il libro di geografia che ti serve ___ domani.","answer":"per","maxLength":8,"hintIt":"Per domani indica la scadenza o il momento in cui serve il libro.","hintRu":"Per domani указывает срок, к которому нужна книга."}
+        ]
+      },
+      {
+        "id": "gusti_personali_abbinamento",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "title": "3 · I gusti personali · Abbina domanda e risposta",
+        "instructions": "🇮🇹 Collega ogni domanda alla risposta coerente, facendo attenzione al genere e al numero.\n🇷🇺 Соедините каждый вопрос с подходящим ответом, обращая внимание на род и число.",
+        "options": [
+          {"value":"a","label":"a. Sono le commedie italiane e i film d’avventura."},
+          {"value":"b","label":"b. È il verde scuro, perché mi rilassa."},
+          {"value":"c","label":"c. Sono quelle al mare, in un posto tranquillo."},
+          {"value":"d","label":"d. È il jazz, ma ascolto volentieri anche il pop."},
+          {"value":"e","label":"e. Sono le lasagne al forno e la pizza margherita."},
+          {"value":"f","label":"f. È la primavera, quando le giornate diventano più lunghe."}
+        ],
+        "items": [
+          {"id":"colore_preferito","prompt":"Qual è il tuo colore preferito?","answer":"b","hintIt":"Colore è maschile singolare: la risposta comincia con È il verde scuro.","hintRu":"Colore — мужской род, единственное число: ответ начинается с È il verde scuro."},
+          {"id":"vacanze_preferite","prompt":"Quali sono le tue vacanze preferite?","answer":"c","hintIt":"Vacanze è femminile plurale: la risposta è Sono quelle al mare.","hintRu":"Vacanze — женский род, множественное число: ответ — Sono quelle al mare."},
+          {"id":"stagione_preferita","prompt":"Qual è la tua stagione preferita?","answer":"f","hintIt":"Stagione è femminile singolare: la risposta è È la primavera.","hintRu":"Stagione — женский род, единственное число: ответ — È la primavera."},
+          {"id":"piatti_preferiti","prompt":"Quali sono i tuoi piatti preferiti?","answer":"e","hintIt":"Piatti è maschile plurale: la risposta è Sono le lasagne e la pizza.","hintRu":"Piatti — мужской род, множественное число: ответ — Sono le lasagne e la pizza."},
+          {"id":"musica_preferita","prompt":"Qual è il tuo genere di musica preferito?","answer":"d","hintIt":"Genere è maschile singolare: la risposta comincia con È il jazz.","hintRu":"Genere — мужской род, единственное число: ответ начинается с È il jazz."},
+          {"id":"film_preferiti","prompt":"Quali sono i tuoi film preferiti?","answer":"a","hintIt":"Film è invariabile; qui è maschile plurale: la risposta è Sono le commedie e i film d’avventura.","hintRu":"Film не изменяется; здесь это мужской род, множественное число: ответ — Sono le commedie e i film d’avventura."}
+        ]
+      },
+      {
+        "id": "profilo_gusti",
+        "presentation": "blog",
+        "blogKicker": "Il mio blog · Gusti & passioni",
+        "blogTitle": "Le cose che preferisco",
+        "blogSubtitle": "Piccole scelte che raccontano chi sono",
+        "blogByline": "Un post personale di {{studentName}} · oggi",
+        "title": "4 · Produzione scritta guidata · Il mio profilo di gusti",
+        "instructions": "🇮🇹 Scrivi un breve profilo di 90–110 parole. Parla della tua città preferita, della tua stagione preferita, del tuo piatto preferito, della tua musica preferita e del tuo libro o film preferito; aggiungi per ciascuno un breve motivo con perché.\n🇷🇺 Напишите короткий текст (90–110 слов) о своих предпочтениях: любимом городе, времени года, блюде, музыке и книге или фильме. К каждому добавьте краткое объяснение с perché.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"profilo_preferenze","prompt":"Il mio profilo: città, stagione, cibo e passioni","textareaRows":8,"placeholder":"La mia città preferita è… perché… (90–110 parole)"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

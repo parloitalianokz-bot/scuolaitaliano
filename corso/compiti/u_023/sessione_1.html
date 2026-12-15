@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 23, Sessione 1: lessico del testamento, quantità, esclusione e produzione scritta.">
+  <title>Unità 23 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_023/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 7.5rem; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 5.5em; text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-order-blocks { display: grid; gap: 9px; }
+    .session-order-block { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .session-order-block.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-order-block.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-order-controls { display: flex; gap: 5px; }
+    .session-order-controls button { min-width: 40px; min-height: 40px; padding: 5px; }
+    .session-order-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .session-order-actions button { background: var(--accent); }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } .session-order-block { grid-template-columns: minmax(0,1fr) auto; gap: 8px; } .session-order-controls button { min-width: 36px; min-height: 36px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u023_s1",
+    "title": "Unità 23 · Sessione 1 · Lessico, motivazioni e parole di quantità/esclusione",
+    "eyebrow": "🌿 Compiti a casa · Unità 23 · Sessione 1",
+    "instructions": "Da svolgere dopo la Lezione 1: Introduzione, Lettura/Video ed Esercizio A. Ripassa il lessico del testamento di Arianna e le parole di quantità ed esclusione.",
+    "sections": [
+      {
+        "id": "lessico_testamento",
+        "type": "select_match",
+        "shuffleOptions": true,
+        "title": "1 · Abbinamento · Oggetti e motivazioni",
+        "instructions": "Collega ciascun elemento alla descrizione o motivazione corretta.",
+        "options": [
+          {"value":"noiosi","label":"Arianna non li ha lasciati a nessuno perché li trova troppo noiosi."},
+          {"value":"restituire","label":"Sono le cose che la sorella deve ancora restituire."},
+          {"value":"troppo_belli","label":"Arianna li ha tenuti per sé perché sono troppo belli."},
+          {"value":"risparmi","label":"Sono tutti i risparmi lasciati ai genitori."},
+          {"value":"telefonata","label":"Arianna non lo lascia a nessuno perché aspetta la telefonata di Gabriele."},
+          {"value":"nonno","label":"Arianna li ha lasciati al nonno insieme ai biscotti al cioccolato."}
+        ],
+        "items": [
+          {"id":"jeans","prompt":"I jeans strappati con brillantini.","answer":"troppo_belli","hintIt":"Arianna li considera troppo belli per regalarli.","hintRu":"Арианна считает их слишком красивыми, чтобы подарить."},
+          {"id":"libri","prompt":"I libri di matematica, fisica e geometria.","answer":"noiosi","hintIt":"Arianna li trova troppo noiosi.","hintRu":"Арианна считает их слишком скучными."},
+          {"id":"bilancia_abbonamento","prompt":"La bilancia e l’abbonamento alla palestra.","answer":"nonno","hintIt":"Sono tra le cose lasciate al nonno, insieme ai biscotti al cioccolato.","hintRu":"Это вещи, оставленные дедушке вместе с шоколадным печеньем."},
+          {"id":"risparmi","prompt":"I 12 euro e 50 centesimi nel salvadanaio.","answer":"risparmi","hintIt":"Sono tutti i risparmi di Arianna.","hintRu":"Это все сбережения Арианны."},
+          {"id":"oggetti_sorella","prompt":"Il pettine, la sciarpa rosa, i sandali e le forbici.","answer":"restituire","hintIt":"Sua sorella deve ancora restituire questi oggetti.","hintRu":"Её сестра ещё должна вернуть эти вещи."},
+          {"id":"telefonino","prompt":"Il telefonino rosa con fotocamera e giochini.","answer":"telefonata","hintIt":"Arianna aspetta una telefonata di Gabriele.","hintRu":"Арианна ждёт звонка Габриэле."}
+        ]
+      },
+      {
+        "id": "decisioni_arianna",
+        "type": "order_blocks",
+        "shuffleBlocks": true,
+        "title": "2 · Riordino cronologico · Le decisioni di Arianna",
+        "instructions": "Numera da 1 a 6 le fasi della decisione di Arianna. Sposta i blocchi con le frecce e poi verifica l’ordine.",
+        "items": [
+          {"id":"sequenza_testamento","prompt":"Metti in ordine logico le sei fasi:","blocks":[
+            "Poi decide a quali compagne di classe lasciare i suoi vestiti e a quali compagni lasciare le fotografie.",
+            "Alla fine decide di non lasciare a nessuno il suo stupendo telefonino rosa.",
+            "Ieri Arianna non si è sentita molto bene e ha deciso di scrivere il suo testamento.",
+            "Successivamente pensa ai suoi genitori, al nonno, ai due gattini Fufi e Pufi e a sua sorella.",
+            "Per prima cosa prepara le sue ultime volontà sui vestiti, escludendo i jeans con brillantini ed Elisa.",
+            "Inoltre decide di non dare a nessuno i suoi libri scolastici perché sono troppo noiosi."
+          ],"correctOrder":[2,4,0,3,5,1],"hintIt":"Si parte dalla decisione di scrivere il testamento, poi si parla di vestiti e fotografie, dei familiari e degli animali, dei libri e infine del telefonino.","hintRu":"Сначала она решает написать завещание, затем говорит об одежде и фотографиях, близких и животных, книгах и, наконец, о телефоне."}
+        ]
+      },
+      {
+        "id": "quantita_esclusione",
+        "type": "select_match",
+        "inlineSelects": true,
+        "autoCorrection": "color-feedback",
+        "title": "3 · Scelta contestuale · Quantità ed esclusione",
+        "instructions": "Выберите подходящее слово из выпадающего списка.",
+        "items": [
+          {"id":"cosi","prompt":"Ieri non mi sono sentita molto bene, ___ ho deciso di scrivere il mio testamento.","selects":[{"answer":"così","options":["tranne","così","nessuno"]}],"hintIt":"La seconda parte esprime la conseguenza.","hintRu":"Во второй части выражено следствие."},
+          {"id":"tranne_jeans","prompt":"Ho lasciato tutti i miei vestiti alle mie compagne, ___ i jeans con brillantini.","selects":[{"answer":"tranne","options":["tranne","troppo","niente"]}],"hintIt":"La parola introduce un’eccezione.","hintRu":"Слово вводит исключение."},
+          {"id":"invece_elisa","prompt":"A Elisa ___ non ho lasciato nulla perché è antipatica.","selects":[{"answer":"invece","options":["nessuno","troppo","invece"]}],"hintIt":"Scegli l’avverbio che introduce un contrasto rispetto alle compagne.","hintRu":"Выберите наречие, вводящее противопоставление одноклассницам."},
+          {"id":"nessuno_libri","prompt":"I miei libri di scienze non li ho lasciati a ___.","selects":[{"answer":"nessuno","options":["niente","nessuno","tranne"]}],"hintIt":"Dopo la preposizione “a” si usa il pronome riferito a una persona.","hintRu":"После предлога «a» используется местоимение, относящееся к человеку."},
+          {"id":"troppo_bello","prompt":"Non posso regalare questo telefonino perché è ___ bello!","selects":[{"answer":"troppo","options":["troppo","invece","niente"]}],"hintIt":"La parola intensifica l’aggettivo “bello”.","hintRu":"Слово усиливает прилагательное «красивый»."},
+          {"id":"niente_sorella","prompt":"A mia sorella non ho lasciato ___ di niente.","selects":[{"answer":"niente","options":["nessuno","tranne","niente"]}],"hintIt":"Scegli il pronome che significa “nulla”.","hintRu":"Выберите местоимение со значением «ничего»."}
+        ]
+      },
+      {
+        "id": "testamento_scherzoso",
+        "title": "4 · Produzione scritta · Un testamento scherzoso",
+        "instructions": "Immagina di scrivere un breve «testamento scherzoso» per un giorno in cui sei molto stanco/a. Scrivi 70–90 parole: scegli 4 o 5 tuoi oggetti (per esempio libri, cuffie, una tazza, una giacca, dolci o il computer) e spiega a chi li lasci, o non li lasci, e perché. Usa almeno 4 parole tra: decidere, lasciare, tranne, invece, niente, nessuno, troppo.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"testamento_personale","prompt":"Il mio testamento scherzoso","placeholder":"Oggi sono molto stanco/a e ho deciso di… (70–90 parole)"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

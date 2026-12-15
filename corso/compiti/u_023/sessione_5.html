@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 23, Sessione 5: consolidamento finale A1, possessivi, preposizioni e gusti personali.">
+  <title>Unità 23 · Sessione 5</title>
+  <link rel="stylesheet" href="../../u_023/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    #session-section-0 .session-match-select.is-inline { margin: 2px 3px; vertical-align: middle; }
+    #session-section-1 .session-match-select.is-inline { margin: 2px 3px; vertical-align: middle; }
+    #session-section-3 .session-blog-post { position: relative; width: min(100%, 760px); margin: 20px auto 4px; padding: 30px clamp(20px,5vw,40px); overflow: hidden; border: 1px solid #ead8cb; border-top: 7px solid #bf7958; border-radius: 20px; background: linear-gradient(145deg,#fffefa,#fff6ed); box-shadow: 0 12px 30px rgba(110,72,52,.12); }
+    #session-section-3 .session-blog-kicker { margin: 0 0 7px; color: #ad6048; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    #session-section-3 .session-blog-title { margin: 0; color: #2f5739; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.55rem,4vw,2rem); }
+    #session-section-3 .session-blog-subtitle { margin: 7px 0 0; color: #59675b; font-style: italic; }
+    #session-section-3 .session-blog-byline { margin: 12px 0 0; color: #8b7566; font-size: .88rem; }
+    #session-section-3 .session-blog-body .session-item { margin-top: 18px; padding: 0; border: 0; background: transparent; }
+    #session-section-3 .session-blog-answer { min-height: 300px; padding: 18px; border: 1px solid #e5d9cd; border-radius: 12px; background: rgba(255,255,255,.92); font-family: Georgia, 'Times New Roman', serif; line-height: 1.8; box-shadow: inset 0 2px 5px rgba(84,67,53,.04); }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u023_s5",
+    "title": "Unità 23 · Sessione 5 · Consolidamento finale A1",
+    "eyebrow": "🌿 Compiti a casa · Unità 23 · Sessione 5",
+    "instructions": "Consolidamento finale A1 · Da svolgere prima dell’autovalutazione finale. Ripassa possessivi, articoli, preposizioni, quantità ed espressioni di esclusione.\nИтоговое повторение уровня A1 · Выполните перед итоговой самооценкой. Повторите притяжательные формы, артикли, предлоги, слова количества и исключения.",
+    "sections": [
+      {
+        "id": "ricostruzione_testo",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1 · Ricostruzione di un testo spezzato",
+        "instructions": "🇮🇹 Completa i sei snodi del riassunto scegliendo possessivi, articoli, preposizioni o parole di esclusione.\n🇷🇺 Заполните шесть пропусков в пересказе, выбрав притяжательные формы, артикли, предлоги или слова исключения.",
+        "items": [
+          {"id":"testamento","prompt":"Ieri Arianna non si è sentita molto bene e ha deciso ___ scrivere ___ testamento.","selects":[{"answer":"di","options":["per","di","a"]},{"answer":"il","options":["lo","un","il"]}],"hintIt":"Dopo decidere si usa di + infinito; qui si parla del suo testamento: il testamento.","hintRu":"После decidere используется di + инфинитив; здесь речь о её завещании: il testamento."},
+          {"id":"vestiti_compagne","prompt":"Ha lasciato quasi tutti ___ vestiti ___ compagne di classe, ___ i jeans con brillantini.","selects":[{"answer":"i","options":["le","i","gli"]},{"answer":"alle","options":["per le","alle","dalle"]},{"answer":"tranne","options":["invece","oltre a","tranne"]}],"hintIt":"Quasi tutti i vestiti sono stati lasciati alle compagne, con un’unica eccezione: tranne i jeans.","hintRu":"Почти всю одежду она оставила одноклассницам, за одним исключением: tranne i jeans."},
+          {"id":"fotografie_dedica","prompt":"A Gabriele ha lasciato due ___ fotografie ___ dedica, mentre a Lorenzo non ha lasciato ___.","selects":[{"answer":"sue","options":["suo","sue","sua"]},{"answer":"con","options":["a","di","con"]},{"answer":"niente","options":["mai","nessuno","niente"]}],"hintIt":"Sono due sue fotografie con dedica; a Lorenzo non ha lasciato niente.","hintRu":"Это две её фотографии с посвящением; Лоренцо она ничего не оставила."},
+          {"id":"libri_scolastici","prompt":"Non ha lasciato a ___ i ___ libri scolastici perché sono ___ noiosi.","selects":[{"answer":"nessuno","options":["niente","nessuna","nessuno"]},{"answer":"suoi","options":["sue","suo","suoi"]},{"answer":"troppo","options":["molto","troppi","troppo"]}],"hintIt":"La frase corretta è: non ha lasciato a nessuno i suoi libri scolastici perché sono troppo noiosi.","hintRu":"Правильная фраза: non ha lasciato a nessuno i suoi libri scolastici perché sono troppo noiosi."},
+          {"id":"gattini_cibo","prompt":"Ai ___ due gattini ha lasciato una confezione ___ cibo ___ gatti da dividere al 50 per cento.","selects":[{"answer":"suoi","options":["sue","suoi","suo"]},{"answer":"di","options":["da","con","di"]},{"answer":"per","options":["a","per","da"]}],"hintIt":"Ai suoi due gattini ha lasciato una confezione di cibo per gatti.","hintRu":"Своим двум котятам она оставила упаковку корма для кошек."},
+          {"id":"telefonino_rosa","prompt":"Infine ha tenuto per sé ___ stupendo telefonino rosa perché spera ___ uscire con Gabriele.","selects":[{"answer":"il suo","options":["suo il","il suo","lo suo"]},{"answer":"di","options":["per","a","di"]}],"hintIt":"Davanti a stupendo serve il suo; dopo sperare si usa di + infinito.","hintRu":"Перед stupendo нужен il suo; после sperare используется di + инфинитив."}
+        ]
+      },
+      {
+        "id": "editing_testo",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "2 · Revisione ed editing di un testo",
+        "instructions": "🇮🇹 Leggi il testo di uno studente A1 e scegli la correzione della parte indicata. Ci sono cinque errori e una parte corretta come controllo.\n🇷🇺 Прочитайте текст ученика уровня A1 и выберите исправление выделенной части. Здесь пять ошибок и один правильный фрагмент для проверки.",
+        "items": [
+          {"id":"editing_parentela","prompt":"1. «La mia sorella ha molti vestiti nell’armadio.» Correzione: ___","selects":[{"answer":"Mia sorella","options":["La sorella mia","Mia sorella","La mia sorella"]}],"hintIt":"Con i nomi di parentela al singolare si omette normalmente l’articolo: mia sorella.","hintRu":"С названиями родственников в единственном числе артикль обычно опускается: mia sorella."},
+          {"id":"editing_controllo","prompt":"2. «Tranne i pantaloni eleganti che non mette mai.» Questo frammento è: ___","selects":[{"answer":"corretto","options":["sbagliato: oltre i pantaloni","corretto","sbagliato: tranne ai pantaloni"]}],"hintIt":"Tranne i pantaloni è corretto: tranne introduce l’elemento escluso.","hintRu":"Tranne i pantaloni — правильный вариант: tranne вводит исключение."},
+          {"id":"editing_oltre","prompt":"3. «Oltre a la giacca di pelle, ha comprato anche due sciarpe nuove.» Correzione: ___","selects":[{"answer":"Oltre alla giacca di pelle","options":["Oltre a la giacca di pelle","Tranne la giacca di pelle","Oltre alla giacca di pelle"]}],"hintIt":"Oltre a + la si uniscono: oltre alla giacca.","hintRu":"Oltre a + la сливаются: oltre alla giacca."},
+          {"id":"editing_sciarpa","prompt":"4. «Ha comprato anche due sciarpa nuove.» Correzione: ___","selects":[{"answer":"due sciarpe nuove","options":["due sciarpe nuovo","due sciarpe nuove","due sciarpa nuovi"]}],"hintIt":"Dopo due il nome va al plurale: sciarpe; anche l’aggettivo concorda: nuove.","hintRu":"После due существительное ставится во множественное число: sciarpe; прилагательное согласуется: nuove."},
+          {"id":"editing_scarpe","prompt":"5. «I suoi scarpe sono tutte rosa.» Correzione: ___","selects":[{"answer":"Le sue scarpe","options":["Le suoi scarpe","I suoi scarpe","Le sue scarpe"]}],"hintIt":"Scarpe è femminile plurale: le sue scarpe.","hintRu":"Scarpe — женский род, множественное число: le sue scarpe."},
+          {"id":"editing_colore","prompt":"6. «Il rosa è il suo colore preferita.» Correzione: ___","selects":[{"answer":"il suo colore preferito","options":["il suo colore preferita","il suo colore preferito","la sua colore preferita"]}],"hintIt":"Colore è maschile singolare: il suo colore preferito.","hintRu":"Colore — мужской род, единственное число: il suo colore preferito."}
+        ]
+      },
+      {
+        "id": "abbinamento_situazioni",
+        "type": "select_match",
+        "title": "3 · Abbinamento situazionale",
+        "instructions": "🇮🇹 Collega ogni situazione alla battuta più naturale in italiano. Le opzioni hanno un ordine fisso.\n🇷🇺 Соедините каждую ситуацию с наиболее естественной репликой по-итальянски. Порядок вариантов фиксирован.",
+        "options": [
+          {"value":"a","label":"a. «No, grazie, ho già mangiato abbastanza!»"},
+          {"value":"b","label":"b. «Scusa, mi puoi restituire il mio pettine?»"},
+          {"value":"c","label":"c. «Ragazzi, di chi è questo zaino blu?»"},
+          {"value":"d","label":"d. «Ho ripassato tutto, tranne fisica.»"},
+          {"value":"e","label":"e. «Qual è la tua pizza preferita?»"},
+          {"value":"f","label":"f. «Oltre ai biscotti, ho preso anche il caffè.»"}
+        ],
+        "items": [
+          {"id":"zaino_aula","prompt":"Chiedi a un compagno di chi è uno zaino trovato in aula.","answer":"c","hintIt":"Per chiedere a chi appartiene lo zaino: «Di chi è questo zaino blu?»","hintRu":"Чтобы спросить, кому принадлежит рюкзак: «Di chi è questo zaino blu?»"},
+          {"id":"materie_fisica","prompt":"Spieghi che hai studiato tutte le materie esclusa fisica.","answer":"d","hintIt":"Tranne fisica segnala la materia esclusa.","hintRu":"Tranne fisica обозначает предмет, который исключён."},
+          {"id":"torta_sazio","prompt":"Rifiuti gentilmente un altro pezzo di torta perché sei sazio/a.","answer":"a","hintIt":"La risposta rifiuta con cortesia e spiega che hai già mangiato abbastanza.","hintRu":"Вежливый отказ с объяснением, что вы уже достаточно поели."},
+          {"id":"pettine_sorella","prompt":"Chiedi a tua sorella di ridarti un oggetto che ha preso.","answer":"b","hintIt":"La richiesta naturale è: «Mi puoi restituire il mio pettine?»","hintRu":"Естественная просьба: «Mi puoi restituire il mio pettine?»"},
+          {"id":"regalo_aggiunta","prompt":"Aggiungi un secondo regalo oltre a quello già comprato.","answer":"f","hintIt":"Oltre ai biscotti aggiunge un altro acquisto: il caffè.","hintRu":"Oltre ai biscotti добавляет ещё одну покупку — кофе."},
+          {"id":"pizza_amico","prompt":"Chiedi a un amico quale pizza gli piace di più.","answer":"e","hintIt":"La domanda chiede direttamente quale pizza preferisce.","hintRu":"Вопрос прямо уточняет, какую пиццу он предпочитает."}
+        ]
+      },
+      {
+        "id": "riordino_personale",
+        "presentation": "blog",
+        "blogKicker": "Diario personale · Casa mia",
+        "blogTitle": "Una giornata per fare ordine",
+        "blogSubtitle": "Oggetti, ricordi e nuove idee per il mio spazio",
+        "blogByline": "Un post personale di {{studentName}} · oggi",
+        "title": "4 · Produzione scritta · La mia giornata di riordino",
+        "instructions": "🇮🇹 Racconta in tre paragrafi (120–150 parole) una giornata in cui hai deciso di riordinare la tua stanza, la libreria o l’armadio. Nel primo paragrafo spiega quando e perché hai iniziato, che cosa hai trovato e con chi eri. Nel secondo racconta che cosa hai regalato (usa tranne e oltre a) e che cosa hai tenuto perché ti piace troppo. Nel terzo descrivi il risultato e l’oggetto a cui tieni di più.\n🇷🇺 Напишите рассказ из трёх абзацев (120–150 слов) о дне, когда вы решили навести порядок в комнате, книжном шкафу или гардеробе. В первом абзаце укажите когда и почему вы начали, что нашли и с кем были. Во втором расскажите, что подарили (используйте tranne и oltre a), а что оставили себе, потому что оно вам очень нравится. В третьем опишите результат и самую дорогую для вас вещь.",
+        "textareaRows": 12,
+        "items": [
+          {"id":"racconto_riordino","prompt":"La mia giornata di riordino","textareaRows":12,"placeholder":"Paragrafo 1 — Quando e perché…\n\nParagrafo 2 — Che cosa ho regalato e che cosa ho tenuto…\n\nParagrafo 3 — Il risultato finale… (120–150 parole)"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

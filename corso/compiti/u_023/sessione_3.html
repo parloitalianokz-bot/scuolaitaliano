@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 23, Sessione 3: plurale, avere ed essere, quantificatori.">
+  <title>Unità 23 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_023/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 8px; overflow-x: auto; border: 1px solid rgba(216,227,213,.9); border-radius: 999px; background: rgba(255,254,250,.88); box-shadow: 0 8px 24px rgba(43,69,46,.13); }
+    .session-navigation .session-nav-tab { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #526454; font-weight: 800; }
+    .session-navigation .session-nav-tab.is-active { background: linear-gradient(145deg,#3c7049,#284c33); color: #fff; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 6px 10px; border: 2px solid #cbdacb; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: 10ch; min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; text-align: left; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .session-true-false-option { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; cursor: pointer; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-blog-post { position: relative; width: min(100%, 720px); margin: 20px auto 4px; padding: 28px clamp(20px,5vw,38px); overflow: hidden; border: 1px solid #ead8cb; border-top: 6px solid #bf7958; border-radius: 18px; background: linear-gradient(145deg,#fffefa,#fff6ed); box-shadow: 0 12px 30px rgba(110,72,52,.12); }
+    .session-blog-kicker { margin: 0 0 7px; color: #ad6048; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .session-blog-title { margin: 0; color: #2f5739; font-family: Georgia, 'Times New Roman', serif; font-size: 1.55rem; }
+    .session-blog-subtitle { margin: 7px 0 0; color: #59675b; font-style: italic; }
+    .session-blog-byline { margin: 12px 0 0; color: #8b7566; font-size: .88rem; }
+    .session-blog-answer { min-height: 190px; padding: 16px; border: 1px solid #e5d9cd; border-radius: 12px; background: rgba(255,255,255,.88); font-family: Georgia, 'Times New Roman', serif; line-height: 1.8; box-shadow: inset 0 2px 5px rgba(84,67,53,.04); }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u023_s3",
+    "title": "Unità 23 · Sessione 3 · Trasformazioni e quantificatori",
+    "eyebrow": "🌿 Compiti a casa · Unità 23 · Sessione 3",
+    "instructions": "Da svolgere dopo la Lezione 3: Esercizi E, F e G. Ripassa il plurale, l’uso di avere ed essere con gli aggettivi possessivi e i quantificatori.\nВыполните после Урока 3: упражнения E, F и G. Повторите образование множественного числа, употребление avere и essere с притяжательными прилагательными и количественные слова.",
+    "sections": [
+      {
+        "id": "trasformazioni",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "1 · Trasformazioni · Plurale e avere → essere",
+        "instructions": "🇮🇹 Trasforma le prime tre frasi al plurale, facendo concordare nomi, articoli, possessivi e aggettivi. Nell’ultima frase resta sottinteso il soggetto io. Nelle successive tre trasforma avere in possessivo + essere.\n🇷🇺 Первые три предложения преобразуйте во множественное число, согласуя существительные, артикли, притяжательные прилагательные и прилагательные. В последнем предложении подразумевается io. В следующих трёх замените avere конструкцией притяжательное прилагательное + essere.",
+        "items": [
+          {"id":"borsa_plurale","prompt":"La mia borsa è nuova e elegante. → ___","answer":"Le mie borse sono nuove ed eleganti.","answers":["Le mie borse sono nuove ed eleganti.","Le mie borse sono nuove e eleganti."],"maxLength":60,"hintIt":"Metti al plurale borsa e aggettivi, concordando anche l’articolo e il verbo: le mie borse sono nuove ed eleganti.","hintRu":"Поставьте во множественное число borsa и прилагательные, согласовав артикль и глагол: le mie borse sono nuove ed eleganti."},
+          {"id":"collega_plurale","prompt":"Il tuo collega italiano lavora in banca. → ___","answer":"I tuoi colleghi italiani lavorano in banca.","maxLength":60,"hintIt":"Collega, italiano e il verbo passano al plurale; il possessivo diventa tuoi.","hintRu":"Collega, italiano и глагол ставятся во множественное число; притяжательное прилагательное — tuoi."},
+          {"id":"maglietta_plurale","prompt":"Ho messo la sua maglietta nell’armadio. → ___","answer":"Ho messo le sue magliette negli armadi.","maxLength":60,"hintIt":"Lascia invariato il soggetto io sottinteso e trasforma al plurale l’oggetto e il complemento: le sue magliette negli armadi.","hintRu":"Оставьте подразумеваемое подлежащее io без изменения и поставьте дополнение и обстоятельство во множественное число: le sue magliette negli armadi."},
+          {"id":"appartamento_essere","prompt":"Noi abbiamo un appartamento luminoso. → ___","answer":"Il nostro appartamento è luminoso.","maxLength":60,"hintIt":"Noi abbiamo un appartamento = il nostro appartamento è.","hintRu":"Noi abbiamo un appartamento преобразуется в il nostro appartamento è."},
+          {"id":"libri_essere","prompt":"Voi avete dei libri molto interessanti. → ___","answer":"I vostri libri sono molto interessanti.","maxLength":60,"hintIt":"Voi avete dei libri = i vostri libri sono.","hintRu":"Voi avete dei libri преобразуется в i vostri libri sono."},
+          {"id":"professoressa_essere","prompt":"Elena e Sara hanno una professoressa simpatica. → ___","answer":"La loro professoressa è simpatica.","maxLength":60,"hintIt":"Con Elena e Sara si usa il possessivo loro: la loro professoressa è simpatica.","hintRu":"Для Elena e Sara используется loro: la loro professoressa è simpatica."}
+        ]
+      },
+      {
+        "id": "quantificatori",
+        "type": "select_match",
+        "inlineSelects": true,
+        "autoCorrection": "color-feedback",
+        "title": "2 · Scelta grammaticale · Quantificatori e accordi",
+        "instructions": "🇮🇹 Scegli la forma corretta nel menu.\n🇷🇺 Выберите правильную форму в меню.",
+        "items": [
+          {"id":"costa_troppo","prompt":"Non possiamo comprare questa macchina perché costa ___.","selects":[{"answer":"troppo","options":["troppi","troppa","troppo"]}],"hintIt":"Qui troppo è un avverbio che modifica costa, quindi è invariabile.","hintRu":"Здесь troppo — наречие, относящееся к costa, поэтому оно не изменяется."},
+          {"id":"poca_luce","prompt":"In questa stanza c’è ___ luce per leggere bene.","selects":[{"answer":"poca","options":["pochi","poca","poco"]}],"hintIt":"Luce è femminile singolare: poca luce.","hintRu":"Luce — существительное женского рода в единственном числе: poca luce."},
+          {"id":"abbastanza_sedie","prompt":"Abbiamo già ___ sedie per tutti gli ospiti.","selects":[{"answer":"abbastanza","options":["abbastanze","abbastanza","abbastanzi"]}],"hintIt":"Abbastanza è invariabile.","hintRu":"Abbastanza не изменяется."},
+          {"id":"troppe_valigie","prompt":"Oggi in stazione c’erano ___ valigie sul binario.","selects":[{"answer":"troppe","options":["troppo","troppe","troppi"]}],"hintIt":"Valigie è femminile plurale: troppe valigie.","hintRu":"Valigie — женский род, множественное число: troppe valigie."},
+          {"id":"molto_divertiti","prompt":"Grazie per la serata, ci siamo divertiti ___!","selects":[{"answer":"molto","options":["molte","molto","molti"]}],"hintIt":"Molto modifica il verbo divertirsi e qui è un avverbio invariabile.","hintRu":"Molto относится к глаголу divertirsi и здесь является неизменяемым наречием."},
+          {"id":"molti_vestiti","prompt":"Nell’armadio di Arianna ci sono ___ vestiti colorati.","selects":[{"answer":"molti","options":["molte","molti","molto"]}],"hintIt":"Vestiti è maschile plurale: molti vestiti.","hintRu":"Vestiti — мужской род, множественное число: molti vestiti."}
+        ]
+      },
+      {
+        "id": "coerenza_grammaticale",
+        "type": "true_false",
+        "title": "3 · Corretta o sbagliata? · Coerenza grammaticale",
+        "instructions": "🇮🇹 Indica se ogni frase è grammaticalmente corretta oppure sbagliata.\n🇷🇺 Укажите, является ли каждое предложение грамматически правильным или неправильным.",
+        "options": [{"value":"corretta","label":"Corretta"},{"value":"sbagliata","label":"Sbagliata"}],
+        "items": [
+          {"id":"troppo_gente","prompt":"Non ho trovato posto in autobus perché c’era troppo gente.","answer":"sbagliata","hintIt":"Gente è femminile singolare: si dice troppa gente.","hintRu":"Gente — существительное женского рода в единственном числе: troppa gente."},
+          {"id":"sandali_comodi","prompt":"I miei sandali estivi sono comodi e leggeri.","answer":"corretta","hintIt":"Sandali, comodi e leggeri concordano al maschile plurale.","hintRu":"Sandali, comodi и leggeri согласованы в мужском роде, множественном числе."},
+          {"id":"troppo_velocemente","prompt":"Gabriele parla troppo velocemente al telefono.","answer":"corretta","hintIt":"Troppo modifica l’avverbio velocemente ed è invariabile.","hintRu":"Troppo относится к наречию velocemente и не изменяется."},
+          {"id":"camera_sono","prompt":"La loro camera sono molto grande e luminosa.","answer":"sbagliata","hintIt":"Il soggetto è singolare: la loro camera è molto grande e luminosa.","hintRu":"Подлежащее стоит в единственном числе: la loro camera è molto grande e luminosa."},
+          {"id":"poco_molta_fame","prompt":"Oggi abbiamo mangiato poco a pranzo, quindi adesso abbiamo molta fame.","answer":"corretta","hintIt":"Poco si riferisce all’azione di mangiare; molta concorda con fame.","hintRu":"Poco относится к действию «есть»; molta согласуется с fame."},
+          {"id":"mie_chiavi","prompt":"Ho perso i miei chiavi di casa ieri sera.","answer":"sbagliata","hintIt":"Chiavi è femminile plurale: le mie chiavi.","hintRu":"Chiavi — женский род, множественное число: le mie chiavi."}
+        ]
+      },
+      {
+        "id": "camera_blog",
+        "presentation": "blog",
+        "blogKicker": "La mia stanza · Casa mia",
+        "blogTitle": "Dentro il mio spazio",
+        "blogSubtitle": "La scrivania, l’armadio e le cose che uso davvero",
+        "blogByline": "Un post personale di {{studentName}} · oggi",
+        "title": "4 · Produzione scritta guidata · Il mio spazio",
+        "instructions": "🇮🇹 Descrivi la tua camera, la tua scrivania o il tuo armadio in 80–100 parole. Racconta che cosa hai in abbondanza, che cosa hai in piccola quantità e che cosa secondo te è eccessivo o inutile. Usa almeno una volta ciascuna parola: molto/a/i/e, poco/a/chi/che, troppo/a/i/e e abbastanza.\n🇷🇺 Опишите свою комнату, письменный стол или шкаф (80–100 слов). Расскажите, чего у вас много, чего мало и что, по вашему мнению, лишнее или ненужное. Используйте хотя бы по одному разу: molto/a/i/e, poco/a/chi/che, troppo/a/i/e и abbastanza.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"il_mio_spazio","prompt":"Il mio spazio, le mie cose","textareaRows":7,"placeholder":"Nel mio armadio ci sono… (80–100 parole)"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
