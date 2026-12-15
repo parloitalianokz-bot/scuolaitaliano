@@ -149,6 +149,39 @@
       storageBucket: "esercizi-parlo-italiano.appspot.com"
     };
     const TEACHER_PINS = { Antonio: "2202", Assel: "2109" };
+    const UNIT_TITLES = {
+      0: "Percorso preliminare · L'alfabeto italiano",
+      1: "Un albergo in centro",
+      2: "Un bravo ragazzo",
+      3: "Un genovese ad Almaty",
+      4: "L’indirizzo",
+      5: "Un appartamento per Alikhan",
+      6: "Il mio migliore amico",
+      7: "La macchina",
+      8: "Un bravo impiegato",
+      9: "Che disordine",
+      10: "La borsa rossa",
+      11: "La casalinga",
+      12: "I fratelli gemelli",
+      13: "Il grande scrittore",
+      14: "Il nuovo direttore",
+      15: "Il topo di campagna e il topo di città",
+      16: "Il portafoglio",
+      17: "Dove sei?",
+      18: "In albergo",
+      19: "Il compleanno di Michele",
+      20: "La forza dell’abitudine",
+      21: "Una gita al mare",
+      22: "Le vacanze dello zio Pino e della zia Pina",
+      23: "Il testamento",
+      46: "Il funerale dello zio Augusto",
+      47: "I mostri",
+      48: "Gli animali del signor Rossi",
+      49: "Aspettando l’autobus",
+      53: "Il viale del tramonto",
+      54: "Ricchi e poveri"
+    };
+    function unitTitle(unit) { return UNIT_TITLES[unit] || `Unità ${unit}`; }
     const identity = document.getElementById("identity");
     const pageMessage = document.getElementById("page-message");
     const teacherControls = document.getElementById("teacher-controls");
@@ -220,7 +253,7 @@
     function setupUnitOptions(groupId) {
       unitSelect.replaceChildren();
       for (let unit = 0; unit <= 77; unit++) {
-        unitSelect.add(new Option(`Unità ${unit}`, String(unit)));
+        unitSelect.add(new Option(`Unità ${unit} — ${unitTitle(unit)}`, String(unit)));
       }
       const latest = Number(groups[groupId]?.unitNumber);
       unitSelect.value = String(Number.isInteger(latest) && latest >= 0 && latest <= 77 ? latest : 1);
@@ -270,7 +303,7 @@
         details.open = hadRenderedGroups
           ? previousOpenUnits.has(String(unit))
           : unit === currentUnit;
-        const summary = makeElement("summary", "", `Unità ${unit} · ${unitLessons.length} ${unitLessons.length === 1 ? "videolezione" : "videolezioni"}`);
+        const summary = makeElement("summary", "", `Unità ${unit} — ${unitTitle(unit)} · ${unitLessons.length} ${unitLessons.length === 1 ? "videolezione" : "videolezioni"}`);
         details.appendChild(summary);
         const unitContent = makeElement("div", "unit-lessons");
         unitLessons.forEach(({ key, video }) => {

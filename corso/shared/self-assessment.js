@@ -11,9 +11,13 @@
   const submitButton = document.getElementById("submit-assessment");
   const statusBox = document.getElementById("assessment-status");
   const resultsBox = document.getElementById("assessment-results");
+  const teacherReflectionsBox = document.getElementById("teacher-reflections");
+  const teacherReflectionsList = document.getElementById("teacher-reflections-list");
+  const session = window.ParloSession || {};
   let firebaseDb = null;
   try { firebaseDb = window.ParloModes?.initFirebase?.() || null; } catch (_) {}
   const statisticRef = firebaseDb && config.statsPath ? firebaseDb.ref(config.statsPath) : null;
+  const reflectionsRef = firebaseDb && config.reflectionsPath ? firebaseDb.ref(config.reflectionsPath) : null;
 
   function safeStorageGet(key) {
     try { return localStorage.getItem(key); } catch (_) { return null; }
@@ -190,6 +194,55 @@
     }
   }
 
+  async function saveReflection() {
+    if (!reflectionsRef || session.isTeacher) return;
+    const studentKey = String(session.studentId || session.name || "studente")
+      .trim().replace(/[.#$\/\[\]]/g, "_") || "studente";
+    await reflectionsRef.child(studentKey).set({
+      name: String(session.name || "Studente").trim(),
+      learned: document.getElementById("reflection-learned")?.value.trim() || "",
+      review: document.getElementById("reflection-review")?.value.trim() || "",
+      submittedAt: firebase.database.ServerValue.TIMESTAMP
+    });
+  }
+
+  async function loadTeacherReflections() {
+    if (!session.isTeacher || !teacherReflectionsBox) return;
+    teacherReflectionsBox.hidden = false;
+    if (!reflectionsRef) {
+      teacherReflectionsList.textContent = "Le risposte non sono disponibili: connessione al servizio non attiva.";
+      return;
+    }
+    try {
+      const snapshot = await reflectionsRef.once("value");
+      const responses = Object.values(snapshot.val() || {}).sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""), "it")
+      );
+      teacherReflectionsList.replaceChildren();
+      if (!responses.length) {
+        teacherReflectionsList.textContent = "Non ci sono ancora risposte inviate.";
+        return;
+      }
+      responses.forEach(response => {
+        const article = document.createElement("article");
+        article.className = "teacher-reflection-item";
+        const heading = document.createElement("h3");
+        heading.textContent = response.name || "Studente";
+        article.appendChild(heading);
+        [["Cosa ho imparato o ripassato di più", response.learned], ["Il punto che voglio ripassare", response.review]].forEach(([label, value]) => {
+          const paragraph = document.createElement("p");
+          const strong = document.createElement("strong");
+          strong.textContent = `${label}: `;
+          paragraph.append(strong, document.createTextNode(value || "(nessuna risposta)"));
+          article.appendChild(paragraph);
+        });
+        teacherReflectionsList.appendChild(article);
+      });
+    } catch (_) {
+      teacherReflectionsList.textContent = "Non è stato possibile caricare le risposte. Riprova più tardi.";
+    }
+  }
+
   async function incrementFirebase(answers) {
     const updates = {};
     answers.forEach((answer, index) => {
@@ -218,10 +271,14 @@
     setStatus("");
     const answers = [...selections];
     try {
+      await saveReflection();
       if (statisticRef) await incrementFirebase(answers);
       else incrementLocal(answers);
       safeStorageSet(config.voteKey, "submitted");
       showFeedback(answers);
+      if (!reflectionsRef && !session.isTeacher) {
+        setStatus("Voto registrato, ma le riflessioni non sono state inviate: connessione al servizio non attiva.");
+      }
       await loadStats();
     } catch (_) {
       submitButton.disabled = false;
@@ -229,8 +286,7 @@
     }
   });
 
-  if (safeStorageGet(config.voteKey)) {
-    showFeedback(null, true);
-    loadStats();
-  }
+  if (safeStorageGet(config.voteKey)) showFeedback(null, true);
+  loadStats();
+  loadTeacherReflections();
 })();
