@@ -38,7 +38,6 @@ const slidesContainer = document.getElementById('testimonialSlides');
 const dotsContainer = document.getElementById('carouselDots');
 
 function buildCarousel() {
-    // Crea le slide
     reviewsData.forEach((review, index) => {
         const slide = document.createElement('div');
         slide.className = 'testimonial-slide';
@@ -55,7 +54,6 @@ function buildCarousel() {
         `;
         slidesContainer.appendChild(slide);
 
-        // Crea i pallini
         const dot = document.createElement('button');
         dot.className = 'carousel-dot';
         if (index === 0) dot.classList.add('active');
@@ -68,13 +66,13 @@ function buildCarousel() {
 function goToSlide(index) {
     const slides = slidesContainer.querySelectorAll('.testimonial-slide');
     const dots = dotsContainer.querySelectorAll('.carousel-dot');
-    
+
     if (index < 0) index = slides.length - 1;
     if (index >= slides.length) index = 0;
-    
+
     currentSlide = index;
     slidesContainer.style.transform = `translateX(-${index * 100}%)`;
-    
+
     dots.forEach((dot, i) => {
         dot.classList.toggle('active', i === index);
     });
@@ -97,27 +95,24 @@ function stopCarousel() {
 // ============================================
 // MENU HAMBURGER (toggle)
 // ============================================
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
 
     if (navToggle && navMenu) {
-        // Apri/chiudi al click sull'hamburger
-        navToggle.addEventListener('click', function() {
+        navToggle.addEventListener('click', function () {
             navToggle.classList.toggle('active');
             navMenu.classList.toggle('open');
         });
 
-        // Chiudi il menu quando un link viene cliccato
-        navMenu.querySelectorAll('a').forEach(function(link) {
-            link.addEventListener('click', function() {
+        navMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
                 navToggle.classList.remove('active');
                 navMenu.classList.remove('open');
             });
         });
 
-        // Chiudi il menu quando si clicca fuori (opzionale)
-        document.addEventListener('click', function(event) {
+        document.addEventListener('click', function (event) {
             const isClickInside = navToggle.contains(event.target) || navMenu.contains(event.target);
             if (!isClickInside) {
                 navToggle.classList.remove('active');
@@ -128,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ============================================
-// GESTIONE INVIO MODULO CONTATTI
+// CAROSELLO, MODULO CONTATTI E CTA FLOTTANTE
 // ============================================
 document.addEventListener('DOMContentLoaded', function () {
     // ===== CAROSELLO =====
@@ -136,7 +131,6 @@ document.addEventListener('DOMContentLoaded', function () {
         buildCarousel();
         startCarousel();
 
-        // Pausa al passaggio del mouse
         const carousel = document.querySelector('.testimonial-carousel');
         if (carousel) {
             carousel.addEventListener('mouseenter', stopCarousel);
@@ -147,10 +141,27 @@ document.addEventListener('DOMContentLoaded', function () {
     // ===== MODULO CONTATTI =====
     const form = document.getElementById('contactForm');
     const status = document.getElementById('formStatus');
+    const pageLoadTime = Date.now();
 
     if (form) {
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
+
+            // 1. Controllo Honeypot
+            const honey = form.querySelector('input[name="_honey"]');
+            if (honey && honey.value !== '') {
+                status.textContent = '✅ Спасибо! Мы свяжемся с вами в ближайшее время.';
+                status.style.color = '#2a7a2a';
+                form.reset();
+                return;
+            }
+
+            // 2. Controllo tempo minimo (almeno 3 secondi)
+            if (Date.now() - pageLoadTime < 3000) {
+                status.textContent = '⏳ Пожалуйста, подождите пару секунд перед отправкой.';
+                status.style.color = '#cc3333';
+                return;
+            }
 
             const name = document.getElementById('name').value.trim();
             const email = document.getElementById('email').value.trim();
@@ -159,6 +170,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (!name || !email) {
                 status.textContent = '❌ Пожалуйста, заполните имя и email.';
+                status.style.color = '#cc3333';
+                return;
+            }
+
+            // 3. Blocco link spam nel nome o nel messaggio
+            const urlPattern = /(https?:\/\/|www\.)/i;
+            if (urlPattern.test(name) || urlPattern.test(message)) {
+                status.textContent = '❌ Ссылки в сообщении запрещены.';
                 status.style.color = '#cc3333';
                 return;
             }
@@ -174,17 +193,22 @@ document.addEventListener('DOMContentLoaded', function () {
             btn.textContent = '⏳ Отправка...';
             status.textContent = '';
 
+            // Converte l'action in endpoint AJAX di FormSubmit
+            const ajaxUrl = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+
             try {
                 const formData = new FormData(form);
-                const response = await fetch(form.action, {
-                    method: form.method,
+                const response = await fetch(ajaxUrl, {
+                    method: 'POST',
                     body: formData,
                     headers: {
                         'Accept': 'application/json'
                     }
                 });
 
-                if (response.ok) {
+                const result = await response.json();
+
+                if (response.ok && result.success !== 'false' && result.success !== false) {
                     status.textContent = '✅ Спасибо! Мы свяжемся с вами в ближайшее время.';
                     status.style.color = '#2a7a2a';
                     form.reset();
@@ -192,10 +216,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         subjectInput.value = 'Nuovo messaggio dal sito Parlo Italiano!';
                     }
                 } else {
-                    throw new Error('Errore di invio');
+                    throw new Error(result.message || 'Errore di invio');
                 }
             } catch (error) {
-                status.textContent = '❌ Ошибка отправки. Попробуйте еще раз.';
+                status.textContent = '❌ Ошибка отправки. Напишите нам в WhatsApp или попробуйте снова.';
                 status.style.color = '#cc3333';
                 console.error(error);
             } finally {
@@ -204,37 +228,24 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
-});
 
-
-// ============================================
-// CTA FLOTTANTE
-// ============================================
-const floatingCta = document.getElementById('floatingCta');
-if (floatingCta) {
-    let isVisible = false;
-
-    window.addEventListener('scroll', function() {
-        // Mostra il pulsante dopo aver scrollato 300px
-        if (window.scrollY > 300) {
-            if (!isVisible) {
+    // ===== CTA FLOTTANTE =====
+    const floatingCta = document.getElementById('floatingCta');
+    if (floatingCta) {
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 300) {
                 floatingCta.classList.add('visible');
-                isVisible = true;
-            }
-        } else {
-            if (isVisible) {
+            } else {
                 floatingCta.classList.remove('visible');
-                isVisible = false;
             }
-        }
-    });
+        });
 
-    // Scorrimento fluido verso i contatti
-    floatingCta.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector('#contact');
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-        }
-    });
-}
+        floatingCta.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector('#contact');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    }
+});
