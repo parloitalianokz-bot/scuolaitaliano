@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it" style='--es-a-bg: url("img/sfondo.webp");'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 23 — scegli e completa con molto, poco, troppo o abbastanza.">
+  <title>Unità 23 — Il testamento · Esercizio G</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=3">
+</head>
+<body data-page-key="023_es_g" data-next-href="023_es_h.html" data-next-label="Vai all’esercizio H →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 23 · Grammatica</span>
+      <h1>Il testamento</h1>
+      <p class="hero-subtitle">Esercizio G · Molto, poco, troppo o abbastanza</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <strong>G) Выберите подходящее слово: molto, poco, troppo или abbastanza.</strong>
+      <p>Перед глаголами, наречиями и прилагательными эти слова обычно не изменяются: <em>mi è piaciuto molto</em>, <em>parla troppo velocemente</em>, <em>ha mangiato poco</em>. Перед существительными <em>molto</em>, <em>poco</em> и <em>troppo</em> согласуются в роде и числе; <em>abbastanza</em> не изменяется.</p>
+      <p lang="it">Completa le frasi scegliendo la forma corretta di <em>molto</em>, <em>poco</em>, <em>troppo</em> o <em>abbastanza</em>. Fai attenzione all’accordo con i nomi e alle forme invariabili usate con verbi, avverbi e aggettivi.</p>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento rapida per la correzione</summary>
+      <ol>
+        <li><em>molta</em></li>
+        <li><em>troppa</em></li>
+        <li><em>abbastanza</em></li>
+        <li><em>molto</em></li>
+        <li><em>abbastanza</em></li>
+        <li><em>troppo</em></li>
+        <li><em>troppo</em> (oppure <em>molto</em>)</li>
+        <li><em>pochi</em></li>
+        <li><em>molto</em></li>
+        <li><em>poche</em></li>
+        <li><em>troppi</em></li>
+        <li><em>Poche</em></li>
+        <li><em>molta</em> · <em>poco</em></li>
+        <li><em>molte</em> (oppure <em>parecchie</em> / <em>poche</em>, secondo il contesto)</li>
+        <li><em>molti</em> (oppure <em>troppi</em>)</li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Frasi da completare con molto, poco, troppo o abbastanza">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="023_es_h.html" hidden>Vai all’esercizio H →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="023_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const items = [
+      { parts: ["1) Che bello, oggi c’è ", { id: "g1-gente", input: true, correct: "molta", placeholder: "molto / poco / troppo / abbastanza" }, " gente in spiaggia."] },
+      { parts: ["2) Non abbiamo trovato posto in spiaggia perché c’è ", { id: "g2-gente", input: true, correct: "troppa", placeholder: "molto / poco / troppo / abbastanza" }, " gente."] },
+      { parts: ["3) Purtroppo non ho ", { id: "g3-soldi", input: true, correct: "abbastanza", placeholder: "molto / poco / troppo / abbastanza" }, " soldi per andare in vacanza."] },
+      { parts: ["4) Ti è piaciuto il film? Sì, mi è piaciuto ", { id: "g4-molto", input: true, correct: "molto", placeholder: "molto / poco / troppo / abbastanza" }, "."] },
+      { parts: ["5) Dobbiamo cucinare un altro piatto perché non ci sono ", { id: "g5-spaghetti", input: true, correct: "abbastanza", placeholder: "molto / poco / troppo / abbastanza" }, " spaghetti per tutti."] },
+      { parts: ["6) Non capisco cosa dice l’insegnante perché parla ", { id: "g6-velocemente", input: true, correct: "troppo", placeholder: "molto / poco / troppo / abbastanza" }, " velocemente."] },
+      { parts: ["7) Oggi abbiamo mangiato ", { id: "g7-poco", input: true, correct: "troppo", placeholder: "molto / poco / troppo / abbastanza" }, ", domani cominciamo la dieta."] },
+      { parts: ["8) Paolo è triste perché ha ", { id: "g8-amici", input: true, correct: "pochi", placeholder: "molto / poco / troppo / abbastanza" }, " amici."] },
+      { parts: ["9) Mi piacciono ", { id: "g9-molto", input: true, correct: "molto", placeholder: "molto / poco / troppo / abbastanza" }, " gli spaghetti, ma preferisco il risotto."] },
+      { parts: ["10) Dobbiamo andare subito in aeroporto, mancano ", { id: "g10-ore", input: true, correct: "poche", placeholder: "molto / poco / troppo / abbastanza" }, " ore alla partenza dell’aereo."] },
+      { parts: ["11) Stanotte non ho dormito, ho ", { id: "g11-problemi", input: true, correct: "troppi", placeholder: "molto / poco / troppo / abbastanza" }, " problemi in testa."] },
+      { parts: ["12) ", { id: "g12-persone", input: true, correct: "Poche", placeholder: "molto / poco / troppo / abbastanza" }, " persone conoscono questo cantante, eppure è bravissimo!"] },
+      { parts: ["13) Ho ", { id: "g13-fame", input: true, correct: "molta", placeholder: "molto / poco / troppo / abbastanza" }, " fame, probabilmente ho mangiato ", { id: "g13-colazione", input: true, correct: "poco", placeholder: "molto / poco / troppo / abbastanza" }, " a colazione."] },
+      { parts: ["14) Sono stato in Italia ", { id: "g14-volte", input: true, correct: "molte", placeholder: "molto / poco / troppo / abbastanza" }, " volte."] },
+      { parts: ["15) Nell’armadio ci sono ", { id: "g15-vestiti", input: true, correct: "molti", placeholder: "molto / poco / troppo / abbastanza" }, " vestiti, ma non so mai che cosa mettere!"] }
+    ];
+
+    ParloInlineFillExercise.init({
+      unitNumber: 23,
+      exercisePath: "023_es_g",
+      itemsLabel: "Frase",
+      sentences: items.map((item, index) => ({ id: `g${index + 1}`, parts: item.parts }))
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it" style='--es-a-bg: url("img/sfondo.webp");'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 23 — completa le frasi con preposizioni semplici o articolate.">
+  <title>Unità 23 — Il testamento · Esercizio I</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=3">
+</head>
+<body data-page-key="023_es_i">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 23 · Grammatica</span>
+      <h1>Il testamento</h1>
+      <p class="hero-subtitle">Esercizio I · Le preposizioni</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <strong>I) Дополните фразы подходящими предлогами: простыми или сочленёнными с артиклем.</strong>
+      <p>Используйте простые предлоги <em>di, a, da, in, con, per, su, tra/fra</em> или сочленённые формы: <em>del, al, nel, dal</em> и т. д. Обращайте внимание на устойчивые выражения и контекст.</p>
+      <p lang="it">Completa le frasi con le preposizioni semplici o articolate appropriate. Fai attenzione alle espressioni di luogo, tempo, mezzo e compagnia.</p>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento rapida per la correzione</summary>
+      <ol>
+        <li><em>a · al · con</em></li>
+        <li><em>a / ad · da · da</em></li>
+        <li><em>di · per · di · al · di</em></li>
+        <li><em>di · da · sul</em></li>
+        <li><em>di · in · da</em></li>
+        <li><em>di / dell’ · da</em></li>
+        <li><em>a · in · a</em></li>
+        <li><em>a · in · in · dal · al · di</em></li>
+        <li><em>a · alle · alle · di · in</em></li>
+        <li><em>sull’ · di · alla</em></li>
+        <li><em>alle · in / nel · con · a · a</em></li>
+        <li><em>di · in · a</em></li>
+        <li><em>di · a · a</em></li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Frasi da completare con le preposizioni">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="023_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const items = [
+      { parts: ["1) Ho mandato un sms ", { id: "i1-gabriele", input: true, correct: "a", placeholder: "preposizione" }, " Gabriele perché voglio andare ", { id: "i1-cinema", input: true, correct: "al", placeholder: "preposizione" }, " cinema ", { id: "i1-lui", input: true, correct: "con", placeholder: "preposizione" }, " lui."] },
+      { parts: ["2) Ho regalato ", { id: "i2-arianna", input: true, correct: "a", placeholder: "preposizione" }, " Arianna un costume ", { id: "i2-bagno", input: true, correct: "da", placeholder: "preposizione" }, " bagno rosa e un abito ", { id: "i2-sera", input: true, correct: "da", placeholder: "preposizione" }, " sera."] },
+      { parts: ["3) In frigorifero c’è una confezione ", { id: "i3-cibo", input: true, correct: "di", placeholder: "preposizione" }, " cibo ", { id: "i3-gatti", input: true, correct: "per", placeholder: "preposizione" }, " gatti, una scatola ", { id: "i3-biscotti", input: true, correct: "di", placeholder: "preposizione" }, " biscotti ", { id: "i3-cioccolato", input: true, correct: "al", placeholder: "preposizione" }, " cioccolato e una bottiglia ", { id: "i3-latte", input: true, correct: "di", placeholder: "preposizione" }, " latte."] },
+      { parts: ["4) — Hai visto il mio libro ", { id: "i4-geografia", input: true, correct: "di", placeholder: "preposizione" }, " geografia? — Sì, è in sala ", { id: "i4-pranzo", input: true, correct: "da", placeholder: "preposizione" }, " pranzo, ", { id: "i4-tavolo", input: true, correct: "sul", placeholder: "preposizione" }, " tavolo."] },
+      { parts: ["5) Ho messo una fotografia ", { id: "i5-gabriele", input: true, correct: "di", placeholder: "preposizione" }, " Gabriele ", { id: "i5-camera", input: true, correct: "in", placeholder: "preposizione" }, " camera ", { id: "i5-letto", input: true, correct: "da", placeholder: "preposizione" }, " letto."] },
+      { parts: ["6) Il nonno ieri ha incontrato un suo vecchio compagno ", { id: "i6-universita", input: true, correct: "di", placeholder: "preposizione" }, " università, che non vedeva ", { id: "i6-tempo", input: true, correct: "da", placeholder: "preposizione" }, " molto tempo."] },
+      { parts: ["7) Quando ha cominciato ", { id: "i7-piovere", input: true, correct: "a", placeholder: "preposizione" }, " piovere, siamo saliti ", { id: "i7-macchina", input: true, correct: "in", placeholder: "preposizione" }, " macchina e siamo tornati ", { id: "i7-casa", input: true, correct: "a", placeholder: "preposizione" }, " casa."] },
+      { parts: ["8) Vado ", { id: "i8-fare", input: true, correct: "a", placeholder: "preposizione" }, " fare la spesa; devo andare ", { id: "i8-macelleria", input: true, correct: "in", placeholder: "preposizione" }, " macelleria, ", { id: "i8-farmacia", input: true, correct: "in", placeholder: "preposizione" }, " farmacia, ", { id: "i8-tabaccaio", input: true, correct: "dal", placeholder: "preposizione" }, " tabaccaio e anche ", { id: "i8-mercato", input: true, correct: "al", placeholder: "preposizione" }, " mercato per comprare un po’ ", { id: "i8-frutta", input: true, correct: "di", placeholder: "preposizione" }, " frutta."] },
+      { parts: ["9) Mio padre comincia ", { id: "i9-lavorare", input: true, correct: "a", placeholder: "preposizione" }, " lavorare ", { id: "i9-inizio", input: true, correct: "alle", placeholder: "preposizione" }, " 9.00 e lavora fino ", { id: "i9-fine", input: true, correct: "alle", placeholder: "preposizione" }, " 18.00; ", { id: "i9-solito", input: true, correct: "di", placeholder: "preposizione" }, " solito torna ", { id: "i9-ufficio", input: true, correct: "in", placeholder: "preposizione" }, " ufficio verso le 19.00."] },
+      { parts: ["10) ", { id: "i10-autobus", input: true, correct: "sull’", placeholder: "preposizione" }, " autobus c’è un gruppo ", { id: "i10-turisti", input: true, correct: "di", placeholder: "preposizione" }, " turisti che vanno ", { id: "i10-stazione", input: true, correct: "alla", placeholder: "preposizione" }, " stazione."] },
+      { parts: ["11) ", { id: "i11-ora", input: true, correct: "alle", placeholder: "preposizione" }, " 23.00 faccio una passeggiata ", { id: "i11-giardino", input: true, correct: "in", placeholder: "preposizione" }, " giardino ", { id: "i11-cane", input: true, correct: "con", placeholder: "preposizione" }, " il cane, e ", { id: "i11-mezzanotte", input: true, correct: "a", placeholder: "preposizione" }, " mezzanotte vado ", { id: "i11-dormire", input: true, correct: "a", placeholder: "preposizione" }, " dormire."] },
+      { parts: ["12) I genitori ", { id: "i12-maurizio", input: true, correct: "di", placeholder: "preposizione" }, " Maurizio abitano ", { id: "i12-campagna", input: true, correct: "in", placeholder: "preposizione" }, " campagna, vicino ", { id: "i12-bologna", input: true, correct: "a", placeholder: "preposizione" }, " Bologna."] },
+      { parts: ["13) Ho comprato una maglia ", { id: "i13-cotone", input: true, correct: "di", placeholder: "preposizione" }, " cotone e sono tornato ", { id: "i13-casa", input: true, correct: "a", placeholder: "preposizione" }, " casa ", { id: "i13-piedi", input: true, correct: "a", placeholder: "preposizione" }, " piedi."] }
+    ];
+
+    ParloInlineFillExercise.init({
+      unitNumber: 23,
+      exercisePath: "023_es_i",
+      itemsLabel: "Frase",
+      sentences: items.map((item, index) => ({ id: `i${index + 1}`, parts: item.parts }))
+    });
+  </script>
+</body>
+</html>

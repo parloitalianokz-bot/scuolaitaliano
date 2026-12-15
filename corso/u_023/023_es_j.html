@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it" style='--es-a-bg: url("img/sfondo.webp");'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 23 — completa le frasi con gli aggettivi possessivi.">
+  <title>Unità 23 — Il testamento · Esercizio J</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=3">
+</head>
+<body data-page-key="023_es_j">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 23 · Grammatica</span>
+      <h1>Il testamento</h1>
+      <p class="hero-subtitle">Esercizio J · Gli aggettivi possessivi</p>
+    </header>
+
+    <section class="instruction-box" lang="ru" aria-label="Инструкция">
+      <strong>J) Дополните фразы притяжательными прилагательными в нужной форме.</strong>
+      <p>Учитывайте лицо и число обладателя (<em>mio, tuo, suo, nostro, vostro, loro</em>), а также род и число существительного.</p>
+      <p lang="it">Completa le frasi con gli aggettivi possessivi nella forma corretta. Fai attenzione alla persona e al numero del possessore e all’accordo con il nome.</p>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento rapida per la correzione</summary>
+      <ol>
+        <li><em>mio</em></li>
+        <li><em>nostra</em> (oppure <em>mia</em>, secondo il contesto)</li>
+        <li><em>suo · sue · suoi · sua</em></li>
+        <li><em>tuoi</em></li>
+        <li><em>suo · suoi</em></li>
+        <li><em>miei · nostro</em></li>
+        <li><em>nostri</em></li>
+        <li><em>loro</em></li>
+        <li><em>vostra</em></li>
+        <li><em>mio</em> (con il nome di parentela singolare, senza articolo)</li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Frasi da completare con gli aggettivi possessivi">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="023_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const items = [
+      { parts: ["1) Caro, presto è il ", { id: "j1-compleanno", input: true, correct: "mio", placeholder: "possessivo" }, " compleanno; cosa mi regali?"] },
+      { parts: ["2) La ", { id: "j2-donna", input: true, correct: ["nostra", "mia"], placeholder: "possessivo" }, " donna di servizio viene da noi due volte alla settimana."] },
+      { parts: ["3) La sorella di Arianna prende sempre il ", { id: "j3-pettine", input: true, correct: "suo", placeholder: "possessivo" }, " pettine, le ", { id: "j3-scarpe", input: true, correct: "sue", placeholder: "possessivo" }, " scarpe, i ", { id: "j3-occhiali", input: true, correct: "suoi", placeholder: "possessivo" }, " occhiali da sole e la ", { id: "j3-crema", input: true, correct: "sua", placeholder: "possessivo" }, " crema per il viso."] },
+      { parts: ["4) Giovanni, quanti anni hanno i ", { id: "j4-genitori", input: true, correct: "tuoi", placeholder: "possessivo" }, " genitori?"] },
+      { parts: ["5) Carlo ha venduto il ", { id: "j5-appartamento", input: true, correct: "suo", placeholder: "possessivo" }, " appartamento ed è tornato a vivere con i ", { id: "j5-genitori", input: true, correct: "suoi", placeholder: "possessivo" }, " genitori."] },
+      { parts: ["6) Io e i ", { id: "j6-compagni", input: true, correct: "miei", placeholder: "possessivo" }, " compagni di classe pensiamo che il ", { id: "j6-professore", input: true, correct: "nostro", placeholder: "possessivo" }, " professore di tedesco è troppo severo."] },
+      { parts: ["7) Noi non parliamo mai con i ", { id: "j7-vicini", input: true, correct: "nostri", placeholder: "possessivo" }, " vicini, perché sono antipatici."] },
+      { parts: ["8) Sergio e Milena mi hanno invitato al ", { id: "j8-matrimonio", input: true, correct: "loro", placeholder: "possessivo" }, " matrimonio."] },
+      { parts: ["9) Ragazzi, com’è la ", { id: "j9-casa", input: true, correct: "vostra", placeholder: "possessivo" }, " nuova casa vicino al mare?"] },
+      { parts: ["10) Ieri ho incontrato ", { id: "j10-padre", input: true, correct: "mio", placeholder: "possessivo" }, " padre al supermercato."] }
+    ];
+
+    ParloInlineFillExercise.init({
+      unitNumber: 23,
+      exercisePath: "023_es_j",
+      itemsLabel: "Frase",
+      sentences: items.map((item, index) => ({ id: `j${index + 1}`, parts: item.parts }))
+    });
+  </script>
+</body>
+</html>
