@@ -37,9 +37,11 @@
         value: `023_es_${letter}.html`,
         label: `Esercizio ${letter.toUpperCase()}`
       })),
-      { value: "023_autovalutazione.html", label: "Autovalutazione finale" }
+            { value: "023_autovalutazione.html", label: "Autovalutazione finale" }
     ],
-    hideGrammarMenu: true
+    grammar: [
+      { value: "possessivi.html", label: "Possessivi e nomi di parentela" }
+    ]
   };
 
   load("../shared/unit-navigation.js?v=4");
