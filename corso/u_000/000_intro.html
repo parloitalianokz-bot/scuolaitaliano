@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Introduzione all'alfabeto italiano e ai suoi nomi per studenti russofoni." />
+  <script src="../shared/access-guard.js"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=5">
+  <title>Introduzione · L'alfabeto italiano</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      --green: #2f5739;
+      --green-light: #edf4ed;
+      --accent: #bd694d;
+      --text: #292d28;
+      --muted: #6b7069;
+      --paper: #fffefa;
+      --border: #d8e5d8;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.55); outline-offset: 3px; }
+    body {
+      min-height: 100dvh; overflow-x: hidden; margin: 0; padding: 24px 14px; color: var(--text);
+      background: linear-gradient(rgba(250,248,241,.78),rgba(250,248,241,.78)),
+        url("../u_002/img/sfondo.jpg") center calc(50% - var(--background-offset,0px)) / cover fixed,
+        radial-gradient(ellipse at 50% 0,rgba(255,255,255,.72),transparent 55%), #e9e3d6;
+    }
+    main { display:flex; flex-direction:column; width: min(100%, 960px); margin:0 auto; }
+    .top-nav { display:flex; flex:0 0 auto; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+    .home-link { display:inline-flex; align-items:center; min-height:40px; padding:8px 14px; border:1px solid var(--border); border-radius:10px; background:var(--paper); color:var(--green); font-weight:700; text-decoration:none; }
+    .hero,.lesson-card { border:1px solid var(--border); border-radius:22px; background:rgba(255,254,250,.97); box-shadow:0 14px 36px rgba(43,69,46,.09); }
+    .hero { flex:0 0 auto; margin:8px 0 16px; padding:22px 18px; text-align:center; }
+    .eyebrow { display:inline-block; margin-bottom:8px; padding:7px 14px; border-radius:20px; background:var(--green-light); color:var(--green); font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { margin:4px 0; color:var(--green); font-size:clamp(1.9rem,5vw,2.65rem); letter-spacing:-.04em; line-height:1.12; }
+    .hero-subtitle { margin:8px 0 0; color:var(--muted); line-height:1.5; }
+    #user-badge { color:var(--accent); font-size:.9rem; font-weight:700; }
+    .progress-wrap { display:flex; flex:0 0 auto; align-items:center; gap:10px; margin:0 0 12px; padding:10px 12px; border:1px solid var(--border); border-radius:14px; background:rgba(255,254,250,.95); }
+    .progress-label { flex:0 0 auto; color:var(--green); font-size:.85rem; font-weight:800; white-space:nowrap; }
+    .progress-steps { display:flex; flex:1; gap:5px; overflow-x:auto; padding:2px 2px 5px; scrollbar-width:thin; }
+    .progress-step { flex:0 0 30px; width:30px; height:30px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--green); font:inherit; font-size:.78rem; font-weight:800; cursor:pointer; }
+    .progress-step[aria-current="step"] { border-color:var(--green); background:var(--green); color:white; }
+    .slides { display:flex; flex:0 0 auto; align-items:flex-start; min-height:0; overflow-x:auto; overflow-y:hidden; border-radius:22px; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    .slides::-webkit-scrollbar { display:none; }
+    .lesson-card { flex:0 0 100%; width:100%; height:auto; min-width:0; min-height:0; overflow:visible; padding:clamp(18px,4vw,30px); scroll-snap-align:start; scroll-snap-stop:always; }
+        .lesson-card h2 { margin:0 0 16px; color:var(--green); font-size:clamp(1.3rem,3.5vw,1.8rem); }
+    .lesson-card h3 { margin:18px 0 8px; color:var(--green); }
+    .ru-translation { display:block; margin-top:4px; color:var(--muted); font-size:.72em; font-weight:600; letter-spacing:0; }
+    .lesson-card p { line-height:1.7; }
+    .lesson-card ul { padding-left:24px; line-height:1.75; }
+    .lesson-card li { margin:4px 0; }
+    .example-list { list-style:none; padding-left:0 !important; display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin:14px 0; }
+    .example-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; border:1px solid var(--border); border-radius:12px; background:#fff; }
+    .listen-btn { border:1px solid var(--border); border-radius:8px; background:var(--green-light); color:var(--green); font:inherit; font-size:.82rem; font-weight:700; padding:4px 9px; cursor:pointer; }
+    .listen-btn:hover { background:var(--green); color:#fff; border-color:var(--green); }
+        .table-wrap { overflow-x:auto; margin:14px 0; border:1px solid var(--border); border-radius:12px; background:#fff; }
+    table { width:100%; border-collapse:collapse; line-height:1.5; }
+    th,td { padding:10px 12px; border:1px solid var(--border); text-align:left; vertical-align:middle; }
+    th { background:var(--green-light); color:var(--green); font-weight:800; }
+    tbody tr:nth-child(even) { background:#f8faf6; }
+        .alphabet-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:14px 0; }
+    .alphabet-item { display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0; padding:9px 12px; border:1px solid var(--border); border-radius:12px; background:linear-gradient(135deg,#fff 0%,#f7faf5 100%); }
+    .alphabet-item dt { color:var(--green); font-size:1.05rem; font-weight:850; }
+    .alphabet-item dd { margin:0; color:var(--muted); font-size:.95rem; font-weight:700; text-align:right; }
+    @media(max-width:600px) { .alphabet-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; } .alphabet-item { padding:8px 10px; } }
+    @media(max-width:360px) { .alphabet-grid { grid-template-columns:1fr; } }
+
+    .word-cell { display:inline-flex; align-items:center; gap:8px; }
+    .audio-box,.note-box { margin:14px 0; padding:14px 16px; border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:12px; background:var(--green-light); }
+    .audio-box strong { display:block; margin-bottom:8px; color:var(--green); }
+    audio { width:min(100%,520px); }
+    .slide-controls { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding:12px 0 2px; }
+    .slide-controls button, .slide-controls a { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 16px; border:1px solid var(--border); border-radius:10px; background:#fff; color:var(--green); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+    .slide-controls button:hover:not(:disabled), .slide-controls a:hover { background:var(--green-light); border-color:var(--green); }
+    .slide-controls button:disabled { opacity:.45; cursor:not-allowed; }
+    .slide-count { color:var(--green); font-size:.9rem; font-weight:800; text-align:center; }
+    @media(max-width:600px) {
+      body { padding:14px 8px; }
+      .top-nav { align-items:stretch; }
+      .home-link { justify-content:center; }
+      .progress-wrap { align-items:flex-start; flex-direction:column; gap:6px; }
+      .progress-steps { width:100%; }
+      .slide-controls button { flex:1; padding:8px 10px; }
+      th,td { padding:8px 9px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <main>
+        <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 0 · Introduzione</span>
+      <h1>L'alfabeto italiano</h1>
+            <p class="hero-subtitle" lang="ru">Введение в итальянскую фонетику и алфавит</p>
+    </header>
+
+    <nav class="progress-wrap" aria-label="Navigazione delle schede">
+      <span class="progress-label">Schede</span>
+      <div id="progress-steps" class="progress-steps"></div>
+    </nav>
+
+    <div id="slides" class="slides" aria-label="Lezione a schede">
+      <!-- Prima scheda -->
+      <section class="lesson-card" aria-labelledby="slide-1-title">
+        <h2 id="slide-1-title" lang="ru">Знакомые звуки в новом алфавите</h2>
+        <p lang="ru">
+          Итальянская фонетика невероятно близка к нашей родной речи. Вообразите, что перед глазами привычные русские выражения, оформленные с помощью латинского алфавита. Вы будто проговариваете знакомый текст, записанный графически иными символами!
+        </p>
+        <p lang="ru">К примеру, озвучьте эти примеры:</p>
+        <ul class="example-list" lang="ru">
+          <li class="example-chip">
+            <span><strong>Italia</strong> (Италия)</span>
+            <button type="button" class="listen-btn" data-speak="Italia" aria-label="Ascolta Italia">🔊</button>
+          </li>
+          <li class="example-chip">
+            <span><strong>limone</strong> (лимо́не)</span>
+            <button type="button" class="listen-btn" data-speak="limone" aria-label="Ascolta limone">🔊</button>
+          </li>
+          <li class="example-chip">
+            <span><strong>opera</strong> (опера)</span>
+            <button type="button" class="listen-btn" data-speak="opera" aria-label="Ascolta opera">🔊</button>
+          </li>
+          <li class="example-chip">
+            <span><strong>America</strong> (Америка)</span>
+            <button type="button" class="listen-btn" data-speak="America" aria-label="Ascolta America">🔊</button>
+          </li>
+        </ul>
+        <div class="note-box" lang="ru">
+          Поэтому мы ограничимся только теми буквами, чьё произношение может быть не всегда интуитивно понятным.
+        </div>
+      </section>
+
+      <!-- Seconda scheda -->
+      <section class="lesson-card" aria-labelledby="slide-2-title">
+        <h2 id="slide-2-title">L'alfabeto e i suoi nomi<span class="ru-translation" lang="ru">Алфавит и его названия</span></h2>
+                <dl class="alphabet-grid" aria-label="Nomi delle 21 lettere dell'alfabeto italiano">
+          <div class="alphabet-item"><dt>A a</dt><dd lang="ru">а</dd></div>
+          <div class="alphabet-item"><dt>B b</dt><dd lang="ru">би</dd></div>
+          <div class="alphabet-item"><dt>C c</dt><dd lang="ru">чи</dd></div>
+          <div class="alphabet-item"><dt>D d</dt><dd lang="ru">ди</dd></div>
+          <div class="alphabet-item"><dt>E e</dt><dd lang="ru">э</dd></div>
+          <div class="alphabet-item"><dt>F f</dt><dd lang="ru">эффе</dd></div>
+          <div class="alphabet-item"><dt>G g</dt><dd lang="ru">джи</dd></div>
+          <div class="alphabet-item"><dt>H h</dt><dd lang="ru">акка</dd></div>
+          <div class="alphabet-item"><dt>I i</dt><dd lang="ru">и</dd></div>
+          <div class="alphabet-item"><dt>L l</dt><dd lang="ru">элле</dd></div>
+          <div class="alphabet-item"><dt>M m</dt><dd lang="ru">эмме</dd></div>
+          <div class="alphabet-item"><dt>N n</dt><dd lang="ru">энне</dd></div>
+          <div class="alphabet-item"><dt>O o</dt><dd lang="ru">о</dd></div>
+          <div class="alphabet-item"><dt>P p</dt><dd lang="ru">пи</dd></div>
+          <div class="alphabet-item"><dt>Q q</dt><dd lang="ru">ку</dd></div>
+          <div class="alphabet-item"><dt>R r</dt><dd lang="ru">эрре</dd></div>
+          <div class="alphabet-item"><dt>S s</dt><dd lang="ru">эссе</dd></div>
+          <div class="alphabet-item"><dt>T t</dt><dd lang="ru">ти</dd></div>
+          <div class="alphabet-item"><dt>U u</dt><dd lang="ru">у</dd></div>
+          <div class="alphabet-item"><dt>V v</dt><dd lang="ru">ву</dd></div>
+          <div class="alphabet-item"><dt>Z z</dt><dd lang="ru">дзета</dd></div>
+        </dl>
+
+        <p class="hero-subtitle" lang="ru">
+          В итальянском алфавите 21 буква. Буквы J, K, W, X, Y встречаются главным образом в заимствованных словах.
+        </p>
+
+        <div class="audio-box">
+          <strong lang="ru">🔊 Слушаем и повторяем!</strong>
+          <audio controls preload="none" src="audio/alfabeto.mp3">Il browser non supporta l'audio.</audio>
+        </div>
+
+        <h3>Parole da ascoltare e ripetere<span class="ru-translation" lang="ru">Слова для прослушивания и повторения</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lettera</th>
+                <th>Parola</th>
+                <th>Lettera</th>
+                <th>Parola</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>A</td><td><span class="word-cell">Amore <button type="button" class="listen-btn" data-speak="Amore" aria-label="Ascolta Amore">🔊</button></span></td><td>B</td><td><span class="word-cell">Bravo <button type="button" class="listen-btn" data-speak="Bravo" aria-label="Ascolta Bravo">🔊</button></span></td></tr>
+              <tr><td>C</td><td><span class="word-cell">Ciao <button type="button" class="listen-btn" data-speak="Ciao" aria-label="Ascolta Ciao">🔊</button></span></td><td>D</td><td><span class="word-cell">Dolce <button type="button" class="listen-btn" data-speak="Dolce" aria-label="Ascolta Dolce">🔊</button></span></td></tr>
+              <tr><td>E</td><td><span class="word-cell">Emozione <button type="button" class="listen-btn" data-speak="Emozione" aria-label="Ascolta Emozione">🔊</button></span></td><td>F</td><td><span class="word-cell">Felicità <button type="button" class="listen-btn" data-speak="Felicità" aria-label="Ascolta Felicità">🔊</button></span></td></tr>
+              <tr><td>G</td><td><span class="word-cell">Gelato <button type="button" class="listen-btn" data-speak="Gelato" aria-label="Ascolta Gelato">🔊</button></span></td><td>H</td><td><span class="word-cell">Hotel <button type="button" class="listen-btn" data-speak="Hotel" aria-label="Ascolta Hotel">🔊</button></span></td></tr>
+              <tr><td>I</td><td><span class="word-cell">Italia <button type="button" class="listen-btn" data-speak="Italia" aria-label="Ascolta Italia">🔊</button></span></td><td>L</td><td><span class="word-cell">Luna <button type="button" class="listen-btn" data-speak="Luna" aria-label="Ascolta Luna">🔊</button></span></td></tr>
+              <tr><td>M</td><td><span class="word-cell">Mamma <button type="button" class="listen-btn" data-speak="Mamma" aria-label="Ascolta Mamma">🔊</button></span></td><td>N</td><td><span class="word-cell">Nuovo <button type="button" class="listen-btn" data-speak="Nuovo" aria-label="Ascolta Nuovo">🔊</button></span></td></tr>
+              <tr><td>O</td><td><span class="word-cell">Opera <button type="button" class="listen-btn" data-speak="Opera" aria-label="Ascolta Opera">🔊</button></span></td><td>P</td><td><span class="word-cell">Pane <button type="button" class="listen-btn" data-speak="Pane" aria-label="Ascolta Pane">🔊</button></span></td></tr>
+              <tr><td>Q</td><td><span class="word-cell">Quattro <button type="button" class="listen-btn" data-speak="Quattro" aria-label="Ascolta Quattro">🔊</button></span></td><td>R</td><td><span class="word-cell">Roma <button type="button" class="listen-btn" data-speak="Roma" aria-label="Ascolta Roma">🔊</button></span></td></tr>
+              <tr><td>S</td><td><span class="word-cell">Sole <button type="button" class="listen-btn" data-speak="Sole" aria-label="Ascolta Sole">🔊</button></span></td><td>T</td><td><span class="word-cell">Tavolo <button type="button" class="listen-btn" data-speak="Tavolo" aria-label="Ascolta Tavolo">🔊</button></span></td></tr>
+              <tr><td>U</td><td><span class="word-cell">Uva <button type="button" class="listen-btn" data-speak="Uva" aria-label="Ascolta Uva">🔊</button></span></td><td>V</td><td><span class="word-cell">Vino <button type="button" class="listen-btn" data-speak="Vino" aria-label="Ascolta Vino">🔊</button></span></td></tr>
+              <tr><td>Z</td><td><span class="word-cell">Zero <button type="button" class="listen-btn" data-speak="Zero" aria-label="Ascolta Zero">🔊</button></span></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+        document.querySelectorAll("[data-speak]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const word = btn.getAttribute("data-speak");
+        if (word && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(word);
+          utter.lang = "it-IT";
+          utter.rate = 0.9;
+          window.speechSynthesis.speak(utter);
+        }
+      });
+    });
+
+        const slides = document.getElementById("slides");
+    const cards = [...document.querySelectorAll(".lesson-card")].reverse();
+    cards.forEach(card => slides.appendChild(card));
+    const progress = document.getElementById("progress-steps");
+    let activeSlide = 0;
+
+    cards.forEach((card, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "progress-step";
+      button.textContent = String(index + 1);
+      button.setAttribute("aria-label", `Vai alla scheda ${index + 1}`);
+      button.addEventListener("click", () => goToSlide(index));
+      progress.appendChild(button);
+
+      const controls = document.createElement("nav");
+      controls.className = "slide-controls";
+      controls.setAttribute("aria-label", `Controlli della scheda ${index + 1}`);
+            const nextControl = index === cards.length - 1
+        ? '<a class="next-to-letter-c" href="000_letter_c.html">Vai alla lettera C →</a>'
+        : '<button type="button" class="next-slide" aria-label="Scheda successiva">Successiva →</button>';
+      controls.innerHTML = `
+        <button type="button" class="previous-slide" aria-label="Scheda precedente">← Precedente</button>
+        <span class="slide-count" aria-live="polite"></span>
+        ${nextControl}
+      `;
+      controls.querySelector(".previous-slide").addEventListener("click", () => goToSlide(activeSlide - 1));
+      controls.querySelector(".next-slide")?.addEventListener("click", () => goToSlide(activeSlide + 1));
+      card.appendChild(controls);
+    });
+
+    function updateNavigation(index) {
+      activeSlide = Math.max(0, Math.min(cards.length - 1, index));
+      slides.style.height = `${cards[activeSlide].offsetHeight}px`;
+      [...progress.children].forEach((button, step) => button.setAttribute("aria-current", step === activeSlide ? "step" : "false"));
+      cards.forEach(card => {
+        card.querySelector(".slide-count").textContent = `Scheda ${activeSlide + 1} di ${cards.length}`;
+                card.querySelector(".previous-slide").disabled = activeSlide === 0;
+        const nextButton = card.querySelector(".next-slide");
+        if (nextButton) nextButton.disabled = activeSlide === cards.length - 1;
+      });
+    }
+    function goToSlide(index) {
+      const destination = Math.max(0, Math.min(cards.length - 1, index));
+      slides.scrollTo({ left: cards[destination].offsetLeft - cards[0].offsetLeft, behavior: "smooth" });
+      updateNavigation(destination);
+    }
+    let scrollFrame = false;
+    slides.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+      scrollFrame = true;
+      requestAnimationFrame(() => {
+        updateNavigation(Math.round(slides.scrollLeft / slides.clientWidth));
+        scrollFrame = false;
+      });
+    }, { passive: true });
+
+    let backgroundFramePending = false;
+    function updateBackgroundParallax() {
+      if (backgroundFramePending) return;
+      backgroundFramePending = true;
+      requestAnimationFrame(() => {
+        const offset = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : Math.min(window.scrollY * .025, 120);
+        document.body.style.setProperty("--background-offset", `${offset}px`);
+        backgroundFramePending = false;
+      });
+    }
+    window.addEventListener("scroll", updateBackgroundParallax, { passive: true });
+    window.addEventListener("resize", () => updateNavigation(activeSlide));
+        updateNavigation(0);
+    updateBackgroundParallax();
+  </script>
+  <script src="000_unit-nav.js?v=2"></script>
+</body>
+</html>
