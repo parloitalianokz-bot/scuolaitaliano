@@ -14,6 +14,16 @@
   const teacherReflectionsBox = document.getElementById("teacher-reflections");
   const teacherReflectionsList = document.getElementById("teacher-reflections-list");
   const session = window.ParloSession || {};
+  const activityMode = ["online", "distance", "individual"].includes(session.activityMode)
+    ? session.activityMode
+    : "online";
+  let storedSession = {};
+  try { storedSession = JSON.parse(localStorage.getItem("parlo_session") || "{}"); } catch (_) {}
+  const isVerifiedTeacher = session.isTeacher === true
+    && storedSession.loginVerified === true
+    && storedSession.isTeacher === true
+    && Boolean(storedSession.teacher);
+  const canViewGroupReflections = isVerifiedTeacher && ["online", "distance"].includes(activityMode);
   let firebaseDb = null;
   try { firebaseDb = window.ParloModes?.initFirebase?.() || null; } catch (_) {}
   const statisticRef = firebaseDb && config.statsPath ? firebaseDb.ref(config.statsPath) : null;
@@ -195,11 +205,12 @@
   }
 
   async function saveReflection() {
-    if (!reflectionsRef || session.isTeacher) return;
+    if (!reflectionsRef || session.isTeacher || !["online", "distance"].includes(activityMode)) return;
     const studentKey = String(session.studentId || session.name || "studente")
       .trim().replace(/[.#$\/\[\]]/g, "_") || "studente";
     await reflectionsRef.child(studentKey).set({
       name: String(session.name || "Studente").trim(),
+      activityMode,
       learned: document.getElementById("reflection-learned")?.value.trim() || "",
       review: document.getElementById("reflection-review")?.value.trim() || "",
       submittedAt: firebase.database.ServerValue.TIMESTAMP
@@ -207,7 +218,7 @@
   }
 
   async function loadTeacherReflections() {
-    if (!session.isTeacher || !teacherReflectionsBox) return;
+    if (!canViewGroupReflections || !teacherReflectionsBox) return;
     teacherReflectionsBox.hidden = false;
     if (!reflectionsRef) {
       teacherReflectionsList.textContent = "Le risposte non sono disponibili: connessione al servizio non attiva.";
@@ -215,9 +226,9 @@
     }
     try {
       const snapshot = await reflectionsRef.once("value");
-      const responses = Object.values(snapshot.val() || {}).sort((a, b) =>
-        String(a.name || "").localeCompare(String(b.name || ""), "it")
-      );
+      const responses = Object.values(snapshot.val() || {})
+        .filter(response => ["online", "distance"].includes(response?.activityMode))
+        .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "it"));
       teacherReflectionsList.replaceChildren();
       if (!responses.length) {
         teacherReflectionsList.textContent = "Non ci sono ancora risposte inviate.";

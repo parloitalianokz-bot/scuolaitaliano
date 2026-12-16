@@ -20,6 +20,15 @@
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid rgba(189, 105, 77, .55); outline-offset: 3px; }
 
+/* Sfondo comune: ogni unità fornisce solo --unit-background-image nel proprio fondo.css. */
+body.has-unit-background {
+  background:
+    linear-gradient(rgba(250, 248, 241, .78), rgba(250, 248, 241, .78)),
+    var(--unit-background-image) center calc(50% - var(--background-offset, 0px)) / cover fixed,
+    radial-gradient(ellipse at 50% -12%, rgba(111, 151, 116, .18), transparent 42%),
+    var(--bg-main, #f5f1e7);
+}
+
 /* Profondità condivisa per le schede e i pannelli degli esercizi. */
 body .hero,
 body .instruction-box,
@@ -35,6 +44,96 @@ body .question-card {
 }
 body .card { box-shadow: 0 5px 10px rgba(35, 58, 39, .08), 0 22px 46px rgba(35, 58, 39, .15), inset 0 1px 0 rgba(255, 255, 255, .86); }
 body .progress-step { box-shadow: 0 2px 5px rgba(35, 58, 39, .09), inset 0 1px 0 rgba(255, 255, 255, .9); transition: transform .18s ease, box-shadow .18s ease; }
+
+/* Stile intestazione unità e componenti condivisi delle pagine introduttive. */
+.unit-page-heading {
+  width: 100%;
+  margin: 8px auto 0;
+  padding: clamp(24px, 5vw, 40px) clamp(20px, 4vw, 36px);
+  border: 1px solid rgba(216, 229, 216, .9);
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(255, 254, 250, .98), rgba(242, 247, 239, .96));
+  box-shadow: 0 12px 32px rgba(43, 69, 46, .12);
+  text-align: center;
+}
+.unit-page-heading .eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: rgba(255, 254, 250, .9);
+  color: var(--primary-dark);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.unit-page-heading h1 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.unit-page-heading .subtitle { margin: 10px 0 0; color: var(--text-muted); font-size: 1.05rem; }
+
+.unit-title-panel {
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 28px 30px;
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--card-bg) 0%, var(--primary-light) 100%);
+  text-align: center;
+}
+.unit-title-panel h2 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: clamp(1.85rem, 4.6vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.unit-title-panel .unit-translation {
+  display: block;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  font-weight: 600;
+}
+
+.unit-spoken-text {
+  margin: 0 auto 20px;
+  color: var(--primary-dark);
+  text-align: center;
+  font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.unit-spoken-text .unit-translation {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 2.3vw, 1.2rem);
+  font-weight: 500;
+}
+
+.unit-instruction {
+  margin-top: 8px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 18px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+.unit-instruction .ru-main { display: block; font-size: 1.04rem; line-height: 1.58; font-weight: 600; }
+.unit-instruction .it-sub { display: block; margin-top: 8px; color: var(--text-muted); font-size: .9rem; line-height: 1.48; }
+
+@media (max-width: 600px) {
+  .unit-page-heading { padding: 24px 18px; border-radius: 20px; }
+  .unit-title-panel { padding: 24px 18px; border-radius: 20px; }
+  .unit-instruction { padding: 16px 18px; }
+}
 
 @media (hover: hover) and (pointer: fine) {
   body .hero:hover,
@@ -69,7 +168,6 @@ body .progress-step { box-shadow: 0 2px 5px rgba(35, 58, 39, .09), inset 0 1px 0
     transition: none;
   }
 }
-
 
 .visually-hidden {
   position: absolute;

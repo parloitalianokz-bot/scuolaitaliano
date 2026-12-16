@@ -14,6 +14,10 @@
   let storedSession = {};
   try { storedSession = JSON.parse(localStorage.getItem("parlo_session") || "{}"); } catch (_) {}
   const isTeacher = storedSession.loginVerified === true && storedSession.isTeacher === true && Boolean(storedSession.teacher);
+  const activityMode = ["online", "distance", "individual"].includes(session.activityMode || storedSession.activityMode)
+    ? (session.activityMode || storedSession.activityMode)
+    : "online";
+  const canEnableGroup = isTeacher && ["online", "distance"].includes(activityMode);
   const groupKey = String(session.safeGroup || session.group || "").trim().replace(/[.#$\/[\]]/g, "_");
 
   function setStatus(it, ru = "") {
@@ -68,13 +72,13 @@
 
     const allowed = studentIsRegistered && Number.isFinite(allowedThrough) && allowedThrough >= nextUnit;
     setLinkEnabled(allowed);
-    enableButton.hidden = !isTeacher || allowedThrough > currentUnit;
-    enableButton.disabled = !isTeacher || allowedThrough > currentUnit;
+    enableButton.hidden = !canEnableGroup || allowedThrough > currentUnit;
+    enableButton.disabled = !canEnableGroup || allowedThrough > currentUnit;
     if (allowed) {
       setStatus(`Puoi proseguire all’Unità ${nextUnit}.`, `Доступен переход к разделу ${nextUnit}.`);
     } else if (!studentIsRegistered) {
       setStatus("Il tuo accesso non risulta associato a questo gruppo. Chiedi aiuto all’insegnante.", "Твой доступ не связан с этой группой. Обратись к преподавателю.");
-    } else if (isTeacher && allowedThrough <= currentUnit) {
+    } else if (canEnableGroup && allowedThrough <= currentUnit) {
       setStatus(`Il gruppo è abilitato fino all’Unità ${allowedThrough}: puoi sbloccare l’Unità ${nextUnit}.`, `Группе открыт доступ до раздела ${allowedThrough}: ты можешь открыть раздел ${nextUnit}.`);
     } else {
       setStatus(`L’Unità ${nextUnit} non è ancora abilitata per il tuo accesso.`, `Раздел ${nextUnit} пока недоступен для твоего аккаунта.`);
@@ -86,7 +90,7 @@
   });
 
   enableButton.addEventListener("click", async () => {
-    if (!isTeacher || enableButton.disabled) return;
+    if (!canEnableGroup || enableButton.disabled) return;
     enableButton.disabled = true;
     setStatus("Aggiornamento dell’accesso…", "Обновление доступа…");
     try {
