@@ -17,6 +17,9 @@ const statusMessage = document.getElementById("status");
 const accountPanel = document.getElementById("account");
 const accountEmail = document.getElementById("account-email");
 const accessStatus = document.getElementById("access-status");
+const contactUrl = "https://shkolaitaliano.com/#contact";
+
+let authStateCheck = 0;
 
 function showStatus(message, isError = false) {
   statusMessage.textContent = message;
@@ -28,9 +31,25 @@ function setBusy(isBusy) {
   logoutButton.disabled = isBusy;
 }
 
+async function rejectAccount(auth) {
+  accountPanel.hidden = true;
+  loginButton.hidden = true;
+  logoutButton.hidden = true;
+  showStatus("Questo account non è autorizzato. Ti reindirizzo ai contatti.", true);
+
+  try {
+    await auth.signOut();
+  } catch (error) {
+    console.error("Impossibile terminare la sessione non autorizzata:", error);
+  }
+
+  window.location.replace(contactUrl);
+}
+
 try {
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
+  const database = firebase.database();
   const provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
 
@@ -61,20 +80,59 @@ try {
     }
   });
 
-  auth.onAuthStateChanged(user => {
-    const signedIn = Boolean(user);
-    loginButton.hidden = signedIn;
-    logoutButton.hidden = !signedIn;
-    accountPanel.hidden = !signedIn;
-
-    if (user) {
-      accountEmail.textContent = user.email || "Account Google";
-      accessStatus.textContent = "Autenticazione completata. I materiali restano bloccati finché un amministratore non assegna e verifica i tuoi permessi.";
-      showStatus("Identità Google verificata.");
-    } else {
+  auth.onAuthStateChanged(async user => {
+    const check = ++authStateCheck;
+    if (!user) {
+      loginButton.hidden = false;
+      logoutButton.hidden = true;
+      accountPanel.hidden = true;
       accountEmail.textContent = "";
       accessStatus.textContent = "";
       showStatus("Accedi con l’account Google associato al tuo profilo.");
+      return;
+    }
+
+    loginButton.hidden = true;
+    logoutButton.hidden = false;
+    accountPanel.hidden = true;
+    setBusy(true);
+    showStatus("Verifica dell’account e dei permessi…");
+
+    try {
+      const token = await user.getIdTokenResult(true);
+      const isAdmin = token.claims.admin === true;
+      const profileSnapshot = isAdmin
+        ? null
+        : await database.ref(`profiles/${user.uid}`).once("value");
+      const role = window.ParloAccessPolicy.getAuthorizedRole(
+        profileSnapshot?.val() || null,
+        user.email,
+        isAdmin
+      );
+
+      if (check !== authStateCheck) return;
+      if (!role) {
+        await rejectAccount(auth);
+        return;
+      }
+
+      accountEmail.textContent = user.email || "Account Google";
+      accessStatus.textContent = `Account verificato · ruolo: ${role}. I materiali saranno disponibili solo dopo l’attivazione dei relativi permessi.`;
+      accountPanel.hidden = false;
+      showStatus("Account autorizzato.");
+    } catch (error) {
+      if (check !== authStateCheck) return;
+      if (error?.code === "PERMISSION_DENIED" || error?.code === "database/permission-denied") {
+        await rejectAccount(auth);
+        return;
+      }
+
+      accountEmail.textContent = user.email || "Account Google";
+      accessStatus.textContent = "Permessi non verificati: per sicurezza non puoi accedere al corso.";
+      accountPanel.hidden = false;
+      showStatus("Impossibile verificare i permessi. Riprova più tardi.", true);
+    } finally {
+      if (check === authStateCheck) setBusy(false);
     }
   }, () => {
     showStatus("Impossibile verificare la sessione. Ricarica la pagina.", true);

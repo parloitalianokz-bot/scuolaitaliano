@@ -15,6 +15,11 @@ finché non è pronto un servizio che li protegga separatamente.
   effettuato l’accesso, il claim dovrà essere assegnato ai rispettivi UID da un
   ambiente fidato che usa Firebase Admin SDK. Non assegnarlo dal browser e non
   salvare in questo repository una chiave di service account.
+- Uno studente o insegnante può superare il controllo iniziale solo se il
+  profilo `/profiles/{uid}` esiste, il ruolo è `student` o `teacher` e l’email
+  del profilo coincide con quella dell’account Google autenticato. Se il
+  profilo manca o non corrisponde, la sessione viene chiusa e l’utente torna
+  alla pagina contatti del sito.
 - Solo gli amministratori possono modificare `/profiles/{uid}`. Per gli
   studenti i campi previsti sono `role`, `mode`, `active`, `groupId`
   (facoltativo), `reachedThroughOrder` e `purchasedThroughOrder`. Il valore

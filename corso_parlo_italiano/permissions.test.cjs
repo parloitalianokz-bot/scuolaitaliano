@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const rules = require("./database.rules.json").rules;
 const policy = require("./policy-model.cjs");
+const accessPolicy = require("./access-policy.js");
 
 const state = {
   catalog: { unitOrder: { "000": 1, "001": 2, "002": 3 } },
@@ -55,6 +56,16 @@ const users = {
 test("Realtime Database rules remain deny-by-default at the root", () => {
   assert.equal(rules[".read"], false);
   assert.equal(rules[".write"], false);
+});
+
+test("login accepts only approved student/teacher profiles matching the Google email or an admin claim", () => {
+  assert.equal(accessPolicy.getAuthorizedRole({ role: "student", email: "student@example.com" }, "STUDENT@example.com"), "student");
+  assert.equal(accessPolicy.getAuthorizedRole({ role: "teacher", email: "teacher@example.com" }, "teacher@example.com"), "teacher");
+  assert.equal(accessPolicy.getAuthorizedRole({ role: "student", email: "student@example.com", active: false }, "student@example.com"), "student");
+  assert.equal(accessPolicy.getAuthorizedRole(null, "unlisted@example.com", false), null);
+  assert.equal(accessPolicy.getAuthorizedRole({ role: "student", email: "different@example.com" }, "unlisted@example.com", false), null);
+  assert.equal(accessPolicy.getAuthorizedRole({ role: "admin", email: "admin@example.com" }, "admin@example.com", false), null);
+  assert.equal(accessPolicy.getAuthorizedRole(null, "admin@example.com", true), "admin");
 });
 
 const accessCases = [
