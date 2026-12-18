@@ -195,15 +195,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Converte l'action in endpoint AJAX di FormSubmit
             const ajaxUrl = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
 
             try {
-                const formData = new FormData(form);
+                const formData = Object.fromEntries(new FormData(form).entries());
                 const response = await fetch(ajaxUrl, {
                     method: 'POST',
-                    body: formData,
+                    body: JSON.stringify(formData),
                     headers: {
-                        'Accept': 'application/json'
-                    }
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    signal: controller.signal
                 });
 
                 const result = await response.json();
@@ -219,10 +223,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     throw new Error(result.message || 'Errore di invio');
                 }
             } catch (error) {
-                status.textContent = '❌ Ошибка отправки. Напишите нам в WhatsApp или попробуйте снова.';
+                status.textContent = error.name === 'AbortError'
+                    ? '❌ Отправка заняла слишком много времени. Заявка могла быть отправлена — проверьте почту или WhatsApp перед повторной отправкой.'
+                    : '❌ Ошибка отправки. Напишите нам в WhatsApp или попробуйте снова.';
                 status.style.color = '#cc3333';
                 console.error(error);
             } finally {
+                clearTimeout(timeoutId);
                 btn.disabled = false;
                 btn.textContent = originalText;
             }
