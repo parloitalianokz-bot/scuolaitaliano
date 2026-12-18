@@ -72,6 +72,7 @@ test("the pilot exposes only approved-email, profile, and activation-request pat
   assert.equal(rules.activationRequests["$uid"][".write"].includes("auth.uid == $uid"), true);
   assert.equal(rules.activationRequests["$uid"][".write"].includes("auth.token.email_verified == true"), true);
   assert.equal(rules.activationRequests["$uid"][".write"].includes("!data.exists()"), true);
+  assert.equal(rules.activationRequests["$uid"][".read"].includes("!data.exists()"), true);
 });
 
 test("activation requests are tied to the verified and pre-approved Google email", () => {

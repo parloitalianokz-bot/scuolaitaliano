@@ -55,7 +55,7 @@
       ".read": "auth != null && auth.token.admin == true",
       ".write": "auth != null && auth.token.admin == true",
       "$uid": {
-        ".read": "auth != null && (auth.token.admin == true || (auth.uid == $uid && data.child('email').val() == auth.token.email))",
+        ".read": "auth != null && (auth.token.admin == true || (auth.uid == $uid && (!data.exists() || data.child('email').val() == auth.token.email)))",
         ".write": "auth != null && (auth.token.admin == true || (auth.uid == $uid && auth.token.email_verified == true && !data.exists() && newData.child('status').val() == 'pending' && newData.child('email').val() == auth.token.email && root.child('approvedEmails').child(newData.child('approvalKey').val()).child('email').val() == auth.token.email && root.child('approvedEmails').child(newData.child('approvalKey').val()).child('enabled').val() == true))",
         ".validate": "newData.hasChildren(['email', 'displayName', 'approvalKey', 'status', 'requestedAt'])",
         "email": {
