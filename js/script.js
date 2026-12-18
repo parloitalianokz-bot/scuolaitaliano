@@ -195,8 +195,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Converte l'action in endpoint AJAX di FormSubmit
             const ajaxUrl = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 15000);
+            status.textContent = '⏳ Отправка заявки...';
+            status.style.color = '#1B365D';
+            const slowRequestTimer = setTimeout(() => {
+                status.textContent = '⏳ Отправка ещё выполняется. Пожалуйста, не отправляйте заявку повторно.';
+            }, 15000);
 
             try {
                 const formData = Object.fromEntries(new FormData(form).entries());
@@ -206,8 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     headers: {
                         'Accept': 'application/json',
                         'Content-Type': 'application/json'
-                    },
-                    signal: controller.signal
+                    }
                 });
 
                 const result = await response.json();
@@ -223,13 +225,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     throw new Error(result.message || 'Errore di invio');
                 }
             } catch (error) {
-                status.textContent = error.name === 'AbortError'
-                    ? '❌ Отправка заняла слишком много времени. Заявка могла быть отправлена — проверьте почту или WhatsApp перед повторной отправкой.'
-                    : '❌ Ошибка отправки. Напишите нам в WhatsApp или попробуйте снова.';
+                status.textContent = '❌ Ошибка отправки. Напишите нам в WhatsApp или попробуйте снова.';
                 status.style.color = '#cc3333';
                 console.error(error);
             } finally {
-                clearTimeout(timeoutId);
+                clearTimeout(slowRequestTimer);
                 btn.disabled = false;
                 btn.textContent = originalText;
             }
