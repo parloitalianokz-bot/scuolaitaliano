@@ -5,6 +5,7 @@ const { test } = require("node:test");
 const rules = require("./database.rules.json").rules;
 const policy = require("./policy-model.cjs");
 const accessPolicy = require("./access-policy.js");
+const activationPolicy = require("./activation-policy.js");
 
 const state = {
   catalog: { unitOrder: { "000": 1, "001": 2, "002": 3 } },
@@ -56,6 +57,94 @@ const users = {
 test("Realtime Database rules remain deny-by-default at the root", () => {
   assert.equal(rules[".read"], false);
   assert.equal(rules[".write"], false);
+});
+
+test("the pilot exposes only approved-email, profile, and activation-request paths", () => {
+  assert.deepEqual(Object.keys(rules).sort(), [
+    ".read",
+    ".write",
+    "activationRequests",
+    "approvedEmails",
+    "profiles",
+    "staffGroups"
+  ]);
+  assert.equal(rules.approvedEmails["$emailKey"][".write"], "auth != null && auth.token.admin == true");
+  assert.equal(rules.activationRequests["$uid"][".write"].includes("auth.uid == $uid"), true);
+  assert.equal(rules.activationRequests["$uid"][".write"].includes("auth.token.email_verified == true"), true);
+  assert.equal(rules.activationRequests["$uid"][".write"].includes("!data.exists()"), true);
+});
+
+test("activation requests are tied to the verified and pre-approved Google email", () => {
+  const user = { uid: "student-uid", email: "Student@example.com" };
+  const token = { claims: { email_verified: true } };
+  const approval = { email: "student@example.com", enabled: true };
+  assert.equal(activationPolicy.canSubmitActivationRequest({ user, token, approval }), true);
+  assert.equal(activationPolicy.canSubmitActivationRequest({ user, token, approval: { ...approval, enabled: false } }), false);
+  assert.equal(activationPolicy.canSubmitActivationRequest({ user, token: { claims: {} }, approval }), false);
+  assert.equal(activationPolicy.canSubmitActivationRequest({ user: { ...user, email: "other@example.com" }, token, approval }), false);
+  assert.equal(activationPolicy.canSubmitActivationRequest({ user, token, approval, existingRequest: true }), false);
+  assert.match(activationPolicy.emailKey(user.email), /^[A-Za-z0-9_-]+$/);
+  assert.equal(activationPolicy.emailKey(user.email), activationPolicy.emailKey(" student@example.com "));
+});
+
+test("admin activation creates group modes or an autonomous profile with purchase limit", () => {
+  assert.deepEqual(activationPolicy.buildActivatedProfile({
+    email: "ONLINE@example.com",
+    role: "student",
+    mode: "online",
+    groupId: "gruppo-a",
+    purchasedThroughOrder: 0
+  }), {
+    email: "online@example.com",
+    role: "student",
+    active: true,
+    mode: "online",
+    reachedThroughOrder: 0,
+    groupId: "gruppo-a",
+    purchasedThroughOrder: 0
+  });
+  assert.equal(activationPolicy.buildActivatedProfile({
+    email: "distance@example.com",
+    role: "student",
+    mode: "distance",
+    groupId: "gruppo-b",
+    purchasedThroughOrder: 0
+  }).mode, "distance");
+  assert.deepEqual(activationPolicy.buildActivatedProfile({
+    email: "autonomous@example.com",
+    role: "student",
+    mode: "autonomous",
+    groupId: "",
+    purchasedThroughOrder: 4
+  }), {
+    email: "autonomous@example.com",
+    role: "student",
+    active: true,
+    mode: "autonomous",
+    reachedThroughOrder: 0,
+    purchasedThroughOrder: 4
+  });
+  assert.deepEqual(activationPolicy.buildActivatedProfile({
+    email: "teacher@example.com",
+    role: "teacher",
+    mode: "online",
+    groupId: "gruppo-a",
+    purchasedThroughOrder: 0
+  }), { email: "teacher@example.com", role: "teacher", active: true });
+  assert.throws(() => activationPolicy.buildActivatedProfile({
+    email: "student@example.com",
+    role: "student",
+    mode: "online",
+    groupId: "",
+    purchasedThroughOrder: 0
+  }));
+  assert.throws(() => activationPolicy.buildActivatedProfile({
+    email: "student@example.com",
+    role: "student",
+    mode: "autonomous",
+    groupId: "",
+    purchasedThroughOrder: -1
+  }));
 });
 
 test("login accepts only approved student/teacher profiles matching the Google email or an admin claim", () => {

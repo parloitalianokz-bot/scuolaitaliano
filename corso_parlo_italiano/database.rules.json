@@ -2,12 +2,18 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "catalog": {
-      "unitOrder": {
-        ".read": "auth != null",
+    "approvedEmails": {
+      ".read": "auth != null && auth.token.admin == true",
+      ".write": "auth != null && auth.token.admin == true",
+      "$emailKey": {
+        ".read": "auth != null && auth.token.email_verified == true && data.child('email').val() == auth.token.email",
         ".write": "auth != null && auth.token.admin == true",
-        "$unitId": {
-          ".validate": "newData.isNumber() && newData.val() > 0"
+        ".validate": "newData.hasChildren(['email', 'enabled'])",
+        "email": {
+          ".validate": "newData.isString()"
+        },
+        "enabled": {
+          ".validate": "newData.isBoolean()"
         }
       }
     },
@@ -15,10 +21,14 @@
       ".read": "auth != null && auth.token.admin == true",
       ".write": "auth != null && auth.token.admin == true",
       "$uid": {
-        ".read": "auth != null && (auth.token.admin == true || auth.uid == $uid || (data.child('role').val() == 'student' && (data.child('mode').val() == 'online' || data.child('mode').val() == 'distance') && data.child('groupId').isString() && root.child('staffGroups').child(auth.uid).child(data.child('groupId').val()).val() == true))",
+        ".read": "auth != null && (auth.uid == $uid || auth.token.admin == true)",
         ".write": "auth != null && auth.token.admin == true",
+        ".validate": "newData.hasChildren(['email', 'role', 'active']) && (newData.child('role').val() == 'teacher' || newData.hasChild('mode'))",
+        "email": {
+          ".validate": "newData.isString()"
+        },
         "role": {
-          ".validate": "newData.val() == 'student' || newData.val() == 'teacher' || newData.val() == 'admin'"
+          ".validate": "newData.val() == 'student' || newData.val() == 'teacher'"
         },
         "mode": {
           ".validate": "newData.val() == 'online' || newData.val() == 'distance' || newData.val() == 'autonomous'"
@@ -41,53 +51,27 @@
       ".read": "auth != null && auth.token.admin == true",
       ".write": "auth != null && auth.token.admin == true"
     },
-    "groups": {
+    "activationRequests": {
       ".read": "auth != null && auth.token.admin == true",
       ".write": "auth != null && auth.token.admin == true",
-      "$groupId": {
-        "settings": {
-          "enabledThroughOrder": {
-            ".read": "auth != null && (auth.token.admin == true || root.child('staffGroups').child(auth.uid).child($groupId).val() == true || (root.child('profiles').child(auth.uid).child('role').val() == 'student' && root.child('profiles').child(auth.uid).child('groupId').val() == $groupId && (root.child('profiles').child(auth.uid).child('mode').val() == 'online' || root.child('profiles').child(auth.uid).child('mode').val() == 'distance')))",
-            ".write": "auth != null && (auth.token.admin == true || root.child('staffGroups').child(auth.uid).child($groupId).val() == true)",
-            ".validate": "newData.isNumber() && newData.val() >= 0"
-          }
+      "$uid": {
+        ".read": "auth != null && (auth.token.admin == true || (auth.uid == $uid && data.child('email').val() == auth.token.email))",
+        ".write": "auth != null && (auth.token.admin == true || (auth.uid == $uid && auth.token.email_verified == true && !data.exists() && newData.child('status').val() == 'pending' && newData.child('email').val() == auth.token.email && root.child('approvedEmails').child(newData.child('approvalKey').val()).child('email').val() == auth.token.email && root.child('approvedEmails').child(newData.child('approvalKey').val()).child('enabled').val() == true))",
+        ".validate": "newData.hasChildren(['email', 'displayName', 'approvalKey', 'status', 'requestedAt'])",
+        "email": {
+          ".validate": "newData.isString()"
         },
-        "live": {
-          "$unitId": {
-            ".read": "auth != null && root.child('catalog').child('unitOrder').child($unitId).exists() && (auth.token.admin == true || root.child('staffGroups').child(auth.uid).child($groupId).val() == true || (root.child('profiles').child(auth.uid).child('role').val() == 'student' && (root.child('profiles').child(auth.uid).child('mode').val() == 'online' || root.child('profiles').child(auth.uid).child('mode').val() == 'distance') && root.child('profiles').child(auth.uid).child('groupId').val() == $groupId && ((root.child('profiles').child(auth.uid).child('active').val() == true && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('groups').child($groupId).child('settings').child('enabledThroughOrder').val()) || (root.child('profiles').child(auth.uid).child('active').val() == false && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('profiles').child(auth.uid).child('reachedThroughOrder').val()))))",
-            "visibility": {
-              ".write": "auth != null && (auth.token.admin == true || root.child('staffGroups').child(auth.uid).child($groupId).val() == true)",
-              ".validate": "newData.val() == 'named' || newData.val() == 'anonymous'"
-            },
-            "responses": {
-              "$studentUid": {
-                ".write": "auth != null && auth.uid == $studentUid && root.child('profiles').child(auth.uid).child('role').val() == 'student' && root.child('profiles').child(auth.uid).child('mode').val() == 'online' && root.child('profiles').child(auth.uid).child('active').val() == true && root.child('profiles').child(auth.uid).child('groupId').val() == $groupId && root.child('catalog').child('unitOrder').child($unitId).exists() && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('groups').child($groupId).child('settings').child('enabledThroughOrder').val()"
-              }
-            }
-          }
-        }
-      }
-    },
-    "personalWork": {
-      "$uid": {
-        "$unitId": {
-          ".read": "auth != null && root.child('catalog').child('unitOrder').child($unitId).exists() && (auth.token.admin == true || (auth.uid == $uid && root.child('profiles').child($uid).child('role').val() == 'student' && ((root.child('profiles').child($uid).child('mode').val() == 'autonomous' && root.child('profiles').child($uid).child('active').val() == true && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('profiles').child($uid).child('purchasedThroughOrder').val()) || ((root.child('profiles').child($uid).child('mode').val() == 'online' || root.child('profiles').child($uid).child('mode').val() == 'distance') && root.child('profiles').child($uid).child('groupId').isString() && ((root.child('profiles').child($uid).child('active').val() == true && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('groups').child(root.child('profiles').child($uid).child('groupId').val()).child('settings').child('enabledThroughOrder').val()) || (root.child('profiles').child($uid).child('active').val() == false && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('profiles').child($uid).child('reachedThroughOrder').val()))))) || (root.child('profiles').child($uid).child('role').val() == 'student' && (root.child('profiles').child($uid).child('mode').val() == 'online' || root.child('profiles').child($uid).child('mode').val() == 'distance') && root.child('profiles').child($uid).child('groupId').isString() && root.child('staffGroups').child(auth.uid).child(root.child('profiles').child($uid).child('groupId').val()).val() == true && ((root.child('profiles').child($uid).child('active').val() == true && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('groups').child(root.child('profiles').child($uid).child('groupId').val()).child('settings').child('enabledThroughOrder').val()) || (root.child('profiles').child($uid).child('active').val() == false && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('profiles').child($uid).child('reachedThroughOrder').val()))))",
-          ".write": "auth != null && auth.uid == $uid && root.child('profiles').child($uid).child('role').val() == 'student' && root.child('catalog').child('unitOrder').child($unitId).exists() && ((root.child('profiles').child($uid).child('mode').val() == 'autonomous' && root.child('profiles').child($uid).child('active').val() == true && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('profiles').child($uid).child('purchasedThroughOrder').val()) || ((root.child('profiles').child($uid).child('mode').val() == 'online' || root.child('profiles').child($uid).child('mode').val() == 'distance') && root.child('profiles').child($uid).child('active').val() == true && root.child('profiles').child($uid).child('groupId').val() != null && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('groups').child(root.child('profiles').child($uid).child('groupId').val()).child('settings').child('enabledThroughOrder').val()))"
-        }
-      }
-    },
-    "homework": {
-      "$uid": {
-        "$unitId": {
-          "$assignmentId": {
-            ".read": "auth != null && root.child('catalog').child('unitOrder').child($unitId).exists() && (auth.token.admin == true || (root.child('profiles').child($uid).child('role').val() == 'student' && (root.child('profiles').child($uid).child('mode').val() == 'online' || root.child('profiles').child($uid).child('mode').val() == 'distance') && root.child('profiles').child($uid).child('groupId').isString() && ((root.child('profiles').child($uid).child('active').val() == true && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('groups').child(root.child('profiles').child($uid).child('groupId').val()).child('settings').child('enabledThroughOrder').val()) || (root.child('profiles').child($uid).child('active').val() == false && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('profiles').child($uid).child('reachedThroughOrder').val())) && (auth.uid == $uid || root.child('staffGroups').child(auth.uid).child(root.child('profiles').child($uid).child('groupId').val()).val() == true)))",
-            "submission": {
-              ".write": "auth != null && auth.uid == $uid && root.child('profiles').child($uid).child('role').val() == 'student' && root.child('profiles').child($uid).child('active').val() == true && (root.child('profiles').child($uid).child('mode').val() == 'online' || root.child('profiles').child($uid).child('mode').val() == 'distance') && root.child('profiles').child($uid).child('groupId').isString() && root.child('catalog').child('unitOrder').child($unitId).exists() && root.child('catalog').child('unitOrder').child($unitId).val() <= root.child('groups').child(root.child('profiles').child($uid).child('groupId').val()).child('settings').child('enabledThroughOrder').val()"
-            },
-            "feedback": {
-              ".write": "auth != null && (auth.token.admin == true || (root.child('profiles').child($uid).child('role').val() == 'student' && (root.child('profiles').child($uid).child('mode').val() == 'online' || root.child('profiles').child($uid).child('mode').val() == 'distance') && root.child('profiles').child($uid).child('groupId').isString() && root.child('staffGroups').child(auth.uid).child(root.child('profiles').child($uid).child('groupId').val()).val() == true))"
-            }
-          }
+        "displayName": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 100"
+        },
+        "approvalKey": {
+          ".validate": "newData.isString()"
+        },
+        "status": {
+          ".validate": "newData.val() == 'pending' || newData.val() == 'approved' || newData.val() == 'rejected'"
+        },
+        "requestedAt": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
         }
       }
     }

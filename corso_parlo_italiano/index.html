@@ -23,15 +23,32 @@
         <p id="access-status" class="access-status">Verifica autorizzazione in corso…</p>
       </section>
 
-      <section id="admin-test-tools" class="account" aria-labelledby="admin-test-title" hidden>
-        <h2 id="admin-test-title">Strumento temporaneo di test</h2>
-        <p>Crea un profilo online di prova nel gruppo gruppo-test. Usa solo account e UID di test.</p>
-        <label for="test-student-uid">UID Firebase dello studente test</label>
-        <input id="test-student-uid" name="test-student-uid" autocomplete="off" required>
-        <label for="test-student-email">Email Google dello studente test</label>
-        <input id="test-student-email" name="test-student-email" type="email" autocomplete="off" required>
-        <button id="create-test-profile" class="button" type="button">Crea profilo studente di test</button>
-        <p id="admin-test-status" class="status" role="status" aria-live="polite"></p>
+      <section id="activation-panel" class="account" aria-labelledby="activation-title" hidden>
+        <h2 id="activation-title">Richiedi l’attivazione</h2>
+        <p>Il tuo indirizzo Google è stato approvato. Invia la richiesta con il nome con cui ti conosce la scuola.</p>
+        <label for="request-display-name">Nome e cognome</label>
+        <input id="request-display-name" name="request-display-name" autocomplete="name" maxlength="100" required>
+        <label for="request-email">Account Google</label>
+        <input id="request-email" name="request-email" type="email" readonly>
+        <button id="submit-activation-request" class="button" type="button">Invia richiesta</button>
+        <p id="activation-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="admin-panel" class="account" aria-labelledby="admin-title" hidden>
+        <h2 id="admin-title">Gestione attivazioni</h2>
+        <form id="approved-email-form">
+          <label for="approved-email">Aggiungi email autorizzata</label>
+          <input id="approved-email" name="approved-email" type="email" autocomplete="off" required>
+          <button class="button" type="submit">Autorizza email</button>
+          <p id="approved-email-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <h3>Indirizzi autorizzati</h3>
+        <div id="approved-email-list" class="request-list"></div>
+
+        <h3>Richieste di attivazione</h3>
+        <div id="activation-request-list" class="request-list" aria-live="polite"></div>
+        <p id="admin-request-status" class="status" role="status" aria-live="polite"></p>
       </section>
     </main>
 
@@ -39,6 +56,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script src="access-policy.js"></script>
+    <script src="activation-policy.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
