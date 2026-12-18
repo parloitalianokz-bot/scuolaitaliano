@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
 
             // 1. Controllo Honeypot
-            const honey = form.querySelector('input[name="_honey"]');
+            const honey = form.querySelector('input[name="_gotcha"]');
             if (honey && honey.value !== '') {
                 status.textContent = '✅ Спасибо! Мы свяжемся с вами в ближайшее время.';
                 status.style.color = '#2a7a2a';
@@ -193,8 +193,6 @@ document.addEventListener('DOMContentLoaded', function () {
             btn.textContent = '⏳ Отправка...';
             status.textContent = '';
 
-            // Converte l'action in endpoint AJAX di FormSubmit
-            const ajaxUrl = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
             status.textContent = '⏳ Отправка заявки...';
             status.style.color = '#1B365D';
             const slowRequestTimer = setTimeout(() => {
@@ -202,19 +200,17 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 15000);
 
             try {
-                const formData = Object.fromEntries(new FormData(form).entries());
-                const response = await fetch(ajaxUrl, {
+                const response = await fetch(form.action, {
                     method: 'POST',
-                    body: JSON.stringify(formData),
+                    body: new FormData(form),
                     headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json'
+                        'Accept': 'application/json'
                     }
                 });
 
                 const result = await response.json();
 
-                if (response.ok && result.success !== 'false' && result.success !== false) {
+                if (response.ok && result.ok === true) {
                     status.textContent = '✅ Спасибо! Мы свяжемся с вами в ближайшее время.';
                     status.style.color = '#2a7a2a';
                     form.reset();
