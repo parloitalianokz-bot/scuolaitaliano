@@ -14,7 +14,20 @@
     const dialogues = Array.isArray(config.dialogues) ? config.dialogues : [];
     if (!dialogues.length) throw new Error("ParloInlineS2S.init richiede almeno un dialogo.");
 
-    const session = window.ParloSession || {};
+    const pageSession = window.ParloSession || {};
+    let storedSession = {};
+    try { storedSession = JSON.parse(localStorage.getItem("parlo_session") || "{}"); } catch (_) {}
+    const storedTeacher = !window.ParloTeacherPreview && storedSession.loginVerified === true &&
+      storedSession.isTeacher === true && (!pageSession.group || storedSession.group === pageSession.group);
+    const session = storedTeacher && !pageSession.isTeacher
+      ? {
+          ...pageSession,
+          isTeacher: true,
+          name: pageSession.name || storedSession.teacher || storedSession.name || "Insegnante",
+          teacherName: pageSession.teacherName || storedSession.teacher || storedSession.name || "Insegnante",
+          activityMode: pageSession.activityMode || storedSession.activityMode || "online"
+        }
+      : pageSession;
     const isTeacher = Boolean(session.isTeacher);
     const activityMode = ["online", "distance", "individual"].includes(session.activityMode) ? session.activityMode : "online";
     const independent = activityMode !== "online";
@@ -103,8 +116,18 @@
         const role = dialogue.keyRoles[index] || "A";
         const speaker = role === "A" ? dialogue.speakerA : dialogue.speakerB;
         const placeholder = String(dialogue.placeholders?.[index] || "___").replace(/[&"<>]/g, character => ({ "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" })[character]);
-        const input = `<input type="text" class="inline-input${role === "B" ? " role-b" : ""}" style="width:${width}px" data-keyidx="${index}" aria-label="Spazio ${index + 1}, Personaggio ${role} (${speaker})" placeholder="${placeholder}" disabled>`;
-        html = html.replace(token, input);
+        const selectOptions = dialogue.choices?.[index];
+        let control;
+        if (Array.isArray(selectOptions)) {
+          const options = selectOptions.map(option => {
+            const safeOption = String(option).replace(/[&"<>]/g, character => ({ "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" })[character]);
+            return `<option value="${safeOption}">${safeOption}</option>`;
+          }).join("");
+          control = `<select class="inline-input inline-select${role === "B" ? " role-b" : ""}" data-keyidx="${index}" aria-label="Spazio ${index + 1}, Personaggio ${role} (${speaker})" disabled><option value="">${placeholder}</option>${options}</select>`;
+        } else {
+          control = `<input type="text" class="inline-input${role === "B" ? " role-b" : ""}" style="width:${width}px" data-keyidx="${index}" aria-label="Spazio ${index + 1}, Personaggio ${role} (${speaker})" placeholder="${placeholder}" disabled>`;
+        }
+        html = html.replace(token, control);
       });
       return html;
     }
@@ -155,13 +178,13 @@
         grid.appendChild(imageContainer);
       }
 
-      prompt.querySelectorAll("input.inline-input").forEach(input => {
+      prompt.querySelectorAll(".inline-input").forEach(input => {
         const field = Number(input.dataset.keyidx);
         card.inputs[field] = input;
         const suffix = input.nextElementSibling;
         if (suffix?.dataset.keySuffix === String(field)) card.suffixes[field] = suffix;
         input.addEventListener("focus", () => { lastActiveInput = input; });
-        input.addEventListener("input", () => {
+        const saveAnswer = () => {
           const role = dialogue.keyRoles[field] || "A";
           if (applyingSnapshot || !canWriteRole(role)) return;
           answers[dialogue.id][field] = input.value;
@@ -175,7 +198,8 @@
             sync.write(`answers/${dialogue.id}/${field}`, input.value, slotFor(role))
               .catch(error => setStatus(`⚠️ Risposta non salvata: ${error?.message || "controlla la connessione"}`, true));
           }, 250));
-        });
+        };
+        input.addEventListener(input.tagName === "SELECT" ? "change" : "input", saveAnswer);
         input.addEventListener("blur", () => flushInput(index, field));
       });
 
@@ -234,14 +258,16 @@
       const dialogue = dialogues[index];
       const card = cards[index];
       const values = answers[dialogue.id] || [];
+      const hasFieldRules = Array.isArray(dialogue.validatedFields);
       let filled = 0;
       let correct = 0;
       card.inputs.forEach((input, field) => {
         const value = String(values[field] || "").trim();
-        const ok = validateAnswers && Boolean(value) && isCorrect(dialogue, field, value);
-        if (value) filled++;
-        if (ok) correct++;
-        if (validateAnswers) {
+        const shouldValidate = hasFieldRules ? dialogue.validatedFields.includes(field) : validateAnswers;
+        const ok = shouldValidate && Boolean(value) && isCorrect(dialogue, field, value);
+        if (shouldValidate && value) filled++;
+        if (shouldValidate && ok) correct++;
+        if (shouldValidate) {
           input.classList.toggle("correct", ok);
           input.classList.toggle("incorrect", Boolean(value) && !ok);
           input.setAttribute("aria-invalid", String(Boolean(value) && !ok));
@@ -251,15 +277,17 @@
         }
         if (card.suffixes[field]) card.suffixes[field].textContent = normalizeAnswer(value) === "d" ? "inglese" : " inglese";
       });
-      if (!validateAnswers) {
+      const checkedFields = hasFieldRules ? dialogue.validatedFields.length : (validateAnswers ? dialogue.keys.length : 0);
+      if (!checkedFields) {
         card.feedback.className = "answer-feedback";
         card.feedback.textContent = `Completa gli ${dialogue.keys.length} spazi del dialogo secondo il ruolo assegnato.`;
         return;
       }
-      card.feedback.className = `answer-feedback${filled === dialogue.keys.length && correct === dialogue.keys.length ? " correct" : filled ? " incorrect" : ""}`;
+      const allCorrect = filled === checkedFields && correct === checkedFields;
+      card.feedback.className = `answer-feedback${allCorrect ? " correct" : filled ? " incorrect" : ""}`;
       card.feedback.textContent = filled
-        ? `${correct === dialogue.keys.length ? "✓" : "✕"} ${correct} di ${dialogue.keys.length} parole corrette${filled < dialogue.keys.length ? ` · ${dialogue.keys.length - filled} ancora da completare` : ""}.`
-        : `Completa gli ${dialogue.keys.length} spazi del dialogo secondo il ruolo assegnato.`;
+        ? `${allCorrect ? "✓" : "✕"} ${correct} di ${checkedFields} scelte corrette.`
+        : "Scegli il pronome che concorda con la forma del verbo.";
     }
 
     function renderContributions(index) {
