@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it" style='--inbox-bg: url("img/sfondo.webp");'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 24 — completa le frasi con le preposizioni semplici e articolate, esercizio H.">
+  <title>Unità 24 — L’investigatore privato · Esercizio H</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=3">
+</head>
+<body data-page-key="024_es_h" data-next-href="024_es_i.html" data-next-label="Vai all’esercizio I →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 24 · Grammatica</span>
+      <h1>L’investigatore privato</h1>
+      <p class="hero-subtitle">Esercizio H · Preposizioni semplici e articolate</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 Esercizio H · Дополните фразы предлогами</div>
+      <div class="instruction-text" lang="ru">
+        <p>Вставьте простые или слитные предлоги в правильной форме.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa le frasi con le preposizioni">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="024_es_i.html" hidden>Vai all’esercizio I →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="024_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 24,
+      exercisePath: "024_es_h",
+      itemsLabel: "Frase",
+      selfCorrection: true,
+      sentences: [
+        {
+          id: "roma-macchina",
+          parts: [
+            "1) — Come siete andati ",
+            { id: "h1-a", input: true, correct: "a", placeholder: "preposizione" },
+            " Roma? — Siamo andati ",
+            { id: "h1-in", input: true, correct: ["in", "con la"], placeholder: "preposizione" },
+            " macchina ",
+            { id: "h1-di", input: true, correct: ["di", "con"], placeholder: "preposizione" },
+            " Carlo. — E ",
+            { id: "h1-con", input: true, correct: "con", placeholder: "preposizione" },
+            " chi siete andati? — Siamo andati da soli."
+          ]
+        },
+        {
+          id: "nonno-sportivo",
+          parts: [
+            "2) Mio nonno è molto sportivo: gioca ",
+            { id: "h2-a", input: true, correct: "a", placeholder: "preposizione" },
+            " calcio, scia ",
+            { id: "h2-in-montagna", input: true, correct: "in", placeholder: "preposizione" },
+            " montagna, nuota ",
+            { id: "h2-in-piscina", input: true, correct: "in", placeholder: "preposizione" },
+            " piscina e corre ",
+            { id: "h2-nel", input: true, correct: "nel", placeholder: "preposizione" },
+            " parco ",
+            { id: "h2-con", input: true, correct: "con", placeholder: "preposizione" },
+            " la sua tuta sportiva rosa."
+          ]
+        },
+        {
+          id: "pranzo",
+          parts: [
+            "3) ",
+            { id: "h3-a", input: true, correct: "a", placeholder: "preposizione" },
+            " pranzo ho mangiato un panino ",
+            { id: "h3-al", input: true, correct: ["al", "con"], placeholder: "preposizione" },
+            " prosciutto e ho bevuto un bicchiere ",
+            { id: "h3-d", input: true, correct: ["d’", "di"], placeholder: "preposizione" },
+            " acqua."
+          ]
+        },
+        {
+          id: "supermercato",
+          parts: [
+            "4) Devi andare ",
+            { id: "h4-al", input: true, correct: "al", placeholder: "preposizione" },
+            " supermercato ",
+            { id: "h4-per", input: true, correct: "per", placeholder: "preposizione" },
+            " fare la spesa; ",
+            { id: "h4-nel", input: true, correct: "nel", placeholder: "preposizione" },
+            " frigorifero non c’è più niente ",
+            { id: "h4-da-mangiare", input: true, correct: "da", placeholder: "preposizione" },
+            " mangiare e ",
+            { id: "h4-da-bere", input: true, correct: "da", placeholder: "preposizione" },
+            " bere."
+          ]
+        },
+        {
+          id: "vacanza-ascensore",
+          parts: [
+            "5) — Dove siete stati ",
+            { id: "h5-in-vacanza", input: true, correct: "in", placeholder: "preposizione" },
+            " vacanza? — ",
+            { id: "h5-in-ascensore", input: true, correct: "in", placeholder: "preposizione" },
+            " ascensore: siamo rimasti bloccati ",
+            { id: "h5-per", input: true, correct: "per", placeholder: "preposizione" },
+            " un mese."
+          ]
+        },
+        {
+          id: "commissioni",
+          parts: [
+            "6) Oggi la macchina serve ",
+            { id: "h6-a", input: true, correct: ["a", "per"], placeholder: "preposizione" },
+            " me: devo andare ",
+            { id: "h6-dal-dentista", input: true, correct: "dal", placeholder: "preposizione" },
+            " dentista, ",
+            { id: "h6-dall-estetista", input: true, correct: "dall’", placeholder: "preposizione" },
+            " estetista, ",
+            { id: "h6-dal-parrucchiere", input: true, correct: "dal", placeholder: "preposizione" },
+            " parrucchiere e ",
+            { id: "h6-dal-chirurgo", input: true, correct: "dal", placeholder: "preposizione" },
+            " chirurgo plastico."
+          ]
+        },
+        {
+          id: "lavanderia",
+          parts: [
+            "7) Devo portare ",
+            { id: "h7-in", input: true, correct: ["in", "alla"], placeholder: "preposizione" },
+            " lavanderia il mio vestito ",
+            { id: "h7-da", input: true, correct: "da", placeholder: "preposizione" },
+            " sera: è sporco ",
+            { id: "h7-di-marmellata", input: true, correct: "di", placeholder: "preposizione" },
+            " marmellata ",
+            { id: "h7-di-albicocche", input: true, correct: "di", placeholder: "preposizione" },
+            " albicocche."
+          ]
+        },
+        {
+          id: "ieri",
+          parts: [
+            "8) — Cosa hai fatto ",
+            { id: "h8-di-bello", input: true, correct: "di", placeholder: "preposizione" },
+            " bello ieri? — Niente ",
+            { id: "h8-di-particolare", input: true, correct: "di", placeholder: "preposizione" },
+            " particolare: sono rimasto ",
+            { id: "h8-a-casa", input: true, correct: "a", placeholder: "preposizione" },
+            " casa, seduto ",
+            { id: "h8-sul", input: true, correct: "sul", placeholder: "preposizione" },
+            " divano, davanti ",
+            { id: "h8-alla", input: true, correct: ["alla", "alla"], placeholder: "preposizione" },
+            " televisione."
+          ]
+        },
+        {
+          id: "giardino",
+          parts: [
+            "9) Ieri abbiamo pranzato ",
+            { id: "h9-in", input: true, correct: "in", placeholder: "preposizione" },
+            " giardino, ma appena abbiamo cominciato ",
+            { id: "h9-a-mangiare", input: true, correct: "a", placeholder: "preposizione" },
+            " mangiare, è cominciato ",
+            { id: "h9-a-piovere", input: true, correct: "a", placeholder: "preposizione" },
+            " piovere."
+          ]
+        },
+        {
+          id: "treno",
+          parts: [
+            "10) Il treno parte ",
+            { id: "h10-da", input: true, correct: "da", placeholder: "preposizione" },
+            " Bologna ",
+            { id: "h10-alle-16", input: true, correct: "alle", placeholder: "preposizione" },
+            " 16.00 e arriva ",
+            { id: "h10-a", input: true, correct: "a", placeholder: "preposizione" },
+            " Roma ",
+            { id: "h10-alle-18", input: true, correct: "alle", placeholder: "preposizione" },
+            " 18.30."
+          ]
+        },
+        {
+          id: "perotti",
+          parts: [
+            "11) ",
+            { id: "h11-a-volte", input: true, correct: "a", placeholder: "preposizione" },
+            " volte Perotti arriva ",
+            { id: "h11-in-ritardo", input: true, correct: "in", placeholder: "preposizione" },
+            " ritardo ",
+            { id: "h11-in-ufficio", input: true, correct: ["in", "all’"], placeholder: "preposizione" },
+            " ufficio, ma ",
+            { id: "h11-di", input: true, correct: "di", placeholder: "preposizione" },
+            " solito è puntuale."
+          ]
+        },
+        {
+          id: "festa",
+          parts: [
+            "12) Non posso venire ",
+            { id: "h12-con", input: true, correct: "con", placeholder: "preposizione" },
+            " voi ",
+            { id: "h12-alla", input: true, correct: "alla", placeholder: "preposizione" },
+            " festa, ho troppo ",
+            { id: "h12-da", input: true, correct: "da", placeholder: "preposizione" },
+            " fare."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
