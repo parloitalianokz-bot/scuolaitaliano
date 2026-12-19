@@ -143,7 +143,10 @@
       messagingSenderId: "499443551452",
       appId: "1:499443551452:web:0e05cb85de9f9ade897819"
     };
-    const authorizedEmail = "parloitaliano.kz@gmail.com";
+    const authorizedTeachers = new Map([
+      ["bdU5OJBbbLY5SZyLlNcL8P67FJ22", { email: "parloitaliano.kz@gmail.com", name: "Assel" }],
+      ["AwdPYtqIMwcSRI9UtH1YLmfAVYt1", { email: "mariniantonio@gmail.com", name: "Antonio" }]
+    ]);
     const teacherSelect = document.getElementById("teacher-name");
     const groupSelect = document.getElementById("teacher-group");
     const activitySelect = document.getElementById("activity-mode");
@@ -191,17 +194,23 @@
         provider.setCustomParameters({ prompt: "select_account" });
         const result = await firebase.auth().signInWithPopup(provider);
         const email = result.user?.email?.trim().toLowerCase();
-        if (email !== authorizedEmail) {
+        const teacherAccount = result.user ? authorizedTeachers.get(result.user.uid) : null;
+        if (!teacherAccount || email !== teacherAccount.email) {
           await firebase.auth().signOut();
           showError("Questo account Google non è autorizzato come docente.");
+          return;
+        }
+        if (teacherSelect.value !== teacherAccount.name) {
+          await firebase.auth().signOut();
+          showError(`Questo account appartiene a ${teacherAccount.name}. Seleziona il profilo corretto.`);
           return;
         }
         localStorage.setItem("parlo_session", JSON.stringify({
           loginVerified: true,
           isTeacher: true,
-          teacher: teacherSelect.value,
+          teacher: teacherAccount.name,
           group: groupSelect.value,
-          name: teacherSelect.value,
+          name: teacherAccount.name,
           studentPinVerified: false,
           activityMode: activitySelect.value === "distance" ? "distance" : "online"
         }));
