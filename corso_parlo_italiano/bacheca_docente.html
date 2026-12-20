@@ -20,6 +20,9 @@
     .intro { margin: .5rem 0 0; color: #596b61; }
     .status { margin: 1.1rem 0 0; padding: .85rem 1rem; border-radius: .75rem; background: #eef3f6; color: #40576a; line-height: 1.5; }
     .status.error { background: #fbefed; color: #8a352f; }
+    .login-button { min-height: 46px; margin-top: .8rem; padding: .7rem 1rem; border: 0; border-radius: .75rem; background: #315744; color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
+    .login-button:hover { background: #244634; }
+    .login-button:disabled { opacity: .65; cursor: wait; }
     [hidden] { display: none !important; }
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
     .back-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid #315744; border-radius: 999px; background: #fff; color: #315744; font: inherit; font-weight: 700; text-decoration: none; }
@@ -61,6 +64,7 @@
         <a class="back-link" href="index.html">Torna all’accesso</a>
       </div>
       <p id="status" class="status" role="status" aria-live="polite">Verifico l’accesso…</p>
+      <button id="login-button" class="login-button" type="button" hidden>Accedi con Google</button>
     </header>
 
     <section id="teacher-content" hidden>
@@ -96,6 +100,7 @@
     };
 
     const statusBox = document.getElementById("status");
+    const loginButton = document.getElementById("login-button");
     const content = document.getElementById("teacher-content");
     const groupSelect = document.getElementById("group-select");
     const lessonList = document.getElementById("lesson-list");
@@ -210,6 +215,23 @@
       }
     }
 
+    loginButton.addEventListener("click", async () => {
+      loginButton.disabled = true;
+      setStatus("Apro l’accesso Google…");
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        await auth.signInWithPopup(provider);
+      } catch (error) {
+        const message = error?.code === "auth/popup-closed-by-user"
+          ? "Accesso annullato. Puoi riprovare quando vuoi."
+          : "Accesso Google non riuscito. Verifica che Google Sign-In sia abilitato e che questo dominio sia autorizzato in Firebase Authentication.";
+        setStatus(message, true);
+      } finally {
+        loginButton.disabled = false;
+      }
+    });
+
     try {
       firebase.initializeApp(firebaseConfig);
       auth = firebase.auth();
@@ -218,9 +240,11 @@
         auth.onAuthStateChanged(user => {
           content.hidden = true;
           if (!user) {
-            setStatus("Non c’è una sessione attiva. Torna all’accesso e accedi con Google.", true);
+            setStatus("Non trovo una sessione Google in questa pagina. Accedi qui per continuare.", true);
+            loginButton.hidden = false;
             return;
           }
+          loginButton.hidden = true;
           loadTeacher(user);
         }, () => setStatus("Impossibile controllare la sessione Firebase. Ricarica la pagina.", true));
       }).catch(() => setStatus("Impossibile ripristinare la sessione Firebase. Accedi di nuovo.", true));
