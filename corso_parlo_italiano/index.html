@@ -241,10 +241,14 @@
         database = firebase.database();
         loginButton.disabled = false;
 
-        auth.onAuthStateChanged(user => {
-          if (user) identifyAccount(user);
-          else showSignedOut();
-        }, () => showSignedOut("Impossibile controllare la sessione Firebase. Ricarica la pagina."));
+        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(() => {
+          auth.onAuthStateChanged(user => {
+            if (user) identifyAccount(user);
+            else showSignedOut();
+          }, () => showSignedOut("Impossibile controllare la sessione Firebase. Ricarica la pagina."));
+        }).catch(() => {
+          showSignedOut("Impossibile mantenere la sessione Firebase. Accedi di nuovo.");
+        });
       } catch (_) {
         setStatus("Impossibile inizializzare Firebase. Controlla la configurazione Web del progetto.", true);
       }

@@ -227,7 +227,8 @@
           loginButton.disabled = false;
         }
       });
-      auth.onAuthStateChanged(async (user) => {
+      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(() => {
+        auth.onAuthStateChanged(async (user) => {
         management.hidden = true;
         loginButton.hidden = Boolean(user);
         if (!user) {
@@ -253,6 +254,11 @@
         } catch (error) {
           setStatus(`Impossibile caricare i dati. Verifica le regole del Realtime Database. ${error.message || ""}`, true);
         }
+        });
+      }).catch(() => {
+        setStatus("Impossibile ripristinare la sessione Firebase. Accedi di nuovo con Google.", true);
+        loginButton.hidden = false;
+        loginButton.disabled = false;
       });
     } catch (error) {
       setStatus("Impossibile inizializzare Firebase. Controlla la configurazione del progetto.", true);
