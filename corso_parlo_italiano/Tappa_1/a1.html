@@ -37,7 +37,20 @@
     .activity h2 { margin-bottom: .75rem; }
     .instructions { margin: 0 0 1.5rem; }
     .prompt { margin: 1.5rem 0 0; padding: 1rem 1.15rem; border-left: 4px solid #b96860; border-radius: .35rem; background: #fbf3f1; }
-    .prompt p { margin: 0; }
+        .prompt p { margin: 0; }
+    .sequence-label { margin: 0 0 1rem; color: #596b7d; font-weight: 650; }
+    .hypotheses { margin-top: 1.5rem; padding: 1.1rem; border: 1px solid #dce5de; border-radius: .9rem; background: #fbfcfa; }
+    .hypotheses-intro { margin: 0 0 1rem; font-weight: 650; }
+    .question-list { display: grid; gap: .9rem; }
+    .question { min-width: 0; margin: 0; padding: 1rem; border: 1px solid #dce5de; border-radius: .7rem; }
+    .question legend { padding: 0 .25rem; color: #315744; font-weight: 700; }
+    .choice-list { display: grid; gap: .55rem; margin-top: .35rem; }
+    button.choice-option { width: 100%; border-radius: .65rem; text-align: left; font-weight: 500; }
+    button.choice-option[aria-pressed="true"] { border-color: #648873; background: #edf3ee; box-shadow: inset 0 0 0 1px #648873; }
+    .choice-confirmation { margin: .8rem 0 0; color: #315744; font-weight: 650; }
+    .next-activity { display: inline-block; margin-top: 1rem; padding: .7rem 1.1rem; border: 1px solid #315744; border-radius: 999px; background: #315744; color: #fff; font: inherit; font-weight: 700; text-decoration: none; }
+    .next-activity:hover { background: #264735; }
+    .next-activity:focus-visible { outline: 3px solid #b96860; outline-offset: 3px; }
     .gallery { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
         figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid #dce5de; border-radius: .9rem; background: #fff; }
     figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8eee9; }
@@ -71,40 +84,83 @@
         <span class="ru" lang="ru">Рассмотри три изображения по порядку и выскажи предположения: кто эти герои, где они находятся и что происходит? Пока не обязательно знать историю.</span>
       </p>
 
-      <div class="gallery" aria-label="Tre immagini in sequenza all'aeroporto di Milano">
+      <p class="sequence-label">Personaggi: Aigerim e Timur <span class="ru" lang="ru">Герои: Айгерим и Тимур</span></p>
+      <div class="gallery" aria-label="Tre immagini in sequenza">
         <figure>
-          <img src="img/a1_1.webp" alt="Aigerim è nella zona Arrivi dell'aeroporto di Milano con una valigia e uno zaino.">
-          <figcaption>
-            1. Aigerim agli Arrivi, con una valigia e uno zaino.
-            <span class="ru" lang="ru">Айгерим в зоне прилёта с чемоданом и рюкзаком.</span>
-          </figcaption>
+                    <img src="img/a1_1.webp" alt="Immagine 1 della sequenza.">
+          <figcaption>1</figcaption>
         </figure>
         <figure>
-          <img src="img/a1_2.webp" alt="Aigerim e Timur si incontrano e si salutano sorridendo.">
-          <figcaption>
-            2. Aigerim e Timur si incontrano e si salutano sorridendo.
-            <span class="ru" lang="ru">Айгерим и Тимур встречаются и улыбаются друг другу.</span>
-          </figcaption>
+                    <img src="img/a1_2.webp" alt="Immagine 2 della sequenza.">
+          <figcaption>2</figcaption>
         </figure>
         <figure>
-          <img src="img/a1_3.webp" alt="Aigerim e Timur sono al Banco Informazioni davanti a un'addetta; sullo sfondo si legge Treni per Milano / Torino.">
-          <figcaption>
-            3. Aigerim e Timur al Banco Informazioni. Sullo sfondo: «Treni per Milano / Torino».
-            <span class="ru" lang="ru">Айгерим и Тимур у стойки информации. На заднем плане: «Поезда до Милана / Турина».</span>
-          </figcaption>
+                    <img src="img/a1_3.webp" alt="Immagine 3 della sequenza.">
+          <figcaption>3</figcaption>
         </figure>
-      </div>
+            </div>
+
+      <section class="hypotheses" aria-label="Domande di ipotesi visiva">
+        <p class="hypotheses-intro">
+          Fai le tue ipotesi prima di ascoltare il dialogo (non ci sono voti):
+          <span class="ru" lang="ru">Выскажи свои предположения перед прослушиванием диалога (оценок нет):</span>
+        </p>
+        <div class="question-list">
+          <fieldset class="question">
+            <legend>1. Dove sono i personaggi? <span class="ru" lang="ru">1. Где находятся герои?</span></legend>
+            <div class="choice-list">
+              <button class="choice-option" type="button" aria-pressed="false">In un aeroporto <span class="ru" lang="ru">В аэропорту</span></button>
+              <button class="choice-option" type="button" aria-pressed="false">In un ristorante <span class="ru" lang="ru">В ресторане</span></button>
+              <button class="choice-option" type="button" aria-pressed="false">In un'università <span class="ru" lang="ru">В университете</span></button>
+            </div>
+            <p class="choice-confirmation is-hidden" aria-live="polite">Ipotesi salvata! Ascolterai la risposta nell'Attività 2. <span class="ru" lang="ru">Гипотеза выбрана! Ответ ты услышишь в Задании 2.</span></p>
+          </fieldset>
+          <fieldset class="question">
+            <legend>2. Secondo te, Aigerim e Timur si conoscono? <span class="ru" lang="ru">2. Как ты думаешь, Айгерим и Тимур знакомы?</span></legend>
+            <div class="choice-list">
+              <button class="choice-option" type="button" aria-pressed="false">Sì, si conoscono <span class="ru" lang="ru">Да, они знакомы</span></button>
+              <button class="choice-option" type="button" aria-pressed="false">No, è la prima volta che si vedono <span class="ru" lang="ru">Нет, они видят друг друга впервые</span></button>
+            </div>
+            <p class="choice-confirmation is-hidden" aria-live="polite">Ipotesi salvata! Ascolterai la risposta nell'Attività 2. <span class="ru" lang="ru">Гипотеза выбрана! Ответ ты услышишь в Задании 2.</span></p>
+          </fieldset>
+          <fieldset class="question">
+            <legend>3. Che cosa fanno nell'immagine 3 (Banco Informazioni)? <span class="ru" lang="ru">3. Что они делают на картинке 3 (стойка информации)?</span></legend>
+            <div class="choice-list">
+              <button class="choice-option" type="button" aria-pressed="false">Chiedono informazioni su un treno <span class="ru" lang="ru">Спрашивают информацию о поезде</span></button>
+              <button class="choice-option" type="button" aria-pressed="false">Comprano un caffè <span class="ru" lang="ru">Покупают кофе</span></button>
+              <button class="choice-option" type="button" aria-pressed="false">Cercano un hotel <span class="ru" lang="ru">Ищут отель</span></button>
+            </div>
+            <p class="choice-confirmation is-hidden" aria-live="polite">Ipotesi salvata! Ascolterai la risposta nell'Attività 2. <span class="ru" lang="ru">Гипотеза выбрана! Ответ ты услышишь в Задании 2.</span></p>
+          </fieldset>
+        </div>
+      </section>
 
       <div class="prompt">
         <p><strong>Prima di ascoltare o leggere:</strong> che cosa pensi che succederà dopo?
           <span class="ru" lang="ru"><strong>Перед прослушиванием или чтением:</strong> как ты думаешь, что произойдёт дальше?</span>
         </p>
       </div>
+      <a class="next-activity" href="a2.html">Vai all'Attività 2 <span class="ru" lang="ru">Перейти к Заданию 2</span></a>
     </section>
   </main>
   <script>
     const toggleButton = document.getElementById("toggle-russian");
-    const russianTexts = document.querySelectorAll(".ru");
+        const russianTexts = document.querySelectorAll(".ru");
+
+    document.querySelectorAll(".question").forEach((question) => {
+      const options = question.querySelectorAll(".choice-option");
+      const confirmation = question.querySelector(".choice-confirmation");
+
+      options.forEach((option) => {
+        option.addEventListener("click", () => {
+          options.forEach((item) => {
+            item.setAttribute("aria-pressed", "false");
+          });
+          option.setAttribute("aria-pressed", "true");
+          confirmation.classList.remove("is-hidden");
+        });
+      });
+    });
 
     toggleButton.addEventListener("click", () => {
       const hideRussian = toggleButton.getAttribute("aria-pressed") !== "true";
