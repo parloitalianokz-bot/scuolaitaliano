@@ -50,6 +50,7 @@
       <h1>Studenti e gruppi</h1>
       <p class="intro">Crea i gruppi del corso e assegna a ciascuno gli studenti già registrati.</p>
       <p id="status" class="status" role="status" aria-live="polite">Verifico l’accesso…</p>
+      <button id="management-login" class="back-link" type="button" hidden>Accedi con Google</button>
       <a class="back-link" href="index.html">Torna all’accesso</a>
     </header>
 
@@ -98,6 +99,7 @@
     };
 
     const statusBox = document.getElementById("status");
+    const loginButton = document.getElementById("management-login");
     const management = document.getElementById("management");
     const studentList = document.getElementById("student-list");
     const groupForm = document.getElementById("group-form");
@@ -213,10 +215,23 @@
       firebase.initializeApp(firebaseConfig);
       const auth = firebase.auth();
       database = firebase.database();
+      loginButton.addEventListener("click", async () => {
+        loginButton.disabled = true;
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: "select_account" });
+          await auth.signInWithPopup(provider);
+        } catch (error) {
+          setStatus(`Accesso Google non riuscito. ${error.message || "Riprova."}`, true);
+        } finally {
+          loginButton.disabled = false;
+        }
+      });
       auth.onAuthStateChanged(async (user) => {
         management.hidden = true;
+        loginButton.hidden = Boolean(user);
         if (!user) {
-          setStatus("Accedi prima con l’account amministratore dalla pagina di accesso.", true);
+          setStatus("Questa pagina non ha una sessione attiva. Accedi con l’account Google amministratore.", true);
           return;
         }
         const isGoogle = user.providerData?.some((provider) => provider.providerId === "google.com");
