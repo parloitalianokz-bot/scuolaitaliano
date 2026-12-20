@@ -42,7 +42,7 @@
     h1 { margin: 0; color: #315744; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
     .ru { display: block; margin-top: .3rem; color: #596b7d; font-size: .95em; }
     .intro { margin: 1.25rem 0 1.5rem; line-height: 1.65; }
-    .login-button, .course-link, .logout-button {
+    .login-button, .course-link, .admin-link, .logout-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -57,9 +57,10 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .login-button, .course-link { width: 100%; background: #315744; color: #fff; }
-    .login-button:hover:not(:disabled), .course-link:hover { background: #264735; }
+    .login-button, .course-link, .admin-link { width: 100%; background: #315744; color: #fff; }
+    .login-button:hover:not(:disabled), .course-link:hover, .admin-link:hover { background: #264735; }
     .login-button:disabled { cursor: wait; opacity: .6; }
+    .admin-link { margin-top: .75rem; }
     .logout-button { margin-top: .75rem; background: #fff; color: #315744; }
     .logout-button:hover { background: #edf3ee; }
     button:focus-visible, a:focus-visible { outline: 3px solid #b96860; outline-offset: 3px; }
@@ -81,7 +82,7 @@
     @media (max-width: 480px) {
       body { padding: .75rem; }
       .card { border-radius: 1rem; }
-      .login-button, .course-link, .logout-button { width: 100%; }
+      .login-button, .course-link, .admin-link, .logout-button { width: 100%; }
     }
   </style>
 </head>
@@ -114,6 +115,7 @@
           <p id="account-email"></p>
         </div>
         <a class="course-link" href="Tappa_1/a1.html">Vai al corso · Перейти к курсу</a>
+        <a id="admin-link" class="admin-link" href="gestione.html" hidden>Gestione studenti e gruppi</a>
         <button id="logout-button" class="logout-button" type="button">Esci · Выйти</button>
       </div>
 
@@ -130,15 +132,15 @@
   <script>
     // Inserire qui apiKey e appId copiati dalla configurazione Web del progetto Firebase del corso.
     const firebaseConfig = {
-        apiKey: "AIzaSyAwi6P3wexYgGUUDwXJ2Y2Bj-4ee4x3qZE",
-        authDomain: "corso-parlo-italiano.firebaseapp.com",
-        databaseURL: "https://corso-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
-        projectId: "corso-parlo-italiano",
-        storageBucket: "corso-parlo-italiano.firebasestorage.app",
-        messagingSenderId: "221262867469",
-        appId: "1:221262867469:web:8a6c84045fafeabcc03944",
-        measurementId: "G-XFKLHY10TF"
-       };
+      apiKey: "AIzaSyAwi6P3wexYgGUUDwXJ2Y2Bj-4ee4x3qZE",
+      authDomain: "corso-parlo-italiano.firebaseapp.com",
+      databaseURL: "https://corso-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "corso-parlo-italiano",
+      storageBucket: "corso-parlo-italiano.firebasestorage.app",
+      messagingSenderId: "221262867469",
+      appId: "1:221262867469:web:8a6c84045fafeabcc03944",
+      measurementId: "G-XFKLHY10TF"
+    };
 
     const loginButton = document.getElementById("login-button");
     const logoutButton = document.getElementById("logout-button");
@@ -146,6 +148,7 @@
     const signedInPanel = document.getElementById("signed-in");
     const welcome = document.getElementById("welcome");
     const accountEmail = document.getElementById("account-email");
+    const adminLink = document.getElementById("admin-link");
     let auth;
     let database;
     let checkingUser = false;
@@ -188,8 +191,9 @@
         const admin = adminSnapshot.val();
         const email = user.email.trim().toLowerCase();
         let role = "";
+        const isAdmin = admin?.attivo === true && (!admin.email || String(admin.email).trim().toLowerCase() === email);
 
-        if (admin?.attivo === true && (!admin.email || String(admin.email).trim().toLowerCase() === email)) {
+        if (isAdmin) {
           role = "Amministratore · Администратор";
         } else if (teacher?.attivo === true && (!teacher.email || String(teacher.email).trim().toLowerCase() === email)) {
           role = "Insegnante · Преподаватель";
@@ -209,6 +213,7 @@
         signedInPanel.hidden = false;
         welcome.textContent = role;
         accountEmail.textContent = email;
+        adminLink.hidden = !isAdmin;
         setStatus("Accesso verificato. · Доступ подтверждён.");
       } catch (error) {
         if (error?.code === "PERMISSION_DENIED" || error?.code === "database/permission-denied") {
@@ -228,7 +233,7 @@
     );
 
     if (!configIsComplete) {
-      setStatus("Per attivare l’accesso, completa apiKey, authDomain, projectId e appId con la configurazione Web del progetto Firebase del corso. L’URL del database è già impostato.", true);
+      setStatus("");
     } else {
       try {
         firebase.initializeApp(firebaseConfig);
@@ -239,7 +244,7 @@
         auth.onAuthStateChanged(user => {
           if (user) identifyAccount(user);
           else showSignedOut();
-        }, () => showSignedOut("Impossibile controllare la sessione Firebase. Ricarica la pagina.") );
+        }, () => showSignedOut("Impossibile controllare la sessione Firebase. Ricarica la pagina."));
       } catch (_) {
         setStatus("Impossibile inizializzare Firebase. Controlla la configurazione Web del progetto.", true);
       }

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gestione amministrativa di gruppi e studenti del corso Parlo Italiano.">
+  <meta name="theme-color" content="#315744">
+  <title>Gestione studenti e gruppi — Parlo Italiano</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #29352f; background: #f5f7f4; font-synthesis: none; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 50% 0, #fff 0, #f5f7f4 65%); }
+    main { width: min(100% - 2rem, 1000px); margin: 0 auto; padding: 2rem 0 4rem; }
+    header, section { margin-bottom: 1.25rem; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid #dce5de; border-radius: 1rem; background: #fff; box-shadow: 0 12px 32px #2944370d; }
+    .eyebrow { margin: 0 0 .4rem; color: #66796e; font-size: .85rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    h1, h2 { margin: 0; color: #315744; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+    h2 { font-size: 1.4rem; }
+    p { line-height: 1.6; }
+    .intro { margin-bottom: 0; }
+    .status { margin: 1rem 0; padding: .85rem 1rem; border-radius: .7rem; background: #eef3f6; color: #40576a; line-height: 1.5; }
+    .status.error { background: #fbefed; color: #8a352f; }
+    [hidden] { display: none !important; }
+    .form-grid { display: grid; grid-template-columns: 2fr 1fr auto; gap: .8rem; align-items: end; margin-top: 1rem; }
+    label { display: block; margin-bottom: .35rem; color: #315744; font-weight: 700; }
+    input, select, button { min-height: 44px; border: 1px solid #aab9ae; border-radius: .6rem; padding: .6rem .75rem; font: inherit; }
+    input, select { width: 100%; background: #fff; color: #29352f; }
+    button, .back-link { border-color: #315744; background: #315744; color: #fff; font-weight: 700; cursor: pointer; }
+    button:hover:not(:disabled), .back-link:hover { background: #264735; }
+    button:disabled { cursor: wait; opacity: .6; }
+    :focus-visible { outline: 3px solid #b96860; outline-offset: 3px; }
+    .table-wrap { overflow-x: auto; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .75rem; border-bottom: 1px solid #e2e8e4; text-align: left; vertical-align: middle; }
+    th { color: #465d70; font-size: .9rem; }
+    td small { display: block; margin-top: .2rem; color: #66796e; overflow-wrap: anywhere; }
+    .back-link { display: inline-block; margin-top: .5rem; padding: .7rem 1rem; border-radius: 999px; text-decoration: none; }
+    @media (max-width: 680px) {
+      main { padding-top: 1rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid button { width: 100%; }
+      th, td { padding: .6rem .45rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Area amministratore</p>
+      <h1>Studenti e gruppi</h1>
+      <p class="intro">Crea i gruppi del corso e assegna a ciascuno gli studenti già registrati.</p>
+      <p id="status" class="status" role="status" aria-live="polite">Verifico l’accesso…</p>
+      <a class="back-link" href="index.html">Torna all’accesso</a>
+    </header>
+
+    <div id="management" hidden>
+      <section aria-labelledby="create-group-title">
+        <h2 id="create-group-title">Crea un gruppo</h2>
+        <form id="group-form" class="form-grid">
+          <div>
+            <label for="group-name">Nome del gruppo</label>
+            <input id="group-name" name="name" required maxlength="60" autocomplete="off" placeholder="Per esempio: Milano A">
+          </div>
+          <div>
+            <label for="group-limit">Unità disponibili</label>
+            <input id="group-limit" name="limit" type="number" min="0" step="1" value="0" required>
+          </div>
+          <button id="create-button" type="submit">Crea gruppo</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="student-title">
+        <h2 id="student-title">Associa studenti ai gruppi</h2>
+        <p>Qui compaiono gli account studente già registrati nel database del corso.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Studente</th><th>Gruppo</th><th>Azione</th></tr></thead>
+            <tbody id="student-list"><tr><td colspan="3">Caricamento…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "mio API segreto",
+      authDomain: "corso-parlo-italiano.firebaseapp.com",
+      databaseURL: "https://corso-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "corso-parlo-italiano",
+      storageBucket: "corso-parlo-italiano.firebasestorage.app",
+      messagingSenderId: "221262867469",
+      appId: "1:221262867469:web:8a6c84045fafeabcc03944",
+      measurementId: "G-XFKLHY10TF"
+    };
+
+    const statusBox = document.getElementById("status");
+    const management = document.getElementById("management");
+    const studentList = document.getElementById("student-list");
+    const groupForm = document.getElementById("group-form");
+    const createButton = document.getElementById("create-button");
+    let database;
+
+    function setStatus(message, isError = false) {
+      statusBox.textContent = message;
+      statusBox.classList.toggle("error", isError);
+    }
+
+    function getGroupName(groupId, group) {
+      return group?.impostazioni?.nome || groupId;
+    }
+
+    async function loadManagementData() {
+      const [groupsSnapshot, studentsSnapshot] = await Promise.all([
+        database.ref("gruppi").once("value"),
+        database.ref("accessi").once("value")
+      ]);
+      const groups = groupsSnapshot.val() || {};
+      const students = studentsSnapshot.val() || {};
+      renderStudents(groups, students);
+      return groups;
+    }
+
+    function renderStudents(groups, allProfiles) {
+      const groupEntries = Object.entries(groups).filter(([, group]) => group && typeof group === "object");
+      const studentEntries = Object.entries(allProfiles)
+        .filter(([, profile]) => profile && profile.ruolo === "studente")
+        .sort(([, a], [, b]) => String(a.email || "").localeCompare(String(b.email || ""), "it"));
+
+      studentList.replaceChildren();
+      if (!studentEntries.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 3;
+        cell.textContent = "Non ci sono ancora studenti registrati.";
+        row.append(cell);
+        studentList.append(row);
+        return;
+      }
+
+      studentEntries.forEach(([uid, profile]) => {
+        const row = document.createElement("tr");
+        const identityCell = document.createElement("td");
+        identityCell.textContent = profile.nome || profile.email || "Studente";
+        const email = document.createElement("small");
+        email.textContent = profile.email || "Email non disponibile";
+        identityCell.append(email);
+
+        const groupCell = document.createElement("td");
+        const select = document.createElement("select");
+        select.setAttribute("aria-label", `Gruppo per ${profile.email || "studente"}`);
+        select.add(new Option("Nessun gruppo", ""));
+        groupEntries
+          .sort((a, b) => getGroupName(a[0], a[1]).localeCompare(getGroupName(b[0], b[1]), "it"))
+          .forEach(([groupId, group]) => select.add(new Option(getGroupName(groupId, group), groupId)));
+        select.value = profile.gruppo || "";
+        groupCell.append(select);
+
+        const actionCell = document.createElement("td");
+        const saveButton = document.createElement("button");
+        saveButton.type = "button";
+        saveButton.textContent = "Salva";
+        saveButton.addEventListener("click", async () => {
+          saveButton.disabled = true;
+          try {
+            const updates = {};
+            updates[`accessi/${uid}/gruppo`] = select.value || null;
+            groupEntries.forEach(([groupId]) => {
+              updates[`gruppi/${groupId}/studenti/${uid}`] = select.value === groupId ? true : null;
+            });
+            await database.ref().update(updates);
+            setStatus(`Gruppo aggiornato per ${profile.email || "lo studente"}.`);
+            await loadManagementData();
+          } catch (error) {
+            setStatus(`Non è stato possibile salvare l’associazione. Controlla le regole Firebase. ${error.message || ""}`, true);
+            saveButton.disabled = false;
+          }
+        });
+        actionCell.append(saveButton);
+        row.append(identityCell, groupCell, actionCell);
+        studentList.append(row);
+      });
+    }
+
+    groupForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = document.getElementById("group-name").value.trim();
+      const limit = Number(document.getElementById("group-limit").value);
+      if (!name || !Number.isInteger(limit) || limit < 0) {
+        setStatus("Inserisci un nome e un numero di unità valido.", true);
+        return;
+      }
+
+      createButton.disabled = true;
+      try {
+        const groupRef = database.ref("gruppi").push();
+        await groupRef.child("impostazioni").set({ nome: name, massimaUnita: limit });
+        groupForm.reset();
+        document.getElementById("group-limit").value = "0";
+        setStatus(`Gruppo “${name}” creato.`);
+        await loadManagementData();
+      } catch (error) {
+        setStatus(`Non è stato possibile creare il gruppo. Controlla le regole Firebase. ${error.message || ""}`, true);
+      } finally {
+        createButton.disabled = false;
+      }
+    });
+
+    try {
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      database = firebase.database();
+      auth.onAuthStateChanged(async (user) => {
+        management.hidden = true;
+        if (!user) {
+          setStatus("Accedi prima con l’account amministratore dalla pagina di accesso.", true);
+          return;
+        }
+        const isGoogle = user.providerData?.some((provider) => provider.providerId === "google.com");
+        if (!isGoogle || !user.email || !user.emailVerified) {
+          setStatus("Serve un account Google verificato.", true);
+          return;
+        }
+        try {
+          const adminSnapshot = await database.ref(`amministratori/${user.uid}`).once("value");
+          const admin = adminSnapshot.val();
+          const email = user.email.trim().toLowerCase();
+          if (admin?.attivo !== true || (admin.email && String(admin.email).trim().toLowerCase() !== email)) {
+            setStatus("Account non autorizzato alla gestione amministrativa.", true);
+            return;
+          }
+          await loadManagementData();
+          management.hidden = false;
+          setStatus(`Accesso amministratore verificato: ${email}`);
+        } catch (error) {
+          setStatus(`Impossibile caricare i dati. Verifica le regole del Realtime Database. ${error.message || ""}`, true);
+        }
+      });
+    } catch (error) {
+      setStatus("Impossibile inizializzare Firebase. Controlla la configurazione del progetto.", true);
+    }
+  </script>
+</body>
+</html>
