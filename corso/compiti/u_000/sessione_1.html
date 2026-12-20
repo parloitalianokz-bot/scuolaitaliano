@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 0, Sessione 1: suoni e grafie dell’italiano.">
+  <title>Unità 0 · Sessione 1</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-options { display: grid; gap: 8px; }
+    .session-option { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d8e3d5; border-radius: 10px; background: #fff; cursor: pointer; }
+    .session-option.is-correct { border-color: #267346; background: #dff2e4; }
+    .session-option.is-incorrect { border-color: #b3443d; background: #fbe5e2; }
+    .session-true-false-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .session-true-false-option { display: inline-flex; align-items: flex-start; gap: 7px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; cursor: pointer; }
+    .session-true-false-option.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-true-false-option.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: min(100%, 20rem); min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; }
+    .session-gap-input.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u000_s1",
+    "title": "Unità 0 · Sessione 1 · Suoni e grafie dell’italiano",
+    "eyebrow": "🏠 Compiti a casa · Unità 0 · Sessione 1",
+    "instructions": "Allenati a riconoscere i principali suoni dell’italiano e le grafie che li rappresentano. Completa gli esercizi nell’ordine indicato.\nТренируйся распознавать основные звуки итальянского языка и соответствующие им буквенные сочетания. Выполняй упражнения по порядку.",
+    "sections": [
+      {
+        "id": "intruso_fonetico",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "1. Trova l’intruso fonetico",
+        "instructions": "In ogni riga, scegli la parola che ha un suono diverso dalle altre due.\nВ каждой строке выбери слово, звук в котором отличается от двух остальных.",
+        "items": [
+          {"id":"intruso1","prompt":"cena · casa · cuore","options":[{"value":"cena","label":"cena"},{"value":"casa","label":"casa"},{"value":"cuore","label":"cuore"}],"answer":"cena","hintIt":"Confronta la c davanti a e con la c davanti a a e u: il suono non è sempre lo stesso.","hintRu":"Сравни c перед e со звуком c перед a и u: произношение меняется."},
+          {"id":"intruso2","prompt":"gatto · giraffa · gomma","options":[{"value":"gatto","label":"gatto"},{"value":"giraffa","label":"giraffa"},{"value":"gomma","label":"gomma"}],"answer":"giraffa","hintIt":"La g davanti a e o i può essere dolce; davanti ad altre vocali può restare dura.","hintRu":"Перед e или i буква g может звучать мягко, а перед другими гласными — твёрдо."},
+          {"id":"intruso3","prompt":"scuola · sci · scarpe","options":[{"value":"scuola","label":"scuola"},{"value":"sci","label":"sci"},{"value":"scarpe","label":"scarpe"}],"answer":"sci","hintIt":"Osserva sc: davanti a i e davanti a u o a non si pronuncia allo stesso modo.","hintRu":"Обрати внимание на sc: перед i и перед u или a сочетание произносится по-разному."},
+          {"id":"intruso4","prompt":"chiave · cinema · chiesa","options":[{"value":"chiave","label":"chiave"},{"value":"cinema","label":"cinema"},{"value":"chiesa","label":"chiesa"}],"answer":"cinema","hintIt":"Confronta la c seguita da i con il gruppo ch davanti a i: la h cambia la lettura.","hintRu":"Сравни c перед i с сочетанием ch перед i: буква h меняет чтение."},
+          {"id":"intruso5","prompt":"gli · globo · gli occhiali","options":[{"value":"gli","label":"gli"},{"value":"globo","label":"globo"},{"value":"gli occhiali","label":"gli occhiali"}],"answer":"globo","hintIt":"In due parole gli forma un suono unico e morbido; in una, invece, g e l si sentono separatamente.","hintRu":"В двух словах gli образует единый мягкий звук; в одном g и l произносятся отдельно."},
+          {"id":"intruso6","prompt":"sole · stella · rosa","options":[{"value":"sole","label":"sole"},{"value":"stella","label":"stella"},{"value":"rosa","label":"rosa"}],"answer":"rosa","hintIt":"Ascolta il suono iniziale: in una parola trovi una consonante diversa da s.","hintRu":"Послушай начальный звук: в одном слове стоит согласная, отличная от s."},
+          {"id":"intruso7","prompt":"zero · zaino · pizza","options":[{"value":"zero","label":"zero"},{"value":"zaino","label":"zaino"},{"value":"pizza","label":"pizza"}],"answer":"pizza","hintIt":"La z può avere pronunce diverse; fai attenzione alla z iniziale e al gruppo zz dentro una parola.","hintRu":"Буква z может произноситься по-разному; сравни z в начале слова и сочетание zz внутри слова."},
+          {"id":"intruso8","prompt":"gelato · ghetto · gioco","options":[{"value":"gelato","label":"gelato"},{"value":"ghetto","label":"ghetto"},{"value":"gioco","label":"gioco"}],"answer":"ghetto","hintIt":"Confronta la g davanti a e con la g davanti a i: cerca la parola in cui h conserva il suono duro.","hintRu":"Сравни g перед e и перед i: найди слово, в котором h сохраняет твёрдое произношение."}
+        ]
+      },
+      {
+        "id": "trappola_lettura_pronuncia",
+        "type": "true_false",
+        "title": "2. Riconosci la trappola · Lettura e pronuncia",
+        "instructions": "Indica se ogni affermazione è vera o falsa.\nУкажи, верно или неверно каждое утверждение.",
+        "options": [{"value":"vero","label":"Vero"},{"value":"falso","label":"Falso"}],
+        "items": [
+          {"id":"trappola1","prompt":"In hotel e ho la h si pronuncia come una [х] leggera.\nВ словах hotel и ho буква h произносится как лёгкий [х].","answer":"falso","hintIt":"In italiano la h scritta in queste parole non aggiunge un suono aspirato.","hintRu":"В этих итальянских словах буква h не обозначает отдельный придыхательный звук."},
+          {"id":"trappola2","prompt":"In montagna il gruppo gn si legge come un suono morbido tipo [нь].\nВ слове montagna сочетание gn произносится как мягкий звук, похожий на [нь].","answer":"vero","hintIt":"gn rappresenta un solo suono palatale, simile al suono di «bagno».","hintRu":"Сочетание gn обозначает один мягкий палатальный звук, как в слове «bagno»."},
+          {"id":"trappola3","prompt":"In famiglia la l di gli si legge dura come in russo «лампа». \nВ слове famiglia буква l в сочетании gli произносится твёрдо, как русская «л» в слове «лампа». ","answer":"falso","hintIt":"In «famiglia» gli non si legge come una l semplice: prova a pronunciare il gruppo come un suono morbido.","hintRu":"В слове «famiglia» сочетание gli читается не как обычная твёрдая l: попробуй произнести его как мягкий звук."},
+          {"id":"trappola4","prompt":"In italiano le vocali senza accento si riducono come in russo (per esempio o → a).\nВ итальянском безударные гласные редуцируются, как в русском (например, o → a).","answer":"falso","hintIt":"Ascolta le vocali non accentate: in italiano mantengono una pronuncia chiara e riconoscibile.","hintRu":"Послушай безударные гласные: в итальянском они сохраняют чёткое, узнаваемое звучание."},
+          {"id":"trappola5","prompt":"In boschi la h serve a mantenere il suono duro [к].\nВ слове boschi буква h нужна, чтобы сохранить твёрдый звук [к].","answer":"vero","hintIt":"Davanti a e e i, la h dopo c può servire a conservare la pronuncia dura della consonante.","hintRu":"Перед e и i буква h после c помогает сохранить твёрдое произношение согласной."},
+          {"id":"trappola6","prompt":"Pesce e scuola hanno lo stesso suono iniziale.\nУ слов pesce и scuola одинаковый начальный звук.","answer":"falso","hintIt":"Confronta l’inizio delle due parole: una comincia con p, l’altra con un gruppo di consonanti.","hintRu":"Сравни начало двух слов: одно начинается с p, другое — с сочетания нескольких согласных."},
+          {"id":"trappola7","prompt":"L’accento su città indica dove cade la voce, non che la parola è straniera.\nУдарение в слове città показывает, на какой слог падает голос, а не то, что слово иностранное.","answer":"vero","hintIt":"L’accento grafico segnala la sillaba tonica, soprattutto quando cade sull’ultima sillaba.","hintRu":"Графическое ударение показывает ударный слог, особенно когда ударение падает на последний слог."},
+          {"id":"trappola8","prompt":"In zio la z ha una pronuncia diversa da pizza in molti contesti.\nВ слове zio буква z во многих случаях произносится не так, как в слове pizza.","answer":"vero","hintIt":"La z iniziale e la doppia zz interna possono avere valori fonetici diversi.","hintRu":"Звук z в начале слова и сочетание zz внутри слова могут произноситься по-разному."}
+        ]
+      },
+      {
+        "id": "radar_ortografico",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "3. Ricostruisci la parola dal radar ortografico",
+        "instructions": "Completa ogni parola inserendo nel campo le lettere mancanti. La traduzione russa e la traslitterazione sono sempre visibili come aiuto.\nВпиши в поле пропущенные буквы, чтобы восстановить каждое слово. Русский перевод и транслитерация всегда видны и помогают ориентироваться.",
+        "items": [
+                     {"id":"radar_cinema","prompt":"___nema — «кино» [чинема]","answer":"ci","answers":["ci","cinema"],"fullAnswer":"cinema","maxLength":8,"hintIt":"La parola inizia con il suono dolce [ч]: davanti a i, la c semplice si legge così.","hintRu":"Слово начинается с мягкого звука [ч]: перед i обычная c читается именно так."},
+           {"id":"radar_chitarra","prompt":"___itarra — «гитара» [китарра]","answer":"ch","answers":["ch","chitarra"],"fullAnswer":"chitarra","maxLength":8,"hintIt":"La parola inizia con [к]. Davanti a i, quale gruppo mantiene il suono duro della c?","hintRu":"Слово начинается со звука [к]. Какое сочетание сохраняет твёрдое звучание c перед i?"},
+           {"id":"radar_giardino","prompt":"___ardino — «сад» [джардино]","answer":"gi","answers":["gi","giardino"],"fullAnswer":"giardino","maxLength":8,"hintIt":"Il suono iniziale è dolce, come in «giorno»: osserva quale lettera precede i.","hintRu":"Начальный звук мягкий, как в слове «giorno»: обрати внимание, какая буква стоит перед i."},
+           {"id":"radar_ghiaccio","prompt":"___accio — «лёд» [гьяччо]","answer":"ghi","answers":["ghi","ghiaccio"],"fullAnswer":"ghiaccio","maxLength":8,"hintIt":"Per conservare il suono duro [г] davanti a i, serve una h tra g e i.","hintRu":"Чтобы сохранить твёрдый звук [г] перед i, между g и i нужна буква h."},
+           {"id":"radar_gnomo","prompt":"___omo — «гном» [ньомо]","answer":"gn","answers":["gn","gnomo"],"fullAnswer":"gnomo","maxLength":8,"hintIt":"Il suono morbido [нь] è rappresentato da un gruppo di due consonanti.","hintRu":"Мягкий звук [нь] обозначается сочетанием двух согласных букв."},
+           {"id":"radar_luglio","prompt":"lu___o — «июль» [лульо]","answer":"gli","answers":["gli","luglio"],"fullAnswer":"luglio","maxLength":8,"hintIt":"Nel nome del mese, il suono morbido [ль] si scrive con tre lettere.","hintRu":"В названии месяца мягкий звук [ль] записывается тремя буквами."},
+           {"id":"radar_pesce","prompt":"pe___e — «рыба» [пеше]","answer":"sc","answers":["sc","pesce"],"fullAnswer":"pesce","maxLength":8,"hintIt":"Davanti a e, il gruppo sc rappresenta il suono [ш].","hintRu":"Перед e сочетание sc обозначает звук [ш]."},
+           {"id":"radar_hotel","prompt":"___otel — «отель» [отель]","answer":"h","answers":["h","hotel"],"fullAnswer":"hotel","maxLength":8,"hintIt":"La parola italiana si scrive con una lettera iniziale che in questo caso non si pronuncia.","hintRu":"В итальянском написании в начале слова есть буква, которая в этом случае не произносится."}
+        ]
+      },
+      {
+        "id": "dettato_inverso",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "4. Dettato inverso · Dalla trascrizione in cirillico alla parola italiana",
+        "instructions": "Scrivi la parola italiana corrispondente. Attenzione a c/ch, g/gh, alle doppie e agli accenti.\nНапиши соответствующее итальянское слово. Обрати внимание на c/ch, g/gh, удвоенные согласные и ударения.",
+        "items": [
+          {"id":"dettato1","prompt":"[кьяве] → ___","answer":"chiave","maxLength":20,"hintIt":"Per scrivere il suono [к] davanti a i, ricorda il gruppo italiano che mantiene la c dura.","hintRu":"Чтобы записать звук [к] перед i, вспомни итальянское сочетание, сохраняющее твёрдый звук c."},
+          {"id":"dettato2","prompt":"[джираффа] → ___","answer":"giraffa","maxLength":20,"hintIt":"La prima sillaba ha g dolce davanti a i; fai attenzione anche alla consonante doppia.","hintRu":"В первом слоге g перед i звучит мягко; также обрати внимание на удвоенную согласную."},
+          {"id":"dettato3","prompt":"[читта] → ___","answer":"città","maxLength":20,"hintIt":"Il suono iniziale è dolce davanti a i; la parola termina con una vocale accentata.","hintRu":"Начальный звук мягкий перед i; слово заканчивается ударной гласной."},
+          {"id":"dettato4","prompt":"[фунги] → ___","answer":"funghi","maxLength":20,"hintIt":"Per conservare il suono duro di g davanti a i, inserisci la h; la parola è al plurale.","hintRu":"Чтобы сохранить твёрдый звук g перед i, нужна h; слово стоит во множественном числе."},
+          {"id":"dettato5","prompt":"[скуола] → ___","answer":"scuola","maxLength":20,"hintIt":"All’inizio si sente il gruppo sc con suono duro [sk], seguito da u.","hintRu":"В начале слышится сочетание sc с твёрдым звуком [sk], за которым следует u."},
+          {"id":"dettato6","prompt":"[бальконе] → ___","answer":"balcone","maxLength":20,"hintIt":"È una parte della casa che può affacciarsi sulla strada; si scrive con c semplice davanti a o.","hintRu":"Это часть дома, выходящая на улицу; перед o пишется обычная c."}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
