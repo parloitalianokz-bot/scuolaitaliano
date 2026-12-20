@@ -654,11 +654,28 @@
       padding: 8px 18px;
       white-space: nowrap;
     }
-    .student-actions-grid {
-      display: grid;
-      gap: 12px;
-      margin: 12px 0 18px;
-    }
+         .student-actions-grid {
+       display: grid;
+       gap: 12px;
+       margin: 12px 0 18px;
+     }
+     .student-roster {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+       gap: 12px;
+       margin: 12px 0 18px;
+     }
+     .student-roster-section {
+       padding: 14px;
+       border: 1px solid #d8e5d8;
+       border-radius: 12px;
+       background: #fbfdf9;
+     }
+     .student-roster-section h4 { margin: 0 0 8px; color: var(--green); }
+     .student-roster-section ul { margin: 0; padding-left: 20px; }
+     .student-roster-section li { margin: 6px 0; overflow-wrap: anywhere; }
+     .student-roster-detail { display: block; color: var(--muted); font-size: .82rem; }
+
     .student-action-card {
       display: grid;
       grid-template-columns: minmax(150px, .8fr) minmax(180px, 1.2fr) auto;
@@ -827,8 +844,10 @@
         Imposta fino a che unità il gruppo può vedere.
       </p>
       <div id="group-editor-list"></div>
-      <h3 style="color: var(--green); margin: 24px 0 10px;">Studenti del gruppo</h3>
-      <form id="add-student-form" class="student-action-card">
+             <h3 style="color: var(--green); margin: 24px 0 10px;">Studenti del gruppo</h3>
+       <div id="group-student-roster" class="student-roster" aria-live="polite"></div>
+       <form id="add-student-form" class="student-action-card">
+
         <h4>Aggiungi studente</h4>
         <div class="form-group">
           <label for="new-student-name">Nome usato nelle lezioni</label>
@@ -838,11 +857,21 @@
           <label for="new-student-full-name">Nome completo</label>
           <input id="new-student-full-name" type="text" maxlength="120" placeholder="Nome e cognome" autocomplete="name" required>
         </div>
-        <div class="form-group">
-          <label for="new-student-email">Email Google dello studente</label>
-          <input id="new-student-email" type="email" maxlength="254" placeholder="nome@example.com" autocomplete="email" required>
-        </div>
-        <button type="submit" class="btn-secondary">Aggiungi</button>
+                 <div class="form-group">
+           <label for="new-student-email">Email Google dello studente</label>
+           <input id="new-student-email" type="email" maxlength="254" placeholder="nome@example.com" autocomplete="email" required>
+         </div>
+         <div class="form-group">
+           <label for="new-student-access-mode">Modalità iniziale</label>
+           <select id="new-student-access-mode" required>
+             <option value="all">Online e distanza</option>
+             <option value="online">Solo lezione online</option>
+             <option value="distance">Solo esercitazione a distanza</option>
+             <option value="individual">Solo autoapprendimento</option>
+           </select>
+         </div>
+         <button type="submit" class="btn-secondary">Aggiungi</button>
+
       </form>
       <div class="student-actions-grid">
         <form id="student-access-mode-form" class="student-action-card">
@@ -1126,8 +1155,11 @@
     const addStudentForm = document.getElementById("add-student-form");
     const newStudentName = document.getElementById("new-student-name");
     const newStudentFullName = document.getElementById("new-student-full-name");
-    const newStudentEmail = document.getElementById("new-student-email");
-    const studentAccessModeForm = document.getElementById("student-access-mode-form");
+         const newStudentEmail = document.getElementById("new-student-email");
+     const newStudentAccessMode = document.getElementById("new-student-access-mode");
+     const groupStudentRoster = document.getElementById("group-student-roster");
+     const studentAccessModeForm = document.getElementById("student-access-mode-form");
+
     const studentAccessModeStudentSelect = document.getElementById("student-access-mode-student");
     const studentAccessModeSelect = document.getElementById("student-access-mode");
     const deactivateStudentForm = document.getElementById("deactivate-student-form");
@@ -1607,15 +1639,19 @@
     }
 
     function buildTeacherEditor() {
-      groupEditorList.replaceChildren();
-      inactiveStudentsList.replaceChildren();
-      btnSaveGroups.classList.remove("hidden");
+             groupEditorList.replaceChildren();
+       inactiveStudentsList.replaceChildren();
+       groupStudentRoster.replaceChildren();
+       btnSaveGroups.classList.remove("hidden");
+
       document.getElementById("teacher-editor-title").textContent =
         `✏️ Gestione del gruppo ${groupLabel(currentGroup)}`;
 
-      const group = GROUPS[currentGroup];
-      if (!group) return;
-      if (!Array.isArray(group.studentiInattivi)) group.studentiInattivi = [];
+             const group = GROUPS[currentGroup];
+       if (!group) return;
+       if (!Array.isArray(group.studenti)) group.studenti = [];
+       if (!Array.isArray(group.studentiInattivi)) group.studentiInattivi = [];
+
 
       const sortedGroupIds = Object.keys(GROUPS).sort((a, b) => groupOptionLabel(a).localeCompare(groupOptionLabel(b), "it"));
       const emptyActiveGroups = sortedGroupIds.filter(id =>
@@ -1699,8 +1735,56 @@
       row.append(label, limitSelect, btnSaveGroups);
       groupEditorList.appendChild(row);
 
-             const activeStudents = [...group.studenti].sort((a, b) => a.nome.localeCompare(b.nome, "it"));
+                    const activeStudents = [...group.studenti].sort((a, b) => a.nome.localeCompare(b.nome, "it"));
+       const rosterGroups = [
+         {
+           title: "Attivi online",
+           students: activeStudents.filter(student => ["all", "online"].includes(getStudentAccessMode(student))),
+           detail: student => getStudentAccessMode(student) === "all" ? "Accesso online e a distanza" : "Solo lezione online"
+         },
+         {
+           title: "Attivi a distanza",
+           students: activeStudents.filter(student => getStudentAccessMode(student) === "distance"),
+           detail: () => "Solo esercitazione a distanza"
+         },
+         {
+           title: "Attivi in autoapprendimento",
+           students: activeStudents.filter(student => getStudentAccessMode(student) === "individual"),
+           detail: () => "Solo autoapprendimento"
+         },
+         {
+           title: "Disattivati con accesso limitato",
+           students: [...group.studentiInattivi].sort((a, b) => a.nome.localeCompare(b.nome, "it")),
+           detail: student => `Accesso fino all’unità ${student.unitNumber ?? group.unitNumber}`
+         }
+       ];
+       rosterGroups.forEach(section => {
+         const card = document.createElement("section");
+         card.className = "student-roster-section";
+         const heading = document.createElement("h4");
+         heading.textContent = `${section.title} (${section.students.length})`;
+         card.appendChild(heading);
+         if (!section.students.length) {
+           const empty = document.createElement("p");
+           empty.textContent = "Nessuno studente";
+           card.appendChild(empty);
+         } else {
+           const list = document.createElement("ul");
+           section.students.forEach(student => {
+             const item = document.createElement("li");
+             item.append(document.createTextNode(studentAdminLabel(student)));
+             const detail = document.createElement("span");
+             detail.className = "student-roster-detail";
+             detail.textContent = section.detail(student);
+             item.appendChild(detail);
+             list.appendChild(item);
+           });
+           card.appendChild(list);
+         }
+         groupStudentRoster.appendChild(card);
+       });
        studentAccessModeStudentSelect.replaceChildren(new Option(
+
          activeStudents.length ? "— Scegli uno studente —" : "Nessuno studente attivo",
          ""
        ));
@@ -1907,8 +1991,10 @@
         event.preventDefault();
         const name = newStudentName.value.trim();
         const fullName = newStudentFullName.value.trim();
-        const email = newStudentEmail.value.trim().toLowerCase();
-        if (!name || !fullName || !email) return;
+                 const email = newStudentEmail.value.trim().toLowerCase();
+         const accessMode = newStudentAccessMode.value;
+         if (!name || !fullName || !email || !["all", "online", "distance", "individual"].includes(accessMode)) return;
+
         if (group.attivo === false) {
           showMessage(editorMessage, "Riattiva il gruppo prima di aggiungere studenti.", "error");
           return;
@@ -1920,16 +2006,21 @@
           showMessage(editorMessage, "Esiste già uno studente con questo nome o questa email nel gruppo.", "error");
           return;
         }
-        group.studenti.push({ nome: name, nomeCompleto: fullName, email });
-        try {
-          await saveCurrentGroup();
-          addStudentForm.reset();
-          showMessage(editorMessage, `${name} aggiunto al gruppo.`, "success");
-          buildTeacherEditor();
-          populateGroups();
-        } catch (_) {
-          showMessage(editorMessage, "Errore: impossibile aggiungere lo studente.", "error");
-        }
+                 const newStudent = { nome: name, nomeCompleto: fullName, email };
+         if (accessMode !== "all") newStudent.modalitaAccesso = accessMode;
+         group.studenti.push(newStudent);
+         try {
+           await saveCurrentGroup();
+           addStudentForm.reset();
+           showMessage(editorMessage, `${name} aggiunto al gruppo.`, "success");
+           buildTeacherEditor();
+           populateGroups();
+         } catch (_) {
+           group.studenti = group.studenti.filter(student => student !== newStudent);
+           showMessage(editorMessage, "Errore: impossibile aggiungere lo studente.", "error");
+           buildTeacherEditor();
+         }
+
       };
 
       btnSaveGroups.onclick = async () => {
