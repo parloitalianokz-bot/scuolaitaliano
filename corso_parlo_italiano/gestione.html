@@ -22,6 +22,7 @@
     .status.error { background: #fbefed; color: #8a352f; }
     [hidden] { display: none !important; }
     .form-grid { display: grid; grid-template-columns: 2fr 1fr auto; gap: .8rem; align-items: end; margin-top: 1rem; }
+    .student-form-grid { grid-template-columns: 1.5fr 1.5fr 1.5fr auto; }
     label { display: block; margin-bottom: .35rem; color: #315744; font-weight: 700; }
     input, select, button { min-height: 44px; border: 1px solid #aab9ae; border-radius: .6rem; padding: .6rem .75rem; font: inherit; }
     input, select { width: 100%; background: #fff; color: #29352f; }
@@ -35,9 +36,10 @@
     th { color: #465d70; font-size: .9rem; }
     td small { display: block; margin-top: .2rem; color: #66796e; overflow-wrap: anywhere; }
     .back-link { display: inline-block; margin-top: .5rem; padding: .7rem 1rem; border-radius: 999px; text-decoration: none; }
-    @media (max-width: 680px) {
+    .help { margin: .6rem 0 0; color: #66796e; font-size: .92rem; }
+    @media (max-width: 760px) {
       main { padding-top: 1rem; }
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid, .student-form-grid { grid-template-columns: 1fr; }
       .form-grid button { width: 100%; }
       th, td { padding: .6rem .45rem; }
     }
@@ -48,13 +50,23 @@
     <header>
       <p class="eyebrow">Area amministratore</p>
       <h1>Studenti e gruppi</h1>
-      <p class="intro">Crea i gruppi del corso e assegna a ciascuno gli studenti già registrati.</p>
+      <p class="intro">Crea i gruppi del corso, controlla quelli attivi e assegna gli studenti.</p>
       <p id="status" class="status" role="status" aria-live="polite">Verifico l’accesso…</p>
       <button id="management-login" class="back-link" type="button" hidden>Accedi con Google</button>
       <a class="back-link" href="index.html">Torna all’accesso</a>
     </header>
 
     <div id="management" hidden>
+      <section aria-labelledby="groups-title">
+        <h2 id="groups-title">Gruppi attivi</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Gruppo</th><th>Unità disponibili</th><th>Studenti</th></tr></thead>
+            <tbody id="active-group-list"><tr><td colspan="3">Caricamento…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
       <section aria-labelledby="create-group-title">
         <h2 id="create-group-title">Crea un gruppo</h2>
         <form id="group-form" class="form-grid">
@@ -68,6 +80,27 @@
           </div>
           <button id="create-button" type="submit">Crea gruppo</button>
         </form>
+      </section>
+
+      <section aria-labelledby="add-student-title">
+        <h2 id="add-student-title">Aggiungi uno studente</h2>
+        <p>Con UID lo studente viene registrato e assegnato al gruppo selezionato. Se non hai ancora l’UID, lascia il campo vuoto per registrare una richiesta di attivazione legata all’email.</p>
+        <form id="add-student-form" class="form-grid student-form-grid">
+          <div>
+            <label for="student-email">Email</label>
+            <input id="student-email" type="email" required maxlength="320" autocomplete="email" placeholder="studente@example.com">
+          </div>
+          <div>
+            <label for="student-uid">UID (facoltativo)</label>
+            <input id="student-uid" maxlength="128" autocomplete="off" placeholder="UID Firebase">
+          </div>
+          <div>
+            <label for="student-group">Gruppo</label>
+            <select id="student-group" required></select>
+          </div>
+          <button id="add-student-button" type="submit">Aggiungi studente</button>
+        </form>
+        <p class="help">La richiesta senza UID viene salvata nel database; questa pagina non invia email automatiche.</p>
       </section>
 
       <section aria-labelledby="student-title">
@@ -102,8 +135,12 @@
     const loginButton = document.getElementById("management-login");
     const management = document.getElementById("management");
     const studentList = document.getElementById("student-list");
+    const activeGroupList = document.getElementById("active-group-list");
+    const studentGroupSelect = document.getElementById("student-group");
     const groupForm = document.getElementById("group-form");
+    const addStudentForm = document.getElementById("add-student-form");
     const createButton = document.getElementById("create-button");
+    const addStudentButton = document.getElementById("add-student-button");
     let database;
 
     function setStatus(message, isError = false) {
@@ -115,6 +152,38 @@
       return group?.impostazioni?.nome || groupId;
     }
 
+    function isActiveGroup(group) {
+      return Boolean(group && typeof group === "object" && group.attivo !== false && group.impostazioni?.attivo !== false);
+    }
+
+    function renderGroups(groups) {
+      const entries = Object.entries(groups).filter(([, group]) => isActiveGroup(group))
+        .sort((a, b) => getGroupName(a[0], a[1]).localeCompare(getGroupName(b[0], b[1]), "it"));
+      activeGroupList.replaceChildren();
+      studentGroupSelect.replaceChildren(new Option("Seleziona un gruppo", ""));
+      entries.forEach(([groupId, group]) => {
+        const row = document.createElement("tr");
+        const nameCell = document.createElement("td");
+        nameCell.textContent = getGroupName(groupId, group);
+        const unitsCell = document.createElement("td");
+        unitsCell.textContent = Number.isInteger(group.impostazioni?.massimaUnita) ? String(group.impostazioni.massimaUnita) : "—";
+        const countCell = document.createElement("td");
+        countCell.textContent = String(Object.values(group.studenti || {}).filter(Boolean).length);
+        row.append(nameCell, unitsCell, countCell);
+        activeGroupList.append(row);
+        studentGroupSelect.add(new Option(getGroupName(groupId, group), groupId));
+      });
+      if (!entries.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 3;
+        cell.textContent = "Non ci sono gruppi attivi.";
+        row.append(cell);
+        activeGroupList.append(row);
+      }
+      return entries;
+    }
+
     async function loadManagementData() {
       const [groupsSnapshot, studentsSnapshot] = await Promise.all([
         database.ref("gruppi").once("value"),
@@ -122,12 +191,12 @@
       ]);
       const groups = groupsSnapshot.val() || {};
       const students = studentsSnapshot.val() || {};
-      renderStudents(groups, students);
+      const activeGroups = renderGroups(groups);
+      renderStudents(activeGroups, students);
       return groups;
     }
 
-    function renderStudents(groups, allProfiles) {
-      const groupEntries = Object.entries(groups).filter(([, group]) => group && typeof group === "object");
+    function renderStudents(groupEntries, allProfiles) {
       const studentEntries = Object.entries(allProfiles)
         .filter(([, profile]) => profile && profile.ruolo === "studente")
         .sort(([, a], [, b]) => String(a.email || "").localeCompare(String(b.email || ""), "it"));
@@ -155,9 +224,7 @@
         const select = document.createElement("select");
         select.setAttribute("aria-label", `Gruppo per ${profile.email || "studente"}`);
         select.add(new Option("Nessun gruppo", ""));
-        groupEntries
-          .sort((a, b) => getGroupName(a[0], a[1]).localeCompare(getGroupName(b[0], b[1]), "it"))
-          .forEach(([groupId, group]) => select.add(new Option(getGroupName(groupId, group), groupId)));
+        groupEntries.forEach(([groupId, group]) => select.add(new Option(getGroupName(groupId, group), groupId)));
         select.value = profile.gruppo || "";
         groupCell.append(select);
 
@@ -211,6 +278,62 @@
       }
     });
 
+    addStudentForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = document.getElementById("student-email").value.trim().toLowerCase();
+      const uid = document.getElementById("student-uid").value.trim();
+      const groupId = studentGroupSelect.value;
+      if (!email || !groupId) {
+        setStatus("Inserisci un’email valida e seleziona un gruppo attivo.", true);
+        return;
+      }
+
+      addStudentButton.disabled = true;
+      try {
+        if (!uid) {
+          const requestRef = database.ref("richiesteAttivazione").push();
+          await requestRef.set({ email, gruppo: groupId, stato: "in_attesa", creataIl: Date.now() });
+          addStudentForm.reset();
+          setStatus(`Richiesta di attivazione registrata per ${email}.`);
+          return;
+        }
+
+        const profileRef = database.ref(`accessi/${uid}`);
+        const profileSnapshot = await profileRef.once("value");
+        const existing = profileSnapshot.val() || {};
+        if (existing.email && String(existing.email).trim().toLowerCase() !== email) {
+          throw new Error("L’UID indicato è già associato a un’altra email.");
+        }
+        const emailSnapshot = await database.ref("accessi").once("value");
+        const duplicate = Object.entries(emailSnapshot.val() || {}).find(([otherUid, profile]) =>
+          otherUid !== uid && profile?.email && String(profile.email).trim().toLowerCase() === email
+        );
+        if (duplicate) throw new Error("Questa email è già associata a un altro UID nel database.");
+
+        const oldGroup = existing.gruppo;
+        const updates = {};
+        updates[`accessi/${uid}`] = {
+          ...existing,
+          ruolo: "studente",
+          attivo: true,
+          email,
+          modalita: "online",
+          gruppo: groupId,
+          limiteBloccato: null
+        };
+        if (oldGroup && oldGroup !== groupId) updates[`gruppi/${oldGroup}/studenti/${uid}`] = null;
+        updates[`gruppi/${groupId}/studenti/${uid}`] = true;
+        await database.ref().update(updates);
+        addStudentForm.reset();
+        setStatus(`Studente ${email} aggiunto al gruppo.`);
+        await loadManagementData();
+      } catch (error) {
+        setStatus(`Non è stato possibile aggiungere lo studente. ${error.message || "Controlla le regole Firebase."}`, true);
+      } finally {
+        addStudentButton.disabled = false;
+      }
+    });
+
     try {
       firebase.initializeApp(firebaseConfig);
       const auth = firebase.auth();
@@ -229,31 +352,31 @@
       });
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(() => {
         auth.onAuthStateChanged(async (user) => {
-        management.hidden = true;
-        loginButton.hidden = Boolean(user);
-        if (!user) {
-          setStatus("Questa pagina non ha una sessione attiva. Accedi con l’account Google amministratore.", true);
-          return;
-        }
-        const isGoogle = user.providerData?.some((provider) => provider.providerId === "google.com");
-        if (!isGoogle || !user.email || !user.emailVerified) {
-          setStatus("Serve un account Google verificato.", true);
-          return;
-        }
-        try {
-          const adminSnapshot = await database.ref(`amministratori/${user.uid}`).once("value");
-          const admin = adminSnapshot.val();
-          const email = user.email.trim().toLowerCase();
-          if (admin?.attivo !== true || (admin.email && String(admin.email).trim().toLowerCase() !== email)) {
-            setStatus("Account non autorizzato alla gestione amministrativa.", true);
+          management.hidden = true;
+          loginButton.hidden = Boolean(user);
+          if (!user) {
+            setStatus("Questa pagina non ha una sessione attiva. Accedi con l’account Google amministratore.", true);
             return;
           }
-          await loadManagementData();
-          management.hidden = false;
-          setStatus(`Accesso amministratore verificato: ${email}`);
-        } catch (error) {
-          setStatus(`Impossibile caricare i dati. Verifica le regole del Realtime Database. ${error.message || ""}`, true);
-        }
+          const isGoogle = user.providerData?.some((provider) => provider.providerId === "google.com");
+          if (!isGoogle || !user.email || !user.emailVerified) {
+            setStatus("Serve un account Google verificato.", true);
+            return;
+          }
+          try {
+            const adminSnapshot = await database.ref(`amministratori/${user.uid}`).once("value");
+            const admin = adminSnapshot.val();
+            const email = user.email.trim().toLowerCase();
+            if (admin?.attivo !== true || (admin.email && String(admin.email).trim().toLowerCase() !== email)) {
+              setStatus("Account non autorizzato alla gestione amministrativa.", true);
+              return;
+            }
+            await loadManagementData();
+            management.hidden = false;
+            setStatus(`Accesso amministratore verificato: ${email}`);
+          } catch (error) {
+            setStatus(`Impossibile caricare i dati. Verifica le regole del Realtime Database. ${error.message || ""}`, true);
+          }
         });
       }).catch(() => {
         setStatus("Impossibile ripristinare la sessione Firebase. Accedi di nuovo con Google.", true);
