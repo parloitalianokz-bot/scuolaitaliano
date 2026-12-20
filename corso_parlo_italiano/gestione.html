@@ -107,6 +107,17 @@
         <p class="help">La richiesta senza UID viene salvata nel database; questa pagina non invia email automatiche.</p>
       </section>
 
+      <section aria-labelledby="pending-title">
+        <h2 id="pending-title">Richieste di attivazione in attesa</h2>
+        <p>Quando lo studente ha effettuato il primo accesso, inserisci qui il suo UID Firebase per attivare l’account e assegnarlo al gruppo richiesto.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Studente</th><th>Gruppo richiesto</th><th>UID Firebase</th><th>Azione</th></tr></thead>
+            <tbody id="pending-request-list"><tr><td colspan="4">Caricamento…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
       <section aria-labelledby="student-title">
         <h2 id="student-title">Associa studenti ai gruppi</h2>
         <p>Qui compaiono gli account studente già registrati nel database del corso.</p>
@@ -140,6 +151,7 @@
     const management = document.getElementById("management");
     const studentList = document.getElementById("student-list");
     const activeGroupList = document.getElementById("active-group-list");
+    const pendingRequestList = document.getElementById("pending-request-list");
     const studentGroupSelect = document.getElementById("student-group");
     const groupForm = document.getElementById("group-form");
     const addStudentForm = document.getElementById("add-student-form");
@@ -189,15 +201,130 @@
     }
 
     async function loadManagementData() {
-      const [groupsSnapshot, studentsSnapshot] = await Promise.all([
+      const [groupsSnapshot, studentsSnapshot, requestsSnapshot] = await Promise.all([
         database.ref("gruppi").once("value"),
-        database.ref("accessi").once("value")
+        database.ref("accessi").once("value"),
+        database.ref("richiesteAttivazione").once("value")
       ]);
       const groups = groupsSnapshot.val() || {};
       const students = studentsSnapshot.val() || {};
+      const requests = requestsSnapshot.val() || {};
       const activeGroups = renderGroups(groups);
+      renderPendingRequests(requests, groups, activeGroups);
       renderStudents(activeGroups, students);
       return groups;
+    }
+
+    function renderPendingRequests(requests, groups, activeGroups) {
+      const activeGroupIds = new Set(activeGroups.map(([groupId]) => groupId));
+      const entries = Object.entries(requests)
+        .filter(([, request]) => request && request.stato === "in_attesa")
+        .sort(([, a], [, b]) => Number(a.creataIl || 0) - Number(b.creataIl || 0));
+
+      pendingRequestList.replaceChildren();
+      if (!entries.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 4;
+        cell.textContent = "Non ci sono richieste di attivazione in attesa.";
+        row.append(cell);
+        pendingRequestList.append(row);
+        return;
+      }
+
+      entries.forEach(([requestId, request]) => {
+        const row = document.createElement("tr");
+        const identityCell = document.createElement("td");
+        identityCell.textContent = request.nome || "Studente";
+        const email = document.createElement("small");
+        email.textContent = request.email || "Email non disponibile";
+        identityCell.append(email);
+
+        const groupCell = document.createElement("td");
+        groupCell.textContent = getGroupName(request.gruppo, groups[request.gruppo]);
+        const groupIsActive = activeGroupIds.has(request.gruppo);
+        if (!groupIsActive) {
+          const note = document.createElement("small");
+          note.textContent = "Gruppo non attivo: riattivalo o aggiorna la richiesta.";
+          groupCell.append(note);
+        }
+
+        const uidCell = document.createElement("td");
+        const uidInput = document.createElement("input");
+        uidInput.type = "text";
+        uidInput.maxLength = 128;
+        uidInput.autocomplete = "off";
+        uidInput.placeholder = "UID Firebase";
+        uidInput.setAttribute("aria-label", `UID Firebase per ${request.email || request.nome || "studente"}`);
+        uidCell.append(uidInput);
+
+        const actionCell = document.createElement("td");
+        const approveButton = document.createElement("button");
+        approveButton.type = "button";
+        approveButton.textContent = "Attiva e assegna";
+        approveButton.disabled = !groupIsActive;
+        approveButton.addEventListener("click", async () => {
+          const uid = uidInput.value.trim();
+          if (!/^[A-Za-z0-9_-]{1,128}$/.test(uid)) {
+            setStatus("Inserisci un UID Firebase valido (massimo 128 caratteri, lettere, numeri, trattino o underscore).", true);
+            uidInput.focus();
+            return;
+          }
+
+          approveButton.disabled = true;
+          try {
+            const [requestSnapshot, profileSnapshot, studentsSnapshot] = await Promise.all([
+              database.ref(`richiesteAttivazione/${requestId}`).once("value"),
+              database.ref(`accessi/${uid}`).once("value"),
+              database.ref("accessi").once("value")
+            ]);
+            const currentRequest = requestSnapshot.val();
+            if (!currentRequest || currentRequest.stato !== "in_attesa") {
+              throw new Error("La richiesta non è più in attesa di approvazione. Aggiorna la pagina.");
+            }
+            if (!activeGroupIds.has(currentRequest.gruppo)) {
+              throw new Error("Il gruppo richiesto non è attivo.");
+            }
+
+            const existing = profileSnapshot.val() || {};
+            const email = String(currentRequest.email || "").trim().toLowerCase();
+            if (!email) throw new Error("La richiesta non contiene un’email valida.");
+            if (existing.email && String(existing.email).trim().toLowerCase() !== email) {
+              throw new Error("Questo UID è già associato a un’altra email.");
+            }
+            const duplicate = Object.entries(studentsSnapshot.val() || {}).find(([otherUid, profile]) =>
+              otherUid !== uid && profile?.email && String(profile.email).trim().toLowerCase() === email
+            );
+            if (duplicate) throw new Error("Questa email è già associata a un altro UID nel database.");
+
+            const updates = {};
+            updates[`accessi/${uid}`] = {
+              ...existing,
+              ruolo: "studente",
+              attivo: true,
+              nome: currentRequest.nome || existing.nome || email,
+              email,
+              modalita: "online",
+              gruppo: currentRequest.gruppo,
+              limiteBloccato: null
+            };
+            if (existing.gruppo && existing.gruppo !== currentRequest.gruppo) {
+              updates[`gruppi/${existing.gruppo}/studenti/${uid}`] = null;
+            }
+            updates[`gruppi/${currentRequest.gruppo}/studenti/${uid}`] = true;
+            updates[`richiesteAttivazione/${requestId}`] = null;
+            await database.ref().update(updates);
+            setStatus(`Account attivato per ${email} e associato al gruppo.`);
+            await loadManagementData();
+          } catch (error) {
+            setStatus(`Non è stato possibile attivare la richiesta. ${error.message || "Controlla le regole Firebase."}`, true);
+            approveButton.disabled = false;
+          }
+        });
+        actionCell.append(approveButton);
+        row.append(identityCell, groupCell, uidCell, actionCell);
+        pendingRequestList.append(row);
+      });
     }
 
     function renderStudents(groupEntries, allProfiles) {
