@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bacheca insegnanti del corso Parlo Italiano: gruppi e lezioni assegnati.">
+  <meta name="description" content="Bacheca insegnanti del corso Parlo Italiano: gruppi e lezioni disponibili.">
   <meta name="theme-color" content="#315744">
   <title>Bacheca insegnante — Parlo Italiano</title>
   <style>
@@ -73,7 +73,7 @@
         <div class="select-wrap">
           <select id="group-select" aria-describedby="group-help"></select>
         </div>
-        <p id="group-help" class="hint">Sono mostrati solo i gruppi associati al tuo profilo docente.</p>
+        <p id="group-help" class="hint">Scegli il gruppo attivo per consultare la lezione e il limite di unità disponibile.</p>
       </div>
 
       <section class="panel" aria-labelledby="lessons-title">
@@ -194,15 +194,17 @@
           return;
         }
 
-        const assigned = Object.entries(profile.gruppi || {}).filter(([, enabled]) => enabled === true);
-        const snapshots = await Promise.all(assigned.map(([id]) => database.ref(`gruppi/${id}/impostazioni`).once("value")));
-        authorizedGroups = assigned.map(([id], index) => {
+        // Nel flusso attuale i gruppi non sono assegnati ai docenti: il gruppo attivo è test.
+        const groupIds = ["test"];
+        const snapshots = await Promise.all(groupIds.map(id => database.ref(`gruppi/${id}/impostazioni`).once("value")));
+        authorizedGroups = groupIds.map((id, index) => {
           const settings = snapshots[index].val() || {};
           return { id, name: settings.nome || id, maxUnit: Number(settings.massimaUnita) };
-        }).sort((a, b) => a.name.localeCompare(b.name, "it"));
+        }).filter(group => group.name && Number.isFinite(group.maxUnit))
+          .sort((a, b) => a.name.localeCompare(b.name, "it"));
 
         if (!authorizedGroups.length) {
-          setStatus("Il tuo profilo non è ancora associato a gruppi. Contatta l’amministratore.", true);
+          setStatus("Non trovo gruppi attivi da mostrare. Verifica che il gruppo test sia configurato.", true);
           return;
         }
         groupSelect.replaceChildren(...authorizedGroups.map(group => new Option(group.name, group.id)));
@@ -211,7 +213,7 @@
         statusBox.hidden = true;
         showLessons(groupSelect.value);
       } catch (error) {
-        setStatus(`Impossibile caricare i gruppi assegnati. Verifica le regole del Realtime Database. ${error.message || ""}`, true);
+        setStatus(`Impossibile caricare le impostazioni del gruppo. Verifica le regole del Realtime Database. ${error.message || ""}`, true);
       }
     }
 
