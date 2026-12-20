@@ -22,7 +22,7 @@
     .status.error { background: #fbefed; color: #8a352f; }
     [hidden] { display: none !important; }
     .form-grid { display: grid; grid-template-columns: 2fr 1fr auto; gap: .8rem; align-items: end; margin-top: 1rem; }
-    .student-form-grid { grid-template-columns: 1.5fr 1.5fr 1.5fr auto; }
+    .student-form-grid { grid-template-columns: 1.2fr 1.5fr 1.2fr 1.5fr auto; }
     label { display: block; margin-bottom: .35rem; color: #315744; font-weight: 700; }
     input, select, button { min-height: 44px; border: 1px solid #aab9ae; border-radius: .6rem; padding: .6rem .75rem; font: inherit; }
     input, select { width: 100%; background: #fff; color: #29352f; }
@@ -84,8 +84,12 @@
 
       <section aria-labelledby="add-student-title">
         <h2 id="add-student-title">Aggiungi uno studente</h2>
-        <p>Con UID lo studente viene registrato e assegnato al gruppo selezionato. Se non hai ancora l’UID, lascia il campo vuoto per registrare una richiesta di attivazione legata all’email.</p>
+        <p>Inserisci il nome e l’email dello studente. Se non hai ancora l’UID, lascia il campo vuoto per registrare una richiesta di attivazione legata all’email; potrai aggiungere l’UID dopo il primo accesso.</p>
         <form id="add-student-form" class="form-grid student-form-grid">
+          <div>
+            <label for="student-name">Nome</label>
+            <input id="student-name" required maxlength="100" autocomplete="name" placeholder="Nome dello studente">
+          </div>
           <div>
             <label for="student-email">Email</label>
             <input id="student-email" type="email" required maxlength="320" autocomplete="email" placeholder="studente@example.com">
@@ -280,11 +284,12 @@
 
     addStudentForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      const name = document.getElementById("student-name").value.trim();
       const email = document.getElementById("student-email").value.trim().toLowerCase();
       const uid = document.getElementById("student-uid").value.trim();
       const groupId = studentGroupSelect.value;
-      if (!email || !groupId) {
-        setStatus("Inserisci un’email valida e seleziona un gruppo attivo.", true);
+      if (!name || !email || !groupId) {
+        setStatus("Inserisci il nome, un’email valida e seleziona un gruppo attivo.", true);
         return;
       }
 
@@ -292,7 +297,7 @@
       try {
         if (!uid) {
           const requestRef = database.ref("richiesteAttivazione").push();
-          await requestRef.set({ email, gruppo: groupId, stato: "in_attesa", creataIl: Date.now() });
+          await requestRef.set({ nome: name, email, gruppo: groupId, stato: "in_attesa", creataIl: Date.now() });
           addStudentForm.reset();
           setStatus(`Richiesta di attivazione registrata per ${email}.`);
           return;
@@ -316,6 +321,7 @@
           ...existing,
           ruolo: "studente",
           attivo: true,
+          nome: name,
           email,
           modalita: "online",
           gruppo: groupId,
