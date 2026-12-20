@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bacheca insegnanti del corso Parlo Italiano: gruppi e lezioni assegnati.">
+  <meta name="theme-color" content="#315744">
+  <title>Bacheca insegnante — Parlo Italiano</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #29352f; background: #f5f7f4; font-synthesis: none; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 50% 0, #fff 0, #f5f7f4 65%); }
+    main { width: min(100% - 2rem, 960px); margin: 0 auto; padding: 2rem 0 4rem; }
+    .panel { margin-bottom: 1.25rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #dce5de; border-radius: 1.2rem; background: #fff; box-shadow: 0 12px 32px #2944370d; }
+    .eyebrow { margin: 0 0 .45rem; color: #66796e; font-size: .85rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; color: #315744; }
+    h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+    h2 { font-size: 1.5rem; }
+    p { line-height: 1.6; }
+    .intro { margin: .5rem 0 0; color: #596b61; }
+    .status { margin: 1.1rem 0 0; padding: .85rem 1rem; border-radius: .75rem; background: #eef3f6; color: #40576a; line-height: 1.5; }
+    .status.error { background: #fbefed; color: #8a352f; }
+    [hidden] { display: none !important; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .back-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid #315744; border-radius: 999px; background: #fff; color: #315744; font: inherit; font-weight: 700; text-decoration: none; }
+    .back-link:hover { background: #edf3ee; }
+    label { display: block; margin-bottom: .5rem; color: #315744; font-weight: 750; }
+    .select-wrap { position: relative; margin-top: 1.25rem; }
+    select { width: 100%; min-height: 58px; appearance: none; padding: .85rem 3rem .85rem 1rem; border: 1px solid #aab9ae; border-radius: .85rem; background: #fbfcfa; color: #29352f; font: inherit; font-size: 1.05rem; font-weight: 650; box-shadow: 0 4px 14px #2944370a; }
+    .select-wrap::after { position: absolute; right: 1.15rem; top: 50%; width: .65rem; height: .65rem; border-right: 2px solid #315744; border-bottom: 2px solid #315744; content: ""; pointer-events: none; transform: translateY(-70%) rotate(45deg); }
+    :focus-visible { outline: 3px solid #b96860; outline-offset: 3px; }
+    .hint { margin: .55rem 0 0; color: #66796e; font-size: .92rem; }
+    .lesson-card { overflow: hidden; border: 1px solid #cbdacf; border-radius: 1.1rem; background: linear-gradient(135deg, #f4f8f4, #fff 65%); box-shadow: 0 12px 30px #29443712; }
+    .lesson-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: clamp(1.2rem, 4vw, 1.8rem); }
+    .lesson-label { display: inline-flex; margin-bottom: .75rem; padding: .35rem .7rem; border-radius: 999px; background: #e3eee5; color: #315744; font-size: .82rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .lesson-card h3 { font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    .lesson-card .description { margin-top: .45rem; color: #596b61; }
+    .unit-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .75fr); align-items: end; gap: 1rem; padding: 1.2rem clamp(1.2rem, 4vw, 1.8rem); border-top: 1px solid #dce5de; background: #fff; }
+    .unit-box label { margin-bottom: .45rem; }
+    .unit-note { margin: 0 0 .8rem; color: #66796e; font-size: .9rem; }
+    .open-link { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .75rem 1.1rem; border: 1px solid #1f5c3f; border-radius: .8rem; background: #1f5c3f; color: #fff; font: inherit; font-weight: 750; text-align: center; text-decoration: none; transition: background .2s ease, transform .15s ease; }
+    .open-link:hover { transform: translateY(-1px); background: #174730; }
+    .empty { padding: 1rem; border: 1px dashed #b8c8bb; border-radius: .8rem; color: #596b61; }
+    @media (max-width: 620px) {
+      main { padding-top: 1rem; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .unit-box { grid-template-columns: 1fr; }
+      .open-link { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="panel">
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow">Area insegnante</p>
+          <h1>La tua bacheca</h1>
+          <p class="intro">Scegli un gruppo per vedere le lezioni e le unità a cui ha accesso.</p>
+        </div>
+        <a class="back-link" href="index.html">Torna all’accesso</a>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Verifico l’accesso…</p>
+    </header>
+
+    <section id="teacher-content" hidden>
+      <div class="panel">
+        <label for="group-select">Gruppo</label>
+        <div class="select-wrap">
+          <select id="group-select" aria-describedby="group-help"></select>
+        </div>
+        <p id="group-help" class="hint">Sono mostrati solo i gruppi associati al tuo profilo docente.</p>
+      </div>
+
+      <section class="panel" aria-labelledby="lessons-title">
+        <p class="eyebrow">Programma del gruppo</p>
+        <h2 id="lessons-title">Lezioni disponibili</h2>
+        <div id="lesson-list" style="margin-top:1rem"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "mio API segreto",
+      authDomain: "corso-parlo-italiano.firebaseapp.com",
+      databaseURL: "https://corso-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "corso-parlo-italiano",
+      storageBucket: "corso-parlo-italiano.firebasestorage.app",
+      messagingSenderId: "221262867469",
+      appId: "1:221262867469:web:8a6c84045fafeabcc03944",
+      measurementId: "G-XFKLHY10TF"
+    };
+
+    const statusBox = document.getElementById("status");
+    const content = document.getElementById("teacher-content");
+    const groupSelect = document.getElementById("group-select");
+    const lessonList = document.getElementById("lesson-list");
+    let auth;
+    let database;
+    let authorizedGroups = [];
+
+    function setStatus(message, isError = false) {
+      statusBox.textContent = message;
+      statusBox.classList.toggle("error", isError);
+      statusBox.hidden = !message;
+    }
+
+    function showLessons(groupId) {
+      lessonList.replaceChildren();
+      const group = authorizedGroups.find(item => item.id === groupId);
+      if (!group) return;
+
+      const card = document.createElement("article");
+      card.className = "lesson-card";
+      const top = document.createElement("div");
+      top.className = "lesson-top";
+      const titleWrap = document.createElement("div");
+      const badge = document.createElement("span");
+      badge.className = "lesson-label";
+      badge.textContent = "Lezione disponibile";
+      const title = document.createElement("h3");
+      title.textContent = "Tappa 1 · Benvenuti a Milano!";
+      const description = document.createElement("p");
+      description.className = "description";
+      description.textContent = `Percorso assegnato al gruppo ${group.name}.`;
+      titleWrap.append(badge, title, description);
+      top.append(titleWrap);
+
+      const unitBox = document.createElement("div");
+      unitBox.className = "unit-box";
+      const selection = document.createElement("div");
+      const label = document.createElement("label");
+      const unitSelect = document.createElement("select");
+      const selectId = `unit-select-${group.id.replace(/[^A-Za-z0-9_-]/g, "-")}`;
+      label.htmlFor = selectId;
+      label.textContent = "Unità del gruppo";
+      unitSelect.id = selectId;
+      unitSelect.setAttribute("aria-describedby", `${selectId}-note`);
+      const maxUnit = Number.isInteger(group.maxUnit) && group.maxUnit > 0 ? group.maxUnit : 0;
+      const note = document.createElement("p");
+      note.id = `${selectId}-note`;
+      note.className = "unit-note";
+      if (maxUnit > 0) {
+        for (let unit = maxUnit; unit >= 1; unit -= 1) {
+          unitSelect.add(new Option(`Unità ${unit}${unit === maxUnit ? " · ultima disponibile" : ""}`, String(unit)));
+        }
+        unitSelect.value = String(maxUnit);
+        note.textContent = `Apertura predefinita sull’ultima unità consentita: ${maxUnit}.`;
+      } else {
+        unitSelect.add(new Option("Nessuna unità disponibile", ""));
+        unitSelect.disabled = true;
+        note.textContent = "Il gruppo non ha ancora unità abilitate. Chiedi all’amministratore di aggiornare il limite.";
+      }
+      selection.append(label, unitSelect, note);
+
+      const openLink = document.createElement("a");
+      openLink.className = "open-link";
+      openLink.href = maxUnit > 0 ? `Tappa_1/a1.html?unita=${maxUnit}` : "#";
+      openLink.textContent = "Apri Tappa 1 · Benvenuti a Milano!";
+      if (maxUnit === 0) {
+        openLink.setAttribute("aria-disabled", "true");
+        openLink.style.opacity = ".55";
+        openLink.style.pointerEvents = "none";
+      }
+      unitSelect.addEventListener("change", () => {
+        if (unitSelect.value) openLink.href = `Tappa_1/a1.html?unita=${encodeURIComponent(unitSelect.value)}`;
+      });
+
+      unitBox.append(selection, openLink);
+      card.append(top, unitBox);
+      lessonList.append(card);
+    }
+
+    async function loadTeacher(user) {
+      if (!user || !user.email || !user.emailVerified || !user.providerData?.some(item => item.providerId === "google.com")) {
+        setStatus("Accedi con un account Google verificato.", true);
+        return;
+      }
+      try {
+        const profileSnapshot = await database.ref(`insegnanti/${user.uid}`).once("value");
+        const profile = profileSnapshot.val();
+        const email = user.email.trim().toLowerCase();
+        if (profile?.attivo !== true || (profile.email && String(profile.email).trim().toLowerCase() !== email)) {
+          setStatus("Questo account non è autorizzato all’area insegnante.", true);
+          return;
+        }
+
+        const assigned = Object.entries(profile.gruppi || {}).filter(([, enabled]) => enabled === true);
+        const snapshots = await Promise.all(assigned.map(([id]) => database.ref(`gruppi/${id}/impostazioni`).once("value")));
+        authorizedGroups = assigned.map(([id], index) => {
+          const settings = snapshots[index].val() || {};
+          return { id, name: settings.nome || id, maxUnit: Number(settings.massimaUnita) };
+        }).sort((a, b) => a.name.localeCompare(b.name, "it"));
+
+        if (!authorizedGroups.length) {
+          setStatus("Il tuo profilo non è ancora associato a gruppi. Contatta l’amministratore.", true);
+          return;
+        }
+        groupSelect.replaceChildren(...authorizedGroups.map(group => new Option(group.name, group.id)));
+        groupSelect.addEventListener("change", () => showLessons(groupSelect.value));
+        content.hidden = false;
+        statusBox.hidden = true;
+        showLessons(groupSelect.value);
+      } catch (error) {
+        setStatus(`Impossibile caricare i gruppi assegnati. Verifica le regole del Realtime Database. ${error.message || ""}`, true);
+      }
+    }
+
+    try {
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      database = firebase.database();
+      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(() => {
+        auth.onAuthStateChanged(user => {
+          content.hidden = true;
+          if (!user) {
+            setStatus("Non c’è una sessione attiva. Torna all’accesso e accedi con Google.", true);
+            return;
+          }
+          loadTeacher(user);
+        }, () => setStatus("Impossibile controllare la sessione Firebase. Ricarica la pagina.", true));
+      }).catch(() => setStatus("Impossibile ripristinare la sessione Firebase. Accedi di nuovo.", true));
+    } catch (_) {
+      setStatus("Impossibile inizializzare Firebase. Controlla la configurazione del progetto.", true);
+    }
+  </script>
+</body>
+</html>

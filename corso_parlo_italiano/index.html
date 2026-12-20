@@ -63,7 +63,7 @@
     .ru-title { color: var(--muted); font-size: 1.05rem; }
     .subtitle { gap: 4px; font-size: 1rem; line-height: 1.5; }
     .subtitle .ru { color: var(--muted); font-size: .92rem; }
-    .login-button, .course-link, .admin-link, .logout-button {
+    .login-button, .course-link, .teacher-link, .admin-link, .logout-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -78,8 +78,8 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .login-button, .course-link, .admin-link { width: 100%; background: var(--green); color: #fff; transition: background .2s ease, transform .15s ease; }
-    .login-button:hover:not(:disabled), .course-link:hover, .admin-link:hover { transform: translateY(-1px); background: var(--green-hover); }
+    .login-button, .course-link, .teacher-link, .admin-link { width: 100%; background: var(--green); color: #fff; transition: background .2s ease, transform .15s ease; }
+    .login-button:hover:not(:disabled), .course-link:hover, .teacher-link:hover, .admin-link:hover { transform: translateY(-1px); background: var(--green-hover); }
     .login-button:active { transform: translateY(0); }
     .login-button:disabled { cursor: wait; opacity: .6; }
     .login-button { justify-content: flex-start; padding: 15px 20px; text-align: left; }
@@ -89,7 +89,7 @@
     .btn-text strong { font-size: .98rem; font-weight: 650; }
     .btn-text span { font-size: .8rem; font-weight: 400; opacity: .86; }
     .course-link { margin-top: 1rem; }
-    .admin-link { margin-top: .75rem; }
+    .teacher-link, .admin-link { margin-top: .75rem; }
     .logout-button { width: 100%; margin-top: .75rem; background: #fff; color: var(--green); }
     .logout-button:hover { background: #edf3ee; }
     button:focus-visible, a:focus-visible { outline: 3px solid #b96860; outline-offset: 3px; }
@@ -155,7 +155,8 @@
           <strong id="welcome"></strong>
           <p id="account-email"></p>
         </div>
-        <a class="course-link" href="Tappa_1/a1.html">Vai al corso · Перейти к курсу</a>
+        <a id="course-link" class="course-link" href="Tappa_1/a1.html" hidden>Vai al corso · Перейти к курсу</a>
+        <a id="teacher-link" class="teacher-link" href="bacheca_docente.html" hidden>Bacheca insegnante · Gruppi e lezioni</a>
         <a id="admin-link" class="admin-link" href="gestione.html" hidden>Gestione studenti e gruppi</a>
         <button id="logout-button" class="logout-button" type="button">Esci · Выйти</button>
       </div>
@@ -189,6 +190,8 @@
     const signedInPanel = document.getElementById("signed-in");
     const welcome = document.getElementById("welcome");
     const accountEmail = document.getElementById("account-email");
+    const courseLink = document.getElementById("course-link");
+    const teacherLink = document.getElementById("teacher-link");
     const adminLink = document.getElementById("admin-link");
     let auth;
     let database;
@@ -230,20 +233,17 @@
         const teacher = teacherSnapshot.val();
         const admin = adminSnapshot.val();
         const email = user.email.trim().toLowerCase();
-        let role = "";
         const isAdmin = admin?.attivo === true && (!admin.email || String(admin.email).trim().toLowerCase() === email);
+        const isTeacher = teacher?.attivo === true && (!teacher.email || String(teacher.email).trim().toLowerCase() === email);
+        const isStudent = student?.ruolo === "studente" && student.email?.trim().toLowerCase() === email;
+        const roles = [];
+        if (isAdmin) roles.push("Amministratore · Администратор");
+        if (isTeacher) roles.push("Insegnante · Преподаватель");
+        if (isStudent) roles.push(student.attivo === false
+          ? "Studente · accesso limitato · Ученик · ограниченный доступ"
+          : "Studente · Ученик");
 
-        if (isAdmin) {
-          role = "Amministratore · Администратор";
-        } else if (teacher?.attivo === true && (!teacher.email || String(teacher.email).trim().toLowerCase() === email)) {
-          role = "Insegnante · Преподаватель";
-        } else if (student?.ruolo === "studente" && student.email?.trim().toLowerCase() === email) {
-          role = student.attivo === false
-            ? "Studente · accesso limitato · Ученик · ограниченный доступ"
-            : "Studente · Ученик";
-        }
-
-        if (!role) {
+        if (!roles.length) {
           await auth.signOut();
           showSignedOut("Account non registrato o non autorizzato per questo corso. Contatta l’insegnante. · Аккаунт не зарегистрирован или не имеет доступа к курсу. Обратись к преподавателю.");
           return;
@@ -251,8 +251,10 @@
 
         loginButton.hidden = true;
         signedInPanel.hidden = false;
-        welcome.textContent = role;
+        welcome.textContent = roles.join(" · ");
         accountEmail.textContent = email;
+        courseLink.hidden = !isStudent;
+        teacherLink.hidden = !isTeacher;
         adminLink.hidden = !isAdmin;
         setStatus("Accesso verificato. · Доступ подтверждён.");
       } catch (error) {
