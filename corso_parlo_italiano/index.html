@@ -96,9 +96,8 @@
     .status { padding: .85rem 1rem; border-radius: .7rem; background: #eef3f6; color: #40576a; line-height: 1.5; }
     .status.error { background: #fbefed; color: #8a352f; }
     .status[hidden], [hidden] { display: none !important; }
-    .account { margin: 1rem 0 0; padding: 1rem; border: 1px solid var(--border); border-radius: .8rem; background: #fbfcfa; }
-    .account strong { color: var(--green); }
-    .account p { margin-top: .35rem; overflow-wrap: anywhere; }
+    .account-badge { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1rem; padding: .55rem .9rem; border: 1px solid #cbdacf; border-radius: 999px; background: #edf3ee; color: var(--green); font-weight: 750; }
+    .account-badge::before { width: .55rem; height: .55rem; border-radius: 50%; background: var(--green); content: ""; }
     .footnote { color: var(--muted); font-size: .82rem; line-height: 1.55; }
     .footnote a { color: var(--green); font-weight: 600; text-decoration: none; }
     .footnote a:hover { text-decoration: underline; }
@@ -151,10 +150,7 @@
       <p id="status" class="status" role="status" aria-live="polite">Inizializzazione del servizio di accesso…</p>
 
       <div id="signed-in" hidden>
-        <div class="account">
-          <strong id="welcome"></strong>
-          <p id="account-email"></p>
-        </div>
+        <span id="welcome" class="account-badge">Antonio</span>
         <a id="course-link" class="course-link" href="Tappa_1/a1.html" hidden>Vai al corso · Перейти к курсу</a>
         <a id="teacher-link" class="teacher-link" href="bacheca_docente.html" hidden>Bacheca insegnante · Gruppi e lezioni</a>
         <a id="admin-link" class="admin-link" href="gestione.html" hidden>Gestione studenti e gruppi</a>
@@ -188,8 +184,6 @@
     const logoutButton = document.getElementById("logout-button");
     const statusBox = document.getElementById("status");
     const signedInPanel = document.getElementById("signed-in");
-    const welcome = document.getElementById("welcome");
-    const accountEmail = document.getElementById("account-email");
     const courseLink = document.getElementById("course-link");
     const teacherLink = document.getElementById("teacher-link");
     const adminLink = document.getElementById("admin-link");
@@ -251,12 +245,10 @@
 
         loginButton.hidden = true;
         signedInPanel.hidden = false;
-        welcome.textContent = roles.join(" · ");
-        accountEmail.textContent = email;
         courseLink.hidden = !isStudent;
         teacherLink.hidden = !isTeacher;
         adminLink.hidden = !isAdmin;
-        setStatus("Accesso verificato. · Доступ подтверждён.");
+        setStatus("");
       } catch (error) {
         if (error?.code === "PERMISSION_DENIED" || error?.code === "database/permission-denied") {
           await auth.signOut();
