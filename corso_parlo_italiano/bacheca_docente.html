@@ -194,13 +194,19 @@
           return;
         }
 
-        // Nel flusso attuale i gruppi non sono assegnati ai docenti: il gruppo attivo è test.
-        const groupIds = ["test"];
+        // ID del gruppo assegnato alla bacheca docente.
+        const groupIds = ["-P9HphFX3B6nkevSn8wY"];
         const snapshots = await Promise.all(groupIds.map(id => database.ref(`gruppi/${id}/impostazioni`).once("value")));
         authorizedGroups = groupIds.map((id, index) => {
-          const settings = snapshots[index].val() || {};
-          return { id, name: settings.nome || id, maxUnit: Number(settings.massimaUnita) };
-        }).filter(group => group.name && Number.isFinite(group.maxUnit))
+          const settings = snapshots[index].val();
+          if (!settings || typeof settings !== "object") return null;
+          const configuredMaxUnit = Number(settings.massimaUnita);
+          return {
+            id,
+            name: settings.nome || id,
+            maxUnit: Number.isInteger(configuredMaxUnit) && configuredMaxUnit > 0 ? configuredMaxUnit : 0
+          };
+        }).filter(Boolean)
           .sort((a, b) => a.name.localeCompare(b.name, "it"));
 
         if (!authorizedGroups.length) {
