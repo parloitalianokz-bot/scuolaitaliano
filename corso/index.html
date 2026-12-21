@@ -1043,7 +1043,7 @@
       { gruppo: "Milano", nome: "Dimash", nomeCompleto: "Anetov Dinmuhamed", email: "anetov.astana@gmail.com", aliases: ["Dinmuhamet (Dimash)", "Dinmuhamet", "Dimash"] },
       { gruppo: "Milano", nome: "Sana", nomeCompleto: "Sana Anuar", email: "629sana@gmail.com", uid: "eO21uiv1LIcasU3TPaFMuMmmtn03" },
       { gruppo: "Milano", nome: "Zhanara", nomeCompleto: "Zhanargul Mukashkereyeva", email: "zhanargulmukashkereyeva@gmail.com", uid: "4g7NQkrKmDRP3nShQATDrJSJ7Af1", aliases: ["Zhanar"] },
-      { gruppo: "Milano", nome: "Aigul", nomeCompleto: "Aigul Bakhtiyarova", email: "bakhtiyarovaaigul1973@gmail.com", uid: "FewZbwWMUJZnfce1l4OJh3ihX4i1" },
+      { gruppo: "Milano", nome: "Aigul", nomeCompleto: "Aigul Bakhtiyarova", email: "bakhtiyarovaaigul1973@gmail.com", uidOptional: true },
       { gruppo: "Milano", nome: "Milla", nomeCompleto: "Milla Bondareva", email: "millabondareva8@gmail.com", inattivo: true, unitNumber: 13 },
       { gruppo: "Milano", nome: "Dinara", nomeCompleto: "Dinara (sorella di Aliya)", email: "orlik880@gmail.com", uid: "leM8BaL0ikXzIxcR6wNv6RPPoPf2" },
       { gruppo: "Venezia", nome: "Aiaru", nomeCompleto: "Aiaru", email: "suundikovaajaru@gmail.com", uid: "Zr7O6EW5ZVPbWIjP0xsJImSmKT43", aliases: ["Ayaru"] },
@@ -1410,8 +1410,8 @@
         const googleEmail = authenticatedEmail;
         if (!data.isTeacher && storedGroup && data.name && student && isGoogleAccount && googleEmail
             && student.email?.trim().toLowerCase() === googleEmail
-            && (!student.uid || student.uid === authenticatedUser.uid)
-            && GROUPS[storedGroup].attivo !== false) {
+                         && (!student.uid || student.uid === authenticatedUser.uid || student.uidOptional === true)
+             && GROUPS[storedGroup].attivo !== false) {
           isTeacher = false;
           currentStudentPinVerified = false;
           currentGroup = storedGroup;
@@ -2094,7 +2094,7 @@
         const email = result.user?.email?.trim().toLowerCase();
         const matches = email ? Object.entries(GROUPS).flatMap(([groupId, group]) =>
           group.attivo === false ? [] : [...(group.studenti || []), ...(group.studentiInattivi || [])]
-            .filter(student => student.email?.trim().toLowerCase() === email && (!student.uid || student.uid === result.user?.uid))
+            .filter(student => student.email?.trim().toLowerCase() === email && (!student.uid || student.uid === result.user?.uid || student.uidOptional === true))
             .map(student => ({ groupId, group, student }))
         ) : [];
 
@@ -2201,9 +2201,12 @@
             nome: profile.nome,
             nomeCompleto: profile.nomeCompleto,
                          email: profile.email.toLowerCase(),
-             ...(profile.uid ? { uid: profile.uid } : {})
-           };
-                     const remainsInactive = Boolean(profile.inattivo) || Boolean(previous?.inactive);
+                           ...(profile.uid ? { uid: profile.uid } : {}),
+              ...(profile.uidOptional ? { uidOptional: true } : {})
+            };
+            if (profile.uidOptional) delete record.uid;
+            else delete record.uidOptional;
+                      const remainsInactive = Boolean(profile.inattivo) || Boolean(previous?.inactive);
           if (remainsInactive) {
             record.unitNumber = previousStudent.unitNumber ?? profile.unitNumber ?? destination.unitNumber;
             if (previousStudent.dataEsclusione) record.dataEsclusione = previousStudent.dataEsclusione;
@@ -2251,8 +2254,9 @@
           if (matchingRecords.length !== 1 ||
               !existing || existing.nome !== profile.nome || existing.nomeCompleto !== profile.nomeCompleto ||
                              existing.email?.toLowerCase() !== profile.email.toLowerCase() ||
-               (profile.uid && existing.uid !== profile.uid) ||
-               (profile.inattivo && (!existingRecord.inactive || Number(existing.unitNumber) !== profile.unitNumber))) return true;
+                               (profile.uid && existing.uid !== profile.uid) ||
+                (profile.uidOptional && (!existing.uidOptional || existing.uid)) ||
+                (profile.inattivo && (!existingRecord.inactive || Number(existing.unitNumber) !== profile.unitNumber))) return true;
        }
        const remoteGenova = remote.find(group => String(group?.nome || "").toLocaleLowerCase("it") === "genova");
        return Boolean(remoteGenova && [...(remoteGenova.studenti || []), ...(remoteGenova.studentiInattivi || [])]
