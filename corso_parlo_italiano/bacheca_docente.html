@@ -225,10 +225,17 @@
         provider.setCustomParameters({ prompt: "select_account" });
         await auth.signInWithPopup(provider);
       } catch (error) {
-        const message = error?.code === "auth/popup-closed-by-user"
-          ? "Accesso annullato. Puoi riprovare quando vuoi."
-          : "Accesso Google non riuscito. Verifica che Google Sign-In sia abilitato e che questo dominio sia autorizzato in Firebase Authentication.";
-        setStatus(message, true);
+        const code = error?.code || "errore-sconosciuto";
+        const guidance = {
+          "auth/popup-closed-by-user": "Accesso annullato. Puoi riprovare quando vuoi.",
+          "auth/unauthorized-domain": "Dominio non autorizzato: aggiungilo ai domini autorizzati in Firebase Authentication → Impostazioni.",
+          "auth/operation-not-allowed": "Google Sign-In non è abilitato in Firebase Authentication → Metodo di accesso.",
+          "auth/invalid-api-key": "La chiave API non è valida per questo progetto Firebase.",
+          "auth/popup-blocked": "Il browser ha bloccato la finestra di accesso: consenti i popup per questo sito e riprova.",
+          "auth/network-request-failed": "Richiesta di rete non riuscita: controlla la connessione e le impostazioni di rete del browser."
+        };
+        const message = guidance[code] || "Accesso Google non riuscito.";
+        setStatus(`${message} (${code}) ${error?.message || ""}`, true);
       } finally {
         loginButton.disabled = false;
       }
