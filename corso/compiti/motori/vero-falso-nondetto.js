@@ -27,13 +27,14 @@
       const selected = String(answer || "");
       const correct = String(item.answer ?? "");
       const isCorrect = selected !== "" && selected === correct;
-      choices.querySelectorAll(".session-true-false-option").forEach((label, index) => {
+      choices.querySelectorAll(".session-true-false-option").forEach(label => {
         const input = label.querySelector("input");
+        const isAnswer = input.value === correct;
         label.classList.toggle("is-selected", input.checked);
-        label.classList.toggle("is-correct", input.checked && isCorrect);
+        label.classList.toggle("is-correct", selected !== "" && isAnswer);
         label.classList.toggle("is-incorrect", input.checked && !isCorrect);
       });
-            feedback.hidden = selected === "" || isCorrect;
+      feedback.hidden = selected === "" || isCorrect;
       feedback.classList.toggle("is-correct", isCorrect);
       feedback.classList.toggle("is-incorrect", !isCorrect);
       if (selected !== "" && !isCorrect) {

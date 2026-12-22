@@ -191,7 +191,7 @@
     if (section.id === "stare_andare") {
       return "🇮🇹 Controlla la forma stare + gerundio e il soggetto del verbo.\n🇷🇺 Проверь форму stare + gerundio и подлежащее глагола.";
     }
-    return `🇮🇹 Non ancora. ${item.hintIt || "Rileggi la frase e controlla la forma richiesta."}\n🇷🇺 Пока неверно. ${item.hintRu || "Перечитай предложение и проверь нужную форму."}`;
+    return `🇮🇹 ${item.hintIt || "Rileggi la frase e controlla la forma richiesta."}\n🇷🇺 ${item.hintRu || "Перечитай предложение и проверь нужную форму."}`;
   }
 
   function reviewFor(sectionId, itemId) {
@@ -439,9 +439,18 @@
         input.spellcheck = false;
         input.disabled = !canStudentEdit();
         input.setAttribute("aria-label", isStory ? `Forma verbale per ${item.id}` : `Preposizione per ${item.place || item.id}`);
-        input.addEventListener("input", () => scheduleAnswerSave(section.id, item.id, input.value.trim()));
+        const suffixText = parts.slice(1).join("___");
+        const suffixNode = document.createTextNode(suffixText);
+        const updateFullAnswerDisplay = () => {
+          suffixNode.textContent = item.fullAnswer && normalizeAnswer(input.value) === normalizeAnswer(item.fullAnswer) ? "" : suffixText;
+        };
+        updateFullAnswerDisplay();
+        input.addEventListener("input", () => {
+          updateFullAnswerDisplay();
+          scheduleAnswerSave(section.id, item.id, input.value.trim());
+        });
         input.addEventListener("change", () => scheduleAnswerSave(section.id, item.id, input.value.trim(), true));
-        sentence.append(input, document.createTextNode(parts.slice(1).join("___")));
+        sentence.append(input, suffixNode);
         row.appendChild(sentence);
         if (section.autoCorrection) {
           const feedback = element("p", "session-auto-feedback");
@@ -536,7 +545,7 @@
           feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
           feedback.textContent = correct
             ? "✓ Ordine corretto! / Правильный порядок!"
-            : `🇮🇹 Non ancora. ${item.hintIt || "Controlla l’ordine degli eventi."}\\n🇷🇺 Пока неверно. ${item.hintRu || "Проверь порядок событий."}`;
+                         : `🇮🇹 ${item.hintIt || "Controlla l’ordine degli eventi."}\n🇷🇺 ${item.hintRu || "Проверь порядок событий."}`;
           feedback.hidden = false;
           scheduleAnswerSave(section.id, item.id, order.join(","), true);
         };
@@ -593,7 +602,7 @@
           feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
           feedback.textContent = correct
             ? "✓ Frase corretta! Отлично, предложение составлено правильно!"
-            : `🇮🇹 Non ancora. ${item.hintIt || "Controlla l’ordine delle parole."}\\n🇷🇺 Пока неверно. ${item.hintRu || "Проверь порядок слов."}`;
+                         : `🇮🇹 ${item.hintIt || "Controlla l’ordine delle parole."}\n🇷🇺 ${item.hintRu || "Проверь порядок слов."}`;
           feedback.hidden = false;
           scheduleAnswerSave(section.id, item.id, order.join(","), true);
         };
@@ -685,7 +694,7 @@
            feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
            feedback.textContent = correct
              ? "✓ Risposta corretta! / Правильно!"
-             : `🇮🇹 Non ancora. ${item.hintIt || "Controlla le forme scelte."}\\n🇷🇺 Пока неверно. ${item.hintRu || "Проверь выбранные формы."}`;
+                           : `🇮🇹 ${item.hintIt || "Controlla le forme scelte."}\n🇷🇺 ${item.hintRu || "Проверь выбранные формы."}`;
            feedback.hidden = !complete || correct;
            persistAnswer(section.id, item.id, JSON.stringify(values));
          };
@@ -727,7 +736,7 @@
               feedback.textContent = item.correctFeedback || section.correctFeedback || "✓ Risposta corretta!";
             } else if (!correct && value !== "" && !colorOnly && !correctOnlyFeedback) {
               feedback.className = "session-auto-feedback is-incorrect";
-              feedback.textContent = `🇮🇹 Non ancora. ${item.hintIt || "Rileggi la domanda e cerca la parola interrogativa."}\n🇷🇺 Пока неверно. ${item.hintRu || "Перечитай вопрос и обрати внимание на вопросительное слово."}`;
+                             feedback.textContent = `🇮🇹 ${item.hintIt || "Rileggi la domanda e cerca la parola interrogativa."}\n🇷🇺 ${item.hintRu || "Перечитай вопрос и обрати внимание на вопросительное слово."}`;
             }
           };
 
@@ -772,7 +781,7 @@
           feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
           feedback.textContent = correct
             ? "✓ Risposta corretta! / Правильно!"
-            : `🇮🇹 Non ancora. ${item.hintIt || "Rileggi la frase e controlla la risposta."}\\n🇷🇺 Пока неверно. ${item.hintRu || "Перечитай предложение и проверь ответ."}`;
+            : `🇮🇹 ${item.hintIt || "Confronta i suoni delle parole, non solo le lettere."}\n🇷🇺 ${item.hintRu || "Сравни звучание слов, а не только буквы."}`;
           feedback.hidden = false;
         };
         (item.options || section.options || []).forEach((option, optionIndex) => {
@@ -802,8 +811,9 @@
           textarea.rows = Number(section.textareaRows || item.textareaRows || 2);
           if (item.multiline) textarea.classList.add("multiline-answer");
           textarea.maxLength = 3000;
-          textarea.placeholder = item.placeholder || "";
-        textarea.disabled = !canStudentEdit();
+                   textarea.placeholder = item.placeholder || "";
+         if (item.suggestion) card.appendChild(element("p", "session-suggestion", item.suggestion));
+         textarea.disabled = !canStudentEdit();
         textarea.setAttribute("aria-label", item.prompt || section.title || "Risposta");
         if (section.aiCorrectionMode === "section") textarea.dataset.aiCorrectionItem = String(item.id);
         if (section.presentation === "blog") textarea.classList.add("session-blog-answer");
@@ -1296,9 +1306,15 @@
        textarea.addEventListener("blur", () => scheduleAnswerSave(section.id, item.id, textarea.value, true));
        answerBubble.appendChild(textarea);
        appendStudentReviewFeedback(answerBubble, section, item);
-       chat.appendChild(answerBubble);
-     });
-     sectionNode.appendChild(chat);
+               chat.appendChild(answerBubble);
+      });
+      if (section.closingMessage && section.closingMessage.text) {
+        const closingBubble = element("article", "session-chat-message");
+        closingBubble.appendChild(element("span", "session-chat-author", section.closingMessage.author || "Amico"));
+        closingBubble.appendChild(element("p", "session-chat-text", section.closingMessage.text));
+        chat.appendChild(closingBubble);
+      }
+      sectionNode.appendChild(chat);
      return chat;
    }
 
