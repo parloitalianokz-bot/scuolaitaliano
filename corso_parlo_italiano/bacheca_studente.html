@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bacheca studente del corso Parlo Italiano.">
+  <meta name="theme-color" content="#315744">
+  <title>Bacheca studente — Parlo Italiano</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #29352f; background: #f5f7f4; font-synthesis: none; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 50% 0, #fff 0, #f5f7f4 65%); }
+    main { width: min(100% - 2rem, 900px); margin: 0 auto; padding: 2rem 0 4rem; }
+    .panel { margin-bottom: 1.25rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #dce5de; border-radius: 1.2rem; background: #fff; box-shadow: 0 12px 32px #2944370d; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .eyebrow { margin: 0 0 .45rem; color: #66796e; font-size: .85rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; color: #315744; }
+    h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+    h2 { font-size: 1.5rem; }
+    p { line-height: 1.6; }
+    .intro { margin: .5rem 0 0; color: #596b61; }
+    .account-badge { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1rem; padding: .55rem .9rem; border: 1px solid #cbdacf; border-radius: 999px; background: #edf3ee; color: #1f5c3f; font-weight: 750; }
+    .account-badge::before { width: .55rem; height: .55rem; border-radius: 50%; background: #1f5c3f; content: ""; }
+    .status { margin: 1.1rem 0 0; padding: .85rem 1rem; border-radius: .75rem; background: #eef3f6; color: #40576a; line-height: 1.5; }
+    .status.error { background: #fbefed; color: #8a352f; }
+    [hidden] { display: none !important; }
+    button, .open-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .7rem 1rem; border: 1px solid #315744; border-radius: .75rem; font: inherit; font-weight: 750; text-align: center; text-decoration: none; cursor: pointer; }
+    .logout-button { background: #fff; color: #315744; }
+    .logout-button:hover { background: #edf3ee; }
+    .login-button, .open-link { background: #1f5c3f; color: #fff; }
+    .login-button:hover, .open-link:hover { background: #174730; }
+    button:disabled { cursor: wait; opacity: .65; }
+    :focus-visible { outline: 3px solid #b96860; outline-offset: 3px; }
+    .lesson-card { overflow: hidden; border: 1px solid #cbdacf; border-radius: 1.1rem; background: linear-gradient(135deg, #f4f8f4, #fff 65%); box-shadow: 0 12px 30px #29443712; }
+    .lesson-top { padding: clamp(1.2rem, 4vw, 1.8rem); }
+    .lesson-label { display: inline-flex; margin-bottom: .75rem; padding: .35rem .7rem; border-radius: 999px; background: #e3eee5; color: #315744; font-size: .82rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .lesson-card h3 { font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    .lesson-card .description { margin-top: .45rem; color: #596b61; }
+    .unit-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .75fr); align-items: end; gap: 1rem; padding: 1.2rem clamp(1.2rem, 4vw, 1.8rem); border-top: 1px solid #dce5de; background: #fff; }
+    label { display: block; margin-bottom: .45rem; color: #315744; font-weight: 750; }
+    select { width: 100%; min-height: 48px; padding: .7rem .8rem; border: 1px solid #aab9ae; border-radius: .75rem; background: #fbfcfa; color: #29352f; font: inherit; }
+    .unit-note { margin: .55rem 0 0; color: #66796e; font-size: .9rem; }
+    .open-link[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+    @media (max-width: 620px) {
+      main { padding-top: 1rem; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .unit-box { grid-template-columns: 1fr; }
+      .open-link, .logout-button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="panel">
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow">Area studente</p>
+          <h1>La tua bacheca</h1>
+          <p class="intro">Qui trovi la lezione e le unità disponibili per il tuo profilo.</p>
+          <span id="student-name" class="account-badge" hidden></span>
+        </div>
+        <button id="logout-button" class="logout-button" type="button" hidden>Esci · Выйти</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Verifico l’accesso…</p>
+      <button id="login-button" class="login-button" type="button" hidden>Accedi con Google</button>
+    </header>
+
+    <section id="student-content" class="panel" aria-labelledby="lessons-title" hidden>
+      <p class="eyebrow">Il tuo programma</p>
+      <h2 id="lessons-title">Lezioni disponibili</h2>
+      <div id="lesson-list" style="margin-top:1rem"></div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAwi6P3wexYgGUUDwXJ2J2Bj-4ee4x3qZE",
+      authDomain: "corso-parlo-italiano.firebaseapp.com",
+      databaseURL: "https://corso-parlo-italiano-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "corso-parlo-italiano",
+      storageBucket: "corso-parlo-italiano.firebasestorage.app",
+      messagingSenderId: "221262867469",
+      appId: "1:221262867469:web:8a6c84045fafeabcc03944",
+      measurementId: "G-XFKLHY10TF"
+    };
+
+    const statusBox = document.getElementById("status");
+    const loginButton = document.getElementById("login-button");
+    const logoutButton = document.getElementById("logout-button");
+    const studentName = document.getElementById("student-name");
+    const content = document.getElementById("student-content");
+    const lessonList = document.getElementById("lesson-list");
+    let auth;
+    let database;
+    let checkingUser = false;
+
+    function setStatus(message, isError = false) {
+      statusBox.textContent = message;
+      statusBox.classList.toggle("error", isError);
+      statusBox.hidden = !message;
+    }
+
+    function showLessons(profile, groupName, maxUnit) {
+      lessonList.replaceChildren();
+      const card = document.createElement("article");
+      card.className = "lesson-card";
+      const top = document.createElement("div");
+      top.className = "lesson-top";
+      const badge = document.createElement("span");
+      badge.className = "lesson-label";
+      badge.textContent = "Lezione disponibile";
+      const title = document.createElement("h3");
+      title.textContent = "Tappa 1 · Benvenuti a Milano!";
+      const description = document.createElement("p");
+      description.className = "description";
+      description.textContent = groupName ? `Percorso del gruppo ${groupName}.` : "Percorso assegnato al tuo profilo.";
+      top.append(badge, title, description);
+
+      const unitBox = document.createElement("div");
+      unitBox.className = "unit-box";
+      const selection = document.createElement("div");
+      const label = document.createElement("label");
+      const unitSelect = document.createElement("select");
+      const note = document.createElement("p");
+      unitSelect.id = "student-unit-select";
+      label.htmlFor = unitSelect.id;
+      label.textContent = "Unità disponibili";
+      note.className = "unit-note";
+      note.id = "student-unit-note";
+      unitSelect.setAttribute("aria-describedby", note.id);
+
+      if (maxUnit > 0) {
+        for (let unit = maxUnit; unit >= 1; unit--) {
+          unitSelect.add(new Option(`Unità ${unit}${unit === maxUnit ? " · ultima disponibile" : ""}`, String(unit)));
+        }
+        unitSelect.value = String(maxUnit);
+        note.textContent = `Puoi aprire le unità fino alla ${maxUnit}.`;
+      } else {
+        unitSelect.add(new Option("Nessuna unità disponibile", ""));
+        unitSelect.disabled = true;
+        note.textContent = "Non ci sono ancora unità abilitate per il tuo profilo. Contatta l’insegnante.";
+      }
+      selection.append(label, unitSelect, note);
+
+      const openLink = document.createElement("a");
+      openLink.className = "open-link";
+      openLink.href = maxUnit > 0 ? `Tappa_1/a1.html?unita=${maxUnit}` : "#";
+      openLink.textContent = "Apri Tappa 1 · Benvenuti a Milano!";
+      if (!maxUnit) openLink.setAttribute("aria-disabled", "true");
+      unitSelect.addEventListener("change", () => {
+        if (unitSelect.value) openLink.href = `Tappa_1/a1.html?unita=${encodeURIComponent(unitSelect.value)}`;
+      });
+      unitBox.append(selection, openLink);
+      card.append(top, unitBox);
+      lessonList.appendChild(card);
+    }
+
+    async function loadStudent(user) {
+      if (!user || !user.email || !user.emailVerified || !user.providerData?.some(item => item.providerId === "google.com")) {
+        setStatus("Accedi con un account Google verificato.", true);
+        return;
+      }
+      try {
+        const snapshot = await database.ref(`accessi/${user.uid}`).once("value");
+        const profile = snapshot.val();
+        const email = user.email.trim().toLowerCase();
+        if (profile?.ruolo !== "studente" || profile.email?.trim().toLowerCase() !== email) {
+          setStatus("Questo account non è autorizzato alla bacheca studente. Torna all’accesso e verifica il profilo.", true);
+          return;
+        }
+
+        let groupName = "";
+        let maxUnit = 0;
+        if (profile.modalita === "autonomo") {
+          const packageLimit = Number(profile.massimaUnitaPacchetto);
+          maxUnit = Number.isInteger(packageLimit) && packageLimit >= 0 ? packageLimit : 0;
+        } else if (profile.gruppo) {
+          const settingsSnapshot = await database.ref(`gruppi/${profile.gruppo}/impostazioni`).once("value");
+          const settings = settingsSnapshot.val();
+          if (!settings || typeof settings !== "object") {
+            throw new Error("Non trovo le impostazioni del tuo gruppo. Contatta l’insegnante.");
+          }
+          groupName = settings.nome || profile.gruppo;
+          const groupLimit = Number(settings.massimaUnita);
+          const lockedLimit = Number(profile.limiteBloccato);
+          const accessLimit = profile.attivo === false
+            ? (Number.isInteger(lockedLimit) && lockedLimit >= 0 ? lockedLimit : 0)
+            : (Number.isInteger(groupLimit) && groupLimit >= 0 ? groupLimit : 0);
+          maxUnit = accessLimit;
+        } else {
+          throw new Error("Il tuo profilo non è associato a un gruppo. Contatta l’insegnante.");
+        }
+
+        studentName.textContent = profile.nome || "Studente";
+        studentName.hidden = false;
+        logoutButton.hidden = false;
+        showLessons(profile, groupName, maxUnit);
+        content.hidden = false;
+        setStatus("");
+      } catch (error) {
+        const permissionDenied = error?.code === "PERMISSION_DENIED" || error?.code === "database/permission-denied";
+        setStatus(permissionDenied
+          ? "Firebase ha negato la lettura del profilo o del gruppo. Verifica le regole del database."
+          : error.message || "Impossibile caricare la bacheca. Riprova.", true);
+      }
+    }
+
+    loginButton.addEventListener("click", async () => {
+      if (!auth) return;
+      loginButton.disabled = true;
+      setStatus("Apro l’accesso Google…");
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        await auth.signInWithPopup(provider);
+      } catch (error) {
+        setStatus(error?.code === "auth/popup-closed-by-user" ? "Accesso annullato." : "Accesso Google non riuscito. Riprova.", true);
+      } finally {
+        loginButton.disabled = false;
+      }
+    });
+
+    logoutButton.addEventListener("click", async () => {
+      logoutButton.disabled = true;
+      try {
+        await auth.signOut();
+        window.location.replace("index.html");
+      } catch (_) {
+        setStatus("Non è stato possibile uscire. Riprova.", true);
+      } finally {
+        logoutButton.disabled = false;
+      }
+    });
+
+    try {
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      database = firebase.database();
+      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(() => {
+        auth.onAuthStateChanged(user => {
+          if (!user) {
+            content.hidden = true;
+            studentName.hidden = true;
+            logoutButton.hidden = true;
+            loginButton.hidden = false;
+            setStatus("Accedi con il tuo account Google per entrare nella bacheca.");
+            return;
+          }
+          loginButton.hidden = true;
+          if (!checkingUser) {
+            checkingUser = true;
+            loadStudent(user).finally(() => { checkingUser = false; });
+          }
+        }, () => setStatus("Impossibile controllare la sessione Firebase. Ricarica la pagina.", true));
+      }).catch(() => setStatus("Impossibile ripristinare la sessione Firebase. Accedi di nuovo.", true));
+    } catch (_) {
+      setStatus("Impossibile inizializzare Firebase. Controlla la configurazione del progetto.", true);
+    }
+  </script>
+</body>
+</html>
