@@ -948,6 +948,14 @@
         <summary class="level-title">Studenti inattivi di tutti i gruppi</summary>
         <div id="inactive-students-list" style="padding: 0 14px 14px; max-height: 320px; overflow-y: auto;"></div>
       </details>
+      <details class="level-section" style="margin-top: 12px;">
+        <summary class="level-title">Accessi riusciti · ultimi 7 giorni</summary>
+        <div style="padding: 0 14px 14px;">
+          <button type="button" id="refresh-recent-accesses" class="btn-secondary">Aggiorna elenco</button>
+          <p id="recent-accesses-status" role="status" aria-live="polite"></p>
+          <ul id="recent-accesses-list" style="padding-left: 22px;"></ul>
+        </div>
+      </details>
       <p id="editor-message" class="message" role="status" aria-live="polite" hidden></p>
     </section>
 
@@ -1385,6 +1393,67 @@
       try { localStorage.removeItem("parlo_session"); } catch (e) { /* ignore */ }
     }
 
+    // Una voce per UID: ogni accesso riuscito aggiorna l'ultimo timestamp.
+    function recordSuccessfulAccess() {
+      const user = firebase.auth().currentUser;
+      if (!groupsReady || !user?.uid || !currentGroup || !currentName) return;
+      const record = {
+        name: currentName,
+        role: isTeacher ? "docente" : "studente",
+        group: GROUPS[currentGroup]?.nome || currentGroup,
+        lastAccessAt: firebase.database.ServerValue.TIMESTAMP
+      };
+      firebase.database().ref("accessiRecenti").child(user.uid).set(record)
+        .then(() => { if (isTeacher) renderRecentAccesses(); })
+        .catch(() => {});
+    }
+
+    async function renderRecentAccesses() {
+      const list = document.getElementById("recent-accesses-list");
+      const status = document.getElementById("recent-accesses-status");
+      if (!list || !status) return;
+
+      const user = firebase.auth().currentUser;
+      const teacherAccount = user ? AUTHORIZED_TEACHERS.get(user.uid) : null;
+      const hasAuthorizedTeacherSession = isTeacher && currentTeacher && teacherAccount &&
+        teacherAccount.name === currentTeacher &&
+        user.email?.trim().toLowerCase() === teacherAccount.email &&
+        user.providerData?.some(provider => provider.providerId === "google.com");
+      if (!hasAuthorizedTeacherSession) {
+        list.replaceChildren();
+        status.textContent = "Elenco disponibile solo agli insegnanti autorizzati.";
+        return;
+      }
+
+      list.replaceChildren();
+      status.textContent = "Caricamento…";
+      try {
+        const snapshot = await firebase.database().ref("accessiRecenti").once("value");
+        const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+        const records = Object.values(snapshot.val() || {})
+          .filter(record => Number.isFinite(Number(record?.lastAccessAt)) &&
+            Number(record.lastAccessAt) >= cutoff && Number(record.lastAccessAt) <= Date.now())
+          .sort((a, b) => Number(b.lastAccessAt) - Number(a.lastAccessAt));
+        if (!records.length) {
+          status.textContent = "Nessun accesso registrato negli ultimi 7 giorni.";
+          return;
+        }
+        status.textContent = `${records.length} utent${records.length === 1 ? "e" : "i"} con accesso negli ultimi 7 giorni:`;
+        const dateFormat = new Intl.DateTimeFormat("it-IT", { dateStyle: "short", timeStyle: "short" });
+        records.forEach(record => {
+          const item = document.createElement("li");
+          const role = record.role === "docente" ? "Docente" : "Studente";
+          const date = dateFormat.format(new Date(Number(record.lastAccessAt)));
+          item.textContent = `${record.name || "Utente"} · ${role} · ${record.group || "Gruppo non indicato"} · ${date}`;
+          list.appendChild(item);
+        });
+      } catch (_) {
+        status.textContent = "Impossibile caricare lo storico degli accessi.";
+      }
+    }
+
+    document.getElementById("refresh-recent-accesses").addEventListener("click", renderRecentAccesses);
+
     function loadSession() {
       try {
         const raw = localStorage.getItem("parlo_session");
@@ -1410,6 +1479,7 @@
           renderUnits(null);
           buildTeacherEditor();
           saveSession();
+          recordSuccessfulAccess();
           return true;
         }
 
@@ -1427,6 +1497,7 @@
           showStudentUI();
           renderUnits(getStudentMaxUnit(storedGroup, data.name));
           saveSession();
+          recordSuccessfulAccess();
           return true;
         }
         return false;
@@ -1659,6 +1730,7 @@
        inactiveStudentsList.replaceChildren();
        groupStudentRoster.replaceChildren();
        btnSaveGroups.classList.remove("hidden");
+       renderRecentAccesses();
 
       document.getElementById("teacher-editor-title").textContent =
         `✏️ Gestione del gruppo ${groupLabel(currentGroup)}`;
@@ -2118,6 +2190,7 @@
         currentName = match.student.nome;
         currentActivityMode = resolveStudentActivityMode(match.student, "online");
         saveSession();
+        recordSuccessfulAccess();
         showStudentUI();
         renderUnits(getStudentMaxUnit(currentGroup, currentName));
       } catch (error) {
