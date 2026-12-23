@@ -1417,7 +1417,6 @@
         const googleEmail = authenticatedEmail;
         if (!data.isTeacher && storedGroup && data.name && student && isGoogleAccount && googleEmail
             && student.email?.trim().toLowerCase() === googleEmail
-            && (!student.uid || student.uid === authenticatedUser.uid)
             && GROUPS[storedGroup].attivo !== false) {
           isTeacher = false;
           currentStudentPinVerified = false;
@@ -2101,7 +2100,7 @@
         const email = result.user?.email?.trim().toLowerCase();
         const matches = email ? Object.entries(GROUPS).flatMap(([groupId, group]) =>
           group.attivo === false ? [] : [...(group.studenti || []), ...(group.studentiInattivi || [])]
-            .filter(student => student.email?.trim().toLowerCase() === email && (!student.uid || student.uid === result.user?.uid))
+            .filter(student => student.email?.trim().toLowerCase() === email)
             .map(student => ({ groupId, group, student }))
         ) : [];
 
