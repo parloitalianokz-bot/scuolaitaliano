@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 50, Sessione 2: tempi narrativi al passato.">
+  <title>Unità 50 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_050/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-gap-input { min-height: 42px; padding: 6px 9px; border: 2px solid #cbdacb; border-radius: 9px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.is-correct, textarea.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    #session-section-0 .session-item {
+      padding: 20px 22px;
+      border: 1px solid #cdc00a;
+      border-left: 4px solid #dbbf05;
+      border-radius: 17px;
+      background: linear-gradient(115deg, #fffdf3 0%, #f5d363 100%);
+      box-shadow: 0 5px 16px rgba(55,91,116,.06), 0 1px 3px rgba(55,91,116,.04);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+         #session-section-0 .session-item:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(76,62,28,.10); }
+     #session-section-0 .session-item.is-correct { border-color: #a9d2b3; border-left-color: #3c9560; background: linear-gradient(115deg, #f1fbf3 0%, #e3f4e7 100%); }
+     #session-section-0 .session-item.is-incorrect { border-color: #ead39e; border-left-color: #c79535; background: linear-gradient(115deg, #fff9e8 0%, #fff0cb 100%); }
+     #session-section-0 .session-item.is-correct:hover { border-color: #8dc39b; }
+           #session-section-0 .session-item.is-incorrect:hover { border-color: #d9bd75; }
+      #session-section-1 .session-item.is-correct { border-color: #a9d2b3; border-left: 4px solid #3c9560; background: linear-gradient(115deg, #f1fbf3 0%, #e3f4e7 100%); }
+      #session-section-1 .session-item.is-incorrect { border-color: #ead39e; border-left: 4px solid #c79535; background: linear-gradient(115deg, #fff9e8 0%, #fff0cb 100%); }
+      #session-section-1 .session-gap-input { width: min(220px, 100%); }
+      #session-section-2 .session-item {
+        padding: 20px 22px;
+        border: 1px solid #cdc00a;
+        border-left: 4px solid #dbbf05;
+        border-radius: 17px;
+        background: linear-gradient(115deg, #fffdf3 0%, #f5d363 100%);
+        box-shadow: 0 5px 16px rgba(55,91,116,.06), 0 1px 3px rgba(55,91,116,.04);
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+      #session-section-2 .session-item:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(76,62,28,.10); }
+      #session-section-2 .session-item:has(textarea.is-correct) { border-color: #a9d2b3; border-left-color: #3c9560; background: linear-gradient(115deg, #f1fbf3 0%, #e3f4e7 100%); }
+      #session-section-2 .session-item:has(textarea.is-incorrect) { border-color: #ead39e; border-left-color: #c79535; background: linear-gradient(115deg, #fff9e8 0%, #fff0cb 100%); }
+      #session-section-0 .session-prompt { font-size: 1.02rem; }
+    #session-section-0 .session-options { display: grid; gap: 8px; }
+    #session-section-0 .session-option {
+      display: flex;
+      min-height: 44px;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1px solid #d5e0d5;
+      border-radius: 12px;
+      background: rgba(255,255,255,.92);
+      color: #405443;
+      cursor: pointer;
+      transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+    }
+    #session-section-0 .session-option:hover,
+    #session-section-0 .session-option:has(input:checked) { border-color: #739477; background: #edf4eb; box-shadow: 0 4px 10px rgba(43,69,46,.09); }
+    #session-section-0 .session-option input { flex: 0 0 auto; width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--green); }
+    #session-section-0 .session-option.is-correct { border-color: #267346; background: #e7f4e9; color: #185b35; }
+    #session-section-0 .session-option.is-incorrect { border-color: #b3443d; background: #fff0ed; color: #842f29; }
+    #session-section-0 .session-auto-feedback { padding: 12px 14px; border-radius: 12px; background: #f7faf4; white-space: pre-line; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } #session-section-0 .session-item, #session-section-2 .session-item { padding: 16px; } }
+    @media (prefers-reduced-motion: reduce) { #session-section-0 .session-item, #session-section-0 .session-option, #session-section-2 .session-item { transition: none; } #session-section-0 .session-item:hover, #session-section-2 .session-item:hover { transform: none; } }
+  </style>
+</head>
+<body class="u050-sessione-2">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u050_s2",
+    "title": "Unità 50 · Sessione 2 · Tempi narrativi al passato",
+    "eyebrow": "🏠 Compiti a casa · Unità 50 · Sessione 2",
+    "instructions": "La seduta spiritica · Inferenze, tempi narrativi al passato e monologo di ruolo.",
+    "sections": [
+      {
+        "id": "inferenze_contestuali",
+        "type": "choice",
+        "autoCorrection": "color-feedback",
+        "title": "1. Scelta multipla",
+        "instructions": "🇮🇹 Scegli l’opzione che spiega meglio l’intenzione, il sottotesto o la reazione dei personaggi nel racconto.\n🇷🇺 Выберите вариант, который лучше объясняет намерение, подтекст или реакцию персонажей в рассказе.",
+        "items": [
+          {"id":"calo_indispensabile","prompt":"Quando il nonno insiste per far venire il ragionier Calò anche se ha l’influenza, significa che","options":[{"value":"a","label":"a. non si fida dei suoi amici pensionati."},{"value":"b","label":"b. considera Calò indispensabile per far funzionare la seduta."},{"value":"c","label":"c. vuole fargli prendere aria."}],"answer":"b"},
+          {"id":"puglisi_napoleone","prompt":"Il colonnello Puglisi vuole evocare Giulio Cesare o Napoleone soprattutto perché","options":[{"value":"a","label":"a. cerca un pretesto per parlare di strategia e questioni militari."},{"value":"b","label":"b. vuole mettere in imbarazzo il nonno."},{"value":"c","label":"c. non conosce la nonna Carlotta."}],"answer":"a"},
+          {"id":"luce_nerone","prompt":"Quando il nonno accende la luce e interrompe l’evocazione di Nerone, il suo gesto comunica","options":[{"value":"a","label":"a. curiosità storica."},{"value":"b","label":"b. stanchezza per le digressioni che lo allontanano dal suo scopo."},{"value":"c","label":"c. paura del buio."}],"answer":"b"},
+          {"id":"salieri_mozart","prompt":"La domanda di Camilloni su Salieri e Mozart serve a","options":[{"value":"a","label":"a. verificare l’attendibilità del racconto."},{"value":"b","label":"b. introdurre un pettegolezzo celebre, irrilevante per il nonno."},{"value":"c","label":"c. chiudere la seduta in modo formale."}],"answer":"b"},
+          {"id":"spiriti_caos","prompt":"Il fatto che gli spiriti «non se ne vogliano andare» e parlino tutti insieme rappresenta","options":[{"value":"a","label":"a. un caos comico che fa perdere la pazienza al nonno."},{"value":"b","label":"b. una prova scientifica della seduta."},{"value":"c","label":"c. un errore di traduzione della tavoletta."}],"answer":"a"},
+          {"id":"sette_nani","prompt":"Quando chiedono aiuto ai sette nani, i pensionati mostrano","options":[{"value":"a","label":"a. un’ironia surreale che mescola mito, fiaba e realtà domestica."},{"value":"b","label":"b. grande rispetto per il protocollo spiritico."},{"value":"c","label":"c. il desiderio di cambiare argomento."}],"answer":"a"},
+          {"id":"risveglio_calo","prompt":"Il risveglio di Calò «con la bava alla bocca» e voce da basso suggerisce che","options":[{"value":"a","label":"a. stava davvero dormendo e improvvisa una scena teatrale."},{"value":"b","label":"b. è stato posseduto da uno spirito antico."},{"value":"c","label":"c. ha bisogno di un bicchiere d’acqua."}],"answer":"a"},
+          {"id":"calzini_rossi","prompt":"La domanda sui calzini rossi rivela che","options":[{"value":"a","label":"a. il nonno aveva dimenticato il nome della moglie."},{"value":"b","label":"b. una questione banale e ostinata ha motivato l’intero evento."},{"value":"c","label":"c. la seduta era stata organizzata per beneficenza."}],"answer":"b"}
+        ]
+      },
+      {
+                 "id": "cloze_tempi_passati",
+         "type": "cloze",
+
+        "autoCorrection": "color",
+        "title": "2. Cloze grammaticale · Tempi del passato · 8 item",
+        "instructions": "🇮🇹 Completa le frasi inserendo il verbo tra parentesi al tempo narrativo corretto (imperfetto, passato prossimo o trapassato prossimo).\n🇷🇺 Дополните предложения, поставив глагол в скобках в нужшее прошедшее время (imperfetto, passato prossimo или trapassato prossimo).",
+        "items": [
+          {"id":"t1_preparare","prompt":"Quando gli amici sono arrivati, il nonno ___ già il tavolo con le candele. (preparare)","answer":"aveva preparato","hintIt":"Il verbo indica un’azione già conclusa prima di un’altra azione passata (sono arrivati).","hintRu":"Глагол обозначает действие, которое уже завершилось до другого действия в прошлом (sono arrivati).","maxLength":30},
+          {"id":"t2_muoversi","prompt":"Mentre la tazzina ___ sul foglio, tutti trattenevano il fiato. (muoversi)","answer":"si muoveva","hintIt":"Il verbo indica un’azione in corso che fa da sfondo mentre succede qualcos’altro.","hintRu":"Глагол обозначает действие в процессе, которое служит фоном для другого действия.","maxLength":30},
+          {"id":"t3_spegnere","prompt":"Appena il ragionier Calò ___ la luce, si è sentito un colpo fortissimo. (spegnere)","answer":"ha spento","hintIt":"Il verbo indica un’azione singola e conclusa che fa andare avanti la storia.","hintRu":"Глагол обозначает однократное завершённое действие, которое продвигает сюжет вперёд.","maxLength":30},
+          {"id":"t4_essere","prompt":"All’inizio la stanza ___ immersa nel silenzio, poi è iniziato il caos. (essere)","answer":"era","hintIt":"Il verbo descrive una situazione o uno stato, non un’azione conclusa.","hintRu":"Глагол описывает ситуацию или состояние, а не завершённое действие.","maxLength":20},
+          {"id":"t5_aspettarsi","prompt":"I pensionati non ___ che arrivassero così tanti personaggi famosi. (aspettarsi)","answer":"si aspettavano","answers":["si aspettavano","si erano aspettati"],"hintIt":"Il verbo descrive un’aspettativa o uno stato mentale in corso (oppure già formato prima di quel momento).","hintRu":"Глагол обозначает ожидание или состояние сознания, которое продолжается в тот момент (или уже сформировалось раньше).","maxLength":30},
+          {"id":"t6_cercare","prompt":"Il nonno ___ quei calzini rossi in ogni cassetto prima della seduta. (cercare)","answer":"aveva cercato","hintIt":"Il verbo indica un’azione avvenuta prima dell’evento principale (la seduta).","hintRu":"Глагол обозначает действие, которое произошло раньше основного события (сеанса).","maxLength":30},
+          {"id":"t7_discutere","prompt":"Mentre i presenti ___ di Elvis, il nonno ha sbottato. (discutere)","answer":"discutevano","hintIt":"Il verbo indica un’azione in corso che fa da sfondo a un’altra azione (ha sbottato).","hintRu":"Глагол обозначает действие в процессе, служащее фоном для другого действия (ha sbottato).","maxLength":30},
+          {"id":"t8_finire","prompt":"Alla fine la seduta ___ in un’esplosione di voci e di risate nervose. (finire)","answer":"è finita","hintIt":"Il verbo indica un evento concluso che segna il termine della storia.","hintRu":"Глагол обозначает завершённое событие, которое знаменует конец истории.","maxLength":30}
+        ]
+      },
+      {
+        "id": "caccia_errore_temporale",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "3. Caccia all’errore · Tempi, ausiliare e accordo · 8 item",
+        "instructions": "🇮🇹 In ogni frase c’è un solo errore legato ai tempi del passato, all’ausiliare o all’accordo. Individua la parte sbagliata e riscrivi la frase corretta.\n🇷🇺 В каждом предложении есть только одна ошибка (время, вспомогательный глагол или согласование). Найдите её и напишите исправленный вариант.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"err1_tazzina","prompt":"Ieri sera il nonno ha invitato gli amici e la tazzina ha mosso da sola.","answer":"Ieri sera il nonno ha invitato gli amici e la tazzina si è mossa da sola.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"err2_addormentarsi","prompt":"Quando siamo entrati, Calò aveva già addormentato sul divano.","answer":"Quando siamo entrati, Calò si era già addormentato sul divano.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"err3_non­na","prompt":"La nonna non è venuto alla chiamata, forse era impegnata.","answer":"La nonna non è venuta alla chiamata, forse era impegnata.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"err4_chiamare","prompt":"Mentre il nonno ha chiamato Carlotta, gli spiriti parlavano tutti insieme.","answer":"Mentre il nonno chiamava Carlotta, gli spiriti parlavano tutti insieme.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"err5_andare","prompt":"I sette nani hanno andati a cercare la nonna in soffitta.","answer":"I sette nani sono andati a cercare la nonna in soffitta.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"err6_spegnersi","prompt":"Le candele si sono spenti all’improvviso.","answer":"Le candele si sono spente all’improvviso.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"err7_trovare","prompt":"Nonno, hai mai trovato i calzini che avevi perso? — No, non li ho mai trovata.","answer":"Nonno, hai mai trovato i calzini che avevi perso? — No, non li ho mai trovati.","placeholder":"Riscrivi la frase corretta…"},
+          {"id":"err8_svegliarsi","prompt":"Il ragionier Calò ha svegliato di colpo e ha urlato il nome di Carlotta.","answer":"Il ragionier Calò si è svegliato di colpo e ha urlato il nome di Carlotta.","placeholder":"Riscrivi la frase corretta…"}
+        ]
+      },
+      {
+        "id": "monologo_calo",
+        "title": "4. Produzione orale / audio · Monologo di ruolo",
+        "instructions": "🇮🇹 Scrivi un monologo di 6–8 frasi nei panni del ragionier Calò dopo la seduta spiritica. Tocca questi 5 punti: (1) il sonno prima dell’inizio, (2) il risveglio brusco, (3) la «voce» di Carlotta, (4) la reazione degli amici, (5) il caos finale.\n🇷🇺 Напиши монолог из 6–8 предложений от лица бухгалтера Кало после спиритического сеанса. Раскрой 5 пунктов: (1) сон до начала, (2) резкое пробуждение, (3) «голос» Карлотты, (4) реакция друзей, (5) хаос в конце.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1 iniziale",
+        "aiConsegna": "Scrivi un monologo di 6–8 frasi nei panni del ragionier Calò dopo la seduta spiritica. Includi: il sonno prima dell’inizio, il risveglio brusco, la «voce» di Carlotta, la reazione degli amici e il caos finale.",
+        "aiInstructions": "Ruolo e contesto: sei un insegnante esperto di italiano L2 per studenti russofoni di livello B1 iniziale, Unità 50 («La seduta spiritica»). Correggi e valuta un monologo di 6–8 frasi, scritto o trascritto da audio, nei panni del ragionier Calò dopo la seduta spiritica. La consegna chiede di toccare 5 punti: (1) il sonno prima dell’inizio, (2) il risveglio brusco, (3) la «voce» di Carlotta, (4) la reazione degli amici, (5) il caos finale. Assegna un punteggio complessivo su 100% secondo questi criteri: aderenza ai 5 punti e al ruolo (25%: prima persona, tono autoironico o difensivo, lunghezza intorno a 6–8 frasi e copertura dei cinque punti; la battuta finale sui calzini rossi o l’atmosfera surreale sono un plus, ma non obbligatori per il punteggio pieno); tempi narrativi al passato (30%: alternanza coerente tra imperfetto per sfondo, sonno e atmosfera, passato prossimo per eventi e svolte, trapassato prossimo per l’anteriorità); coesione e connettivi (20%: uso naturale di marcatori temporali e causali, per esempio all’inizio, poi, all’improvviso, mentre, così, alla fine); lessico e registro (15%: espressività adeguata al personaggio, anche con piccole licenze comiche o espressioni del racconto); correttezza formale (10%: accordi del participio, ausiliari, preposizioni e punteggiatura). Rispondi in russo, rivolgiti allo studente con tu o Lei secondo il profilo e usa un tono informale e incoraggiante, con un’emoticon 😊. Struttura la risposta così: (1) risultato complessivo in percentuale, con una breve nota se manca qualcuno dei cinque punti o se il testo è fuori lunghezza; (2) 2–3 righe chiare su punti di forza e aspetti da migliorare; (3) elenco degli errori nel formato frase originale → versione corretta → breve spiegazione in russo; (4) valutazione conclusiva con un consiglio pratico e mirato per il prossimo testo. Considera corrette le formulazioni equivalenti; non inventare errori e non chiedere di ripetere un modello preciso.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"monologo","prompt":"Scrivi qui il tuo monologo di 6–8 frasi dal punto di vista di Calò.","placeholder":"Scrivi qui il monologo in italiano…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+     <script src="../motori/vero-falso-nondetto.js"></script>
+   <script src="../motori/cloze.js"></script>
+   <script src="../motori/session-runtime.js"></script>
+
+</body>
+</html>

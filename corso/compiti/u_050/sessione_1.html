@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 50, Sessione 1: trama, ironia e fraseologia della seduta spiritica.">
+  <title>Unità 50 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_050/fondo.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <link rel="stylesheet" href="../motori/categorize.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body class="u050-sessione-1">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u050_s1",
+    "title": "Unità 50 · Sessione 1 · Trama, ironia e fraseologia",
+    "eyebrow": "🏠 Compiti a casa · Unità 50 · Sessione 1",
+    "instructions": "La seduta spiritica · Comprensione selettiva, pragmatica lessicale e produzione scritta.",
+    "sections": [
+      {
+        "id": "comprensione",
+        "type": "true_false",
+        "title": "1. Vero o falso · Comprensione selettiva",
+        "instructions": "🇷🇺 Для каждого утверждения выберите V (верно) или F (неверно). Если утверждение неверно, устно или письменно исправьте факт.\n🇮🇹 Per ogni affermazione, scegli Vero o Falso. Se è falsa, correggi il fatto oralmente o per iscritto.",
+        "options": [
+          {"value":"vero","label":"Vero"},
+          {"value":"falso","label":"Falso"}
+        ],
+        "items": [
+          {"id":"cantina","prompt":"Il nonno ha organizzato la seduta in cantina.","answer":"falso","hintIt":"La seduta è stata organizzata a casa del nonno, nel salotto.","hintRu":"Сеанс был организован дома у дедушки, в гостиной."},
+          {"id":"calo_vacanza","prompt":"Calò era assente all’inizio perché era in vacanza.","answer":"falso","hintIt":"Calò era a letto con l’influenza; è arrivato dopo in pigiama.","hintRu":"Кало лежал в постели с гриппом, а позже пришёл в пижаме."},
+          {"id":"tazzina","prompt":"Gli spiriti comunicavano tramite una tazzina da caffè.","answer":"vero","hintIt":"La tazzina si muoveva sul foglio e formava le parole degli spiriti.","hintRu":"Чашка двигалась по листу и складывала слова духов."},
+          {"id":"nonno_ascolto","prompt":"Il nonno ha voluto ascoltare a lungo Nerone e Leonardo.","answer":"falso","hintIt":"Il nonno voleva parlare con sua moglie e interrompeva le evocazioni per gli altri spiriti.","hintRu":"Дедушка хотел поговорить с женой и прерывал сеансы с другими духами."},
+          {"id":"sette_nani","prompt":"I sette nani sono stati coinvolti nella ricerca di Carlotta.","answer":"vero","hintIt":"Camilloni ha chiesto ai sette nani di andare a cercare nonna Carlotta.","hintRu":"Камиллони попросил семерых гномов пойти искать бабушку Карлотту."},
+          {"id":"calzini_1991","prompt":"Il nonno cercava i calzini rossi dal 1991.","answer":"vero","hintIt":"Il nonno dice di cercarli dal 1991.","hintRu":"Дедушка говорит, что ищет их с 1991 года."},
+          {"id":"battuta_finale","prompt":"La battuta finale smonta l’atmosfera misteriosa con ironia.","answer":"vero","hintIt":"Calò rivela che il nonno ha ancora i calzini addosso e lo chiama «testone».","hintRu":"Кало раскрывает, что носки всё ещё на дедушке, и называет его «упрямцем»."},
+          {"id":"pensionati_silenzio","prompt":"Tutti i pensionati sono rimasti in silenzio fino alla fine.","answer":"falso","hintIt":"Gli amici commentavano gli spiriti e alla fine i personaggi parlavano tutti insieme nel caos.","hintRu":"Друзья обсуждали духов, а в конце персонажи говорили все одновременно, подняв хаос."}
+        ]
+      },
+      {
+        "id": "pragmatica_lessicale",
+        "type": "select_match",
+        "title": "2. Abbinamento espressione ↔ funzione comunicativa · Pragmatica lessicale",
+        "instructions": "🇮🇹 Abbina ogni espressione del testo alla sua funzione comunicativa. Scegli la descrizione corretta tra le opzioni (a–f).\n🇷🇺 Соотнесите выражение из текста с его коммуникативной задачей (a–f).",
+        "options": [
+          {"value":"a","label":"a. резкий и ироничный отказ от отступления"},
+          {"value":"b","label":"b. просьба подать конкретный знак"},
+          {"value":"c","label":"c. полное изумление"},
+          {"value":"d","label":"d. вспышка нетерпения"},
+          {"value":"e","label":"e. грубоватое, фамильярное обращение"},
+          {"value":"f","label":"f. указание на предмет одежды, который уже надет"}
+        ],
+        "items": [
+          {"id":"batti_un_colpo","prompt":"batti un colpo","answer":"b"},
+          {"id":"a_bocca_aperta","prompt":"a bocca aperta","answer":"c"},
+          {"id":"macche_gioconda","prompt":"macché Gioconda!","answer":"a"},
+          {"id":"sbottare","prompt":"ha sbottato","answer":"d"},
+          {"id":"averli_addosso","prompt":"averli addosso","answer":"f"},
+          {"id":"testone","prompt":"testone!","answer":"e"}
+        ]
+      },
+      {
+        "id": "classificazione_lessico",
+        "type": "categorize",
+        "title": "3. Classificazione · Parole ed espressioni del racconto",
+        "instructions": "🇮🇹 Inserisci le parole e le espressioni tratte dal racconto nella colonna giusta: Persone e ruoli, Oggetti e allestimento, Reazioni ed emozioni. Clicca su una parola e poi sulla colonna in cui vuoi inserirla.\n🇷🇺 Распределите слова и выражения из рассказа по трём группам: Люди и роли, Предметы и антураж, Реакции и эмоции. Нажмите на слово, а затем на нужную колонку.",
+        "bankTitle": "Parole ed espressioni / Слова и выражения",
+        "categories": [
+          {"id":"persone_ruoli","label":"Persone e ruoli / Люди и роли"},
+          {"id":"oggetti_allestimento","label":"Oggetti e allestimento / Предметы и антураж"},
+          {"id":"reazioni_emozioni","label":"Reazioni ed emozioni / Реакции и эмоции"}
+        ],
+        "items": [
+          {"id":"medium","prompt":"il medium","answer":"persone_ruoli"},
+          {"id":"tazzina","prompt":"la tazzina","answer":"oggetti_allestimento"},
+          {"id":"sbottare","prompt":"sbottare","answer":"reazioni_emozioni"},
+          {"id":"ragioniere","prompt":"il ragioniere","answer":"persone_ruoli"},
+          {"id":"candele","prompt":"le candele","answer":"oggetti_allestimento"},
+          {"id":"bocca_aperta","prompt":"a bocca aperta","answer":"reazioni_emozioni"},
+          {"id":"pensionati","prompt":"i pensionati","answer":"persone_ruoli"},
+          {"id":"alfabeto","prompt":"l’alfabeto","answer":"oggetti_allestimento"},
+          {"id":"averli_addosso","prompt":"averli addosso","answer":"reazioni_emozioni"}
+        ]
+      },
+      {
+        "id": "cronaca_breve",
+        "title": "4. Produzione scritta guidata · Cronaca breve",
+        "instructions": "🇮🇹 Scrivi 6 frasi per raccontare la seduta spiritica dal punto di vista del nonno: indica il luogo, i partecipanti, gli «ospiti» e il finale, dando spazio alle sue emozioni.\n🇷🇺 Напишите 6 предложений, чтобы рассказать о спиритическом сеансе от лица дедушки: укажите место, участников, «гостей» и финал, уделив внимание его эмоциям.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1 iniziale",
+        "aiConsegna": "Scrivi 6 frasi per raccontare la seduta spiritica dal punto di vista del nonno: indica il luogo, i partecipanti, gli «ospiti» e il finale, dando spazio alle sue emozioni.",
+        "aiInstructions": "Ruolo e contesto: sei un insegnante esperto di italiano L2 per studenti russofoni di livello B1 iniziale. Valuta la risposta dello studente secondo questi criteri, per un totale di 100%: contenuto e aderenza al compito (25%: circa 6 frasi, prima persona dal punto di vista del nonno, luogo, partecipanti, spiriti/«ospiti», finale ed emozioni come speranza, irritazione, sollievo, incredulità, imbarazzo o rabbia); tempi verbali al passato (25%: uso coerente di passato prossimo per gli eventi, imperfetto per sfondo e stati d’animo, e trapassato prossimo se opportuno); pronomi e coesione (20%: pronomi diretti/indiretti, ci, ne quando pertinenti e connettivi come all’inizio, poi, però, così, alla fine); lessico, ironia e registro (15%: uso naturale di espressioni del racconto o adeguate al tono colloquiale/ironico, per esempio sbottare, a bocca aperta, calzini rossi, testone, seccato); correttezza formale e ortografia (15%: accordi, preposizioni, articoli e punteggiatura). Penalizza più gli errori che ostacolano la comprensione dei semplici refusi.\nEsempio di risposta modello, solo come riferimento e non da richiedere alla lettera: Ho organizzato la seduta spiritica in salotto perché volevo finalmente parlare con Carlotta. C’erano i miei amici pensionati e, appena è arrivato, anche il ragionier Calò. All’inizio ero pieno di speranze, ma poi sono arrivati Nerone, Leonardo e altri personaggi che non avevo invitato. Parlavano tutti insieme e mi facevano perdere la pazienza, così ho sbottato. Quando finalmente è sembrato di contattare mia moglie, ero convinto di risolvere il mistero dei calzini rossi. Alla fine mi sono sentito preso in giro, soprattutto quando Calò ha urlato che li avevo ancora addosso.\nSe la risposta soddisfa complessivamente la consegna ed è comprensibile, scrivi esclusivamente: Текст правильный. Ошибок нет. Negli altri casi, fornisci in russo un breve feedback utile e specifico, indicando gli aspetti da migliorare senza riscrivere l’intero testo. Non aggiungere saluti o introduzioni.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"cronaca","prompt":"Scrivi 6 frasi per raccontare la seduta spiritica dal punto di vista del nonno.","placeholder":"Scrivi qui le tue 6 frasi in italiano…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/categorize.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

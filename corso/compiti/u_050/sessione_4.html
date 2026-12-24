@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 50, Sessione 4: modali, enclisi e risposte brevi.">
+  <title>Unità 50 · Sessione 4</title>
+  <link rel="stylesheet" href="../../u_050/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-multibox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .session-multibox-field { display: grid; gap: 6px; padding: 10px; border: 1px solid transparent; border-radius: 12px; color: var(--green); font-weight: 700; }
+    .session-multibox-field textarea { min-height: 78px; color: #28342c; font-weight: 400; }
+    .session-multibox .session-multibox-field.is-pending { border-color: #e7d28a; background: #fff4c2; }
+    .session-multibox .session-multibox-field.is-pending textarea { border-color: #dfca7c; background: #fff9df; }
+    .session-multibox .session-multibox-field.is-rejected { border-color: #df958d; background: #ffe4e0; }
+    .session-multibox .session-multibox-field.is-rejected textarea { border-color: #d9948c; background: #fff1ee; }
+    .session-multibox .session-multibox-field.is-approved { border-color: #8fbd98; background: #dff0df; }
+    .session-multibox .session-multibox-field.is-approved textarea { border-color: #90bd98; background: #eef8ee; }
+    .session-answer-multibox-field { display: grid; grid-template-columns: minmax(170px, auto) 1fr; gap: 10px; padding: 6px 10px; border: 1px solid transparent; border-bottom-color: var(--line); border-radius: 8px; }
+    .session-answer-multibox-field.is-pending { border-color: #e7d28a; background: #fff4c2; }
+    .session-answer-multibox-field.is-rejected { border-color: #df958d; background: #ffe4e0; }
+    .session-answer-multibox-field.is-approved { border-color: #8fbd98; background: #dff0df; }
+    .session-answer-multibox-label { font-weight: 700; }
+    .session-answer-multibox-value { white-space: pre-wrap; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    #session-section-1 .session-item { border-color: #e7d28a; background: #fff4c2; transition: background .2s, border-color .2s; }
+    #session-section-1 .session-item.is-correct { border-color: #8fbd98; background: #dff0df; }
+    #session-section-1 .session-item.is-incorrect { border-color: #df958d; background: #ffe4e0; }
+    #session-section-1 textarea.is-correct { border-color: #90bd98; background: #eef8ee; }
+    #session-section-1 textarea.is-incorrect { border-color: #d9948c; background: #fff1ee; }
+    #session-section-2 .session-sortable-dialogue { display: grid; gap: 10px; }
+    #session-section-2 .session-sortable-turn { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #f8faf5; }
+    #session-section-2 .session-sortable-turn-text { margin: 0; }
+    #session-section-2 .session-sortable-turn.is-pending { border-color: #e7d28a; background: #fff4c2; }
+    #session-section-2 .session-sortable-turn.is-incorrect { border-color: #df958d; background: #ffe4e0; }
+    #session-section-2 .session-sortable-turn.is-correct { border-color: #8fbd98; background: #dff0df; }
+    #session-section-2 .session-sortable-controls { display: flex; flex-direction: column; gap: 4px; }
+    #session-section-2 .session-sortable-controls button { display: grid; place-items: center; min-width: 30px; min-height: 28px; padding: 0 7px; border: 1px solid #d5dfd4; border-radius: 7px; background: #fffefa; color: #536354; font-size: .9rem; line-height: 1; }
+    #session-section-2 .session-sortable-controls button:hover:not(:disabled) { border-color: #9caf9c; background: #edf3e9; color: var(--green); }
+    #session-section-2 .session-sortable-controls button:disabled { opacity: .35; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    #session-section-0 textarea { min-height: 80px; }
+    #session-section-1 textarea { min-height: 90px; }
+    #session-section-3 textarea { min-height: 210px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-multibox { grid-template-columns: 1fr; } .session-answer-multibox-field { grid-template-columns: 1fr; gap: 3px; } }
+  </style>
+</head>
+<body class="u050-sessione-4">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u050_s4",
+    "title": "Modali, enclisi e risposte brevi",
+    "eyebrow": "🏠 Compiti a casa · Unità 50 · Sessione 4",
+    "sections": [
+      {
+        "id": "modali_enclisi",
+        "type": "multibox",
+        "title": "1. Produzione a domande multiple · Verbi modali · 8 item",
+        "instructions": "🇮🇹 Rispondi a ogni domanda in due modi: a) con il pronome attaccato all’infinito; b) con il pronome prima del verbo modale. Dove c’è una quantità o una parte di un insieme, puoi usare anche ne. Scrivi entrambe le risposte.\n🇷🇺 Ответьте на каждый вопрос двумя способами: а) с местоимением в конце инфинитива; б) с местоимением перед модальным глаголом. Там, где речь идёт о количестве или части целого, можно также использовать ne. Запишите оба варианта.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"modale_libri","prompt":"Quando restituirai i libri al professore?","answer":"a) Devo restituirli al professore domani. / b) Li devo restituire al professore domani.","multibox":[{"id":"a","label":"a) Pronome attaccato all’infinito","placeholder":"Scrivi la risposta con il pronome attaccato all’infinito…"},{"id":"b","label":"b) Pronome prima del verbo modale","placeholder":"Scrivi la risposta con il pronome prima del modale…"}]},
+          {"id":"modale_medicine","prompt":"Quando comprerai le medicine per la nonna?","answer":"a) Devo comprarle per la nonna oggi. (oppure: Devo comprarne alcune.) / b) Le devo comprare per la nonna oggi. (oppure: Ne devo comprare alcune.)","multibox":[{"id":"a","label":"a) Pronome attaccato all’infinito","placeholder":"Scrivi la risposta con il pronome attaccato all’infinito…"},{"id":"b","label":"b) Pronome prima del verbo modale","placeholder":"Scrivi la risposta con il pronome prima del modale…"}]},
+          {"id":"modale_calo","prompt":"Quando inviterai a cena il ragionier Calò?","answer":"a) Voglio invitarlo a cena sabato. / b) Lo voglio invitare a cena sabato.","multibox":[{"id":"a","label":"a) Pronome attaccato all’infinito","placeholder":"Scrivi la risposta con il pronome attaccato all’infinito…"},{"id":"b","label":"b) Pronome prima del verbo modale","placeholder":"Scrivi la risposta con il pronome prima del modale…"}]},
+          {"id":"modale_bollette","prompt":"Quando pagherai le bollette?","answer":"a) Devo pagarle domani. (oppure: Devo pagarne qualcuna.) / b) Le devo pagare domani. (oppure: Ne devo pagare qualcuna.)","multibox":[{"id":"a","label":"a) Pronome attaccato all’infinito","placeholder":"Scrivi la risposta con il pronome attaccato all’infinito…"},{"id":"b","label":"b) Pronome prima del verbo modale","placeholder":"Scrivi la risposta con il pronome prima del modale…"}]},
+          {"id":"modale_elettricista","prompt":"Quando chiamerai l’elettricista?","answer":"a) Devo chiamarlo subito. / b) Lo devo chiamare subito.","multibox":[{"id":"a","label":"a) Pronome attaccato all’infinito","placeholder":"Scrivi la risposta con il pronome attaccato all’infinito…"},{"id":"b","label":"b) Pronome prima del verbo modale","placeholder":"Scrivi la risposta con il pronome prima del modale…"}]},
+          {"id":"modale_vestiti","prompt":"Quando porterai i vestiti in lavanderia?","answer":"a) Devo portarli in lavanderia domani. / b) Li devo portare in lavanderia domani.","multibox":[{"id":"a","label":"a) Pronome attaccato all’infinito","placeholder":"Scrivi la risposta con il pronome attaccato all’infinito…"},{"id":"b","label":"b) Pronome prima del verbo modale","placeholder":"Scrivi la risposta con il pronome prima del modale…"}]},
+          {"id":"modale_amici","prompt":"Quando scriverai ai tuoi amici di Roma?","answer":"a) Voglio scrivergli stasera. (oppure: Voglio scrivere loro stasera.) / b) Gli voglio scrivere stasera.","multibox":[{"id":"a","label":"a) Pronome attaccato all’infinito","placeholder":"Scrivi la risposta con il pronome attaccato all’infinito…"},{"id":"b","label":"b) Pronome prima del verbo modale","placeholder":"Scrivi la risposta con il pronome prima del modale…"}]},
+          {"id":"modale_bambini","prompt":"Quando iscriverai i bambini al corso di nuoto?","answer":"a) Devo iscriverli la prossima settimana. / b) Li devo iscrivere la prossima settimana.","multibox":[{"id":"a","label":"a) Pronome attaccato all’infinito","placeholder":"Scrivi la risposta con il pronome attaccato all’infinito…"},{"id":"b","label":"b) Pronome prima del verbo modale","placeholder":"Scrivi la risposta con il pronome prima del modale…"}]}
+        ]
+      },
+      {
+        "id": "risposte_brevi_passato",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "2. Risposte brevi al passato · Pronomi diretti e ci",
+        "instructions": "🇮🇹 Rispondi brevemente a ogni domanda con una risposta affermativa oppure negativa. Usa il pronome diretto al passato prossimo, facendo l’accordo del participio, oppure ci per luoghi e occasioni. Entrambe le forme sono accettate.\n🇷🇺 Кратко ответьте на каждый вопрос утвердительно или отрицательно. Используйте прямое местоимение в passato prossimo с согласованием причастия или ci для мест и событий. Принимаются оба варианта ответа.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"breve_non­na_ospedale","prompt":"Sandra ha accompagnato sua nonna all’ospedale?","answer":"Sì, l’ha accompagnata.","answers":["Sì, l’ha accompagnata.","No, non l’ha ancora accompagnata.","No, non l’ha accompagnata."],"placeholder":"Sì/No, …"},
+          {"id":"breve_macchina","prompt":"Hai venduto la tua macchina?","answer":"Sì, l’ho venduta.","answers":["Sì, l’ho venduta.","No, non l’ho ancora venduta.","No, non l’ho venduta."],"placeholder":"Sì/No, …"},
+          {"id":"breve_matrimonio","prompt":"Siete andati/e al matrimonio di Sergio e Cristina?","answer":"Sì, ci siamo andati.","answers":["Sì, ci siamo andati.","Sì, ci siamo andate.","No, non ci siamo andati.","No, non ci siamo andate."],"placeholder":"Sì/No, …"},
+          {"id":"breve_ascensore","prompt":"Hanno riparato l’ascensore?","answer":"Sì, l’hanno riparato.","answers":["Sì, l’hanno riparato.","No, non l’hanno ancora riparato.","No, non l’hanno riparato."],"placeholder":"Sì/No, …"},
+          {"id":"breve_biglietti","prompt":"Avete prenotato i biglietti per il teatro?","answer":"Sì, li abbiamo prenotati.","answers":["Sì, li abbiamo prenotati.","No, non li abbiamo ancora prenotati.","No, non li abbiamo prenotati."],"placeholder":"Sì/No, …"},
+          {"id":"breve_torino","prompt":"Siete già stati/e a Torino?","answer":"Sì, ci siamo già stati.","answers":["Sì, ci siamo già stati.","Sì, ci siamo già state.","No, non ci siamo ancora stati.","No, non ci siamo ancora state.","No, non ci siamo stati.","No, non ci siamo state."],"placeholder":"Sì/No, …"},
+          {"id":"breve_giulia","prompt":"Hai visto Giulia in questi giorni?","answer":"Sì, l’ho vista.","answers":["Sì, l’ho vista.","No, non l’ho vista."],"placeholder":"Sì/No, …"},
+          {"id":"breve_lettera","prompt":"Avete ricevuto la mia lettera?","answer":"Sì, l’abbiamo ricevuta.","answers":["Sì, l’abbiamo ricevuta.","No, non l’abbiamo ancora ricevuta.","No, non l’abbiamo ricevuta."],"placeholder":"Sì/No, …"},
+          {"id":"breve_dottore","prompt":"Siete stati/e dal dottore?","answer":"Sì, ci siamo stati.","answers":["Sì, ci siamo stati.","Sì, ci siamo state.","No, non ci siamo stati.","No, non ci siamo state."],"placeholder":"Sì/No, …"},
+          {"id":"breve_riscaldamento","prompt":"Hanno acceso il riscaldamento?","answer":"Sì, l’hanno acceso.","answers":["Sì, l’hanno acceso.","No, non l’hanno ancora acceso.","No, non l’hanno acceso."],"placeholder":"Sì/No, …"}
+        ]
+      },
+      {
+        "id": "riordino_battute_finale",
+        "type": "sortable_dialogue",
+        "verifyOrder": true,
+        "title": "3. Riordina le battute · Dialogo · 6 item",
+        "instructions": "🇮🇹 Riordina le 6 battute del dialogo dalla 1 alla 6 seguendo i riferimenti, le domande e le reazioni dei personaggi.\n🇷🇺 Расставьте 6 реплик диалога в правильном порядке (от 1 до 6), опираясь на вопросы, отсылки и реакции собеседников.",
+        "items": [
+          {"id":"ordine_finale","prompt":"Ordina le battute dalla 1 alla 6.","answer":"C,A,B,F,E,D"}
+        ],
+        "turns": [
+          {"id":"A","text":"A. Calò: «No, non l’ho sentita. Ma perché mi hai svegliato di colpo? Comunque Carlotta non c’era!»"},
+          {"id":"B","text":"B. Nonno: «E allora, se non c’era Carlotta, chi ha fatto volare i piatti?»"},
+          {"id":"C","text":"C. Nonno: «Calò, hai sentito davvero la voce di Carlotta o ti sei solo addormentato?»"},
+          {"id":"D","text":"D. Camilloni: «Guarda in basso, nonno: i calzini rossi li hai ancora addosso!»"},
+          {"id":"E","text":"E. Calò: «Mah, io li ho cercati sotto il tavolo, ma non c’erano.»"},
+          {"id":"F","text":"F. Camilloni: «I piatti? Probabilmente li ha alzati il vento. Piuttosto, dove sono finiti i tuoi calzini rossi?»"}
+        ]
+      },
+      {
+        "id": "cambio_prospettiva_nonno",
+        "title": "4. Produzione scritta · Cambio di prospettiva",
+        "instructions": "🇮🇹 Riscrivi la conclusione della storia in 6–8 frasi dal punto di vista del nonno, arrabbiato e ironico. Mantieni il riferimento ai calzini rossi e usa almeno un verbo modale con pronome.\n🇷🇺 Перескажите финал истории в 6–8 предложениях от лица сердитого и ироничного дедушки. Сохраните упоминание о красных носках и используйте минимум один модальный глагол с местоимением.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1 iniziale",
+        "aiConsegna": "Riscrivi la conclusione della storia in 6–8 frasi dal punto di vista del nonno arrabbiato e ironico, mantenendo il riferimento ai calzini rossi e usando almeno un verbo modale con pronome.",
+        "aiInstructions": "Ruolo e contesto: sei un insegnante di italiano L2 per studenti russofoni (livello B1 iniziale), Unità 50 («La seduta spiritica»). Devi valutare una riscrittura di 6–8 frasi del finale dal punto di vista del nonno. Criteri, totale 100%: punto di vista e tono (25%: prima persona, tono ironico o risentito e riferimento ai calzini rossi); modali e collocazione dei clitici (25%: uso corretto di almeno un modale con pronome, con enclisi o risalita, e gestione coerente degli altri pronomi/particelle); tempi narrativi e accordi (20%: uso coerente di passato prossimo, imperfetto e participi); coesione e lunghezza (15%: 6–8 frasi collegate con connettivi naturali); ortografia e punteggiatura (15%: correttezza formale complessiva). Rispondi in russo, dando del tu o del Lei secondo il profilo dello studente, con tono informale e incoraggiante e un’emoticon 😊. Struttura la risposta: punteggio su 100%, punti di forza e aspetti da migliorare, elenco degli errori nel formato frase originale → versione corretta → breve spiegazione in russo, consiglio finale. Non inventare errori e non riscrivere tutto il testo.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"riscrittura_nonno","prompt":"Riscrivi qui il finale in 6–8 frasi dal punto di vista del nonno.","placeholder":"Scrivi qui la tua riscrittura…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

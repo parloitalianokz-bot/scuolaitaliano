@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 50, Sessione 3: pronomi, particelle e cortesia.">
+  <title>Unità 50 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_050/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-example { margin: 16px 0; padding: 13px 16px; border: 1px solid #e4cf70; border-left: 4px solid #d6b92c; border-radius: 12px; background: #fff8d9; }
+    .session-example-title { display: block; margin-bottom: 4px; color: #68551a; }
+    .session-example p { margin: 0; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-gap-input { min-height: 42px; padding: 6px 9px; border: 2px solid #cbdacb; border-radius: 9px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.is-correct, textarea.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    #session-section-0 .session-item, #session-section-2 .session-item, #session-section-3 .session-item { padding: 20px 22px; border: 1px solid #cdc00a; border-left: 4px solid #dbbf05; border-radius: 17px; background: linear-gradient(115deg,#fffdf3 0%,#f5d363 100%); box-shadow: 0 5px 16px rgba(55,91,116,.06),0 1px 3px rgba(55,91,116,.04); transition: transform .2s ease,box-shadow .2s ease; }
+    #session-section-0 .session-item:hover, #session-section-2 .session-item:hover, #session-section-3 .session-item:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(76,62,28,.10); }
+    #session-section-0 .session-item.is-correct, #session-section-2 .session-item.is-correct, #session-section-3 .session-item:has(textarea.is-correct) { border-color: #a9d2b3; border-left-color: #3c9560; background: linear-gradient(115deg,#f1fbf3 0%,#e3f4e7 100%); }
+    #session-section-0 .session-item.is-incorrect, #session-section-2 .session-item.is-incorrect, #session-section-3 .session-item:has(textarea.is-incorrect) { border-color: #ead39e; border-left-color: #c79535; background: linear-gradient(115deg,#fff9e8 0%,#fff0cb 100%); }
+    #session-section-1 .session-item.is-correct { border-color: #a9d2b3; border-left: 4px solid #3c9560; background: linear-gradient(115deg,#f1fbf3 0%,#e3f4e7 100%); }
+    #session-section-1 .session-item.is-incorrect { border-color: #ead39e; border-left: 4px solid #c79535; background: linear-gradient(115deg,#fff9e8 0%,#fff0cb 100%); }
+    #session-section-1 .session-gap-input { width: min(180px,100%); }
+    #session-section-0 textarea { min-height: 0; }
+    #session-section-3 textarea { min-height: 190px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } #session-section-0 .session-item, #session-section-2 .session-item, #session-section-3 .session-item { padding: 16px; } }
+    @media (prefers-reduced-motion: reduce) { #session-section-0 .session-item, #session-section-2 .session-item, #session-section-3 .session-item { transition: none; } #session-section-0 .session-item:hover, #session-section-2 .session-item:hover, #session-section-3 .session-item:hover { transform: none; } }
+  </style>
+</head>
+<body class="u050-sessione-3">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u050_s3",
+    "title": "Unità 50 · Sessione 3 · Pronomi, particelle e cortesia",
+    "eyebrow": "🏠 Compiti a casa · Unità 50 · Sessione 3",
+    "instructions": "La seduta spiritica · Pronomi atoni, ne/ci, registri di cortesia e dialogo.",
+    "sections": [
+      {
+        "id": "sostituzione_clitici",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "Sostituzione con pronomi",
+        "instructions": "🇮🇹 Osserva la domanda-esca e sostituisci le parole che si ripetono con i pronomi atoni corretti. Scrivi la frase di risposta completa. Per le forme davanti a vocale o ausiliare sono accettate sia la variante con apostrofo sia quella senza.\n🇷🇺 Посмотрите на вопрос-подсказку и замените повторяющиеся слова нужными безударными местоимениями. Запишите ответное предложение целиком. Для форм перед гласной или вспомогательным глаголом принимаются варианты с апострофом и без него.",
+        "example": "Il ragionier Calò? Il nonno ha chiamato il ragioniere Calò. → Il nonno l’ha chiamato.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"clitico_tavolo","prompt":"Il tavolo? Il nonno ha preparato il tavolo prima dell’arrivo degli ospiti.","promptHtml":"<strong>Il tavolo?</strong> Il nonno ha preparato il tavolo prima dell’arrivo degli ospiti.","answer":"Il nonno lo ha preparato prima dell’arrivo degli ospiti.","answers":["Il nonno lo ha preparato prima dell’arrivo degli ospiti.","Il nonno l’ha preparato prima dell’arrivo degli ospiti."],"placeholder":"Riscrivi tutta la frase…","maxLength":140},
+          {"id":"clitico_elvis","prompt":"A Elvis? Camilloni ha fatto una domanda assurda a Elvis.","promptHtml":"<strong>A Elvis?</strong> Camilloni ha fatto una domanda assurda a Elvis.","answer":"Camilloni gli ha fatto una domanda assurda.","placeholder":"Riscrivi tutta la frase…","maxLength":140},
+          {"id":"clitico_nani","prompt":"I sette nani? I pensionati hanno chiamato i sette nani in aiuto.","promptHtml":"<strong>I sette nani?</strong> I pensionati hanno chiamato i sette nani in aiuto.","answer":"I pensionati li hanno chiamati in aiuto.","placeholder":"Riscrivi tutta la frase…","maxLength":140},
+          {"id":"clitico_calo","prompt":"Il ragionier Calò? Avete già avvisato il ragionier Calò?","promptHtml":"<strong>Il ragionier Calò?</strong> Avete già avvisato il ragionier Calò?","answer":"Lo avete già avvisato?","answers":["Lo avete già avvisato?","L’avete già avvisato?"],"placeholder":"Riscrivi tutta la frase…","maxLength":120},
+          {"id":"clitico_calzini","prompt":"I calzini rossi? Nonno, hai ritrovato i tuoi calzini rossi?","promptHtml":"<strong>I calzini rossi?</strong> Nonno, hai ritrovato i tuoi calzini rossi?","answer":"Nonno, li hai ritrovati?","placeholder":"Riscrivi tutta la frase…","maxLength":120},
+          {"id":"clitico_lettera","prompt":"La lettera del nonno? Signor Camilloni, ha già letto la lettera del nonno?","promptHtml":"<strong>La lettera del nonno?</strong> Signor Camilloni, ha già letto la lettera del nonno?","answer":"Signor Camilloni, l’ha già letta?","answers":["Signor Camilloni, l’ha già letta?","Signor Camilloni, la ha già letta?"],"placeholder":"Riscrivi tutta la frase…","maxLength":140},
+          {"id":"clitico_candele","prompt":"Le candele? Abbiamo portato le candele in soggiorno.","promptHtml":"<strong>Le candele?</strong> Abbiamo portato le candele in soggiorno.","answer":"Le abbiamo portate in soggiorno.","placeholder":"Riscrivi tutta la frase…","maxLength":120},
+          {"id":"clitico_regolamento","prompt":"Il regolamento e i presenti? Il medium ha spiegato il regolamento ai presenti.","promptHtml":"<strong>Il regolamento e i presenti?</strong> Il medium ha spiegato il regolamento ai presenti.","answer":"Il medium glielo ha spiegato.","answers":["Il medium glielo ha spiegato.","Il medium gliel’ha spiegato."],"placeholder":"Riscrivi tutta la frase…","maxLength":140}
+        ]
+      },
+      {
+                "id": "microdialoghi_ne_ci",
+         "type": "cloze",
+        "title": "2. Micro-dialoghi con ne e ci",
+        "instructions": "🇮🇹 Completa i micro-dialoghi inserendo ne o ci (anche in combinazione con verbi o forme impersonali).\n🇷🇺 Дополните мини-диалоги, вставив ne или ci (в том числе в сочетаниях с глаголами или безличными формами).",
+        "items": [
+          {"id":"ne_candele","prompt":"— Quante candele hai acceso? — ___ ho accese solo due.","answer":"Ne","hintIt":"Usa ne per indicare una quantità di candele.","hintRu":"Используй ne, чтобы указать количество свечей.","maxLength":8},
+          {"id":"ci_stanza","prompt":"— Sei mai stato in quella stanza al buio? — No, non ___ entro volentieri.","answer":"ci","hintIt":"Ci riprende l’espressione di luogo «in quella stanza».","hintRu":"Ci заменяет указание места «в этой комнате».","maxLength":8},
+          {"id":"ne_vino","prompt":"— C’è ancora vino? — Sì, ce ___ è un po’ in cucina.","answer":"n’","answers":["n’","n'","ne"],"hintIt":"La forma più comune è ce n’è; anche ce ne è è grammaticalmente possibile.","hintRu":"Обычная форма — ce n’è; вариант ce ne è тоже грамматически возможен.","maxLength":8},
+          {"id":"ci_matto","prompt":"— Andiamo anche noi alla prossima seduta? — Mah, non ___ vado proprio matto.","answer":"ci","hintIt":"L’espressione è «andare matto per qualcosa».","hintRu":"Выражение: «andare matto per qualcosa» — обожать что-либо.","maxLength":8},
+          {"id":"ne_ospiti","prompt":"— Quanti ospiti illustri sono arrivati? — ___ sono arrivati almeno cinque.","answer":"Ne","hintIt":"Usa ne con una quantità espressa (almeno cinque ospiti).","hintRu":"Используй ne с указанным количеством (как минимум пять гостей).","maxLength":8},
+          {"id":"ci_ne_parlare","prompt":"— Hai già parlato con Calò dei calzini? — No, non ___ ho ancora parlato.","answer":"ci","answers":["ci","ne"],"hintIt":"Ci può riprendere «con Calò»; ne può riprendere «dei calzini».","hintRu":"Ci заменяет «con Calò», а ne — «dei calzini».","maxLength":8},
+          {"id":"ne_caffe","prompt":"— Vuoi un po’ di caffè prima di iniziare? — No grazie, non ___ prendo mai la sera.","answer":"ne","hintIt":"Usa ne per indicare una quantità non precisata di caffè.","hintRu":"Используй ne для обозначения неопределённого количества кофе.","maxLength":8},
+          {"id":"ci_tavolo","prompt":"— Ti ricordi ancora di quel vecchio tavolo? — Sì, ___ penso spesso.","answer":"ci","hintIt":"Il verbo è «pensare a qualcosa»: ci riprende «a quel tavolo».","hintRu":"Глагол «pensare a qualcosa»: ci заменяет «a quel tavolo».","maxLength":8}
+        ]
+      },
+      {
+        "id": "registro_tu_lei_voi",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "3. Attenzione al registro · tu, Lei, voi",
+        "instructions": "🇮🇹 Riscrivi ciascuna battuta adattando il registro di cortesia o il numero indicato tra parentesi. Scrivi la battuta completa.\n🇷🇺 Перепишите каждую реплику целиком, изменив форму обращения или число в соответствии с указанием в скобках.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"registro_lei","prompt":"«Hai visto i miei calzini?» → (al Lei, rivolto all’avvocato)","answer":"Ha visto i miei calzini?","answers":["Ha visto i miei calzini?","Lei ha visto i miei calzini?"],"placeholder":"Riscrivi tutta la battuta…","maxLength":100},
+          {"id":"registro_tu_domanda","prompt":"«Può ripetere la domanda, per favore?» → (al tu, rivolto a un amico)","answer":"Puoi ripetere la domanda, per favore?","placeholder":"Riscrivi tutta la battuta…","maxLength":120},
+          {"id":"registro_tu_preoccupare","prompt":"«Non vi preoccupate, adesso arriva Calò.» → (al tu, rivolto al nonno)","answer":"Non ti preoccupare, adesso arriva Calò.","answers":["Non ti preoccupare, adesso arriva Calò.","Non preoccuparti, adesso arriva Calò."],"placeholder":"Riscrivi tutta la battuta…","maxLength":130},
+          {"id":"registro_voi_offro","prompt":"«Signora Carlotta, le offro un bicchiere d’acqua.» → (al voi, rivolto ai presenti)","answer":"Vi offro un bicchiere d’acqua.","placeholder":"Riscrivi tutta la battuta…","maxLength":120},
+          {"id":"registro_lei_dica","prompt":"«Dimmi che cosa hai sentito al buio.» → (al Lei, rivolto al medium)","answer":"Mi dica che cosa ha sentito al buio.","placeholder":"Riscrivi tutta la battuta…","maxLength":130},
+          {"id":"registro_tu_candele","prompt":"«Avete spento tutte le candele?» → (al tu, rivolto a Camilloni)","answer":"Hai spento tutte le candele?","placeholder":"Riscrivi tutta la battuta…","maxLength":110}
+        ]
+      },
+      {
+        "id": "dialogo_post_blackout",
+        "title": "4. Produzione scritta · Dialogo a tre",
+        "instructions": "🇮🇹 Scrivi un dialogo di 8 battute tra il nonno, il ragionier Calò e Camilloni subito dopo che si è riaccesa la luce. Inserisci almeno due pronomi atoni (o particelle ne/ci) e un’espressione del racconto.\n🇷🇺 Напишите диалог из 8 реплик между дедушкой, бухгалтером Кало и Камиллони сразу после того, как снова включили свет. Используйте минимум два безударных местоимения (или частицы ne/ci) и одно выражение из рассказа.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1 iniziale",
+        "aiConsegna": "Scrivi un dialogo di 8 battute tra il nonno, il ragionier Calò e Camilloni subito dopo che si è riaccesa la luce. Inserisci almeno due pronomi atoni o particelle ne/ci e un’espressione del racconto.",
+        "aiInstructions": "Ruolo e contesto: sei un insegnante di italiano L2 per studenti russofoni (livello B1 iniziale), Unità 50 («La seduta spiritica»). Devi valutare un dialogo di 8 battute tra il nonno, Calò e Camilloni dopo la riaccensione della luce. Criteri, totale 100%: aderenza al compito e ai turni (25%: circa 8 battute, coinvolgimento coerente di tutti e tre i personaggi e ambientazione dopo il blackout); pronomi e particelle (30%: uso corretto di almeno 2 clitici o particelle, tra lo/la/li/le, gli/le/Le, ne e ci, con accordi adeguati); registro e lessico (20%: almeno un’espressione del racconto e registro colloquiale o ironico coerente); coesione dialogica (15%: scambi naturali con domande, reazioni, interruzioni o repliche); correttezza formale (10%: punteggiatura del dialogo, ortografia e verbi). Rispondi in russo, rivolgiti allo studente con tu o Lei secondo il profilo, usa un tono informale e incoraggiante con un’emoticon 😊. Struttura la risposta: (1) punteggio complessivo su 100% e breve nota se manca qualche elemento della consegna; (2) punti di forza e aspetti da migliorare in 2–3 righe chiare; (3) elenco degli errori nel formato frase originale → versione corretta → breve spiegazione in russo; (4) valutazione finale con un consiglio pratico e mirato. Considera corrette le formulazioni equivalenti, non inventare errori e non riscrivere tutto il dialogo.",
+        "textareaRows": 10,
+        "items": [
+          {"id":"dialogo","prompt":"Scrivi qui il dialogo completo di 8 battute.","placeholder":"Nonno: …\nCalò: …\nCamilloni: …"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+     <script src="../motori/vero-falso-nondetto.js"></script>
+   <script src="../motori/cloze.js"></script>
+   <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
