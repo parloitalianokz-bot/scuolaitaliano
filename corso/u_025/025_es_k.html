@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it" style='--inbox-bg: url("img/sfondo.webp");'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 25 — completa le frasi al presente indicativo, esercizio K.">
+  <title>Unità 25 — Tutto in comune · Esercizio K</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=3">
+</head>
+<body data-page-key="025_es_k">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 25 · Grammatica</span>
+      <h1>Tutto in comune</h1>
+      <p class="hero-subtitle">Esercizio K · Presente indicativo</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 K) Поставьте глаголы в нужную форму (presente indicativo)</div>
+      <div class="instruction-text" lang="ru">
+        <p>Обращайте внимание на вежливую форму <em>Lei</em>, глаголы с чередованием (<em>-isc-</em>, <em>esce/escono</em>, <em>tiene/teniamo</em>) и согласование с подлежащим. <em>Nessuno</em> требует глагола в единственном числе.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Completa le frasi al presente indicativo">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="025_unit-nav.js?v=2"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 25,
+      exercisePath: "025_es_k",
+      itemsLabel: "Frase",
+      selfCorrection: true,
+      sentences: [
+        {
+          id: "figli-signora",
+          parts: [
+            "— Signora, i Suoi figli ",
+            { id: "k1-studiare", input: true, correct: "studiano", placeholder: "studiare" },
+            " già all’università o ",
+            { id: "k1-andare-figli", input: true, correct: "vanno", placeholder: "andare" },
+            " a scuola? — Mio figlio minore ",
+            { id: "k1-andare-figlio", input: true, correct: "va", placeholder: "andare" },
+            " a scuola, ma il più grande ",
+            { id: "k1-fare", input: true, correct: "fa", placeholder: "fare" },
+            " l’università."
+          ]
+        },
+        {
+          id: "renato-barcellona",
+          parts: [
+            "Renato ",
+            { id: "k2-dire", input: true, correct: "dice", placeholder: "dire" },
+            " che Barcellona è bellissima e ",
+            { id: "k2-volere", input: true, correct: "vuole", placeholder: "volere" },
+            " tornarci anche la prossima estate."
+          ]
+        },
+        {
+          id: "fare-in-tempo",
+          parts: [
+            "Se ",
+            { id: "k3-fare", input: true, correct: ["faccio", "facciamo"], placeholder: "fare" },
+            " in tempo, stasera dopo il lavoro ",
+            { id: "k3-volere", input: true, correct: ["voglio", "vogliamo"], placeholder: "volere" },
+            " comprare un regalo per Riccardo."
+          ]
+        },
+        {
+          id: "piani-ragazzi",
+          parts: [
+            "Cosa ",
+            { id: "k4-fare", input: true, correct: "fate", placeholder: "fare" },
+            " stasera, ragazzi? ",
+            { id: "k4-stare", input: true, correct: "state", placeholder: "stare" },
+            " a casa o ",
+            { id: "k4-uscire", input: true, correct: "uscite", placeholder: "uscire" },
+            "? — ",
+            { id: "k4-preferire", input: true, correct: "preferiamo", placeholder: "preferire" },
+            " uscire."
+          ]
+        },
+        {
+          id: "leggere-letto",
+          parts: [
+            "Mi piace leggere a letto: non ",
+            { id: "k5-spegnere", input: true, correct: "spengo", placeholder: "spegnere" },
+            " mai la luce prima di mezzanotte."
+          ]
+        },
+        {
+          id: "zio-giornale",
+          parts: [
+            "Tutte le mattine mio zio ",
+            { id: "k6-uscire", input: true, correct: "esce", placeholder: "uscire" },
+            " e ",
+            { id: "k6-andare", input: true, correct: "va", placeholder: "andare" },
+            " a comprare il giornale sportivo."
+          ]
+        },
+        {
+          id: "stazione-vienna",
+          parts: [
+            "Alle 11.00 ",
+            { id: "k7-andare", input: true, correct: "vado", placeholder: "andare" },
+            " a prendere mia sorella alla stazione: ",
+            { id: "k7-arrivare", input: true, correct: "arriva", placeholder: "arrivare" },
+            " con il treno da Vienna."
+          ]
+        },
+        {
+          id: "ragazzi-aiuto",
+          parts: [
+            "Ragazzi, ",
+            { id: "k8-dovere", input: true, correct: "dovete", placeholder: "dovere" },
+            " aiutarmi, perché non ",
+            { id: "k8-potere", input: true, correct: "posso", placeholder: "potere" },
+            " fare tutto da sola!"
+          ]
+        },
+        {
+          id: "famiglie-risparmiare",
+          parts: [
+            "Alcune famiglie ",
+            { id: "k9-spendere", input: true, correct: "spendono", placeholder: "spendere" },
+            " più di quello che ",
+            { id: "k9-guadagnare", input: true, correct: "guadagnano", placeholder: "guadagnare" },
+            "; noi invece ",
+            { id: "k9-cercare", input: true, correct: "cerchiamo", placeholder: "cercare" },
+            " di risparmiare."
+          ]
+        },
+        {
+          id: "finestre-prestito",
+          parts: [
+            "La notte noi ",
+            { id: "k10-tenere", input: true, correct: "teniamo", placeholder: "tenere" },
+            " sempre le finestre chiuse, anche se nessuno di noi ",
+            { id: "k10-sapere", input: true, correct: "sa", placeholder: "sapere" },
+            " sparare; io, poi, ",
+            { id: "k10-restituire", input: true, correct: "restituisco", placeholder: "restituire" },
+            " sempre quello che ",
+            { id: "k10-prendere", input: true, correct: "prendo", placeholder: "prendere" },
+            " in prestito."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

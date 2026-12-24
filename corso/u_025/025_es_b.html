@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it" style='--inbox-bg: url("img/sfondo.webp");'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 25 — completa il racconto Tutto in comune con il presente o il passato prossimo.">
+  <title>Unità 25 — Tutto in comune · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=3">
+</head>
+<body data-page-key="025_es_b" data-next-href="025_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 25 · Grammatica</span>
+      <h1>Tutto in comune</h1>
+      <p class="hero-subtitle">Esercizio B · Presente o passato prossimo</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 B) Поставьте глаголы в нужную форму</div>
+      <div class="instruction-text" lang="ru">
+        <p>Вставьте глаголы в <strong>presente</strong> или <strong>passato prossimo</strong>. Подсказка: presente обозначает привычку, постоянное состояние или факт (часто с «sempre», «da quando», «non funzionare»); passato prossimo — конкретное действие в прошлом (например, «ieri», «poi», «quando»).</p>
+      </div>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento</summary>
+      <ol>
+        <li><em>abitiamo</em> · <em>prende</em></li>
+        <li><em>ha cominciato</em> · <em>è andata</em> · <em>ha usato</em></li>
+        <li><em>è andata</em> · <em>ha fatto</em></li>
+        <li><em>ha preso</em> · <em>ha telefonato</em> · <em>abita</em></li>
+        <li><em>è andata</em> · <em>ha preso</em></li>
+        <li><em>è uscita</em> · <em>ha preso</em> · <em>ha detto</em></li>
+        <li><em>è tornata</em> · <em>abbiamo preso</em> · <em>abbiamo parlato</em> · <em>ha raccontato</em></li>
+        <li><em>usa</em> · <em>ascolta</em> · <em>legge</em> · <em>è uscita</em> · <em>ha chiesto</em> · <em>funzionava</em> (anche <em>ha funzionato</em>) · <em>è andata</em></li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Completa il racconto con il presente o il passato prossimo">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="025_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="025_unit-nav.js?v=2"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const verb = (id, answer, prompt, alternatives) => ({
+      id,
+      input: true,
+      correct: alternatives ? [answer, ...alternatives] : answer,
+      placeholder: "forma verbale",
+      ariaLabel: `Forma corretta del verbo ${prompt}`
+    });
+
+    ParloInlineFillExercise.init({
+      unitNumber: 25,
+      exercisePath: "025_es_b",
+      itemsLabel: "Parte",
+      selfCorrection: true,
+      sentences: [
+        {
+          id: "inizio",
+          parts: [
+            "1) La mia amica Sandra è terribile. Da quando ",
+            verb("b1-abitare", "abitiamo", "ABITARE"), " (ABITARE) insieme, ",
+            verb("b1-prendere", "prende", "PRENDERE"), " (PRENDERE) tutte le mie cose."
+          ]
+        },
+        {
+          id: "mattina",
+          parts: [
+            "2) Ieri mattina ",
+            verb("b2-cominciare", "ha cominciato", "COMINCIARE"), " (COMINCIARE) presto: ",
+            verb("b2-andare", "è andata", "ANDARE"), " (ANDARE) in bagno e ",
+            verb("b2-usare", "ha usato", "USARE"), " (USARE) il mio spazzolino da denti."
+          ]
+        },
+        {
+          id: "colazione",
+          parts: [
+            "3) Poi ",
+            verb("b3-andare", "è andata", "ANDARE"), " (ANDARE) in cucina e ",
+            verb("b3-fare", "ha fatto", "FARE"), " (FARE) colazione."
+          ]
+        },
+        {
+          id: "telefonata",
+          parts: [
+            "4) Ieri lei ",
+            verb("b4-prendere", "ha preso", "PRENDERE"), " (PRENDERE) il mio telefonino e ",
+            verb("b4-telefonare", "ha telefonato", "TELEFONARE"), " (TELEFONARE) a tutti i suoi amici — anche al suo amico Steven, che ",
+            verb("b4-abitare", "abita", "ABITARE"), " (ABITARE) in Alaska."
+          ]
+        },
+        {
+          id: "passeggiata",
+          parts: [
+            "5) Ieri Sandra ",
+            verb("b5-andare", "è andata", "ANDARE"), " (ANDARE) a fare una passeggiata e ",
+            verb("b5-prendere", "ha preso", "PRENDERE"), " (PRENDERE) la mia borsa marrone, le mie scarpe e il mio cappotto."
+          ]
+        },
+        {
+          id: "uscita",
+          parts: [
+            "6) Quando ",
+            verb("b6-uscire", "è uscita", "USCIRE"), " (USCIRE) alle tre, ",
+            verb("b6-prendere", "ha preso", "PRENDERE"), " (PRENDERE) le mie chiavi, l’ombrello e gli occhiali da sole e ",
+            verb("b6-dire", "ha detto", "DIRE"), " (DIRE): «Ciao, ci vediamo più tardi!»."
+          ]
+        },
+        {
+          id: "ritorno",
+          parts: [
+            "7) Poi ",
+            verb("b7-tornare", "è tornata", "TORNARE"), " (TORNARE) e ",
+            verb("b7-prendere", "abbiamo preso", "PRENDERE"), " (PRENDERE) il tè insieme; ",
+            verb("b7-parlare", "abbiamo parlato", "PARLARE"), " (PARLARE) del più e del meno e lei mi ",
+            verb("b7-raccontare", "ha raccontato", "RACCONTARE"), " (RACCONTARE) dei suoi genitori."
+          ]
+        },
+        {
+          id: "sera",
+          parts: [
+            "8) Lei ",
+            verb("b8-usare", "usa", "USARE"), " (USARE) sempre il mio computer, ",
+            verb("b8-ascoltare", "ascolta", "ASCOLTARE"), " (ASCOLTARE) i miei dischi e ",
+            verb("b8-leggere", "legge", "LEGGERE"), " (LEGGERE) i miei libri; ieri sera, dopo cena, ",
+            verb("b8-uscire", "è uscita", "USCIRE"), " (USCIRE) di nuovo e mi ",
+            verb("b8-chiedere", "ha chiesto", "CHIEDERE"), " (CHIEDERE) l’orologio, ma non ",
+            verb("b8-funzionare", "funzionava", "FUNZIONARE", ["ha funzionato"]), " (FUNZIONARE) il suo (e alla fine ",
+            verb("b8-andare", "è andata", "ANDARE"), " (ANDARE) al cinema con il mio ragazzo)."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

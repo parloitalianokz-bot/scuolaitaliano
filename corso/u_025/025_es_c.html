@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it" style='--inbox-bg: url("img/sfondo.webp");'>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Unità 25 — completa il racconto Tutto in comune con articoli e possessivi.">
+  <title>Unità 25 — Tutto in comune · Esercizio C</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=3">
+</head>
+<body data-page-key="025_es_c" data-next-href="025_es_d.html" data-next-label="Vai all’esercizio D →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 25 · Grammatica</span>
+      <h1>Tutto in comune</h1>
+      <p class="hero-subtitle">Esercizio C · Articoli e possessivi</p>
+    </header>
+
+    <section class="instruction-box" aria-label="Istruzioni / Инструкция">
+      <div class="instruction-title">💡 C) Добавьте артикли и притяжательные прилагательные (или местоимения)</div>
+      <div class="instruction-text" lang="ru">
+        <p>Следите за родом, числом и тем, стоит ли существительное рядом: если существительного нет, нужно притяжательное местоимение, например <em>il suo</em>. С названиями родственников в единственном числе без уточнений артикль не ставится; с <em>loro</em> артикль обязателен.</p>
+      </div>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiave di riferimento</summary>
+      <ol>
+        <li><em>La mia</em> · <em>le mie</em></li>
+        <li><em>il mio</em> · <em>i miei</em> · <em>il mio</em></li>
+        <li><em>il mio</em> · <em>il suo</em></li>
+        <li><em>il mio</em> · <em>i suoi</em></li>
+        <li><em>i miei</em> · <em>la mia</em> · <em>le mie</em> · <em>il mio</em> · <em>le mie</em> · <em>l’</em> · <em>i miei</em></li>
+        <li><em>i suoi</em> · <em>la mia</em></li>
+        <li><em>il mio</em> · <em>i miei</em> · <em>i miei</em> · <em>le mie</em> · <em>il mio</em> · <em>il mio</em></li>
+        <li><em>i tuoi</em> · <em>il tuo</em> · <em>il mio</em></li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Completa il racconto con gli articoli e i possessivi">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="025_es_d.html" hidden>Vai all’esercizio D →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="025_unit-nav.js?v=2"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const possessive = (id, answer, alternatives = []) => ({
+      id,
+      input: true,
+      correct: alternatives.length ? [answer, ...alternatives] : answer,
+      placeholder: "articolo + possessivo",
+      ariaLabel: `Completa con ${answer}`
+    });
+
+    ParloInlineFillExercise.init({
+      unitNumber: 25,
+      exercisePath: "025_es_c",
+      itemsLabel: "Parte",
+      selfCorrection: true,
+      sentences: [
+        {
+          id: "inizio",
+          parts: [
+            "1) ", possessive("c1-amica", "La mia"), " amica Sandra è terribile. Da quando abitiamo insieme, prende tutte ",
+            possessive("c1-cose", "le mie"), " cose."
+          ]
+        },
+        {
+          id: "mattina",
+          parts: [
+            "2) Ieri mattina è andata in bagno e ha usato ", possessive("c2-spazzolino", "il mio"),
+            " spazzolino da denti; poi ha mangiato ", possessive("c2-biscotti", "i miei"), " biscotti e ",
+            possessive("c2-yogurt", "il mio"), " yogurt."
+          ]
+        },
+        {
+          id: "telefonino",
+          parts: [
+            "3) Sandra ha l’abitudine di usare ", possessive("c3-telefonino", "il mio"),
+            " telefonino. Perché non usa ", possessive("c3-suo", "il suo"), "? Non lo so."
+          ]
+        },
+        {
+          id: "telefonata",
+          parts: [
+            "4) Ieri, per esempio, ha preso ", possessive("c4-telefonino", "il mio"),
+            " telefonino e ha telefonato a tutti ", possessive("c4-amici", "i suoi"), " amici."
+          ]
+        },
+        {
+          id: "vestiti",
+          parts: [
+            "5) A volte Sandra usa ", possessive("c5-vestiti", "i miei"), " vestiti: ieri ha preso ",
+            possessive("c5-borsa", "la mia"), " borsa marrone, ", possessive("c5-scarpe", "le mie"),
+            " scarpe e ", possessive("c5-cappotto", "il mio"), " cappotto, poi ",
+            possessive("c5-chiavi", "le mie"), " chiavi, ", possessive("c5-ombrello", "l’", ["l'"]),
+            " ombrello e ", possessive("c5-occhiali", "i miei"), " occhiali da sole."
+          ]
+        },
+        {
+          id: "te",
+          parts: [
+            "6) Quando abbiamo preso il tè insieme, mi ha raccontato cosa fanno ",
+            possessive("c6-genitori", "i suoi"), " genitori e ha usato ", possessive("c6-tazza", "la mia"), " tazza."
+          ]
+        },
+        {
+          id: "casa",
+          parts: [
+            "7) In casa usa ", possessive("c7-computer", "il mio"), " computer, ascolta ",
+            possessive("c7-dischi", "i miei"), " dischi, legge ", possessive("c7-libri", "i miei"),
+            " libri e ", possessive("c7-riviste", "le mie"), " riviste, e in bagno usa ",
+            possessive("c7-profumo", "il mio"), " profumo e ", possessive("c7-rossetto", "il mio"), " rossetto."
+          ]
+        },
+        {
+          id: "cinema",
+          parts: [
+            "8) Dopo cena mi ha chiesto: «Posso prendere ", possessive("c8-orecchini", "i tuoi"),
+            " orecchini e ", possessive("c8-orologio", "il tuo"), " orologio?». Poi è uscita al cinema... con ",
+            possessive("c8-ragazzo", "il mio"), " ragazzo, naturalmente!"
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
