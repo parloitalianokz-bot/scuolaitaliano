@@ -343,6 +343,19 @@
     const isStory = section.type === "inline_story";
     const card = element(isStory ? "span" : "div", isStory ? "session-blog-gap" : "session-item");
     const current = savedAnswer(section.id, item.id);
+    if (section.type === "cloze" || item.type === "cloze") {
+      window.CompitiCloze.renderStudent(card, {
+        section,
+        item,
+        index,
+        current,
+        disabled: !canStudentEdit(),
+        normalize: value => normalizedForComparison(section, value),
+        onAnswer: (value, immediate = false) => scheduleAnswerSave(section.id, item.id, value, immediate)
+      });
+      if (!isTeacher) appendStudentReviewFeedback(card, section, item);
+      return card;
+    }
     if (item.context) card.appendChild(element("p", "session-item-context", item.context));
 
            if (section.type === "inline_gap_fill" || item.type === "inline_gap_fill" || isStory) {
@@ -359,7 +372,12 @@
       }
 
             const sentence = element(isStory ? "span" : "p", isStory ? "" : "session-inline-sentence");
-      const parts = String(item.prompt || "").split("___");
+      const promptText = String(item.prompt || "");
+      const verbHint = section.autoCorrection === "color"
+        ? promptText.match(/\(([^()]*)\)\s*$/)?.[1] || ""
+        : "";
+      const displayPrompt = verbHint ? promptText.replace(/\s*\([^()]*\)\s*$/, "") : promptText;
+      const parts = displayPrompt.split("___");
 
       if (item.positionSlots) {
         let savedPosition = null;
@@ -432,6 +450,7 @@
           input.type = "text";
         }
         input.value = current;
+        if (verbHint) input.placeholder = verbHint;
         input.maxLength = item.maxLength || (isStory ? 24 : 8);
         if (!item.multiline && input.maxLength > 8) input.classList.add("long-answer");
         input.autocomplete = "off";
@@ -461,6 +480,7 @@
             const value = normalizedForComparison(section, input.value);
             if (!value) {
               input.classList.remove("is-correct", "is-incorrect");
+              card.classList.remove("is-correct", "is-incorrect");
               feedback.hidden = true;
               return;
             }
@@ -469,14 +489,17 @@
             const correct = accepted.includes(value);
             input.classList.toggle("is-correct", correct);
             input.classList.toggle("is-incorrect", !correct);
+            card.classList.toggle("is-correct", correct);
+            card.classList.toggle("is-incorrect", !correct);
             feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
             feedback.textContent = autoFeedbackText(section, item.answer || "", correct, item);
-            feedback.hidden = correct;
+            feedback.hidden = section.autoCorrection === "color" || correct;
           };
           input.addEventListener("change", check);
           input.addEventListener("blur", check);
           input.addEventListener("input", () => {
             input.classList.remove("is-correct", "is-incorrect");
+            card.classList.remove("is-correct", "is-incorrect");
             feedback.hidden = true;
           });
           card.appendChild(feedback);
@@ -513,13 +536,51 @@
              prompt.appendChild(inlineSelectSlot);
              prompt.appendChild(document.createTextNode(fragments.slice(1).join("___")));
            }
+                  } else if (item.promptHtml) {
+           const prefix = /^\s*\d+[.)]\s/.test(item.prompt || "") || section.hideItemNumbers ? "" : `${index + 1}. `;
+           prompt.innerHTML = `${prefix}${item.promptHtml}`;
          } else {
-          prompt.textContent = promptText;
-        }
-        card.appendChild(prompt);
+           prompt.textContent = promptText;
+         }
+         card.appendChild(prompt);
       }
 
-      if (section.type === "order_blocks" || item.type === "order_blocks") {
+      if (section.type === "multibox" || item.type === "multibox" || Array.isArray(item.multibox)) {
+        const fields = item.multibox || [];
+        let values = {};
+        try {
+          const parsed = current ? JSON.parse(current) : {};
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) values = parsed;
+        } catch (_) {
+          if (fields.length) values[fields[0].id] = current;
+        }
+        const multibox = element("div", "session-multibox");
+        multibox.setAttribute("role", "group");
+        multibox.setAttribute("aria-label", item.prompt || "Risposte multiple");
+        const itemReview = reviewFor(section.id, item.id);
+        const responseState = itemReview.grade === "approved"
+          ? "approved"
+          : itemReview.grade === "rejected" ? "rejected" : "pending";
+        fields.forEach(field => {
+          const label = element("label", `session-multibox-field is-${responseState}`, field.label || field.id);
+          const textarea = document.createElement("textarea");
+          textarea.rows = Number(field.rows || item.textareaRows || section.textareaRows || 2);
+          textarea.maxLength = Number(field.maxLength || 3000);
+          textarea.placeholder = field.placeholder || "Scrivi qui la risposta…";
+          textarea.value = String(values[field.id] ?? "");
+          textarea.disabled = !canStudentEdit();
+          textarea.setAttribute("aria-label", `${field.label || field.id}: ${item.prompt || "risposta"}`);
+          const save = immediate => {
+            values[field.id] = textarea.value;
+            scheduleAnswerSave(section.id, item.id, JSON.stringify(values), immediate);
+          };
+          textarea.addEventListener("input", () => save(false));
+          textarea.addEventListener("blur", () => save(true));
+          label.appendChild(textarea);
+          multibox.appendChild(label);
+        });
+        card.appendChild(multibox);
+      } else if (section.type === "order_blocks" || item.type === "order_blocks") {
         const blocks = item.blocks || [];
         let order = String(current || "").split(",").filter(Boolean).map(Number)
           .filter(token => Number.isInteger(token) && token >= 0 && token < blocks.length);
@@ -772,16 +833,22 @@
           if (!feedback) return;
           const selected = choices.querySelector("input:checked");
           choiceLabels.forEach(label => label.classList.remove("is-correct", "is-incorrect"));
+          card.classList.remove("is-correct", "is-incorrect");
           if (!selected) {
             feedback.hidden = true;
             return;
           }
           const correct = selected.value === String(item.answer ?? "");
+          card.classList.add(correct ? "is-correct" : "is-incorrect");
           selected.closest(".session-option")?.classList.add(correct ? "is-correct" : "is-incorrect");
           feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+          const hints = [
+            item.hintIt && `🇮🇹 ${item.hintIt}`,
+            item.hintRu && `🇷🇺 ${item.hintRu}`
+          ].filter(Boolean);
           feedback.textContent = correct
             ? "✓ Risposta corretta! / Правильно!"
-            : `🇮🇹 ${item.hintIt || "Confronta i suoni delle parole, non solo le lettere."}\n🇷🇺 ${item.hintRu || "Сравни звучание слов, а не только буквы."}`;
+            : ["✗ Risposta sbagliata, riprova. / Неправильный ответ, попробуй ещё раз.", ...hints].join("\n");
           feedback.hidden = false;
         };
         (item.options || section.options || []).forEach((option, optionIndex) => {
@@ -1010,10 +1077,10 @@
           const response = await fetch("https://correttore-italiano.parloitaliano-kz.workers.dev", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              testo: transcript,
-              consegna: section.aiConsegna || `${section.title}\n${section.instructions}`,
-              livello: "A1 - metà percorso",
+                         body: JSON.stringify({
+               testo: transcript,
+               consegna: section.aiConsegna || `${section.title}\n${section.instructions}`,
+               livello: section.aiLevel || "A1 - metà percorso",
               istruzioni: section.aiInstructions || "Sei un correttore di italiano. Valuta insieme tutte le risposte. Se sono corrette, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, fornisci un breve indizio in russo. Non aggiungere saluti o introduzioni."
             })
           });
@@ -1067,7 +1134,31 @@
         return turn ? turn.text : "";
       }).filter(Boolean).join("\n");
     }
-    const answerNode = element("div", "session-answer", answer || "Nessuna risposta registrata.");
+    const answerNode = element("div", "session-answer");
+    if (item.multibox?.length) {
+      let values = {};
+      try {
+        const parsed = saved ? JSON.parse(saved) : {};
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) values = parsed;
+      } catch (_) {
+        values[item.multibox[0].id] = saved;
+      }
+      if (!saved) answerNode.textContent = "Nessuna risposta registrata.";
+      const multiboxReview = reviewFor(section.id, item.id);
+      const multiboxState = multiboxReview.grade === "approved"
+        ? "approved"
+        : multiboxReview.grade === "rejected" ? "rejected" : "pending";
+      item.multibox.forEach(field => {
+        const row = element("div", `session-answer-multibox-field is-${multiboxState}`);
+        row.append(
+          element("span", "session-answer-multibox-label", field.label || field.id),
+          element("span", "session-answer-multibox-value", String(values[field.id] || "—"))
+        );
+        answerNode.appendChild(row);
+      });
+    } else {
+      answerNode.textContent = answer || "Nessuna risposta registrata.";
+    }
     const review = reviewFor(section.id, item.id);
     const autoCorrect = section.autoCorrection && saved !== "" ? autoAnswerIsCorrect(section, item, saved) : null;
     const aiGrade = aiCorrectionGrades?.[safeFirebaseKey(section.id)]?.[safeFirebaseKey(item.id)];
@@ -1146,6 +1237,7 @@
     const availableIds = new Set(turns.map(turn => turn.id));
     const order = [...savedOrder.filter(id => availableIds.has(id))];
     turns.forEach(turn => { if (!order.includes(turn.id)) order.push(turn.id); });
+    let checkedState = null;
 
     if (isTeacher) {
       const item = section.items?.find(entry => entry.id === itemId) || {
@@ -1170,7 +1262,11 @@
       order.forEach((id, index) => {
         const turn = turns.find(entry => entry.id === id);
         if (!turn) return;
-                                   const row = element("article", `session-sortable-turn${section.presentation === "whatsapp" ? ` session-sortable-turn-chat${turn.side === "self" ? " is-self" : ""}` : ""}`);
+                                            const row = element("article", `session-sortable-turn${section.presentation === "whatsapp" ? ` session-sortable-turn-chat${turn.side === "self" ? " is-self" : ""}` : ""}`);
+         if (section.verifyOrder) {
+           row.classList.add(checkedState === null ? "is-pending" : checkedState ? "is-correct" : "is-incorrect");
+         }
+
 
         const text = element("p", "session-sortable-turn-text", turn.text);
         const controls = element("div", "session-sortable-controls");
@@ -1186,11 +1282,13 @@
           const nextIndex = index + offset;
           if (nextIndex < 0 || nextIndex >= order.length || !canStudentEdit()) return;
           [order[index], order[nextIndex]] = [order[nextIndex], order[index]];
-          if (result) {
-            result.hidden = true;
-            result.className = "session-sortable-result";
-          }
-          renderTurns();
+                     if (result) {
+             result.hidden = true;
+             result.className = "session-sortable-result";
+             checkedState = null;
+           }
+           renderTurns();
+
           scheduleAnswerSave(section.id, itemId, order.join(","), true);
         };
         up.addEventListener("click", () => move(-1));
@@ -1225,9 +1323,12 @@
       verify.disabled = !canStudentEdit();
              verify.addEventListener("click", async () => {
          const correct = targetOrder.length === order.length && targetOrder.every((id, index) => id === order[index]);
-         result.className = `session-sortable-result ${correct ? "is-correct" : "is-incorrect"}`;
+                   checkedState = correct;
+          renderTurns();
+          result.className = `session-sortable-result ${correct ? "is-correct" : "is-incorrect"}`;
 
-                 result.textContent = correct
+          result.textContent = correct
+
            ? "Ordine corretto! Отлично, порядок правильный!"
            : "L’ordine non è ancora corretto. Riordina le battute e verifica di nuovo.\nПорядок пока неверный. Измени порядок реплик и проверь ещё раз.";
 
@@ -1449,8 +1550,14 @@
       sectionNode.id = `session-section-${sectionIndex}`;
       sectionNode.hidden = sectionIndex !== activeSectionIndex;
              sectionNode.append(element("h2", "", section.title));
-       if (section.instructions) sectionNode.append(element("p", "session-instructions", section.instructions));
-       if (section.hint) {
+               if (section.instructions) sectionNode.append(element("p", "session-instructions", section.instructions));
+        if (section.example) {
+          const example = element("aside", "session-example");
+          example.append(element("strong", "session-example-title", section.exampleTitle || "Esempio"));
+          example.append(element("p", "", section.example));
+          sectionNode.appendChild(example);
+        }
+        if (section.hint) {
          const hint = element("details", "session-hint");
          hint.append(element("summary", "", section.hintTitle || "Suggerimento"), element("p", "", section.hint));
          sectionNode.appendChild(hint);
@@ -1561,7 +1668,18 @@
         sectionNode.appendChild(post);
         itemContainer = story;
       }
-                           if (section.type === "sortable_dialogue") {
+                           if (section.type === "categorize") {
+          if (isTeacher) {
+            window.CompitiCategorize.renderTeacher(sectionNode, { section, answers });
+          } else {
+            window.CompitiCategorize.renderStudent(sectionNode, {
+              section,
+              answers,
+              disabled: !canStudentEdit(),
+              onAnswer: (itemId, value) => persistAnswer(section.id, itemId, value)
+            });
+          }
+               } else if (section.type === "sortable_dialogue") {
           renderSortableDialogue(section, sortableContainer);
                } else if (section.type === "chat_dialogue" && Array.isArray(section.dialogue)) {
           const isInterview = section.presentation === "interview";

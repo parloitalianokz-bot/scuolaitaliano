@@ -1,6 +1,15 @@
 (() => {
   "use strict";
 
+  const stylesheetId = "compiti-vero-falso-styles";
+  if (!document.getElementById(stylesheetId)) {
+    const stylesheet = document.createElement("link");
+    stylesheet.id = stylesheetId;
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = new URL("vero-falso-nondetto.css", document.currentScript.src).href;
+    document.head.appendChild(stylesheet);
+  }
+
   const DEFAULT_OPTIONS = [
     { value: "vero", label: "Vero" },
     { value: "falso", label: "Falso" },
@@ -27,6 +36,8 @@
       const selected = String(answer || "");
       const correct = String(item.answer ?? "");
       const isCorrect = selected !== "" && selected === correct;
+      card.classList.toggle("is-correct", isCorrect);
+      card.classList.toggle("is-incorrect", selected !== "" && !isCorrect);
       choices.querySelectorAll(".session-true-false-option").forEach(label => {
         const input = label.querySelector("input");
         const isAnswer = input.value === correct;
@@ -38,9 +49,9 @@
       feedback.classList.toggle("is-correct", isCorrect);
       feedback.classList.toggle("is-incorrect", !isCorrect);
       if (selected !== "" && !isCorrect) {
-        const russianMessage = `Подсказка: ${item.hintRu || "Внимательно перечитай текст и сравни его с утверждением."}`;
         const italianMessage = `Indizio: ${item.hintIt || "Rileggi attentamente il testo e confrontalo con l’affermazione."}`;
-        feedback.textContent = `🇷🇺 ${russianMessage}\n🇮🇹 ${italianMessage}`;
+        const russianMessage = `Подсказка: ${item.hintRu || "Внимательно перечитай текст и сравни его с утверждением."}`;
+        feedback.textContent = `🇮🇹 ${italianMessage}\n🇷🇺 ${russianMessage}`;
       }
     }
 

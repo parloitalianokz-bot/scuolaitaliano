@@ -1,0 +1,49 @@
+/* Stile dedicato agli esercizi select_match dell'Unità 50, Sessione 1. */
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, auto);
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+  padding: 20px 22px;
+  overflow: hidden;
+  border: 1px solid #cdc00a;
+  border-left: 4px solid #dbbf05;
+  border-radius: 17px;
+  background: linear-gradient(115deg, #fffdf3 0%, #f5d363 100%);
+  box-shadow: 0 5px 16px rgba(55,91,116,.06), 0 1px 3px rgba(55,91,116,.04);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item > .session-prompt { margin: 0; font-size: 1.02rem; font-weight: 600; }
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item > .session-match-select { width: min(100%, 28rem); }
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item > .session-auto-feedback { grid-column: 1 / -1; margin: 0; }
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item:has(> .session-match-select.is-correct) {
+  border-color: #a9d2b3;
+  border-left-color: #3c9560;
+  background: linear-gradient(115deg, #f1fbf3 0%, #e3f4e7 100%);
+}
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item:has(> .session-match-select.is-incorrect) {
+  border-color: #ead39e;
+  border-left-color: #c79535;
+  background: linear-gradient(115deg, #fff9e8 0%, #fff0cb 100%);
+}
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item:hover {
+  transform: translateY(-2px);
+  border-color: #e3d19d;
+  box-shadow: 0 9px 22px rgba(76,62,28,.10);
+}
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item:has(> .session-match-select.is-correct):hover { border-color: #8dc39b; }
+.u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item:has(> .session-match-select.is-incorrect):hover { border-color: #d9bd75; }
+@media (max-width: 600px) {
+  .u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item > .session-match-select { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item { transition: none; }
+  .u050-sessione-1 :is(#session-section-1, #session-section-2) .session-item:hover { transform: none; }
+}
