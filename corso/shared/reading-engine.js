@@ -19,20 +19,18 @@
     }
   }
 
-  function applyUnitImages() {
-    const rootStyle = document.documentElement.style;
-    const customBg = rootStyle.getPropertyValue("--reading-bg").trim();
-    const customBanner = rootStyle.getPropertyValue("--reading-banner").trim();
+    function applyUnitImages() {
+    const root = document.documentElement;
+    const rootStyle = root.style;
+    const computedStyle = window.getComputedStyle(root);
+    const customBg = computedStyle.getPropertyValue("--reading-bg").trim();
+    const customBanner = computedStyle.getPropertyValue("--reading-banner").trim();
 
-    const bgUrl = customBg || `url("${new URL("img/sfondo.jpeg", location.href).href}")`;
-    const bannerUrl = customBanner || `url("${new URL("img/banner.png", location.href).href}")`;
-
-    rootStyle.setProperty("--reading-bg", bgUrl);
-    rootStyle.setProperty("--reading-banner", bannerUrl);
-
-    const bannerEl = document.querySelector(".banner");
-    if (bannerEl && !bannerEl.style.backgroundImage) {
-      bannerEl.style.backgroundImage = bannerUrl;
+    if (!customBg) {
+      rootStyle.setProperty("--reading-bg", `url("${new URL("img/sfondo.jpeg", location.href).href}")`);
+    }
+    if (!customBanner) {
+      rootStyle.setProperty("--reading-banner", `url("${new URL("img/banner.png", location.href).href}")`);
     }
   }
 
@@ -272,8 +270,8 @@
              } else {
          const num = hasVideo ? i : i + 1;
          const isFullText = storyParagraphs[num - 1]?.classList.contains("full-text-paragraph");
-         btn.textContent = String(num);
-         btn.setAttribute("aria-label", isFullText ? "Vai al testo completo" : `Vai al paragrafo ${num}`);
+                   btn.textContent = isFullText ? "📖" : String(num);
+          btn.setAttribute("aria-label", isFullText ? "Vai al testo completo" : `Vai al paragrafo ${num}`);
        }
       btn.addEventListener("click", () => showSlide(i));
       stepsNav.appendChild(btn);

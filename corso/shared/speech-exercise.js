@@ -540,11 +540,14 @@
               question.className = "prompt-question";
               question.lang = "it";
               question.textContent = prompt.question || "";
-              const hint = document.createElement("span");
-              hint.className = "prompt-hint";
-              hint.lang = "ru";
-              hint.textContent = `💡 ${prompt.hint || ""}`;
-              li.append(question, hint);
+              li.appendChild(question);
+              if (prompt.hint) {
+                const hint = document.createElement("span");
+                hint.className = "prompt-hint";
+                hint.lang = "ru";
+                hint.textContent = `💡 ${prompt.hint}`;
+                li.appendChild(hint);
+              }
             }
             ol.appendChild(li);
           });
