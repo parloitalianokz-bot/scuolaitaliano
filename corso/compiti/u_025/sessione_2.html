@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 25, Sessione 2: possessivi, parentela e convivenza.">
+  <title>Unità 25 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_025/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 120px; padding: 12px 14px; border: 1px solid #cbdacb; border-radius: 12px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.7; white-space: pre-line; }
+    #session-section-0 .session-item { padding: 18px 20px; border-color: #dce5da; background: linear-gradient(135deg,#fff,#f5f8f2); box-shadow: 0 4px 14px rgba(43,69,46,.05); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    #session-section-0 .session-item:hover { transform: translateY(-1px); border-color: #b9cdb8; box-shadow: 0 8px 20px rgba(43,69,46,.09); }
+    #session-section-0 .session-match-select { width: 12rem; max-width: 100%; min-height: 52px; padding: 10px 48px 10px 17px; border: 1px solid #b9ceb9; border-radius: 16px; appearance: none; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%232f5739' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"), linear-gradient(180deg,#fff 0%,#f8fbf7 100%); background-repeat: no-repeat; background-position: right 16px center, 0 0; color: #28342c; font: inherit; font-weight: 700; line-height: 1.25; cursor: pointer; box-shadow: 0 3px 9px rgba(43,69,46,.09); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    #session-section-0 .session-match-select:hover { border-color: #8eae91; box-shadow: 0 4px 12px rgba(43,69,46,.11); }
+    #session-section-0 .session-match-select:focus-visible { border-color: var(--green); outline: none; box-shadow: 0 0 0 4px rgba(47,87,57,.14), 0 4px 12px rgba(43,69,46,.1); }
+    #session-section-0 .session-match-select.is-correct { border-color: #3c9560; background-color: #f1fbf3; box-shadow: 0 0 0 3px rgba(60,149,96,.1); }
+    #session-section-0 .session-match-select.is-incorrect { border-color: #c79535; background-color: #fff9e8; box-shadow: 0 0 0 3px rgba(199,149,53,.1); }
+    #session-section-0 .session-match-select.is-inline { width: 12rem; min-width: min(100%, 10rem); margin: 5px 4px; vertical-align: middle; }
+    #session-section-0 .session-match-select:disabled { cursor: not-allowed; opacity: .7; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-weight: 600; line-height: 1.8; }
+    .session-gap-input { min-width: 9ch; min-height: 42px; padding: 7px 10px; border: 1px solid #a9bda9; border-radius: 9px; background: white; color: inherit; font: inherit; text-align: center; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); text-align: left; }
+    .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 6em; text-align: left; }
+    .session-gap-input.is-correct, textarea.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; } }
+    @media (prefers-reduced-motion: reduce) { #session-section-0 .session-item, #session-section-0 .session-match-select { transition: none; } #session-section-0 .session-item:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u025_s2",
+    "title": "Unità 25 · Sessione 2 · Possessivi, parentela e convivenza",
+    "eyebrow": "🏠 Compiti a casa · Unità 25 · Sessione 2",
+    "instructions": "Tutto in comune · Ripassa possessivi, articoli e nomi di parentela; esercitati a parlare di oggetti e spazi condivisi.\nВсё общее · Повторите притяжательные формы, артикли и названия родственников; потренируйтесь говорить об общих вещах и пространстве.",
+    "sections": [
+      {
+        "id": "possessivi_contesto",
+        "type": "select_match",
+        "inlineSelects": true,
+        "autoCorrection": "color-feedback",
+        "title": "1. Articoli e possessivi in contesto",
+        "instructions": "🇮🇹 Completa ogni frase scegliendo la forma corretta nei menu.\n🇷🇺 Дополните предложения, выбрав правильную форму в меню.",
+        "items": [
+          {"id":"cose_mie","prompt":"La mia amica Sandra è terribile: prende sempre ___ cose.","selects":[{"answer":"le mie","options":["la mia","i miei","le mie"]}]},
+          {"id":"spazzolino_mio","prompt":"Ieri mattina ha usato ___ spazzolino da denti.","selects":[{"answer":"il mio","options":["i miei","il mio","la mia"]}]},
+          {"id":"telefonino_mio_suo","prompt":"Ha la brutta abitudine di prendere ___ telefonino e non usa mai ___.","selects":[{"answer":"il mio","options":["i miei","il suo","il mio"]},{"answer":"il suo","options":["il mio","i miei","il suo"]}]},
+          {"id":"amici_suoi","prompt":"Ha chiamato tutti ___ amici, anche Steven.","selects":[{"answer":"i suoi","options":["le sue","i suoi","i miei"]}]},
+          {"id":"cappotto_scarpe","prompt":"Per uscire ha messo ___ cappotto marrone e ___ scarpe.","selects":[{"answer":"il mio","options":["la mia","il mio","il suo"]},{"answer":"le mie","options":["i miei","la mia","le mie"]}]},
+          {"id":"chiavi_occhiali","prompt":"Ha preso anche ___ chiavi e ___ occhiali da sole.","selects":[{"answer":"le mie","options":["la mia","le mie","i miei"]},{"answer":"i miei","options":["il mio","i miei","le mie"]}]},
+          {"id":"genitori_suoi","prompt":"Durante il tè ha raccontato dei ___ genitori.","selects":[{"answer":"suoi","options":["nostri","suoi","miei"]}]},
+          {"id":"orecchini_tuoi","prompt":"Dopo cena mi ha chiesto: «Posso prendere ___ orecchini?». ","selects":[{"answer":"i tuoi","options":["le tue","i tuoi","i miei"]}]},
+          {"id":"orologio_suo","prompt":"Non ha voluto usare ___ orologio perché non funzionava.","selects":[{"answer":"il suo","options":["i suoi","il mio","il suo"]}]},
+          {"id":"ragazzo_mio","prompt":"Alla fine è andata al cinema con ___ ragazzo!","selects":[{"answer":"il mio","options":["il suo","i miei","il mio"]}]}
+        ]
+      },
+      {
+        "id": "parentela",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "title": "2. I nomi di parentela",
+        "instructions": "🇮🇹 Completa le frasi con il nome di parentela corretto e il possessivo. Attenzione all’articolo.\n🇷🇺 Дополните предложения названием родственника и притяжательной формой. Обратите внимание на артикль.",
+        "items": [
+          {"id":"nonno_materno","prompt":"Il padre di mia madre è ___.","answer":"mio nonno","maxLength":32,"hintIt":"Con nonno al singolare si dice «mio nonno», senza articolo.","hintRu":"С nonno в единственном числе артикль не нужен: «mio nonno»."},
+          {"id":"nipote_sorella","prompt":"La figlia di mia sorella è ___.","answer":"mia nipote","maxLength":32,"hintIt":"Si dice «mia nipote», senza articolo.","hintRu":"Правильно: «mia nipote», без артикля."},
+          {"id":"cugina_zio","prompt":"La figlia di mio zio è ___.","answer":"mia cugina","maxLength":32,"hintIt":"La figlia di tuo zio è «tua cugina»; qui il possessore è chi parla: «mia cugina».","hintRu":"Дочь дяди — «cugina»; говорящий говорит «mia cugina»."},
+          {"id":"zio_materno","prompt":"Il fratello di mia madre è ___.","answer":"mio zio","maxLength":32,"hintIt":"Con zio al singolare si dice «mio zio», senza articolo.","hintRu":"С zio в единственном числе артикль не нужен: «mio zio»."},
+          {"id":"nonni_paterni","prompt":"I genitori di mio padre sono ___.","answer":"i miei nonni","maxLength":36,"hintIt":"Nonni è plurale: si usa l’articolo «i».","hintRu":"Nonni стоит во множественном числе, поэтому нужен артикль «i»."},
+          {"id":"nipoti_fratello","prompt":"I figli di mio fratello sono ___.","answer":"i miei nipoti","maxLength":36,"hintIt":"Nipoti è plurale: si usa «i miei nipoti».","hintRu":"Nipoti стоит во множественном числе: «i miei nipoti»."},
+          {"id":"zia_paterna","prompt":"La sorella di mio padre è ___.","answer":"mia zia","maxLength":32,"hintIt":"Con zia al singolare si dice «mia zia», senza articolo.","hintRu":"С zia в единственном числе артикль не нужен: «mia zia»."},
+          {"id":"nipoti_figlia","prompt":"I figli di mia figlia sono ___.","answer":"i miei nipoti","maxLength":36,"hintIt":"Per i nipoti al plurale si dice «i miei nipoti».","hintRu":"Для нескольких внуков: «i miei nipoti»."}
+        ]
+      },
+      {
+        "id": "frasi_perche",
+        "type": "inline_gap_fill",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "3. Oggetti e motivi: costruisci le frasi",
+        "instructions": "🇮🇹 Trasforma ogni traccia in una frase completa seguendo il modello: «Sandra usa il mio orologio perché il suo non funziona». Scrivi la frase intera nel campo.\n🇷🇺 Составьте из каждой подсказки полное предложение по образцу: «Sandra usa il mio orologio perché il suo non funziona». Впишите всё предложение.",
+        "items": [
+          {"id":"telefonino_batteria","prompt":"Sandra — telefonino (non ha batteria)","answer":"Sandra usa il mio telefonino perché il suo non ha batteria.","maxLength":150,"multiline":true,"rows":2,"hintIt":"Usa il presente e il pronome possessivo «il suo» per Sandra.","hintRu":"Используйте presente и притяжательное местоимение «il suo» для Сандры."},
+          {"id":"computer_rotto","prompt":"Le mie amiche — computer (è rotto)","answer":"Le mie amiche usano il mio computer perché il loro è rotto.","maxLength":150,"multiline":true,"rows":2,"hintIt":"Con «le mie amiche» usa «usano»; per il computer di loro: «il loro».","hintRu":"С «le mie amiche» используйте «usano»; для их компьютера — «il loro»."},
+          {"id":"spazzolino_valigia","prompt":"Sandra — spazzolino da denti (è in valigia)","answer":"Sandra usa il mio spazzolino da denti perché il suo è in valigia.","maxLength":150,"multiline":true,"rows":2,"hintIt":"Ricorda: «il mio spazzolino» e «il suo».","hintRu":"Помните: «il mio spazzolino» и «il suo»."},
+          {"id":"chiavi_dimenticate","prompt":"I miei genitori — chiavi (hanno dimenticato le loro)","answer":"I miei genitori usano le mie chiavi perché hanno dimenticato le loro.","maxLength":150,"multiline":true,"rows":2,"hintIt":"Con «chiavi» usa «le mie»; «le loro» riprende le chiavi dei genitori.","hintRu":"С «chiavi» используйте «le mie»; «le loro» заменяет ключи родителей."},
+          {"id":"doccia_acqua","prompt":"Marco — doccia (la sua non fa acqua calda)","answer":"Marco fa la doccia da me perché la sua non fa acqua calda.","maxLength":150,"multiline":true,"rows":2,"hintIt":"La traccia richiede l’espressione «fare la doccia da me».","hintRu":"Используйте выражение «fare la doccia da me»."},
+          {"id":"lavatrice_riparazione","prompt":"I miei vicini — lavatrice (è in riparazione)","answer":"I miei vicini usano la mia lavatrice perché la loro è in riparazione.","maxLength":150,"multiline":true,"rows":2,"hintIt":"Con «lavatrice» usa «la mia» e «la loro».","hintRu":"С «lavatrice» используйте «la mia» и «la loro»."},
+          {"id":"bicicletta_gomma","prompt":"Paolo — bicicletta (ha una gomma a terra)","answer":"Paolo usa la mia bicicletta perché la sua ha una gomma a terra.","maxLength":150,"multiline":true,"rows":2,"hintIt":"Con «bicicletta» usa «la mia» e «la sua».","hintRu":"С «bicicletta» используйте «la mia» и «la sua»."},
+          {"id":"cuffie_perse","prompt":"Sandra — cuffie (ha perso le sue)","answer":"Sandra usa le mie cuffie perché ha perso le sue.","maxLength":150,"multiline":true,"rows":2,"hintIt":"Con «cuffie» usa «le mie»; per le cuffie di Sandra: «le sue».","hintRu":"С «cuffie» используйте «le mie»; для наушников Сандры — «le sue»."}
+        ]
+      },
+      {
+        "id": "regole_convivenza",
+        "title": "4. Produzione scritta · Regole di convivenza",
+        "instructions": "🇮🇹 Scrivi 6–8 regole o consigli per due coinquilini per evitare litigi sugli oggetti e sugli spazi comuni. Usa i possessivi mio, tuo, suo, nostro e loro.\n🇷🇺 Напишите 6–8 правил или советов для соседей по квартире, чтобы избежать ссор из-за вещей и общих помещений. Используйте притяжательные формы mio, tuo, suo, nostro и loro.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi 6–8 regole o consigli per due coinquilini per evitare litigi sugli oggetti e sugli spazi comuni, usando i possessivi mio, tuo, suo, nostro e loro.",
+        "aiInstructions": "Ruolo: sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta un testo con 6–8 regole o consigli pratici per due coinquilini. Criteri (100%): aderenza e lunghezza (25%: 6–8 regole chiare su oggetti o spazi comuni); possessivi e articoli (30%: uso corretto di mio, tuo, suo, nostro, loro e accordo con il nome; articolo corretto, inclusi i casi particolari); forme verbali (20%: presente, imperativo o formule come è meglio e bisogna); lessico e coesione (15%: vocabolario domestico e consigli pratici); correttezza formale (10%: ortografia, accordi e punteggiatura). Rispondi in russo, rivolgiti allo studente dando del tu o del Lei in base al testo, con tono informale e un’emoticon 😊. Indica un punteggio su 100%, punti di forza e aspetti da migliorare, gli errori effettivi nel formato frase originale → versione corretta → spiegazione breve in russo, e un consiglio finale. Non inventare errori né penalizzare formulazioni equivalenti corrette.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"regole_coinquilini","prompt":"Scrivi 6–8 regole per una convivenza serena.","placeholder":"1. Ognuno deve rispettare…\n2. È meglio chiedere…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

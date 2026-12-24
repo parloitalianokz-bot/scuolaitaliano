@@ -716,7 +716,7 @@
          const inlineSelects = [];
          let savedValues = [];
          try { savedValues = JSON.parse(current || "[]"); } catch {}
-         inlineSelectSlots.forEach(() => {});
+         
          if (!Array.isArray(inlineSelectSlots) || inlineSelectSlots.length !== item.selects.length) {
            throw new Error(`Il numero di spazi non corrisponde ai menu dell’esercizio ${item.id}.`);
          }
@@ -1548,10 +1548,30 @@
     sections.forEach((section, sectionIndex) => {
       const sectionNode = element("section", "session-section");
       sectionNode.id = `session-section-${sectionIndex}`;
-      sectionNode.hidden = sectionIndex !== activeSectionIndex;
-             sectionNode.append(element("h2", "", section.title));
+             sectionNode.hidden = sectionIndex !== activeSectionIndex;
+       sectionNode.append(element("h2", "", section.title));
+       if (section.videoId) {
+         const videoFrame = element("div", "session-video-frame");
+         const iframe = document.createElement("iframe");
+         iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(section.videoId)}`;
+         iframe.title = section.videoTitle || "Video della scheda";
+         iframe.loading = "lazy";
+         iframe.referrerPolicy = "strict-origin-when-cross-origin";
+         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+         iframe.allowFullscreen = true;
+         videoFrame.appendChild(iframe);
+         sectionNode.appendChild(videoFrame);
+       }
                if (section.instructions) sectionNode.append(element("p", "session-instructions", section.instructions));
-        if (section.example) {
+        if (section.externalLink?.url && section.externalLink?.label) {
+          const externalLink = element("a", "session-external-link", section.externalLink.label);
+          externalLink.href = section.externalLink.url;
+          externalLink.target = "_blank";
+          externalLink.rel = "noopener noreferrer";
+          sectionNode.appendChild(externalLink);
+        }
+         if (section.example) {
+
           const example = element("aside", "session-example");
           example.append(element("strong", "session-example-title", section.exampleTitle || "Esempio"));
           example.append(element("p", "", section.example));

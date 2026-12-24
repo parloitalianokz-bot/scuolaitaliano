@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 25, Sessione 4: ne partitivo, dialoghi, riordino e produzione orale.">
+  <title>Unità 25 · Sessione 4 · Ne, routine e pronominalizzazione</title>
+  <link rel="stylesheet" href="../../u_025/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 12px 14px; border: 1px solid #cbdacb; border-radius: 12px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    #session-section-0 .session-item, #session-section-1 .session-item { padding: 18px 20px; border-color: #dce5da; background: linear-gradient(135deg,#fff,#f5f8f2); box-shadow: 0 4px 14px rgba(43,69,46,.05); }
+    #session-section-0 textarea { min-height: 78px; }
+    #session-section-1 .session-match-select { width: min(100%, 31rem); min-height: 50px; padding: 10px 46px 10px 16px; border: 1px solid #b9ceb9; border-radius: 15px; appearance: none; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%232f5739' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"), linear-gradient(180deg,#fff 0%,#f8fbf7 100%); background-repeat: no-repeat; background-position: right 16px center, 0 0; color: #28342c; font: inherit; font-weight: 650; cursor: pointer; box-shadow: 0 3px 9px rgba(43,69,46,.08); transition: border-color .18s ease, box-shadow .18s ease; }
+    #session-section-1 .session-match-select:hover { border-color: #8eae91; box-shadow: 0 4px 12px rgba(43,69,46,.11); }
+    #session-section-1 .session-match-select:focus-visible { border-color: var(--green); outline: none; box-shadow: 0 0 0 4px rgba(47,87,57,.14); }
+    #session-section-1 .session-match-select.is-correct { border-color: #3c9560; background-color: #f1fbf3; }
+         #session-section-1 .session-match-select.is-incorrect { border-color: #d97770; background-color: #fff0ee; color: #8f302b; box-shadow: 0 0 0 2px rgba(191,75,67,.08); }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-sortable-dialogue { display: grid; gap: 10px; margin: 16px 0; }
+    .session-sortable-turn { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid #dce5da; border-radius: 14px; background: linear-gradient(135deg,#fff,#f5f8f2); }
+    .session-sortable-turn-text { margin: 0; line-height: 1.6; }
+    .session-sortable-controls { display: flex; flex: 0 0 auto; gap: 6px; }
+    .session-sortable-controls button { min-width: 42px; min-height: 42px; padding: 6px; }
+    .session-sortable-turn.is-correct { border-color: #8fc49b; background: #f0faf1; }
+    .session-sortable-turn.is-incorrect { border-color: #dfaaa3; background: #fff5f2; }
+    .session-sortable-result { padding: 12px 14px; border-radius: 10px; white-space: pre-line; }
+    .session-sortable-result.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-sortable-result.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-video-frame { width: min(100%, 760px); margin: 14px auto 20px; overflow: hidden; border-radius: 14px; background: #17251a; box-shadow: 0 6px 18px rgba(43,69,46,.12); aspect-ratio: 16 / 9; }
+    .session-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    #session-section-3 textarea { min-height: 210px; }
+    .session-ai-check { margin-top: 12px; }
+    .session-ai-result { margin-top: 12px; padding: 14px; border-radius: 12px; background: #f2f6ee; white-space: pre-line; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 600px) { #session-section-1 .session-match-select { width: 100%; } .session-sortable-turn { align-items: flex-start; } }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-sortable-turn { padding: 12px; } }
+    @media (prefers-reduced-motion: reduce) { #session-section-1 .session-match-select { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u025_s4",
+    "title": "Unità 25 · Sessione 4 · Ne, routine e pronominalizzazione",
+    "eyebrow": "🏠 Compiti a casa · Unità 25 · Sessione 4",
+    "instructions": "Tutto in comune · Risposte con ne, dialoghi quotidiani, riordino delle battute e commento allo sketch.",
+    "sections": [
+      {
+        "id": "ne_partitivo",
+        "title": "1. Risposte con ne",
+        "instructions": "🇮🇹 Rispondi brevemente usando ne e indicando una quantità o una parte. Fai attenzione all’accordo del participio quando serve.\n🇷🇺 Кратко ответь с частицей ne, указав количество или часть. Если нужно, согласуй причастие.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"libri_anna","prompt":"Avete già letto tutti i libri di Anna?"},
+          {"id":"fette_pizza","prompt":"Quante fette di pizza avete mangiato?"},
+          {"id":"persone_palazzo","prompt":"Conoscete delle persone che abitano in questo palazzo?"},
+          {"id":"citta_programma","prompt":"Avete già visitato tutte le città italiane del programma?"},
+          {"id":"cose_anna","prompt":"Sandra usa davvero tutte le cose di Anna?"},
+          {"id":"film_fellini","prompt":"Quanti film di Fellini hanno visto i vostri amici?"},
+          {"id":"esercizi_unita","prompt":"Avete già fatto tutti gli esercizi dell’unità?"},
+          {"id":"soldi_conto","prompt":"Quanti soldi avete messo sul conto comune?"}
+        ]
+      },
+      {
+        "id": "battute_repliche",
+        "type": "select_match",
+        "autoCorrection": "color-feedback",
+        "title": "2. Richieste e repliche naturali",
+        "instructions": "🇮🇹 Abbina ogni battuta alla replica più naturale. Le opzioni restano fisse: scegli una risposta per ogni battuta.\n🇷🇺 Соотнеси каждую реплику с наиболее естественным ответом. Варианты расположены в фиксированном порядке: выбери один ответ для каждой реплики.",
+        "options": [
+          {"value":"a","label":"a. «No, non l’ho ancora fatto, te lo giuro!»"},
+          {"value":"b","label":"b. «Sì, volentieri, ma ne vorrei solo mezzo bicchiere.»"},
+          {"value":"c","label":"c. «Guarda, è sulla sedia: l’ha lasciato Sandra prima di uscire.»"},
+          {"value":"d","label":"d. «Certo, ma poi rimettilo nella borsa.»"},
+          {"value":"e","label":"e. «No, io non le ho toccate!»"},
+          {"value":"f","label":"f. «Perché è scarico e non ho il caricabatterie.»"}
+        ],
+        "items": [
+          {"id":"rossetto","prompt":"«Posso usare il tuo rossetto?»","answer":"d","hintIt":"Cerca la risposta che permette di usare l’oggetto e dà un’indicazione su dove rimetterlo.","hintRu":"Найди ответ, в котором разрешают воспользоваться предметом и говорят, куда его вернуть."},
+          {"id":"telefonino","prompt":"«Perché non usi il tuo telefonino?»","answer":"f","hintIt":"La replica spiega un problema con il telefonino.","hintRu":"В ответе объясняется проблема с телефоном."},
+          {"id":"chiavi","prompt":"«Hai preso tu le mie chiavi?»","answer":"e","hintIt":"La risposta nega di aver toccato le chiavi.","hintRu":"В ответе отрицается, что собеседник трогал ключи."},
+          {"id":"te","prompt":"«Prendiamo ancora un po’ di tè?»","answer":"b","hintIt":"La replica accetta e precisa la quantità desiderata.","hintRu":"В ответе соглашаются и уточняют желаемое количество."},
+          {"id":"cappotto","prompt":"«Dov’è finito il mio cappotto?»","answer":"c","hintIt":"La replica indica il posto in cui si trova il cappotto.","hintRu":"В ответе указывают, где находится пальто."},
+          {"id":"ombrello","prompt":"«Hai già restituito l’ombrello a Marco?»","answer":"a","hintIt":"La replica parla di un’azione che non è ancora stata fatta.","hintRu":"В ответе говорится о действии, которое ещё не выполнено."}
+        ]
+      },
+      {
+        "id": "dialogo_riordino",
+        "type": "sortable_dialogue",
+        "orderItemId": "ordine_battute",
+        "verifyOrder": true,
+        "title": "3. Il dialogo tra Anna e Sandra",
+        "instructions": "🇮🇹 Riordina le sei battute seguendo le domande, le risposte e i riferimenti agli oggetti. Poi verifica l’ordine.\n🇷🇺 Расставь шесть реплик по порядку, ориентируясь на вопросы, ответы и упоминания предметов. Затем проверь порядок.",
+        "turns": [
+          {"id":"A","text":"Anna: «Perfetto, da domani prendi solo le tue cose.»"},
+          {"id":"B","text":"Sandra: «Sì, scusa. L’ho usato, perché il mio era ancora in valigia.»"},
+          {"id":"C","text":"Sandra: «D’accordo, domani compro tutto. Così ognuno ha le proprie cose.»"},
+          {"id":"D","text":"Anna: «Ciao Sandra, hai usato di nuovo il mio spazzolino stamattina?»"},
+          {"id":"E","text":"Sandra: «Sì, stamattina pioveva e il mio non si apriva!»"},
+          {"id":"F","text":"Anna: «E l’ombrello? Hai preso anche quello?»"}
+        ],
+        "items": [
+          {"id":"ordine_battute","prompt":"Riordina il dialogo","answer":"D,B,F,E,A,C"}
+        ]
+      },
+      {
+        "id": "commento_sketch",
+        "title": "4. Commento allo sketch: prestare le proprie cose",
+        "videoId": "N6JrNg-_ZI0",
+        "videoTitle": "Tutte le volte che presto qualcosa",
+        "instructions": "🇮🇹 Scrivi 6–8 frasi per commentare lo sketch «Tutte le volte che presto qualcosa» e l’episodio degli accendini e della macchina di Ciro e Simone.\n🇷🇺 Напиши 6–8 предложений о скетче «Tutte le volte che presto qualcosa» и истории с зажигалками и машиной Чиро и Симоне.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi 6–8 frasi per commentare lo sketch «Tutte le volte che presto qualcosa» e l’episodio degli accendini e della macchina di Ciro e Simone.",
+        "aiInstructions": "Ruolo e contesto: sei un insegnante di italiano L2 per studenti russofoni di livello A2, Unità 25 («Tutto in comune»). Valuta il commento scritto di 6–8 frasi allo sketch «Tutte le volte che presto qualcosa». Criteri (100%): aderenza e lunghezza (25%: 6–8 frasi, riferimento chiaro allo sketch e ai due episodi principali, accendini/esperimenti e macchina); tempi verbali e accordi (25%: uso coerente di passato prossimo e presente, accordi adeguati); pronomi e ne (20%: uso efficace, anche tentato, di lo/la/li/le e ne per parlare degli oggetti prestati o di quantità); lessico e coesione (15%: lessico dei prestiti e degli oggetti, connettivi come all’inizio, poi, però, alla fine); correttezza formale (15%: ortografia, preposizioni e punteggiatura). Rispondi in russo, dando del tu o del Lei in base allo studente, con tono informale e un’emoticon 😊. Fornisci il punteggio su 100%, punti di forza e aspetti da migliorare; elenca gli errori effettivamente presenti nel formato frase originale → versione corretta → spiegazione breve in russo; concludi con un consiglio. Non inventare errori, considera valide le formulazioni equivalenti e non penalizzare l’assenza di dettagli che la consegna non specifica.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"commento_orale_scritto","prompt":"Scrivi 6–8 frasi per commentare lo sketch «Tutte le volte che presto qualcosa» e l’episodio degli accendini e della macchina di Ciro e Simone.","placeholder":""}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
