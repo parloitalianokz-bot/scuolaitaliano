@@ -120,8 +120,8 @@
           </div>
         </div>
         <div class="field" style="margin-top:12px">
-          <label for="youtube-url">Link YouTube</label>
-          <input id="youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=…" required>
+          <label for="youtube-url">Link YouTube (facoltativo)</label>
+          <input id="youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=…">
         </div>
         <div class="field" style="margin-top:12px">
           <label for="pdf-url">Link condivisibile del PDF su Google Drive (facoltativo)</label>
@@ -312,16 +312,18 @@
         unitLessons.forEach(({ key, video }) => {
           const lesson = makeElement("article", "lesson");
           lesson.appendChild(makeElement("h3", "", video.title || "Videolezione"));
-          const frame = makeElement("div", "video-frame");
-          const iframe = document.createElement("iframe");
-          iframe.src = embedUrl(video);
-          iframe.title = `Videolezione del gruppo ${groupName(selectedGroup)}, unità ${unit}`;
-          iframe.loading = "lazy";
-          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-          iframe.referrerPolicy = "strict-origin-when-cross-origin";
-          iframe.allowFullscreen = true;
-          frame.appendChild(iframe);
-          lesson.appendChild(frame);
+          if (video.id) {
+            const frame = makeElement("div", "video-frame");
+            const iframe = document.createElement("iframe");
+            iframe.src = embedUrl(video);
+            iframe.title = `Videolezione del gruppo ${groupName(selectedGroup)}, unità ${unit}`;
+            iframe.loading = "lazy";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.allowFullscreen = true;
+            frame.appendChild(iframe);
+            lesson.appendChild(frame);
+          }
           if (video.pdfUrl) {
             const pdfHeading = makeElement("h3", "", "Materiale PDF");
             pdfHeading.style.marginTop = "20px";
@@ -432,13 +434,14 @@
       hideMessage();
       const groupId = groupSelect.value;
       const unit = Number(unitSelect.value);
-      const video = parseYoutubeLink(youtubeUrl.value);
+      const enteredYoutubeUrl = youtubeUrl.value.trim();
+      const video = enteredYoutubeUrl ? parseYoutubeLink(enteredYoutubeUrl) : null;
       if (!groups[groupId] || !Number.isInteger(unit) || unit < 0 || unit > 77) {
         showMessage("Seleziona un gruppo e un’unità validi.");
         return;
       }
-      if (!video) {
-        showMessage("Inserisci un link YouTube valido (video, youtu.be o Shorts).");
+      if (enteredYoutubeUrl && !video) {
+        showMessage("Inserisci un link YouTube valido (video, youtu.be o Shorts), oppure lascia il campo vuoto.");
         return;
       }
       const enteredPdfUrl = pdfUrlInput.value.trim();
@@ -458,9 +461,9 @@
       try {
         const lessonRef = firebase.database().ref(`videolezioni/gruppi/${groupId}/lezioni`).push();
         const lessonData = {
-          id: video.id,
-          si: video.si,
-          url: youtubeUrl.value.trim(),
+          id: video ? video.id : "",
+          si: video ? video.si : "",
+          url: enteredYoutubeUrl,
           pdfUrl: enteredPdfUrl,
           pdfPreviewUrl,
           comicPdfUrl: enteredComicPdfUrl,
@@ -474,7 +477,7 @@
         youtubeUrl.value = "";
         if (enteredPdfUrl) pdfUrlInput.value = "";
         if (enteredComicPdfUrl) comicPdfUrlInput.value = "";
-        showMessage(`Videolezione salvata per ${groupName(groupId)}, unità ${unit}.`, "success");
+        showMessage(`Lezione salvata per ${groupName(groupId)}, unità ${unit}.`, "success");
       } catch (error) {
         const reason = error.code || error.message || "errore non specificato";
         showMessage(`Impossibile salvare la videolezione (${reason}). Verifica le regole di Firebase Realtime Database.`);
