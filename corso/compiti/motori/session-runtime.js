@@ -797,7 +797,7 @@
               feedback.textContent = item.correctFeedback || section.correctFeedback || "✓ Risposta corretta!";
             } else if (!correct && value !== "" && !colorOnly && !correctOnlyFeedback) {
               feedback.className = "session-auto-feedback is-incorrect";
-                             feedback.textContent = `🇮🇹 ${item.hintIt || "Rileggi la domanda e cerca la parola interrogativa."}\n🇷🇺 ${item.hintRu || "Перечитай вопрос и обрати внимание на вопросительное слово."}`;
+                             feedback.textContent = `🇮🇹 ${item.hintIt || section.hintIt || "Rileggi la domanda e cerca la parola interrogativa."}\n🇷🇺 ${item.hintRu || section.hintRu || "Перечитай вопрос и обрати внимание на вопросительное слово."}`;
             }
           };
 

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 26, Sessione 3: tempo libero, giorni della settimana e collocazioni.">
+  <title>Unità 26 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_026/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: min(100%, 24rem); min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); }
+    .session-gap-input.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    .session-word-order-answer { display: flex; flex-wrap: wrap; gap: 8px; min-height: 58px; margin: 10px 0 16px; padding: 12px; border: 2px dashed #a9bda9; border-radius: 12px; background: #f6f8f2; }
+    .session-word-order-answer.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-word-order-answer.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-word-order-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; border: 1px solid #e6d8c6; border-radius: 12px; background: #fffaf2; }
+    .session-word-order-label { margin: 12px 0 6px; font-weight: 700; color: #526454; }
+    button.session-word-order-token { min-height: 40px; padding: 7px 13px; border: 1px solid #b9cbb9; border-radius: 9px; background: white; color: #35483a; font-weight: 600; box-shadow: 0 2px 4px rgba(43,69,46,.07); }
+    button.session-word-order-token.in-answer { border-color: #7e9d80; background: #eaf1e7; color: #284c33; }
+    .session-word-order-controls { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .session-word-order-controls button { min-width: 170px; background: var(--accent); }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u026_s3",
+    "title": "Unità 26 · Sessione 3 · Tempo libero, giorni e collocazioni",
+    "eyebrow": "🏠 Compiti a casa · Unità 26 · Sessione 3",
+    "instructions": "Ripassate le attività del tempo libero, i giorni della settimana e le collocazioni con giocare a, suonare, andare e fare.\nПовторите занятия в свободное время, дни недели и сочетания с giocare a, suonare, andare и fare.",
+    "sections": [
+      {
+        "id": "abbinamento_collocazioni",
+        "type": "select_match",
+        "shuffleOptions": true,
+        "hintIt": "Prova ancora.",
+        "hintRu": "Попробуйте ещё раз.",
+        "title": "1. Abbinamento · Collocazioni e frasi al presente",
+        "instructions": "🇮🇹 Collegate ogni soggetto e complemento alla collocazione corretta. Poi scrivete sul quaderno la frase completa al presente, con il verbo coniugato.\n🇷🇺 Соотнесите подлежащее и дополнение с правильным сочетанием. Затем запишите в тетради полное предложение в настоящем времени, поставив глагол в нужную форму.",
+        "options": [
+          {"value":"giocare","label":"giocare"},
+          {"value":"suonare","label":"suonare"},
+          {"value":"andare","label":"andare"},
+          {"value":"guardare","label":"guardare"},
+          {"value":"fare","label":"fare"},
+          {"value":"ascoltare","label":"ascoltare"},
+          {"value":"leggere","label":"leggere"}
+        ],
+        "items": [
+          {"id":"cosimo_tennis","prompt":"Cosimo / tennis","answer":"giocare"},
+          {"id":"nonno_violino","prompt":"Il nonno / violino","answer":"suonare"},
+          {"id":"noi_piscina","prompt":"Noi / piscina","answer":"andare"},
+          {"id":"sorella_tv","prompt":"La sorella / TV","answer":"guardare"},
+          {"id":"genitori_passeggiata","prompt":"I genitori / passeggiata","answer":"fare"},
+          {"id":"io_musica","prompt":"Io / musica","answer":"ascoltare"},
+          {"id":"fratello_libro","prompt":"Il fratello / libro","answer":"leggere"},
+          {"id":"amici_calcio","prompt":"Gli amici / calcio","answer":"giocare"}
+        ]
+      },
+      {
+        "id": "riordino_frasi",
+        "type": "word_order",
+        "title": "2. Riordino di parole · Giorni e tempo libero",
+        "instructions": "🇮🇹 Riordinate le parole per formare frasi corrette. Selezionate le parole dalla banca per inserirle nella risposta; selezionate una parola nella risposta per riportarla nella banca.\n🇷🇺 Расставьте слова, чтобы составить правильные предложения. Нажимайте на слова в списке, чтобы добавить их в ответ; нажмите на слово в ответе, чтобы вернуть его в список.",
+        "items": [
+          {"id":"nonno_tennis","prompt":"Forma una frase corretta.","words":["lunedì.","Il","a","gioca","tennis","nonno","il"],"correctOrder":[1,5,3,2,4,6,0]},
+          {"id":"io_musica_cuffie","prompt":"Forma una frase corretta.","words":["cuffie.","con","ascolto","musica","le","Io","la"],"correctOrder":[5,2,6,3,1,4,0]},
+          {"id":"sorella_tv","prompt":"Forma una frase corretta.","words":["sempre","la","guarda","sorella","Mia","TV."],"correctOrder":[4,3,2,0,1,5]},
+          {"id":"noi_piscina_giovedi","prompt":"Forma una frase corretta.","words":["piscina","giovedì.","in","andiamo","il","Noi"],"correctOrder":[5,3,2,0,4,1]},
+          {"id":"nonno_violino","prompt":"Forma una frase corretta.","words":["violino.","suona","nonno","Mio","il"],"correctOrder":[3,2,1,4,0]},
+          {"id":"caos_domenica","prompt":"Forma una frase corretta.","words":["domenica","caos.","c’è","La","molto"],"correctOrder":[3,0,2,4,1]},
+          {"id":"fidanzata_weekend","prompt":"Forma una frase corretta.","words":["fidanzata.","con","esce","sua","la","weekend","Nel"],"correctOrder":[6,5,2,1,4,3,0]}
+        ]
+      },
+      {
+        "id": "verbi_tempo_libero",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "3. Completamento · Giocare a, suonare, andare e fare",
+        "instructions": "🇮🇹 Scegliete il verbo più adatto tra giocare a, suonare, andare e fare e coniugatelo al presente.\n🇷🇺 Выберите подходящий глагол из giocare a, suonare, andare и fare и поставьте его в настоящем времени.",
+        "items": [
+          {"id":"nonno_lezione_violino","prompt":"Il martedì il nonno ___ a lezione di violino.","answer":"va","maxLength":12},
+          {"id":"ragazzi_carte","prompt":"I ragazzi ___ a carte sul balcone.","answer":"giocano","maxLength":16},
+          {"id":"vittoria_pianoforte","prompt":"Vittoria ___ il pianoforte molto bene.","answer":"suona","maxLength":12},
+          {"id":"noi_pulizie","prompt":"Noi ___ le pulizie il sabato mattina.","answer":"facciamo","maxLength":16},
+          {"id":"tu_scacchi","prompt":"Tu ___ a scacchi con tuo fratello?","answer":"giochi","maxLength":12},
+          {"id":"marco_chitarra","prompt":"Marco ___ sempre la chitarra la sera.","answer":"suona","maxLength":12},
+          {"id":"voi_palestra","prompt":"Voi ___ in palestra tre volte a settimana.","answer":"andate","maxLength":12}
+        ]
+      },
+      {
+        "id": "agenda_settimanale",
+        "title": "4. Produzione orale · La mia agenda settimanale",
+        "instructions": "🇮🇹 Descrivete la vostra settimana. Parlate di almeno tre giorni diversi e usate almeno tre verbi tra giocare, suonare, andare e fare.\n🇷🇺 Опишите свою неделю. Расскажите как минимум о трёх разных днях и используйте не менее трёх глаголов из giocare, suonare, andare и fare.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Descrivi la tua settimana. Parla di almeno tre giorni diversi e usa almeno tre verbi tra giocare, suonare, andare e fare.",
+        "aiInstructions": "Valuta la trascrizione di una produzione orale in italiano L2 livello A2. Criteri su 100%: descrizione della settimana e copertura di almeno tre giorni diversi (35%); uso appropriato e coniugazione di almeno tre verbi tra giocare a, suonare, andare e fare, con collocazioni corrette (35%); lessico, coesione e correttezza formale (30%). Rispondi in russo, con tono incoraggiante e un’emoticon 😊. Indica un punteggio percentuale, punti di forza, aspetti da migliorare, gli errori effettivamente presenti nel formato originale → corretto → spiegazione breve in russo e un consiglio pratico finale. Accetta contenuti personali e formulazioni equivalenti; non inventare errori. Se la trascrizione è comprensibile e soddisfa la consegna, riconoscilo chiaramente.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"monologo_agenda","prompt":"Scrivete qui la trascrizione del vostro monologo (45–60 secondi).","placeholder":"Il lunedì… Il mercoledì… Nel fine settimana…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

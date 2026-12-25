@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 26, Sessione 2: articoli e possessivi in contesto.">
+  <title>Unità 26 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_026/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.6; }
+    .session-gap-input { width: min(100%, 24rem); min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u026_s2",
+    "title": "Unità 26 · Sessione 2 · Articoli e possessivi in contesto",
+    "eyebrow": "🏠 Compiti a casa · Unità 26 · Sessione 2",
+    "instructions": "Ripassate gli articoli e i possessivi con i nomi di famiglia e gli oggetti quotidiani.\nПовторите артикли и притяжательные местоимения с названиями членов семьи и повседневных предметов.",
+    "sections": [
+      {
+        "id": "scelta_articoli_possessivi",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "title": "1. Scelta multipla grammaticale · Articolo o possessivo",
+        "instructions": "🇮🇹 Scegliete l’opzione corretta.\n🇷🇺 Выберите правильный вариант.",
+        "items": [
+          {"id":"sorella_universita","prompt":"______ mia sorella studia all’università.","answer":"senza_articolo","options":[{"value":"articolo_la","label":"a. La"},{"value":"senza_articolo","label":"b. — (nessun articolo)"},{"value":"articolo_una","label":"c. Una"}]},
+          {"id":"genitori_litigano","prompt":"______ miei genitori litigano spesso.","answer":"i","options":[{"value":"i","label":"a. I"},{"value":"senza_articolo","label":"b. —"},{"value":"gli","label":"c. Gli"}]},
+          {"id":"tasca_canguro","prompt":"Cosimo ha ______ grande tasca sulla pancia.","answer":"una","options":[{"value":"la","label":"a. la"},{"value":"un","label":"b. un"},{"value":"una","label":"c. una"}]},
+          {"id":"canzoni_marco","prompt":"Marco ascolta le ______ canzoni preferite.","answer":"sue","options":[{"value":"sue","label":"a. sue"},{"value":"mie","label":"b. mie"},{"value":"loro","label":"c. loro"}]},
+          {"id":"occhiali_nonno","prompt":"Nonno, dove sono ______ occhiali?","answer":"i_tuoi","options":[{"value":"tuoi","label":"a. tuoi"},{"value":"i_tuoi","label":"b. i tuoi"},{"value":"mio","label":"c. mio"}]},
+          {"id":"cose_tutti","prompt":"Oggi tutti fanno ______ cose.","answer":"le_loro","options":[{"value":"le_loro","label":"a. le loro"},{"value":"loro","label":"b. loro"},{"value":"il_loro","label":"c. il loro"}]},
+          {"id":"canguro_nostro","prompt":"______ nostro canguro è molto simpatico.","answer":"il","options":[{"value":"il","label":"a. Il"},{"value":"senza_articolo","label":"b. —"},{"value":"lo","label":"c. Lo"}]},
+          {"id":"madre_insegnante","prompt":"Mia madre è ______ insegnante.","answer":"un_apostrofo","options":[{"value":"una","label":"a. una"},{"value":"un_apostrofo","label":"b. un’"},{"value":"la","label":"c. la"}]}
+        ]
+      },
+      {
+        "id": "completamento_contesto",
+        "type": "cloze",
+        "title": "2. Completamento · Articoli e possessivi",
+        "instructions": "🇮🇹 Inserite l’articolo o il possessivo mancante (oppure «-» se non serve).\n🇷🇺 Вставьте пропущенный артикль или притяжательное местоимение (или «-», если ничего не нужно).",
+        "items": [
+          {"id":"padre_banca","prompt":"___ mio padre lavora in banca.","answer":"-","maxLength":12},
+          {"id":"fidanzata_nonno","prompt":"Nel weekend il nonno esce con ___ fidanzata.","answer":"la sua","maxLength":20},
+          {"id":"chiavi_cosimo","prompt":"Avete visto ___ chiavi di Cosimo?","answer":"le","maxLength":12},
+          {"id":"famiglia_articolo","prompt":"___ mia famiglia non è né grande né piccola.","answer":"La","maxLength":12},
+          {"id":"cugino_ombrello","prompt":"Ho prestato l’ombrello a ___ cugino.","answer":"mio","maxLength":12},
+          {"id":"nonni_foto","prompt":"In questa foto ci sono ___ nonni.","answer":"i miei","maxLength":20},
+          {"id":"zio_foto","prompt":"In questa foto c’è ___ zio.","answer":"mio","maxLength":12},
+          {"id":"violino","prompt":"Non sa suonare ___ violino.","answer":"il","maxLength":12},
+          {"id":"camera_marco","prompt":"Marco va nella ___ camera.","answer":"sua","maxLength":12}
+        ]
+      },
+      {
+        "id": "correzione_articoli_possessivi",
+        "title": "3. Correzione dell’errore · Articoli e possessivi",
+        "instructions": "🇮🇹 Individuate e correggete l’errore legato ad articoli o possessivi in ciascuna frase. Scrivete la frase corretta per intero.\n🇷🇺 Найдите ошибку в употреблении артикля или притяжательного местоимения и напишите предложение полностью в исправленном виде.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Correggi l’errore di articolo o possessivo in ciascuna frase. Riscrivi ogni frase correttamente.",
+        "aiInstructions": "Valuta le sette correzioni grammaticali A2. Le forme attese sono: 1) Mia madre è insegnante. 2) I miei fratelli giocano a calcio. 3) Marco ha perso le sue chiavi. 4) Non è un canguro? No, è un animale. 5) Il loro nonno ha ottantasette anni. 6) Guardo sempre la televisione con le mie cuffie. 7) I nostri genitori sono a casa. Accetta la correzione equivalente se la frase è grammaticalmente corretta e conserva il significato. Se tutte le risposte sono corrette, scrivi esclusivamente: Текст правильный. Ошибок нет. Se ci sono errori, rispondi in russo in modo breve e specifico, indicando ogni correzione nel formato originale → corretto → spiegazione; non aggiungere saluti o introduzioni.",
+        "items": [
+          {"id":"errore_mia_madre","prompt":"Correggi: La mia madre è insegnante.","placeholder":"Mia madre è insegnante."},
+          {"id":"errore_miei_fratelli","prompt":"Correggi: I mio fratelli giocano a calcio.","placeholder":"I miei fratelli giocano a calcio."},
+          {"id":"errore_sue_chiavi","prompt":"Correggi: Marco ha perso le suo chiavi.","placeholder":"Marco ha perso le sue chiavi."},
+          {"id":"errore_un_animale","prompt":"Correggi: Non è un canguro? No, è una animale.","placeholder":"No, è un animale."},
+          {"id":"errore_loro_nonno","prompt":"Correggi: Loro nonno ha ottantasette anni.","placeholder":"Il loro nonno ha ottantasette anni."},
+          {"id":"errore_mie_cuffie","prompt":"Correggi: Guardo sempre la televisione con il mio cuffie.","placeholder":"Guardo sempre la televisione con le mie cuffie."},
+          {"id":"errore_nostri_genitori","prompt":"Correggi: Il nostro genitori sono a casa.","placeholder":"I nostri genitori sono a casa."}
+        ]
+      },
+      {
+        "id": "dialogo_coinquilini",
+        "title": "4. Produzione scritta · Mini-dialogo",
+        "instructions": "🇮🇹 Scrivete un breve dialogo di 6–8 battute tra due coinquilini o fratelli che cercano oggetti e parlano dei loro familiari. Usate almeno 4 possessivi e 2 articoli determinativi o indeterminativi.\n🇷🇺 Напишите короткий диалог из 6–8 реплик между соседями по квартире или братьями/сёстрами: они ищут вещи и говорят о семье. Используйте не менее 4 притяжательных местоимений и 2 определённых или неопределённых артиклей.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi un dialogo di 6–8 battute tra due coinquilini o fratelli che cercano oggetti e parlano dei loro familiari. Usa almeno 4 possessivi e 2 articoli determinativi o indeterminativi.",
+        "aiInstructions": "Valuta un mini-dialogo in italiano L2 di livello A2. Controlla: 6–8 battute; situazione coerente di due coinquilini o fratelli che cercano oggetti e parlano dei familiari; almeno quattro possessivi usati correttamente; almeno due articoli determinativi o indeterminativi; chiarezza e correttezza di base. Accetta dialoghi personali e forme equivalenti, senza esigere lessico avanzato. Rispondi in russo con tono incoraggiante e un’emoticon 😊; indica punti di forza, eventuali errori nel formato originale → corretto → breve spiegazione e un consiglio finale. Se il dialogo soddisfa la consegna ed è comprensibile, scrivi esclusivamente: Текст правильный. Ошибок нет. Non aggiungere saluti o introduzioni.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"dialogo_ricerca_oggetti","prompt":"Scrivete qui il vostro mini-dialogo (6–8 battute).","placeholder":"A: Hai visto le mie chiavi?\nB: Sono sul tavolo, vicino alla tua borsa…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
