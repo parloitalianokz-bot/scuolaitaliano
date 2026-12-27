@@ -37,8 +37,13 @@
     const sentenceText = verbHint ? prompt.replace(/\s*\([^()]*\)\s*$/, "") : prompt;
     const parts = sentenceText.split("___");
     const sentence = element("p", "session-cloze-sentence");
-    const input = document.createElement("input");
-    input.type = "text";
+    const input = document.createElement(item.multiline ? "textarea" : "input");
+    if (item.multiline) {
+      input.rows = item.rows || 2;
+      input.classList.add("multiline-answer");
+    } else {
+      input.type = "text";
+    }
     input.className = "session-gap-input session-cloze-input";
     input.value = current;
     input.placeholder = verbHint;
@@ -50,9 +55,10 @@
     input.setAttribute("aria-label", item.prompt || `Risposta ${index + 1}`);
 
     sentence.appendChild(document.createTextNode(parts[0] || ""));
-    sentence.appendChild(input);
+    if (!item.multiline) sentence.appendChild(input);
     sentence.appendChild(document.createTextNode(parts.slice(1).join("___")));
     card.appendChild(sentence);
+    if (item.multiline) card.appendChild(input);
 
     const feedback = element("p", "session-auto-feedback session-cloze-feedback");
     feedback.setAttribute("role", "status");

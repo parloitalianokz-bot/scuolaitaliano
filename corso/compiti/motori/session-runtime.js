@@ -936,8 +936,9 @@
              card.appendChild(element("p", "session-prompt", item.afterInput));
            }
          }
-         if (section.autoCorrection === "exact") {
-          const feedback = element("p", "session-auto-feedback");
+                   if (section.autoCorrection === "exact" || section.autoCorrection === "color") {
+           const feedback = element("p", "session-auto-feedback");
+
           feedback.setAttribute("role", "status");
           feedback.setAttribute("aria-live", "polite");
           const check = () => {
@@ -952,8 +953,9 @@
             textarea.classList.toggle("is-incorrect", !correct);
             feedback.className = `session-auto-feedback ${correct ? "is-correct" : "is-incorrect"}`;
             feedback.textContent = autoFeedbackText(section, item.answer || "", correct, item);
-            feedback.hidden = correct;
-          };
+                         feedback.hidden = section.autoCorrection === "color" || correct;
+           };
+
           textarea.addEventListener("input", () => {
             textarea.classList.remove("is-correct", "is-incorrect");
             feedback.hidden = true;
