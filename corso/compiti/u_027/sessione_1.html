@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 27, Sessione 1: comprensione e lessico del racconto Vietato tutto.">
+  <title>Unità 27 · Sessione 1 · Vietato tutto</title>
+  <link rel="stylesheet" href="../../u_027/fondo.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <link rel="stylesheet" href="../motori/categorize.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    .session-word-bank { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid #d6c79f; border-radius: 13px; background: linear-gradient(135deg, #fffaf0, #f7f0dc); }
+    .session-word-bank-title { width: 100%; color: var(--green); font-weight: 800; }
+    .session-word-bank-word { padding: 5px 11px; border: 1px solid #e3d4ac; border-radius: 999px; background: #fffefa; color: #4e493a; font-weight: 650; }
+    #session-section-1 .session-cloze-input { width: min(200px, 100%); max-width: calc(100% - 10px); margin: 3px 5px; padding: 7px 12px; border: 1px solid #b8cbb9; border-radius: 9px; background: #fff; color: #28342c; font: inherit; font-weight: 650; box-shadow: 0 2px 5px rgba(43,69,46,.06); transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; vertical-align: middle; }
+    #session-section-1 .session-cloze-input:hover { border-color: #78977b; }
+    #session-section-1 .session-cloze-input:focus { border-color: var(--green); background: #fffefa; box-shadow: 0 0 0 3px rgba(47,87,57,.14); outline: none; }
+    #session-section-1 .session-cloze-input.is-correct { border-color: #267346; background: #e7f4e9; }
+    #session-section-1 .session-cloze-input.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u027_s1",
+    "title": "Unità 27 · Sessione 1 · Vietato tutto",
+    "eyebrow": "🏠 Compiti a casa · Unità 27 · Sessione 1",
+    "instructions": "Un piccolo compito per ripassare la storia dello zio Pino e della zia Pina, le parole chiave e la comprensione del racconto.\nНебольшое домашнее задание, чтобы закрепить историю дяди Пино и тёти Пины, ключевые слова и понимание текста.",
+    "sections": [
+      {
+        "id": "vero_falso_vietato_tutto",
+        "title": "1. Vero o falso? · Comprensione del racconto",
+        "instructions": "🇮🇹 Leggete le frasi sul racconto. Scegliete V (vero) o F (falso); poi correggete le affermazioni false nell’ultimo riquadro.\n🇷🇺 Прочитайте утверждения по рассказу. Выберите V (верно) или F (неверно), затем исправьте неверные утверждения в последнем поле.",
+        "options": [{"value":"vero","label":"Vero (V)"},{"value":"falso","label":"Falso (F)"}],
+        "items": [
+          {"id":"cabina_prima","type":"true_false","prompt":"Lo zio Pino e la zia Pina hanno preso una cabina di prima classe.","answer":"falso","hintIt":"Hanno preso una cabina di seconda classe.","hintRu":"Они взяли каюту второго класса."},
+          {"id":"partenza_genova","type":"true_false","prompt":"La nave è partita da Genova.","answer":"vero","hintIt":"La crociera va da Genova a Venezia.","hintRu":"Круиз проходит из Генуи в Венецию."},
+          {"id":"seconda_costa_meno","type":"true_false","prompt":"Lo zio Pino ha scelto la seconda classe perché costa meno.","answer":"vero","hintIt":"La cabina di seconda classe costa un po’ meno.","hintRu":"Каюта второго класса стоит немного дешевле."},
+          {"id":"sigaretta_offerta","type":"true_false","prompt":"Sul ponte, il marinaio ha offerto una sigaretta allo zio Pino.","answer":"falso","hintIt":"Il marinaio lo ha avvisato che lì non si fuma.","hintRu":"Моряк предупредил его, что там нельзя курить."},
+          {"id":"vino_vietato","type":"true_false","prompt":"A cena, il cameriere ha detto che sulla nave non si beve vino.","answer":"vero","hintIt":"Ha detto che il vino fa male alla salute dei passeggeri.","hintRu":"Он сказал, что вино вредно для здоровья пассажиров."},
+          {"id":"prima_classe_libera","type":"true_false","prompt":"I passeggeri di prima classe possono ballare e bere champagne.","answer":"vero","hintIt":"I passeggeri di prima classe possono fare quello che vogliono.","hintRu":"Пассажиры первого класса могут делать всё, что хотят."},
+          {"id":"dormire_mezzogiorno","type":"true_false","prompt":"In cabina c’era un cartello che diceva: «Vietato dormire fino a mezzogiorno».","answer":"vero","hintIt":"Questo cartello si trovava in cabina.","hintRu":"Эта табличка находилась в каюте."},
+          {"id":"nave_affondata","type":"true_false","prompt":"Alla fine della crociera è affondata tutta la nave.","answer":"falso","hintIt":"È affondata solo la seconda classe.","hintRu":"Затонул только второй класс."},
+          {"id":"correzioni_false","prompt":"9. Correggete qui le affermazioni false. Scrivete le frasi corrette.","multiline":true}
+        ]
+      },
+      {
+        "id": "lessico_vietato_tutto",
+        "type": "cloze",
+        "title": "2. Parole al posto giusto",
+        "instructions": "🇮🇹 Completate le frasi usando le parole della banca.\n🇷🇺 Заполните предложения, используя слова из блока.",
+        "wordBank": {
+          "title": "Parole da usare · Слова для вставки",
+          "words": ["crociera", "tirchio", "ponte", "marinaio", "cartello", "regolamento", "comandante", "tempesta"]
+        },
+        "items": [
+          {"id":"crociera","prompt":"Zio Pino e zia Pina hanno deciso di fare una ___ da Genova a Venezia.","answer":"crociera","maxLength":25},
+          {"id":"tirchio","prompt":"Lo zio Pino è un po’ ___ e cerca sempre di spendere poco.","answer":"tirchio","maxLength":20},
+          {"id":"ponte","prompt":"È salito sul ___ per fumare una sigaretta.","answer":"ponte","maxLength":20},
+          {"id":"marinaio","prompt":"Un ___ gli ha spiegato che lì sopra non si fuma.","answer":"marinaio","maxLength":25},
+          {"id":"cartello","prompt":"Sul muro c’era un ___ con scritto «vietato fumare».","answer":"cartello","maxLength":25},
+          {"id":"regolamento","prompt":"Guardare il mare in quel modo era contro il ___. ","answer":"regolamento","maxLength":30},
+          {"id":"comandante","prompt":"Lo zio Pino è andato a protestare dal ___.","answer":"comandante","maxLength":30},
+          {"id":"tempesta","prompt":"Una ___ ha rovinato il finale del viaggio.","answer":"tempesta","maxLength":25}
+        ]
+      },
+      {
+        "id": "dove_succede",
+        "type": "select_match",
+        "title": "3. Dove succede? · Abbina la situazione al luogo o al momento",
+        "instructions": "🇮🇹 Collegate ogni situazione del racconto al posto o al momento giusto (a–f).\n🇷🇺 Соедините каждую ситуацию из рассказа с подходящим местом или моментом (a–f).",
+        "options": [
+          {"value":"a","label":"a. In bagno"},
+          {"value":"b","label":"b. Alla fine della crociera"},
+          {"value":"c","label":"c. Sul ponte"},
+          {"value":"d","label":"d. In cabina"},
+          {"value":"e","label":"e. A cena / in sala ristorante"},
+          {"value":"f","label":"f. Quando suona l’orchestra"}
+        ],
+        "items": [
+          {"id":"ponte_fumo","prompt":"«Non si fuma qui sopra!»","answer":"c","hintIt":"Il marinaio ferma lo zio Pino sul ponte.","hintRu":"Моряк останавливает дядю Пино на палубе."},
+          {"id":"vino_cena","prompt":"«Il vino fa male alla salute.»","answer":"e","hintIt":"Il cameriere lo dice quando ordinano a cena.","hintRu":"Официант говорит это, когда они заказывают вино за ужином."},
+          {"id":"ballare_orchestra","prompt":"«Non si balla.»","answer":"f","hintIt":"L’orchestra ha cominciato a suonare.","hintRu":"Оркестр начал играть."},
+          {"id":"dormire_cabina","prompt":"«Vietato dormire fino a mezzogiorno.»","answer":"d","hintIt":"Lo zio Pino e la zia Pina trovano il cartello in cabina.","hintRu":"Дядя Пино и тётя Пина находят табличку в каюте."},
+          {"id":"specchio_bagno","prompt":"«Vietato guardarsi allo specchio.»","answer":"a","hintIt":"Il cartello è in bagno.","hintRu":"Табличка находится в ванной комнате."},
+          {"id":"seconda_classe_affondata","prompt":"«È affondata solo la seconda classe.»","answer":"b","hintIt":"Succede alla fine del viaggio.","hintRu":"Это происходит в конце путешествия."}
+        ]
+      },
+      {
+        "id": "risposte_racconto",
+        "title": "4. Rispondi con una frase completa",
+        "instructions": "🇮🇹 Rispondete alle domande con frasi brevi ma complete, come se raccontaste la storia a un amico.\n🇷🇺 Ответьте на вопросы короткими, но полными предложениями — так, как рассказали бы историю другу.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Rispondi alle sei domande sul racconto Vietato tutto con frasi brevi ma complete.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2, Unità 27 («Vietato tutto»). Valuta le risposte dello studente alle sei domande di comprensione. Controlla che siano complete e aderenti al racconto: protagonisti e destinazione (zio Pino e zia Pina, Venezia, partenza da Genova); motivo della seconda classe (costa meno / lo zio è tirchio); episodio sul ponte (il marinaio lo ferma e gli ricorda il divieto di fumare); privilegi della prima classe (possono fare quello che vogliono secondo le regole assurde della nave); scelta personale motivata del cartello più buffo; finale (tempesta, affonda solo la seconda classe). Accetta formulazioni equivalenti. Valuta anche lessico, grammatica e ortografia senza penalizzare troppo gli errori minori. Rispondi in russo con tono incoraggiante e un’emoticon 😊; dai un breve feedback sui punti riusciti e sugli aspetti da migliorare, segnala solo errori reali nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Non inventare errori.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"protagonisti_destinazione","prompt":"Chi sono i protagonisti del racconto e dove vogliono andare?","placeholder":"I protagonisti sono…"},
+          {"id":"cabina_seconda","prompt":"Perché lo zio Pino non ha preso una cabina di prima classe?","placeholder":"Non ha preso…"},
+          {"id":"episodio_ponte","prompt":"Che cosa è successo quando ha acceso una sigaretta sul ponte?","placeholder":"Quando ha acceso…"},
+          {"id":"prima_classe","prompt":"Perché i passeggeri di prima classe possono fare tutto?","placeholder":"Possono fare tutto perché…"},
+          {"id":"cartello_buffo","prompt":"Quale cartello in cabina o in bagno ti sembra più buffo? Perché?","placeholder":"Mi sembra buffo il cartello…"},
+          {"id":"finale_storia","prompt":"Com’è finita la storia?","placeholder":"Alla fine…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

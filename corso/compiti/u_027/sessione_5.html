@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 27, Sessione 5: consolidamento del passato prossimo, si e ci si, bene e male, buono e cattivo, verso e circa.">
+  <title>Unità 27 · Sessione 5 · Consolidamento finale</title>
+  <link rel="stylesheet" href="../../u_027/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 190px; padding: 14px 16px; border: 1.5px solid #b8cbb9; border-radius: 13px; background: white; color: inherit; font: inherit; line-height: 1.7; resize: vertical; box-shadow: 0 3px 10px rgba(43,69,46,.06); }
+    textarea:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(47,87,57,.13); outline: none; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(135deg,#fffefa,#f4f8f1); box-shadow: 0 4px 14px rgba(43,69,46,.05); }
+    .session-prompt { margin: 0 0 12px; font-weight: 750; line-height: 1.65; white-space: pre-line; }
+    .session-suggestion { margin: 12px 0; padding: 14px 16px; border: 1px solid #d8e3d5; border-left: 4px solid var(--green); border-radius: 11px; background: #f1f6ed; color: #344638; line-height: 1.75; white-space: pre-line; }
+    .session-ai-check { margin-top: 14px; }
+    .session-ai-result { padding: 14px 16px; border: 1px solid #d8e3d5; border-radius: 12px; background: #f1f6ed; white-space: pre-line; line-height: 1.7; }
+    .session-external-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; padding: 11px 18px; border-radius: 11px; background: #176b55; color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 10px rgba(23,107,85,.18); transition: background-color .18s ease, transform .18s ease; }
+    .session-external-link:hover { background: #105341; transform: translateY(-1px); }
+    .session-external-link:focus-visible { outline: 3px solid rgba(23,107,85,.3); outline-offset: 3px; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 13px; } textarea { min-height: 170px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u027_s5",
+    "title": "Unità 27 · Sessione 5 · Consolidamento finale",
+    "eyebrow": "🏠 Compiti a casa · Unità 27 · Sessione 5",
+    "instructions": "Un ultimo allenamento per usare insieme tutto quello che avete imparato nell’Unità 27: passato prossimo, si / ci si, bene/male, buono/cattivo e verso/circa.\nФинальная тренировка, чтобы соединить всё, что вы изучили в Уроке 27: прошедшее время, si / ci si, bene/male, buono/cattivo и verso/circa.",
+    "sections": [
+      {
+        "id": "reclamo_crociera",
+        "title": "1. Messaggio di reclamo alla compagnia di navigazione",
+        "instructions": "🇮🇹 Mettetevi nei panni dello zio Pino e scrivete un messaggio formale ma deciso di 6–8 frasi. Raccontate almeno 3 divieti assurdi trovati sulla nave, dite che cosa è successo durante la tempesta e chiedete un rimborso. Usate almeno 2 forme con si / non si può.\n🇷🇺 Представьте себя на месте дяди Пино и напишите короткое, но решительное официальное сообщение из 6–8 предложений. Упомяните минимум 3 абсурдных запрета на корабле, расскажите, что случилось во время шторма, и попросите вернуть деньги. Используйте минимум 2 формы с si / non si può.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2, Unità 27",
+        "aiConsegna": "Scrivi un messaggio formale ma deciso di 6–8 frasi nei panni dello zio Pino alla compagnia di navigazione. Racconta almeno tre divieti assurdi trovati sulla nave, spiega che cosa è successo durante la tempesta, chiedi un rimborso e usa almeno due forme con si / non si può.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni (livello A2, Unità 27 — Vietato tutto). Valuta questo messaggio di reclamo di 6–8 frasi. Criteri: aderenza al compito e lunghezza (25%); grammatica dell’unità, inclusi si impersonale / ci si e passato prossimo quando serve (30%); lessico e precisione (25%); coesione e correttezza formale (20%). Verifica la presenza di almeno tre divieti assurdi, del racconto della tempesta, della richiesta di rimborso e di almeno due forme con si / non si può. Rispondi in russo, dando del tu, con tono informale ed emoticon 😊: punteggio su 100, punti di forza e aspetti da migliorare, errori reali nel formato originale → corretto → spiegazione breve in russo, consiglio finale. Non inventare errori; accetta formulazioni equivalenti.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"reclamo","prompt":"📩 Reclamo · Crociera da Genova a Venezia","suggestion":"Inizio utile / Начало: Buongiorno, vi scrivo per protestare contro la crociera da Genova a Venezia…","placeholder":"Scrivi qui il messaggio in 6–8 frasi…","multiline":true,"rows":8,"maxLength":3000}
+        ]
+      },
+      {
+        "id": "italia_paese",
+        "title": "2. Italia vs il tuo Paese: abitudini e regole",
+        "instructions": "🇮🇹 Confrontate in 6–8 frasi alcune abitudini quotidiane in Italia con quelle del vostro Paese (per esempio orari dei pasti, trasporti, saluti, vestiti in inverno o feste). Usate almeno 2 frasi con si o ci si e almeno 2 espressioni con verso o circa.\n🇷🇺 Сравните в 6–8 предложениях несколько повседневных привычек в Италии и в вашей стране (например, время приёма пищи, транспорт, приветствия, зимняя одежда или праздники). Используйте минимум 2 фразы с si или ci si и минимум 2 выражения с verso или circa.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2, Unità 27",
+        "aiConsegna": "Scrivi un testo di 6–8 frasi che confronta alcune abitudini quotidiane in Italia e nel tuo Paese. Usa almeno due frasi con si o ci si e almeno due espressioni con verso o circa.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni (livello A2, Unità 27 — Vietato tutto). Valuta questo testo comparativo di 6–8 frasi. Criteri: aderenza al compito e lunghezza (25%); grammatica dell’unità, inclusi si impersonale / ci si e passato prossimo dove serve (30%); lessico e precisione, in particolare verso / circa (25%); coesione e correttezza formale (20%). Controlla che il confronto tra Italia e Paese dello studente sia comprensibile e che siano presenti almeno due frasi con si / ci si e due espressioni con verso / circa. Rispondi in russo, dando del tu, con tono informale ed emoticon 😊: punteggio su 100, punti di forza e aspetti da migliorare, errori reali nel formato originale → corretto → spiegazione breve in russo, consiglio finale. Non inventare errori; accetta formulazioni equivalenti e non imporre dettagli culturali stereotipati.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"confronto","prompt":"🌍 Le abitudini quotidiane","suggestion":"Spunti / Идеи: colazione, cena, lavoro, vacanze, inverno, saluti, tempo libero.","placeholder":"In Italia si cena verso le… Nel mio Paese…","multiline":true,"rows":8,"maxLength":3000}
+        ]
+      },
+      {
+        "id": "bilancio_unita",
+        "title": "3. Bilancio personale dell’Unità 27",
+        "instructions": "🇮🇹 Scrivete un messaggio informale di 6–8 frasi nella chat del gruppo. Raccontate quale divieto o battuta di «Vietato tutto» vi ha fatto ridere di più, quale argomento dell’Unità 27 vi sembra ormai chiaro e quale volete ripassare ancora un po’ prima dell’Unità 28. Inserite almeno una parola tra bene, male, buono, cattivo.\n🇷🇺 Напишите неформальное сообщение из 6–8 предложений в чат группы. Расскажите, какой запрет или шутка из «Vietato tutto» рассмешили вас больше всего, какая тема Урока 27 уже понятна, а какую хочется ещё немного повторить перед Уроком 28. Добавьте минимум одно слово из списка bene, male, buono, cattivo.",
+        "externalLink": {
+          "url": "https://wa.me/?text=Ciao%20a%20tutti%21%20La%20battuta%20di%20Vietato%20tutto%20che%20mi%20ha%20fatto%20ridere%20di%20pi%C3%B9%20%C3%A8...%20L%E2%80%99argomento%20che%20mi%20%C3%A8%20pi%C3%B9%20chiaro%20%C3%A8...%20Prima%20dell%E2%80%99Unit%C3%A0%2028%20voglio%20ripassare...%20Mi%20%C3%A8%20piaciuto%20molto%20perch%C3%A9...",
+          "label": "Apri WhatsApp per scrivere il messaggio"
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

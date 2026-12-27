@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 27, Sessione 4: bene e male, buono e cattivo, verso e circa; recensione ironica della crociera.">
+  <title>Unità 27 · Sessione 4 · Bene, male, verso e circa</title>
+  <link rel="stylesheet" href="../../u_027/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    #session-section-0 .session-match-select { min-height: 40px; margin: 3px 4px; padding: 6px 30px 6px 10px; border: 1px solid #b8cbb9; border-radius: 10px; background: #fff; color: #28342c; font: inherit; font-weight: 600; }
+    #session-section-0 .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    #session-section-0 .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-section-1 .session-cloze-item { border: 1px solid #d8e3d5; border-left: 4px solid #7eaa83; border-radius: 14px; background: linear-gradient(135deg,#fffefa,#f4f8f1); box-shadow: 0 4px 14px rgba(43,69,46,.06); }
+    #session-section-1 .session-cloze-sentence { font-size: 1.04rem; line-height: 2.2; }
+    #session-section-1 .session-cloze-input { width: min(165px, 42vw); min-height: 44px; margin: 4px 6px; padding: 9px 13px; border: 1.5px solid #b8cbb9; border-radius: 12px; background: #fff; color: #28342c; font: inherit; font-weight: 650; box-shadow: 0 3px 9px rgba(43,69,46,.08); transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+    #session-section-1 .session-cloze-input:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(47,87,57,.13); outline: none; }
+    #session-section-1 .session-cloze-input.is-correct { border-color: #267346; background: #e7f4e9; }
+    #session-section-1 .session-cloze-input.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-section-2 textarea { min-height: 70px; border: 1px solid #b8cbb9; border-radius: 12px; box-shadow: 0 2px 5px rgba(43,69,46,.06); }
+    #session-section-3 .session-item { padding: 0; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+    #session-section-3 .session-prompt { margin: 0; padding: 25px 26px 21px; border-bottom: 3px solid #c5a059; background: linear-gradient(135deg,#0f172a,#1e293b); color: #fff; font-size: 1.12rem; line-height: 1.6; }
+    #session-section-3 .session-suggestion { margin: 0; padding: 23px 26px 8px; color: #64748b; line-height: 1.7; white-space: pre-line; }
+    #session-section-3 .session-star-rating { margin: 14px 26px 23px; padding: 0; border: 0; }
+    #session-section-3 .session-star-rating-title { margin-bottom: 10px; color: #0f172a; font-weight: 700; }
+    #session-section-3 .session-rating-options { display: flex; align-items: center; gap: 6px; }
+    #session-section-3 .session-star-option { position: relative; display: inline-flex; width: 42px; height: 44px; min-width: 42px; min-height: 44px; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #9aa3ad; cursor: pointer; transition: color .18s ease, transform .18s ease; }
+    #session-section-3 .session-star-option::before { content: "☆"; font-size: 2.15rem; line-height: 1; }
+    #session-section-3 .session-star-option.is-filled { color: #00aa6c; }
+    #session-section-3 .session-star-option.is-filled::before { content: "★"; }
+    #session-section-3 .session-star-option:hover { color: #008a57; transform: translateY(-2px); }
+    #session-section-3 .session-star-option:focus-within { outline: 3px solid rgba(0,170,108,.28); outline-offset: 2px; }
+    #session-section-3 .session-star-option input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+    #session-section-3 .session-star-symbols { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+    #session-section-3 textarea { width: calc(100% - 52px); min-height: 190px; margin: 0 26px 26px; border: 1.5px solid #e2e8f0; border-radius: 10px; }
+    #session-section-3 textarea:focus { border-color: #0f172a; box-shadow: 0 0 0 3px rgba(15,23,42,.08); outline: none; }
+    .session-answer-rating { margin: 0 0 10px; color: #28724d; font-weight: 700; }
+    .session-answer-text { white-space: pre-wrap; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } #session-section-3 .session-prompt { padding: 20px 18px; } #session-section-3 .session-suggestion { padding: 19px 18px 6px; } #session-section-3 .session-star-rating { margin-right: 18px; margin-left: 18px; } #session-section-3 textarea { width: calc(100% - 36px); margin-right: 18px; margin-left: 18px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u027_s4",
+    "title": "Unità 27 · Sessione 4 · Bene, male, verso e circa",
+    "eyebrow": "🏠 Compiti a casa · Unità 27 · Sessione 4",
+    "instructions": "Un breve ripasso a casa per distinguere bene/male da buono/cattivo, usare verso e circa nel contesto giusto e scrivere una recensione ironica della crociera.\nНебольшое домашнее задание, чтобы научиться отличать bene/male от buono/cattivo, правильно употреблять verso и circa и написать ироничный отзыв о круизе.",
+    "sections": [
+      {
+        "id": "bene_male_buono_cattivo",
+        "type": "select_match",
+        "inlineSelects": true,
+        "autoCorrection": "color",
+        "title": "1. Scegli la parola giusta",
+        "instructions": "🇮🇹 Scegliete l’opzione corretta tra bene / male (che non cambiano forma) e buono / cattivo (che cambiano genere e numero).\n🇷🇺 Выберите правильный вариант между bene / male (не изменяются) и buono / cattivo (меняются по роду и числу).",
+        "items": [
+          {"id":"suonare","prompt":"Suoni ___ il pianoforte?","selects":[{"answer":"bene","options":["bene","buono"]}]},
+          {"id":"computer","prompt":"Il computer funziona ___; devo cambiarlo.","selects":[{"answer":"male","options":["male","cattivo"]}]},
+          {"id":"trattoria","prompt":"In questa trattoria cucinano molto ___ la pizza.","selects":[{"answer":"bene","options":["bene","buona"]}]},
+          {"id":"pizze","prompt":"Le pizze capricciose sono davvero ___.","selects":[{"answer":"buone","options":["buone","bene"]}]},
+          {"id":"caffe","prompt":"Il caffè fa ___ se esageri, ma ha un ___ profumo.","selects":[{"answer":"male","options":["male","cattivo"]},{"answer":"buon","options":["buon","bene"]}]},
+          {"id":"voto","prompt":"Ha preso un ___ voto perché non si è preparata ___.","selects":[{"answer":"cattivo","options":["cattivo","male"]},{"answer":"bene","options":["bene","buona"]}]},
+          {"id":"gatto","prompt":"Il mio gatto ha un ___ carattere e mi vuole ___.","selects":[{"answer":"buon","options":["buon","bene"]},{"answer":"bene","options":["bene","buono"]}]},
+          {"id":"biglietto","prompt":"Comprare quel biglietto è stato un ___ affare.","selects":[{"answer":"cattivo","options":["cattivo","male"]}]},
+          {"id":"dormire","prompt":"La sera dormo ___ se bevo troppo tè.","selects":[{"answer":"male","options":["male","cattivo"]}]},
+          {"id":"vino","prompt":"Questo vino è ___, ma quello di ieri era migliore.","selects":[{"answer":"buono","options":["buono","bene"]}]}
+        ]
+      },
+      {
+        "id": "verso_circa",
+        "type": "cloze",
+        "autoCorrection": "exact",
+        "title": "2. Completa con verso o circa",
+        "instructions": "🇮🇹 Inserite verso o circa al posto giusto.\n🇷🇺 Вставьте verso или circa на нужное место.",
+        "items": [
+          {"id":"concerto","prompt":"Al concerto c’erano ___ duemila persone. (verso / circa)","answer":"circa","answers":["circa"],"maxLength":20},
+          {"id":"porto","prompt":"Siamo arrivati al porto ___ dieci minuti dopo la partenza. (verso / circa)","answer":"circa","maxLength":20},
+          {"id":"treno","prompt":"Il treno parte fra un’ora ___. (verso / circa)","answer":"circa","maxLength":20},
+          {"id":"spesa","prompt":"Abbiamo speso ___ 100 euro per la gita. (verso / circa)","answer":"circa","maxLength":20},
+          {"id":"vacanze","prompt":"Siamo partiti per le vacanze ___ la metà di giugno. (verso / circa)","answer":"verso","maxLength":20},
+          {"id":"genova","prompt":"Siamo arrivati a Genova ___ le 18.00. (verso / circa)","answer":"verso","maxLength":20},
+          {"id":"taxi","prompt":"Ho prenotato il taxi per le 11 ___. (verso / circa)","answer":"circa","maxLength":20},
+          {"id":"mezzanotte","prompt":"Giorgio va a letto ___ mezzanotte. (verso / circa)","answer":"verso","maxLength":20},
+          {"id":"portogallo","prompt":"Ho vissuto in Portogallo per ___ tre anni. (verso / circa)","answer":"circa","maxLength":20},
+          {"id":"passeggiata","prompt":"Facciamo una passeggiata ___ il centro. (verso / circa)","answer":"verso","maxLength":20}
+        ]
+      },
+      {
+        "id": "frasi_coppie",
+        "title": "3. Crea una frase con queste coppie",
+        "instructions": "🇮🇹 Scrivete una frase breve e naturale per ciascuna coppia. Potete cambiare il tempo verbale o il numero.\n🇷🇺 Составьте по одному короткому естественному предложению с каждой парой. Можно менять время или число.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"fare_bene_essere_buono","prompt":"fare bene a / essere buono","placeholder":"Scrivi una frase breve…"},
+          {"id":"suonare_bene_musicista","prompt":"suonare bene / buon musicista","placeholder":"Scrivi una frase breve…"},
+          {"id":"cattivo_umore_dormire_male","prompt":"avere un cattivo umore / dormire male","placeholder":"Scrivi una frase breve…"},
+          {"id":"verso_circa_ore","prompt":"verso le 18 / alle 18 circa","placeholder":"Scrivi una frase breve…"},
+          {"id":"casetta_porto","prompt":"una bella casetta / verso il porto","placeholder":"Scrivi una frase breve…"},
+          {"id":"odore_cucinare","prompt":"cattivo odore / cucinare male","placeholder":"Scrivi una frase breve…"}
+        ]
+      },
+      {
+        "id": "recensione_crociera",
+        "title": "4. Recensione ironica della crociera · Produzione scritta",
+        "instructions": "🇮🇹 Scrivete una breve recensione per un sito di viaggi (6–8 frasi) sulla crociera dello zio Pino e della zia Pina. Usate almeno 2 forme di bene/male/buono/cattivo e 2 espressioni con verso o circa.\n🇷🇺 Напишите короткий отзыв для туристического сайта (6–8 предложений) о круизе дяди Пино и тёти Пины. Используйте минимум 2 формы из bene/male/buono/cattivo и 2 выражения с verso или circa.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi una recensione ironica di 6–8 frasi per un sito di viaggi sulla crociera dello zio Pino e della zia Pina. Usa almeno due forme tra bene, male, buono e cattivo e almeno due espressioni con verso o circa.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta il testo di una recensione ironica di 6–8 frasi scritta per un sito di viaggi sulla crociera dello zio Pino e della zia Pina. Controlla che ci siano almeno due forme tra bene/male/buono/cattivo e almeno due espressioni con verso o circa. Accetta formulazioni diverse e dettagli plausibili della crociera; la valutazione a stelle è facoltativa e non va conteggiata tra le frasi del testo. Valuta anche la distinzione tra avverbi invariabili e aggettivi variabili, il lessico, la coesione e l’ortografia, senza penalizzare troppo gli errori minori. Rispondi in russo con tono incoraggiante e un’emoticon 😊; indica brevemente cosa è riuscito e cosa migliorare, segnala solo errori reali nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Non inventare errori.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"recensione","prompt":"🛳️ Crociera Extra Lusso · Genova – Venezia\nItinerario Mediterraneo · Partenza dal Porto Antico di Genova","suggestion":"✍️ La tua recensione · Racconta il viaggio dello zio Pino e della zia Pina con ironia. Puoi citare la cabina, il cibo, il servizio e una piccola sorpresa durante la crociera.","ratingStars":5,"ratingLabel":"Quante stelle dai a questa crociera?","placeholder":"Dai un titolo e scrivi qui la recensione in 6–8 frasi…","textareaRows":8}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
