@@ -705,8 +705,18 @@
       productionCard.append(prodHeader, modeSwitch, voicePanel, keyboardPanel, syncFeedback);
 
       // Contributi della sola scheda corrente (dal più vecchio al più recente)
-      const contributionsWrapper = document.createElement("div");
+            const contributionsWrapper = document.createElement("div");
       contributionsWrapper.className = "contributions-wrapper";
+      const modelAnswerPanel = card.modelAnswer ? document.createElement("section") : null;
+      if (modelAnswerPanel) {
+        modelAnswerPanel.className = "instruction-box speech-model-answer";
+        modelAnswerPanel.hidden = true;
+        const modelTitle = document.createElement("h3");
+        modelTitle.textContent = card.modelAnswerTitle || "Modello di riassunto";
+        const modelText = document.createElement("p");
+        modelText.textContent = card.modelAnswer;
+        modelAnswerPanel.append(modelTitle, modelText);
+      }
       const contributionsTitle = document.createElement("div");
             contributionsTitle.className = "contributions-title";
       contributionsTitle.textContent = isPersonalPractice
@@ -725,7 +735,8 @@
             if (isTeacherView) box.append(assignmentBar);
       if (imageFigure) box.append(imageFigure);
       if (promptBlock) box.append(promptBlock);
-      box.append(tipsDetails, productionCard, contributionsWrapper);
+            box.append(tipsDetails, productionCard, contributionsWrapper);
+      if (modelAnswerPanel) box.appendChild(modelAnswerPanel);
       questionsContainer.appendChild(box);
 
       cardUI.push({
@@ -745,8 +756,9 @@
         keyboardInput,
         keyboardSubmitBtn,
         syncFeedback,
-        contributionsEmpty,
+                contributionsEmpty,
         contributionsList,
+        modelAnswerPanel,
                 isKeyboardMode: keyboardOnlyTeacher
       });
     });
@@ -874,8 +886,11 @@
         .map(([id, item]) => ({ id, ...(item || {}) }))
         .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
-      ui.contributionsList.replaceChildren();
+            ui.contributionsList.replaceChildren();
       ui.contributionsEmpty.hidden = contributions.length > 0;
+      if (ui.modelAnswerPanel) {
+        ui.modelAnswerPanel.hidden = !isPersonalPractice || contributions.length === 0;
+      }
 
       contributions.forEach(item => {
         const card = document.createElement("article");

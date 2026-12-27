@@ -872,15 +872,45 @@
           card.appendChild(feedback);
           if (current !== "") updateChoiceFeedback();
         }
-      } else {
-                         const textarea = document.createElement("textarea");
+            } else {
+          const textarea = document.createElement("textarea");
           textarea.value = current;
           textarea.rows = Number(section.textareaRows || item.textareaRows || 2);
           if (item.multiline) textarea.classList.add("multiline-answer");
           textarea.maxLength = 3000;
-                   textarea.placeholder = item.placeholder || "";
-         if (item.suggestion) card.appendChild(element("p", "session-suggestion", item.suggestion));
-         textarea.disabled = !canStudentEdit();
+          textarea.placeholder = item.placeholder || "";
+          if (item.suggestion) card.appendChild(element("p", "session-suggestion", item.suggestion));
+          if (item.ratingStars) {
+            const ratingKey = `${item.id}_rating`;
+            const currentRating = savedAnswer(section.id, ratingKey);
+            const ratingGroup = document.createElement("fieldset");
+            ratingGroup.className = "session-star-rating";
+            ratingGroup.appendChild(element("legend", "session-star-rating-title", item.ratingLabel || "Quante stelle dai?") );
+            const ratingOptions = element("div", "session-rating-options");
+            for (let stars = 1; stars <= Number(item.ratingStars); stars += 1) {
+              const label = element("label", `session-star-option${Number(currentRating) >= stars ? " is-filled" : ""}${String(currentRating) === String(stars) ? " is-selected" : ""}`);
+              const input = document.createElement("input");
+              input.type = "radio";
+              input.name = `${section.id}-${item.id}-rating`;
+              input.value = String(stars);
+              input.checked = String(currentRating) === String(stars);
+              input.disabled = !canStudentEdit();
+              input.setAttribute("aria-label", `${stars} ${stars === 1 ? "stella" : "stelle"} su ${item.ratingStars}`);
+              const starsDisplay = element("span", "session-star-symbols", `${"★".repeat(stars)}${"☆".repeat(Number(item.ratingStars) - stars)}`);
+              input.addEventListener("change", () => {
+                ratingOptions.querySelectorAll(".session-star-option").forEach((option, index) => {
+                  option.classList.toggle("is-filled", index < Number(input.value));
+                  option.classList.toggle("is-selected", index === stars - 1);
+                });
+                persistAnswer(section.id, ratingKey, input.value);
+              });
+              label.append(input, starsDisplay);
+              ratingOptions.appendChild(label);
+            }
+            ratingGroup.appendChild(ratingOptions);
+            card.appendChild(ratingGroup);
+          }
+          textarea.disabled = !canStudentEdit();
         textarea.setAttribute("aria-label", item.prompt || section.title || "Risposta");
         if (section.aiCorrectionMode === "section") textarea.dataset.aiCorrectionItem = String(item.id);
         if (section.presentation === "blog") textarea.classList.add("session-blog-answer");
@@ -1114,6 +1144,76 @@
     comment.style.height = `${comment.scrollHeight}px`;
   }
 
+  function teacherExpectedAnswer(section, item) {
+    const labelForOption = value => {
+      const options = item.options || section.options || [];
+      const option = options.find((entry, optionIndex) => String(entry.value ?? optionIndex) === String(value));
+      return option?.label ?? option?.value ?? value;
+    };
+
+    if (section.type === "true_false" || item.type === "true_false") {
+      const expected = item.answer ?? (item.answers || [])[0] ?? "";
+      return window.CompitiVeroFalsoND.formatAnswer(section, item, expected);
+    }
+    if (Array.isArray(item.selects)) {
+      return item.selects.map((definition, index) => {
+        const accepted = Array.isArray(definition.answer) ? definition.answer : [definition.answer];
+        return `${index + 1}. ${accepted.filter(value => value != null).map(labelForOption).join(" / ")}`;
+      }).join("; ");
+    }
+    if ((section.type === "order_blocks" || item.type === "order_blocks") && Array.isArray(item.correctOrder)) {
+      return item.correctOrder.map(token => item.blocks?.[token] ?? token).join(" → ");
+    }
+    if ((section.type === "word_order" || item.type === "word_order") && Array.isArray(item.correctOrder)) {
+      return item.correctOrder.map(token => item.words?.[token] ?? token).join(" ");
+    }
+    if (item.positionSlots) {
+      return `${item.answer || ""} (posizione migliore: ${item.bestSlot || 1})`;
+    }
+    if (section.type === "sortable_dialogue" && item.answer) {
+      const turnsById = new Map((section.turns || []).map(turn => [turn.id, turn]));
+      return String(item.answer).split(",").map(id => turnsById.get(id)?.text || id).join(" → ");
+    }
+
+    const expected = item.answers || (item.answer != null ? [item.answer] : []);
+    return expected.map(value => (item.options || section.options) ? labelForOption(value) : value).join(" / ");
+  }
+
+  function teacherAutoCorrect(section, item, saved) {
+    if (saved === "") return null;
+    if (section.type === "true_false" || item.type === "true_false") {
+      return autoAnswerIsCorrect(section, item, saved);
+    }
+    if (Array.isArray(item.selects)) {
+      let values;
+      try { values = JSON.parse(saved); } catch (_) { return false; }
+      return Array.isArray(values) && values.length === item.selects.length && item.selects.every((definition, index) => {
+        const accepted = Array.isArray(definition.answer) ? definition.answer : [definition.answer];
+        return accepted.map(String).includes(String(values[index]));
+      });
+    }
+    if ((section.type === "order_blocks" || item.type === "order_blocks" || section.type === "word_order" || item.type === "word_order") && Array.isArray(item.correctOrder)) {
+      const actual = String(saved).split(",").filter(Boolean).map(Number);
+      return actual.length === item.correctOrder.length && item.correctOrder.every((token, index) => token === actual[index]);
+    }
+    if (item.positionSlots) {
+      let position;
+      try { position = JSON.parse(saved); } catch (_) { return false; }
+      return Boolean(position && Number(position.slot) === Number(item.bestSlot || 1)
+        && normalizedForComparison(section, position.value || "") === normalizedForComparison(section, item.answer || ""));
+    }
+    if (section.type === "select_match" || item.type === "select_match" || item.type === "choice" || item.options?.length) {
+      return String(saved) === String(item.answer ?? "");
+    }
+    if (section.type === "sortable_dialogue" && item.answer) {
+      return String(saved) === String(item.answer);
+    }
+    if (section.autoCorrection || item.type === "cloze" || section.type === "cloze") {
+      return autoAnswerIsCorrect(section, item, saved);
+    }
+    return null;
+  }
+
   function renderTeacherItem(section, item, index) {
     const card = element("div", "session-item");
     if (item.context) card.appendChild(element("p", "session-item-context", item.context));
@@ -1157,10 +1257,16 @@
         answerNode.appendChild(row);
       });
     } else {
-      answerNode.textContent = answer || "Nessuna risposta registrata.";
+      const rating = item.ratingStars ? savedAnswer(section.id, `${item.id}_rating`) : "";
+      if (rating) {
+        const stars = Number(rating);
+        answerNode.appendChild(element("p", "session-answer-rating", `Valutazione: ${stars}/${item.ratingStars} ${"★".repeat(stars)}${"☆".repeat(Number(item.ratingStars) - stars)}`));
+      }
+      answerNode.appendChild(element("div", "session-answer-text", answer || "Nessuna risposta registrata."));
     }
     const review = reviewFor(section.id, item.id);
-    const autoCorrect = section.autoCorrection && saved !== "" ? autoAnswerIsCorrect(section, item, saved) : null;
+    const isTrueFalse = section.type === "true_false" || item.type === "true_false";
+    const autoCorrect = teacherAutoCorrect(section, item, saved);
     const aiGrade = aiCorrectionGrades?.[safeFirebaseKey(section.id)]?.[safeFirebaseKey(item.id)];
     const aiCorrect = aiGrade === "approved" ? true : aiGrade === "rejected" ? false : null;
     const displayedCorrect = review.grade === "approved" ? true
@@ -1168,9 +1274,11 @@
         : autoCorrect !== null ? autoCorrect : aiCorrect;
     if (displayedCorrect !== null) answerNode.classList.add(displayedCorrect ? "is-correct" : "is-incorrect");
     card.appendChild(answerNode);
-    if (section.autoCorrection && saved !== "") {
-      const expected = item.answer || (item.answers || [])[0] || "";
-             card.appendChild(element("p", `session-auto-feedback ${autoCorrect ? "is-correct" : "is-incorrect"}`, autoFeedbackText(section, expected, autoCorrect, item)));
+    if (autoCorrect !== null) {
+      const outcome = autoCorrect ? "✓ Esito dell’autocorrezione: corretto." : "✗ Esito dell’autocorrezione: da correggere.";
+      card.appendChild(element("p", `session-auto-feedback ${autoCorrect ? "is-correct" : "is-incorrect"}`, outcome));
+      const expected = teacherExpectedAnswer(section, item);
+      if (expected) card.appendChild(element("p", "session-expected-answer", `Risposta attesa: ${expected}.`));
     }
     if (review.grade) {
       card.appendChild(element("p", `session-feedback ${review.grade === "approved" ? "is-correct" : "is-incorrect"}`, `Esito dell’insegnante: ${review.grade === "approved" ? "approvata" : "non approvata"}.`));
@@ -1562,8 +1670,15 @@
          videoFrame.appendChild(iframe);
          sectionNode.appendChild(videoFrame);
        }
-               if (section.instructions) sectionNode.append(element("p", "session-instructions", section.instructions));
-        if (section.externalLink?.url && section.externalLink?.label) {
+                               if (section.instructions) sectionNode.append(element("p", "session-instructions", section.instructions));
+        if (Array.isArray(section.wordBank?.words) && section.wordBank.words.length) {
+          const wordBank = element("aside", "session-word-bank");
+          wordBank.setAttribute("aria-label", section.wordBank.title || "Banca di parole");
+          wordBank.appendChild(element("span", "session-word-bank-title", section.wordBank.title || "Parole da usare"));
+          section.wordBank.words.forEach(word => wordBank.appendChild(element("span", "session-word-bank-word", word)));
+          sectionNode.appendChild(wordBank);
+        }
+         if (section.externalLink?.url && section.externalLink?.label) {
           const externalLink = element("a", "session-external-link", section.externalLink.label);
           externalLink.href = section.externalLink.url;
           externalLink.target = "_blank";
