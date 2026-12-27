@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 28, Sessione 5: consolidamento con tre produzioni scritte su I pensionati.">
+  <title>Unità 28 · Sessione 5 · Consolidamento</title>
+  <link rel="stylesheet" href="../../u_028/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .session-external-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; padding: 10px 17px; border-radius: 11px; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
+    .session-external-link:hover { background: #24452d; color: white; }
+    textarea { display: block; width: 100%; min-height: 190px; padding: 14px 16px; border: 1.5px solid #b8cbb9; border-radius: 13px; background: white; color: inherit; font: inherit; line-height: 1.7; resize: vertical; box-shadow: 0 3px 10px rgba(43,69,46,.06); }
+    textarea:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(47,87,57,.13); outline: none; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(135deg,#fffefa,#f4f8f1); box-shadow: 0 4px 14px rgba(43,69,46,.05); }
+    .session-prompt { margin: 0 0 12px; font-weight: 750; line-height: 1.65; white-space: pre-line; }
+    .session-suggestion { margin: 12px 0; padding: 14px 16px; border: 1px solid #d8e3d5; border-left: 4px solid var(--green); border-radius: 11px; background: #f1f6ed; color: #344638; line-height: 1.75; white-space: pre-line; }
+    .session-ai-check { margin-top: 14px; }
+    .session-ai-result { padding: 14px 16px; border: 1px solid #d8e3d5; border-radius: 12px; background: #f1f6ed; white-space: pre-line; line-height: 1.7; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 13px; } textarea { min-height: 170px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u028_s5",
+    "title": "Unità 28 · Sessione 5 · Consolidamento",
+    "eyebrow": "🏠 Compiti a casa · Unità 28 · Sessione 5",
+    "instructions": "Un ultimo allenamento per mettere insieme imperfetto, passato prossimo, presente, si / ci si, bastare e preposizioni.\nФинальная тренировка, чтобы объединить imperfetto, passato prossimo, presente, si / ci si, bastare и предлоги.",
+    "sections": [
+      {
+        "id": "lettera_sindaco",
+        "title": "1. Lettera al sindaco dal parco",
+        "instructions": "🇮🇹 Scrivete 6–8 frasi nei panni di un pensionato. Raccontate com’era una volta il quartiere, che cosa è cambiato oggi (cemento, traffico, sicurezza) e che cosa non basta più. Usate almeno 2 forme all’imperfetto, 1 forma con si / ci si e 1 forma di bastare.\n🇷🇺 Напишите 6–8 предложений от лица пенсионера. Расскажите, каким раньше был район, что изменилось сегодня (бетон, пробки, безопасность) и чего теперь не хватает. Используйте минимум 2 формы imperfetto, 1 форму с si / ci si и 1 форму bastare.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2, Unità 28",
+        "aiConsegna": "Scrivi una lettera o un breve messaggio al sindaco della tua città, nei panni di un pensionato, in 6–8 frasi. Racconta com’era una volta il quartiere, che cosa è cambiato oggi (cemento, traffico, sicurezza) e che cosa non basta più. Usa almeno due forme all’imperfetto, una forma con si/ci si e una forma del verbo bastare.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni (livello A2, Unità 28 — «I pensionati»). Valuta il testo dello studente secondo questi criteri: aderenza al compito e lunghezza (25%); grammatica dell’unità (35%), compreso l’uso di imperfetto, passato prossimo, presente, si/ci si e bastare quando pertinenti; lessico e preposizioni (20%); coesione e correttezza formale (20%). Per questa consegna verifica anche la descrizione del quartiere di una volta, i cambiamenti di oggi e ciò che non basta più, oltre ai requisiti grammaticali specifici indicati. Rispondi in russo, dando del tu o del Lei in base al registro usato dallo studente, con tono informale e un’emoticon 😊. Indica punteggio su 100, punti di forza e aspetti da migliorare, poi elenca solo gli errori reali nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Accetta formulazioni personali equivalenti e non inventare errori.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"lettera","prompt":"📩 Un messaggio al sindaco dal parco","suggestion":"Идеи: раньше район был тихим и зелёным; сегодня стало больше бетона и пробок; в парке не чувствуешь себя в безопасности; теперь уже недостаточно…","placeholder":"Scrivi qui la lettera in 6–8 frasi…","multiline":true,"rows":8,"maxLength":3000}
+        ]
+      },
+      {
+        "id": "generazioni",
+        "title": "2. Due generazioni a confronto",
+        "instructions": "🇮🇹 Confrontate in 6–8 frasi la vita dei giovani e delle famiglie una volta e adesso (studi, matrimonio, lavoro, viaggi, tempo libero). Usate almeno 3 forme all’imperfetto, compreso almeno un verbo irregolare come essere, fare, dire o bere, e 2 connettivi di contrasto.\n🇷🇺 Сравните в 6–8 предложениях жизнь молодёжи и семей раньше и сейчас (учёба, брак, работа, поездки, досуг). Используйте минимум 3 формы imperfetto, включая хотя бы один неправильный глагол, например essere, fare, dire или bere, и 2 связки контраста.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2, Unità 28",
+        "aiConsegna": "Confronta in 6–8 frasi la vita dei giovani e delle famiglie una volta e adesso, parlando di studi, matrimonio, lavoro, viaggi o tempo libero. Usa almeno tre forme all’imperfetto, di cui almeno una di un verbo irregolare (essere, fare, dire, bere o un altro verbo irregolare corretto), e due connettivi di contrasto.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni (livello A2, Unità 28 — «I pensionati»). Valuta il testo dello studente secondo questi criteri: aderenza al compito e lunghezza (25%); grammatica dell’unità (35%), compreso l’uso di imperfetto, passato prossimo, presente, si/ci si e bastare quando pertinenti; lessico e preposizioni (20%); coesione e correttezza formale (20%). Per questa consegna verifica il confronto tra passato e presente su uno o più temi indicati, almeno tre forme all’imperfetto (incluso un verbo irregolare) e due connettivi di contrasto. Rispondi in russo, dando del tu o del Lei in base al registro usato dallo studente, con tono informale e un’emoticon 😊. Indica punteggio su 100, punti di forza e aspetti da migliorare, poi elenca solo gli errori reali nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Accetta formulazioni personali equivalenti e non inventare errori.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"confronto_generazioni","prompt":"👨‍👩‍👧‍👦 Giovani e famiglie: una volta e adesso","suggestion":"Spunti / Идеи: studi, matrimonio, lavoro, viaggi, tempo libero. Connettivi: invece, però, mentre, al contrario.","placeholder":"Una volta… Oggi invece…","multiline":true,"rows":8,"maxLength":3000}
+        ]
+      },
+      {
+        "id": "bilancio_personale",
+        "title": "3. Bilancio personale dell’Unità 28",
+        "instructions": "🇮🇹 Scrivete 6–8 frasi nella chat del corso. Raccontate quale scena di «I pensionati» vi ha divertito di più, quale argomento grammaticale dell’Unità 28 vi è ormai chiaro e quale volete ripassare prima dell’Unità 29. Inserite almeno 1 preposizione articolata e 1 verbo all’imperfetto.\n🇷🇺 Напишите 6–8 предложений в чате курса. Расскажите, какая сцена из «I pensionati» показалась вам самой смешной, какая грамматическая тема Урока 28 уже понятна, а какую вы хотите повторить перед Уроком 29. Добавьте минимум 1 сочленённый предлог и 1 глагол в imperfetto.",
+        "externalLink": {
+          "url": "https://wa.me/?text=Ciao%20a%20tutti%21%20La%20scena%20di%20%C2%ABI%20pensionati%C2%BB%20che%20mi%20ha%20divertito%20di%20pi%C3%B9%20%C3%A8...%20L%E2%80%99argomento%20dell%E2%80%99Unit%C3%A0%2028%20che%20ormai%20mi%20%C3%A8%20chiaro%20%C3%A8...%20Prima%20dell%E2%80%99Unit%C3%A0%2029%20voglio%20ripassare...%20Quando%20studiavo%20l%E2%80%99imperfetto%2C%20mi%20sembrava...",
+          "label": "Apri WhatsApp per scrivere il messaggio"
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

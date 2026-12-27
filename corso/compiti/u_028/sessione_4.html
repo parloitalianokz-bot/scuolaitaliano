@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 28, Sessione 4: si impersonale, bastare e preposizioni.">
+  <title>Unità 28 · Sessione 4 · I pensionati</title>
+  <link rel="stylesheet" href="../../u_028/fondo.css">
+  <link rel="stylesheet" href="../motori/cloze.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.8; white-space: pre-line; }
+    .session-gap-input { min-width: 9ch; min-height: 42px; padding: 7px 10px; border: 1px solid #a9bda9; border-radius: 9px; background: white; color: inherit; font: inherit; }
+    #session-section-0 textarea.is-correct { border-color: #34804b; background: #edf8ef; box-shadow: 0 0 0 2px rgba(52,128,75,.14); }
+    #session-section-0 textarea.is-incorrect { border-color: #b84d42; background: #fff0ed; box-shadow: 0 0 0 2px rgba(184,77,66,.12); }
+    #session-section-3 .session-suggestion { margin: 12px 0; padding: 14px 16px; border: 1px solid #d8e3d5; border-left: 4px solid var(--green); border-radius: 11px; background: #f1f6ed; color: #344638; line-height: 1.75; white-space: pre-line; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u028_s4",
+    "title": "Unità 28 · Sessione 4 · I pensionati",
+    "eyebrow": "🏠 Compiti a casa · Unità 28 · Sessione 4",
+    "instructions": "Dopo la Lezione 4 · Livello A2\nUn ripasso a casa per fissare uno → si, ci si, il verbo bastare (non prevedibile!) e le preposizioni semplici e articolate.\nНебольшое домашнее задание, чтобы закрепить uno → si, ci si, глагол bastare и предлоги (простые и сочленённые).",
+    "sections": [
+      {
+        "id": "uno_si",
+        "autoCorrection": "color",
+        "ignorePunctuation": true,
+        "textareaRows": 2,
+        "title": "1. Da uno a si / ci si",
+        "instructions": "🇮🇹 Trasformate le frasi sostituendo uno con la forma impersonale adatta (si, ci si o accordo al plurale), mantenendo il tempo verbale.\n🇷🇺 Перефразируйте предложения, заменив uno на подходящую безличную форму (si, ci si или согласование во множественном числе), сохраняя время глагола.",
+        "items": [
+          {"id":"macchina","prompt":"Se uno va in macchina, arriva prima.","answer":"Se si va in macchina, si arriva prima."},
+          {"id":"invecchiare","prompt":"Quando uno invecchia, pensa sempre al passato.","answer":"Quando si invecchia, si pensa sempre al passato."},
+          {"id":"ventanni","prompt":"Prima uno a vent’anni lavorava e guadagnava.","answer":"Prima a vent’anni si lavorava e si guadagnava."},
+          {"id":"guidare","prompt":"Uno non può guidare se beve.","answer":"Non si può guidare se si beve."},
+          {"id":"ristorante","prompt":"In questo ristorante uno non spende tanto.","answer":"In questo ristorante non si spende tanto."},
+          {"id":"alzarsi","prompt":"Quando uno si alza presto, fa colazione con calma.","answer":"Quando ci si alza presto, si fa colazione con calma."}
+        ]
+      },
+      {
+        "id": "bastare",
+        "type": "cloze",
+        "autoCorrection": "exact",
+        "title": "2. Completa con bastare (basta / bastano)",
+        "instructions": "🇮🇹 Inserite basta o bastano al posto giusto (attenzione: non seguono un ordine fisso!).\n🇷🇺 Вставьте basta или bastano в нужное место (внимание: порядок не фиксированный!).",
+        "items": [
+          {"id":"pensione","prompt":"Oggi la pensione non ___ neppure per fare la spesa.","answer":"basta","maxLength":12},
+          {"id":"biglietti","prompt":"Ho comprato i biglietti, ma non ___ per tutti.","answer":"bastano","maxLength":12},
+          {"id":"fetta","prompt":"Ti ___ una fetta di dolce o ne vuoi due?","answer":"basta","maxLength":12},
+          {"id":"giornale","prompt":"___ aprire il giornale per capire che il mondo è cambiato.","answer":"Basta","maxLength":12},
+          {"id":"torta","prompt":"Per fare la torta ___ tre uova e due etti di burro.","answer":"bastano","maxLength":12},
+          {"id":"pazienza","prompt":"___ un po’ di pazienza e tutto si risolve.","answer":"Basta","maxLength":12},
+          {"id":"soldi","prompt":"I soldi che guadagno non ___ per arrivare a fine mese.","answer":"bastano","maxLength":12},
+          {"id":"prosciutto","prompt":"— Quanto prosciutto vuole? — Mi ___ due etti, grazie.","answer":"bastano","maxLength":12}
+        ]
+      },
+      {
+        "id": "preposizioni",
+        "type": "cloze",
+        "autoCorrection": "exact",
+        "title": "3. Preposizioni semplici e articolate",
+        "instructions": "🇮🇹 Completate con la preposizione adatta.\n🇷🇺 Дополните фразы подходящим предлогом.",
+        "items": [
+          {"id":"uscire","prompt":"Prima ___ uscire.","answer":"di","maxLength":20},
+          {"id":"specchio","prompt":"Si guarda ___ specchio.","answer":"allo","maxLength":20},
+          {"id":"mobile","prompt":"Ho lasciato gli occhiali ___ mobile.","answer":"sul","maxLength":20},
+          {"id":"ingresso","prompt":"Il mobile è ___ ingresso.","answer":"dell’","answers":["dell’","dell'"],"maxLength":20},
+          {"id":"soldi","prompt":"Ho bisogno ___ soldi.","answer":"di","maxLength":20},
+          {"id":"direttore","prompt":"Chiederò un aumento ___ direttore.","answer":"al","maxLength":20},
+          {"id":"piedi","prompt":"Sono venuto ___ piedi.","answer":"a","maxLength":20},
+          {"id":"meccanico","prompt":"La macchina è ___ meccanico.","answer":"dal","maxLength":20},
+          {"id":"giardino","prompt":"Abbiamo lavorato ___ giardino.","answer":"in","maxLength":20},
+          {"id":"mattina_sera","prompt":"Abbiamo lavorato dalla mattina ___ sera.","answer":"alla","maxLength":20},
+          {"id":"burro","prompt":"Preferisci la pasta ___ burro?","answer":"al","maxLength":20},
+          {"id":"pomodoro","prompt":"Preferisci la pasta ___ pomodoro?","answer":"al","maxLength":20}
+        ]
+      },
+      {
+        "id": "consiglio_regolamento",
+        "title": "4. Consiglio o regolamento «prima e adesso» · Produzione scritta",
+        "instructions": "🇮🇹 Scrivete 6–8 frasi su come ci si comporta o come ci si spostava nella vostra città (prima e adesso). Usate almeno 2 forme con si / ci si, 1 forma di bastare e 2 preposizioni articolate.\n🇷🇺 Напишите 6–8 предложений о том, как принято вести себя или передвигаться в вашем городе (раньше и сейчас). Используйте минимум 2 формы с si / ci si, 1 форму bastare и 2 сочленённых предлога.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi 6–8 frasi su come ci si comporta o come ci si spostava nella propria città, confrontando prima e adesso. Usa almeno due forme con si/ci si, una forma del verbo bastare e due preposizioni articolate.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta il testo dello studente: deve contenere 6–8 frasi su comportamenti o spostamenti nella città, con un confronto tra prima e adesso, almeno due forme con si/ci si, una forma di bastare e due preposizioni articolate. Accetta esperienze e formulazioni personali coerenti. Valuta grammatica, uso delle forme impersonali, concordanza di bastare, preposizioni, coesione e ortografia; segnala solo errori reali. Rispondi in russo con tono incoraggiante e un’emoticon 😊, indicando brevemente i punti riusciti e quelli da migliorare. Per ogni errore usa il formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Non inventare errori.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"regolamento_reale","prompt":"Scrivete qui il vostro testo in 6–8 frasi.","placeholder":"Prima… Adesso… Ci si… Basta…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

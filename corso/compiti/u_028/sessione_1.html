@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 28, Sessione 1: comprensione, lessico e produzione scritta sul racconto I pensionati.">
+  <title>Unità 28 · Sessione 1 · I pensionati</title>
+  <link rel="stylesheet" href="../../u_028/fondo.css">
+  <link rel="stylesheet" href="../motori/vero-falso-nondetto.css">
+  <link rel="stylesheet" href="../motori/cloze.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    .session-word-bank { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid #d6c79f; border-radius: 13px; background: linear-gradient(135deg, #fffaf0, #f7f0dc); }
+    .session-word-bank-title { width: 100%; color: var(--green); font-weight: 800; }
+    .session-word-bank-word { padding: 5px 11px; border: 1px solid #e3d4ac; border-radius: 999px; background: #fffefa; color: #4e493a; font-weight: 650; }
+    #session-section-1 .session-cloze-input { width: min(200px, 100%); max-width: calc(100% - 10px); margin: 3px 5px; padding: 7px 12px; border: 1px solid #b8cbb9; border-radius: 9px; background: #fff; color: #28342c; font: inherit; font-weight: 650; vertical-align: middle; }
+    #session-section-1 .session-cloze-input.is-correct { border-color: #267346; background: #e7f4e9; }
+    #session-section-1 .session-cloze-input.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u028_s1",
+    "title": "Unità 28 · Sessione 1 · I pensionati",
+    "eyebrow": "🏠 Compiti a casa · Unità 28 · Sessione 1",
+    "instructions": "Dopo la Lezione 1 · Livello A2\nUn breve ripasso a casa per fissare i due pensionati, le parole chiave del parco e le prime domande di comprensione.\nНебольшое домашнее задание, чтобы закрепить образы двух пенсионеров, ключевые слова и первые вопросы на понимание.",
+    "sections": [
+      {
+        "id": "vero_falso_pensionati",
+        "title": "1. Vero o falso? · Comprensione del racconto",
+        "instructions": "🇮🇹 Leggete le frasi sul racconto. Scrivete V (vero) o F (falso) e correggete brevemente le frasi false.\n🇷🇺 Прочитайте утверждения по рассказу. Напишите V (верно) или F (неверно) и коротко исправьте неверные утверждения.",
+        "options": [{"value":"vero","label":"Vero (V)"},{"value":"falso","label":"Falso (F)"}],
+        "items": [
+          {"id":"pensionati_bar","type":"true_false","prompt":"I due pensionati si trovano in un bar del centro.","answer":"falso","hintIt":"Si trovano nel parco.","hintRu":"Они находятся в парке."},
+          {"id":"aspetto_pensionati","type":"true_false","prompt":"Tutti e due hanno i capelli bianchi, gli occhiali e il bastone.","answer":"vero"},
+          {"id":"chi_parla","type":"true_false","prompt":"Solo il vecchietto senza pipa parla per quasi tutto il racconto.","answer":"falso","hintIt":"Parla soprattutto il vecchietto con la pipa.","hintRu":"Почти всё время говорит старичок с трубкой."},
+          {"id":"campagna_parco","type":"true_false","prompt":"Una volta, al posto del parco, c’era tutta campagna.","answer":"vero"},
+          {"id":"tempo_impazzito","type":"true_false","prompt":"Secondo i due vecchietti, oggi il tempo è impazzito.","answer":"vero"},
+          {"id":"prezzo_pane","type":"true_false","prompt":"Un chilo di pane costa ancora 10 lire.","answer":"falso","hintIt":"Ora costa 10 euro.","hintRu":"Теперь он стоит 10 евро."},
+          {"id":"ragazza_cabrio","type":"true_false","prompt":"Alla fine arriva una ragazza elegante con una macchina scoperta.","answer":"vero"},
+          {"id":"nipote_ragazza","type":"true_false","prompt":"La ragazza è la nipote del vecchietto con la pipa.","answer":"falso","hintIt":"È la sua ragazza.","hintRu":"Это его девушка."},
+          {"id":"correzioni_false","prompt":"Correggete brevemente qui le frasi false.","multiline":true}
+        ]
+      },
+      {
+        "id": "lessico_pensionati",
+        "type": "cloze",
+        "title": "2. Parole al posto giusto",
+        "instructions": "🇮🇹 Completate le frasi con le parole del riquadro.\n🇷🇺 Заполните предложения словами из рамки.",
+        "wordBank": {
+          "title": "Parole · Слова",
+          "words": ["bastone", "cabrio", "panchina", "pensione", "pipa", "rondini", "sgommando", "stagioni"]
+        },
+        "items": [
+          {"id":"panchina","prompt":"Nel parco i due vecchietti sono seduti su una ___.","answer":"panchina","maxLength":20},
+          {"id":"bastone","prompt":"Entrambi camminano con l’aiuto del ___.","answer":"bastone","maxLength":20},
+          {"id":"pipa","prompt":"Uno dei due fuma la ___.","answer":"pipa","maxLength":20},
+          {"id":"stagioni","prompt":"Una volta c’erano le ___ ben distinte.","answer":"stagioni","maxLength":20},
+          {"id":"rondini","prompt":"In primavera tornavano le ___.","answer":"rondini","maxLength":20},
+          {"id":"pensione","prompt":"La ___ non basta nemmeno per fare la spesa.","answer":"pensione","maxLength":20},
+          {"id":"cabrio","prompt":"La ragazza guida una ___ rossa.","answer":"cabrio","maxLength":20},
+          {"id":"sgommando","prompt":"Alla fine i due partono ___.","answer":"sgommando","maxLength":20}
+        ]
+      },
+      {
+        "id": "tema_lamento",
+        "type": "select_match",
+        "title": "3. Collega l’idea al lamento",
+        "instructions": "🇮🇹 Collegate ogni tema del racconto (1–6) alla frase corrispondente (a–f).\n🇷🇺 Соедините каждую тему рассказа (1–6) с подходящей фразой (a–f).",
+        "options": [
+          {"value":"a","label":"a. «A trent’anni abitano ancora con la mamma.»"},
+          {"value":"b","label":"b. «Non è mia nipote, è la mia ragazza!»"},
+          {"value":"c","label":"c. «Dappertutto solo cemento e asfalto.»"},
+          {"value":"d","label":"d. «In inverno fa caldo, in estate fa freddo.»"},
+          {"value":"e","label":"e. «Non si può uscire neanche di giorno.»"},
+          {"value":"f","label":"f. «La nostra pensione non basta nemmeno per fare la spesa.»"}
+        ],
+        "items": [
+          {"id":"citta","prompt":"La città","answer":"c"},
+          {"id":"clima","prompt":"Il clima","answer":"d"},
+          {"id":"prezzi","prompt":"I prezzi","answer":"f"},
+          {"id":"sicurezza","prompt":"La sicurezza","answer":"e"},
+          {"id":"giovani","prompt":"I giovani","answer":"a"},
+          {"id":"finale","prompt":"Il finale","answer":"b"}
+        ]
+      },
+      {
+        "id": "ritratto_pensionati",
+        "title": "4. Ritratto dei due pensionati · Produzione scritta",
+        "instructions": "🇮🇹 Scrivete 6–8 frasi per presentare i due pensionati e l’inizio della loro chiacchierata al parco, partendo da «Un pomeriggio, nel parco…». Inserite almeno 2 parole del lessico nuovo: bastone, pipa, stagioni, pensione, cabrio.\n🇷🇺 Напишите 6–8 предложений, представляя двух пенсионеров и начало их разговора в парке, начиная с «Un pomeriggio, nel parco…». Используйте минимум 2 новых слова: bastone, pipa, stagioni, pensione, cabrio.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi 6–8 frasi per presentare i due pensionati e l’inizio della loro chiacchierata al parco, cominciando con «Un pomeriggio, nel parco…». Usa almeno due parole tra bastone, pipa, stagioni, pensione e cabrio.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta il breve testo dello studente: deve contenere 6–8 frasi, iniziare con «Un pomeriggio, nel parco…», presentare i due pensionati e l’inizio della loro conversazione, e usare almeno due parole tra bastone, pipa, stagioni, pensione, cabrio. Accetta contenuti e formulazioni equivalenti, non richiedere di riprodurre tutto il racconto. Controlla inoltre grammatica, lessico, ortografia e punteggiatura senza penalizzare troppo gli errori minori. Rispondi in russo con tono incoraggiante e un’emoticon 😊; indica brevemente i punti riusciti e quelli da migliorare, segnala solo errori reali nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Non inventare errori.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"ritratto","prompt":"Scrivete qui il vostro testo (6–8 frasi).","placeholder":"Un pomeriggio, nel parco…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

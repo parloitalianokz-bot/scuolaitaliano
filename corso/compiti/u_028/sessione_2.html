@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 28, Sessione 2: imperfetto, tempi del passato e riassunto di I pensionati.">
+  <title>Unità 28 · Sessione 2 · I pensionati</title>
+  <link rel="stylesheet" href="../../u_028/fondo.css">
+  <link rel="stylesheet" href="../motori/cloze.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.8; white-space: pre-line; }
+    .session-gap-input { min-width: 9ch; min-height: 42px; padding: 7px 10px; border: 1px solid #a9bda9; border-radius: 9px; background: white; color: inherit; font: inherit; }
+    #session-section-0 .session-cloze-input { width: min(220px, 100%); max-width: calc(100% - 10px); margin: 3px 5px; padding: 8px 12px; border: 1px solid #b8cbb9; border-radius: 10px; background: #fff; font: inherit; font-weight: 650; }
+    #session-section-0 .session-cloze-input.is-correct { border-color: #267346; background: #e7f4e9; }
+    #session-section-0 .session-cloze-input.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-section-1 .session-match-select.is-inline { display: inline-block; min-width: 10.5rem; max-width: min(100%, 17rem); min-height: 42px; margin: 3px 4px; padding: 7px 38px 7px 12px; border: 1px solid #b8cbb9; border-radius: 11px; background: #fff; color: inherit; font: inherit; font-weight: 650; }
+    #session-section-1 .session-match-select.is-inline.is-correct { border-color: #267346; background-color: #e7f4e9; }
+    #session-section-1 .session-match-select.is-inline.is-incorrect { border-color: #b3443d; background-color: #fff0ed; }
+    .session-order-blocks { display: grid; gap: 9px; }
+    .session-order-block { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .session-order-block.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-order-block.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-order-controls { display: flex; gap: 5px; }
+    .session-order-controls button { min-width: 40px; min-height: 40px; padding: 5px; }
+    .session-order-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .session-order-actions button { background: var(--accent); }
+    #session-section-3 .session-suggestion { margin: 12px 0; padding: 14px 16px; border: 1px solid #d8e3d5; border-left: 4px solid var(--green); border-radius: 11px; background: #f1f6ed; color: #344638; line-height: 1.75; white-space: pre-line; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-order-block { grid-template-columns: minmax(0,1fr); } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u028_s2",
+    "title": "Unità 28 · Sessione 2 · I pensionati",
+    "eyebrow": "🏠 Compiti a casa · Unità 28 · Sessione 2",
+    "instructions": "Dopo la Lezione 2 · Livello A2\nUn ripasso a casa per allenare l’imperfetto (regolare e irregolare), il contrasto con passato prossimo e presente e il riassunto narrativo.\nНебольшое домашнее задание для тренировки imperfetto (правильного и неправильного), контраста с passato prossimo и presente и связного пересказа.",
+    "sections": [
+      {
+        "id": "imperfetto",
+        "type": "cloze",
+        "autoCorrection": "exact",
+        "title": "1. Completa con l’imperfetto",
+        "instructions": "🇮🇹 Coniugate i verbi tra parentesi all’imperfetto indicativo.\n🇷🇺 Поставьте глаголы в скобках в imperfetto indicativo.",
+        "items": [
+          {"id":"campagna","prompt":"Una volta qui ___ tutta campagna. (ESSERE)","answer":"era","maxLength":16},
+          {"id":"autunno","prompt":"In autunno ___ spesso. (PIOVERE)","answer":"pioveva","maxLength":20},
+          {"id":"cortile","prompt":"Da bambini noi ___ sempre in cortile. (GIOCARE)","answer":"giocavamo","maxLength":24},
+          {"id":"leggere_scrivere","prompt":"Mentre Paolo ___, Giulia ___. (LEGGERE / SCRIVERE)","answer":"leggeva · scriveva","maxLength":40},
+          {"id":"colazione","prompt":"I miei genitori ___ colazione insieme alle otto. (FARE)","answer":"facevano","maxLength":24},
+          {"id":"storie","prompt":"Il nonno ___ sempre le stesse storie. (DIRE)","answer":"diceva","maxLength":20},
+          {"id":"pane","prompt":"Una volta il pane ___ pochissimo. (COSTARE)","answer":"costava","maxLength":20},
+          {"id":"caffe","prompt":"Da piccoli non ___ mai il caffè. (BERE)","answer":"bevevamo","maxLength":20}
+        ]
+      },
+      {
+        "id": "scelta_tempi",
+        "type": "select_match",
+        "inlineSelects": true,
+        "autoCorrection": "color",
+        "title": "2. Scegli il tempo verbale",
+        "instructions": "🇮🇹 Scegliete l’opzione più adatta al contesto tra imperfetto, passato prossimo e presente.\n🇷🇺 Выберите подходящую форму по контексту между imperfetto, passato prossimo и presente.",
+        "items": [
+          {"id":"mentre_studiare","prompt":"Mentre ___, mi ___.","selects":[{"answer":"studiavo","options":["studiavo","ho studiato"]},{"answer":"hanno telefonato","options":["hanno telefonato","telefonavano"]}]},
+          {"id":"ieri_lavorare","prompt":"Ieri ___ di lavorare e ___ a casa.","selects":[{"answer":"ho finito","options":["ho finito","finivo"]},{"answer":"sono andato","options":["sono andato","andavo"]}]},
+          {"id":"una_volta_fiori","prompt":"Una volta ___ i fiori in primavera, adesso ___ tutto diverso.","selects":[{"answer":"c’erano","options":["c’erano","ci sono stati"]},{"answer":"è","options":["è","era"]}]},
+          {"id":"campagna_roma","prompt":"Da bambino ___ in campagna, ma ___ anche due anni a Roma.","selects":[{"answer":"vivevo","options":["vivevo","ho vissuto"]},{"answer":"ho vissuto","options":["ho vissuto","vivevo"]}]},
+          {"id":"tempo_cambiato","prompt":"Il tempo ___: oggi ___ caldo a dicembre.","selects":[{"answer":"è cambiato","options":["è cambiato","cambiava"]},{"answer":"fa","options":["fa","faceva"]}]},
+          {"id":"tornare_doccia","prompt":"Quando ___ a casa, mia sorella ___ la doccia.","selects":[{"answer":"sono tornato","options":["sono tornato","tornavo"]},{"answer":"faceva","options":["faceva","ha fatto"]}]}
+        ]
+      },
+      {
+        "id": "ordine_racconto",
+        "type": "order_blocks",
+        "shuffleBlocks": true,
+        "hideBlockNumbers": true,
+        "verifyOrder": true,
+        "title": "3. Metti in ordine le tappe del racconto",
+        "instructions": "🇮🇹 Numerate gli episodi da 1 a 6 secondo l’ordine della storia. Spostate i blocchi con le frecce e premete «Verifica ordine».\n🇷🇺 Пронумеруйте эпизоды от 1 до 6 в порядке сюжета. Перемещайте блоки стрелками и нажмите «Проверить порядок».",
+        "items": [
+          {"id":"tappe_pensionati","prompt":"Riordina gli episodi del racconto:","blocks":[
+            "Infine i due si lamentano dei giovani e si consolano pensando di essere vecchi.",
+            "A un certo punto arriva una macchina scoperta con una ragazza elegante.",
+            "Due pensionati si siedono su una panchina del parco.",
+            "Il vecchietto con la pipa rivela che la ragazza è la sua ragazza e partono sgommando.",
+            "All'inizio i due vecchietti confrontano la città di una volta con il cemento di oggi.",
+            "Poi il vecchietto con la pipa dice che la pensione non basta per la spesa."
+          ],"correctOrder":[2,4,5,0,1,3]}
+        ]
+      },
+      {
+        "id": "riassunto_pensionati",
+        "title": "4. Riassunto guidato · Produzione scritta",
+        "instructions": "🇮🇹 Scrivete il riassunto di «I pensionati» in 7–9 frasi, partendo da «Un pomeriggio, nel parco, due vecchietti…». Usate almeno 3 forme all’imperfetto e 2 connettivi (mentre, invece, poi, alla fine).\n🇷🇺 Напишите пересказ «I pensionati» в 7–9 предложениях, начиная с «Un pomeriggio, nel parco, due vecchietti…». Используйте минимум 3 формы imperfetto и 2 связки (mentre, invece, poi, alla fine).",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi un riassunto di «I pensionati» in 7–9 frasi, iniziando con «Un pomeriggio, nel parco, due vecchietti…». Includi le sei tappe indicate, almeno tre forme all’imperfetto e due connettivi tra mentre, invece, poi e alla fine.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta il riassunto dello studente del racconto «I pensionati». La consegna richiede 7–9 frasi, l’inizio «Un pomeriggio, nel parco, due vecchietti…», le tappe principali (panchina e pipa; città e clima; prezzi e sicurezza; giovani; consolazione; finale in cabrio), almeno tre forme all’imperfetto e due connettivi tra mentre, invece, poi e alla fine. Accetta formulazioni equivalenti e non richiedere dettagli non indicati. Valuta inoltre la coerenza tra imperfetto, passato prossimo e presente, il lessico, la coesione, la grammatica e l’ortografia, senza penalizzare troppo i refusi minori. Rispondi in russo con tono incoraggiante e un’emoticon 😊; indica brevemente i punti riusciti e quelli da migliorare, segnala solo errori reali nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Non inventare errori.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"riassunto","prompt":"Scrivete qui il riassunto in 7–9 frasi.","suggestion":"TRACCIA DEL RIASSUNTO\n1. panchina e pipa\n2. città e clima\n3. prezzi e sicurezza\n4. giovani\n5. consolazione\n6. finale in cabrio","placeholder":"Un pomeriggio, nel parco, due vecchietti…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

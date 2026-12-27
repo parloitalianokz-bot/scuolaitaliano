@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 28, Sessione 3: contrasto tra passato e presente e luoghi comuni.">
+  <title>Unità 28 · Sessione 3 · I pensionati</title>
+  <link rel="stylesheet" href="../../u_028/fondo.css">
+  <link rel="stylesheet" href="../motori/cloze.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-example p { white-space: pre-line; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.8; white-space: pre-line; }
+    .session-gap-input { min-width: 9ch; min-height: 42px; padding: 7px 10px; border: 1px solid #a9bda9; border-radius: 9px; background: white; color: inherit; font: inherit; }
+    #session-section-0 .session-cloze-input, #session-section-2 .session-cloze-input { width: min(100%, 600px); max-width: 100%; margin: 3px 5px; padding: 8px 12px; border: 1px solid #b8cbb9; border-radius: 10px; background: #fff; font: inherit; font-weight: 600; }
+    #session-section-0 .session-cloze-input.is-correct, #session-section-2 .session-cloze-input.is-correct { border-color: #267346; background: #e7f4e9; }
+    #session-section-0 .session-cloze-input.is-incorrect, #session-section-2 .session-cloze-input.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-section-3 .session-suggestion { margin: 12px 0; padding: 14px 16px; border: 1px solid #d8e3d5; border-left: 4px solid var(--green); border-radius: 11px; background: #f1f6ed; color: #344638; line-height: 1.75; white-space: pre-line; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u028_s3",
+    "title": "Unità 28 · Sessione 3 · I pensionati",
+    "eyebrow": "🏠 Compiti a casa · Unità 28 · Sessione 3",
+    "instructions": "Dopo la Lezione 3 · Livello A2\nUn ripasso a casa per automatizzare il contrasto una volta / prima vs adesso / oggi e smentire con naturalezza i luoghi comuni.\nНебольшое домашнее задание, чтобы закрепить контраст una volta / prima и adesso / oggi и уверенно опровергать штампы.",
+    "sections": [
+      {
+        "id": "contrasto_passato_presente",
+        "type": "cloze",
+        "autoCorrection": "exact",
+        "title": "1. Trasforma in contrasto (una volta… adesso invece…)",
+        "instructions": "🇮🇹 Collegate le due parti in una frase completa usando imperfetto e presente.\n🇷🇺 Соедините две части в одно предложение, используя imperfetto и presente.",
+        "example": "Città / piccola — grande\nUna volta la città era piccola, adesso la città è grande.",
+        "items": [
+          {"id":"inverno","prompt":"In inverno / nevicare — piovere.","answer":"Una volta in inverno nevicava, adesso invece piove.","maxLength":160},
+          {"id":"citta","prompt":"Le città / essere pulite — essere sporche.","answer":"Una volta le città erano pulite, adesso invece sono sporche.","maxLength":160},
+          {"id":"giovani_libri","prompt":"I giovani / leggere i libri — guardare la tv.","answer":"Una volta i giovani leggevano i libri, adesso invece guardano la tv.","maxLength":160},
+          {"id":"sposarsi","prompt":"Le persone / sposarsi giovani — divorziare spesso.","answer":"Una volta le persone si sposavano giovani, adesso invece divorziano spesso.","maxLength":160},
+          {"id":"scale","prompt":"Io / fare le scale di corsa — prendere l’ascensore.","answer":"Una volta facevo le scale di corsa, adesso invece prendo l’ascensore.","maxLength":160},
+          {"id":"lettere","prompt":"Noi / scrivere lettere — mandare messaggi.","answer":"Una volta scrivevamo lettere, adesso invece mandiamo messaggi.","maxLength":160},
+          {"id":"pensione","prompt":"La pensione / bastare — non bastare.","answer":"Una volta la pensione bastava, adesso invece non basta.","maxLength":160},
+          {"id":"case","prompt":"Le case / costare poco — costare troppo.","answer":"Una volta le case costavano poco, adesso invece costano troppo.","maxLength":160}
+        ]
+      },
+      {
+        "id": "smentire_luoghi_comuni",
+        "title": "2. Rispondi smentendo (prima invece…)",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Rispondi a ciascuna delle sei domande smentendo l'affermazione o il luogo comune sul presente e aggiungendo un breve confronto con il passato introdotto da «prima invece». Usa frasi complete e tempi verbali coerenti.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta le sei risposte dello studente. Per ciascuna, verifica che smentisca in modo plausibile l'affermazione sul presente e aggiunga un contrasto con «prima invece», usando correttamente presente e imperfetto. Accetta risposte personali e varianti coerenti, senza imporre un'unica opinione; controlla inoltre grammatica, lessico e chiarezza. Rispondi in russo con tono incoraggiante e un’emoticon 😊. Indica brevemente i punti riusciti e quelli da migliorare, segnala solo errori reali nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Non inventare errori.",
+        "items": [
+          {"id":"treni","prompt":"Oggi i treni arrivano sempre in orario?","placeholder":"No, …; prima invece …"},
+          {"id":"macchina","prompt":"Adesso nessuno ha la macchina?","placeholder":"No, …; prima invece …"},
+          {"id":"vita_cara","prompt":"Oggi la vita non è cara?","placeholder":"No, …; prima invece …"},
+          {"id":"lavoro","prompt":"Adesso i giovani trovano subito lavoro?","placeholder":"No, …; prima invece …"},
+          {"id":"rondini","prompt":"Oggi le rondini restano tutto l’anno?","placeholder":"No, …; prima invece …"},
+          {"id":"spendere","prompt":"Adesso mangio sempre bene e spendo poco?","placeholder":"No, …; prima invece …"}
+        ]
+      },
+      {
+        "id": "correggi_tempi",
+        "type": "cloze",
+        "autoCorrection": "exact",
+        "title": "3. Correggi l’errore di tempo o accordo",
+        "instructions": "🇮🇹 Ogni frase ha un errore legato al tempo verbale o al contrasto prima/adesso. Scrivete la frase corretta.\n🇷🇺 В каждой фразе есть ошибка во времени глагола или согласовании. Напишите правильный вариант.",
+        "items": [
+          {"id":"campagna","prompt":"Una volta qui è tutta campagna. (Riscrivi tutta la frase:) ","answer":"Una volta qui era tutta campagna.","maxLength":150},
+          {"id":"montagna","prompt":"Da bambino andavo al mare ogni estate e ora andavo in montagna. (Riscrivi tutta la frase:) ","answer":"Da bambino andavo al mare ogni estate e ora vado in montagna.","maxLength":180},
+          {"id":"pipa","prompt":"Mentre camminavo, ho visto un amico che fuma la pipa. (Riscrivi tutta la frase:) ","answer":"Mentre camminavo, ho visto un amico che fumava la pipa.","maxLength":180},
+          {"id":"vecchi","prompt":"Ieri i miei genitori erano giovani e oggi sono stati vecchi. (Riscrivi tutta la frase:) ","answer":"Ieri i miei genitori erano giovani e oggi sono vecchi.","maxLength":180},
+          {"id":"pane","prompt":"Prima il pane costava 10 euro, adesso costava 10 lire. (Riscrivi tutta la frase:) ","answer":"Prima il pane costava 10 lire, adesso costa 10 euro.","maxLength":180},
+          {"id":"computer","prompt":"Quando ero piccolo, non avevo mai visto un computer, ma adesso ho avuto due. (Riscrivi tutta la frase:) ","answer":"Quando ero piccolo, non avevo mai visto un computer, ma adesso ne ho due.","maxLength":180}
+        ]
+      },
+      {
+        "id": "ai_miei_tempi",
+        "title": "4. «Ai miei tempi» nella vita reale · Produzione scritta",
+        "instructions": "🇮🇹 Scrivete 6–8 frasi confrontando due aspetti della vita quotidiana (ad esempio città/trasporti, scuola/lavoro o famiglia/tempo libero) tra una volta e adesso. Usate almeno 3 forme all’imperfetto e 2 espressioni di contrasto (invece, al contrario, prima invece).\n🇷🇺 Напишите 6–8 предложений, сравнивая два аспекта повседневной жизни (например, город/транспорт, учёба/работа или семья/досуг) между прошлым и настоящим. Используйте минимум 3 формы imperfetto и 2 связки контраста (invece, al contrario, prima invece).",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi 6–8 frasi confrontando due aspetti della vita quotidiana tra una volta e adesso. Usa almeno tre forme all’imperfetto e due espressioni di contrasto tra invece, al contrario e prima invece.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta il breve testo dello studente: deve contenere 6–8 frasi, confrontare due aspetti della vita quotidiana tra passato e presente, usare almeno tre forme all’imperfetto e due espressioni di contrasto tra «invece», «al contrario» e «prima invece». Accetta esempi e formulazioni personali coerenti. Valuta anche la coerenza dei tempi, il lessico, la coesione, la grammatica e l’ortografia, senza penalizzare troppo i refusi minori. Rispondi in russo con tono incoraggiante e un’emoticon 😊; indica brevemente i punti riusciti e quelli da migliorare, segnala solo errori reali nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Non inventare errori.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"confronto_reale","prompt":"Scrivete qui il vostro confronto in 6–8 frasi.","placeholder":"Una volta… Adesso invece…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
