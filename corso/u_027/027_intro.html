@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Fase di elicitazione e attività introduttive, Unità 27: Vietato tutto.">
+  <title>Unità 27 — Vietato tutto · Introduzione</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/reading.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=3">
+  <style>
+    main { width: min(100%, 900px); }
+    .page-heading { margin: 8px auto 20px; padding: clamp(20px, 4vw, 32px); border: 1px solid #d8e5d8; border-radius: 24px; background: rgba(255,254,250,.96); box-shadow: 0 12px 32px rgba(43,69,46,.12); }
+    .page-heading h1 { margin: 0; }
+    .page-heading .subtitle { margin-top: 9px; }
+    .intro-card { margin: 0 auto 22px; padding: clamp(16px, 3vw, 26px); border: 1px solid #d8e5d8; border-radius: 22px; background: rgba(255,254,250,.97); box-shadow: 0 10px 30px rgba(43,69,46,.12); }
+    .intro-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0 0 22px; }
+    .intro-tab, .slide-control { min-height: 46px; padding: 9px 12px; border: 1px solid #d8e5d8; border-radius: 12px; background: #fffefa; color: var(--primary-dark); font: inherit; font-weight: 800; cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
+    .intro-tab:hover:not([aria-selected="true"]), .slide-control:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .intro-tab[aria-selected="true"] { border-color: var(--primary); background: var(--primary); color: #fff; box-shadow: 0 5px 14px rgba(43,69,46,.16); }
+    .slide-panel[hidden] { display: none; }
+    .slide-title { margin: 0 0 7px; color: var(--primary-dark); font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.35; }
+    .slide-lead { margin: 0 0 18px; color: var(--text-muted); line-height: 1.7; }
+    .hero-figure { overflow: hidden; margin: 0 0 20px; border: 1px solid #e1e9df; border-radius: 17px; background: #edf4ed; }
+    .hero-figure img { display: block; width: 100%; max-height: 440px; aspect-ratio: 16 / 9; object-fit: cover; }
+    .discussion-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; counter-reset: prompt; }
+    .discussion-list li { position: relative; margin: 0; padding: 14px 16px 14px 54px; border: 1px solid #e6e9df; border-radius: 15px; background: linear-gradient(135deg,#fff,#f8faf5); line-height: 1.65; counter-increment: prompt; }
+    .discussion-list li::before { content: counter(prompt); position: absolute; top: 13px; left: 14px; display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; background: var(--primary-dark); color: #fff; font-size: .85rem; font-weight: 800; }
+    .discussion-list .translation { display: block; margin-top: 4px; color: var(--text-muted); }
+    .vocab, .hypothesis { margin-top: 18px; padding: 16px 18px; border: 1px solid #dce8d9; border-radius: 15px; background: #f2f7ef; line-height: 1.7; }
+    .vocab strong, .hypothesis strong { color: var(--primary-dark); }
+    .word-chips { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+    .word-chip { padding: 9px 12px; border: 1px solid #cbdcc8; border-radius: 12px; background: #fffefa; }
+    .word-chip span { color: var(--text-muted); }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #e6e9df; }
+    .slide-counter { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .slide-control { min-width: 135px; }
+    .slide-control:disabled { opacity: .45; cursor: not-allowed; }
+    .intro-cta-row { display: flex; justify-content: flex-end; margin: 0 auto 28px; }
+    .intro-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 22px; border-radius: 13px; background: var(--primary-dark); color: #fff; font-weight: 800; text-align: center; text-decoration: none; box-shadow: 0 7px 18px rgba(43,69,46,.18); }
+    .intro-cta:hover { background: #1e3d27; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #c47b34; outline-offset: 3px; }
+    @media (max-width: 620px) {
+      .intro-tabs { gap: 6px; }
+      .intro-tab { padding: 8px 5px; font-size: .88rem; }
+      .slide-navigation { flex-wrap: wrap; }
+      .slide-control { flex: 1; min-width: 0; }
+      .slide-counter { order: -1; flex-basis: 100%; }
+      .intro-cta-row { justify-content: stretch; }
+      .intro-cta { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body data-page-key="027_intro">
+  <main>
+    <div id="unit-navigation"></div>
+
+    <header class="page-heading">
+      <span class="eyebrow">Fase di elicitazione · Unità 27 · A2</span>
+      <h1>Vietato tutto</h1>
+      <p class="subtitle">Regole, divieti, <em>si</em> impersonale, <em>bene/male</em>, <em>buono/cattivo</em> e <em>verso/circa</em> <span lang="ru">· Правила, запреты, безличная конструкция <em>si</em>, наречия <em>bene/male</em>, прилагательные <em>buono/cattivo</em> и <em>verso/circa</em></span></p>
+    </header>
+
+    <section class="intro-card" aria-label="Attività introduttive dell’Unità 27">
+      <div class="intro-tabs" role="tablist" aria-label="Schede dell’introduzione">
+        <button class="intro-tab" id="tab-1" type="button" role="tab" aria-selected="true" aria-controls="panel-1">1 · Immagine</button>
+        <button class="intro-tab" id="tab-2" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">2 · Regole e ipotesi</button>
+      </div>
+
+      <section class="slide-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+        <h2 class="slide-title">Scheda 1 — Osserviamo l’immagine</h2>
+        <figure class="hero-figure">
+          <img src="img/intro.webp" alt="Illustrazione per Unità 27 · Sul ponte di una nave da crociera, lo zio Pino e la zia Pina discutono con un ufficiale davanti a numerosi cartelli di divieto (vietato fumare, bere, ballare, guardare il panorama, pensare, protestare) mentre a destra, nell’area «1ª classe — tutto permesso», i passeggeri fumano, brindano e si divertono." fetchpriority="high">
+        </figure>
+        <ol class="discussion-list">
+          <li>Dove si trovano queste persone e che tipo di vacanza stanno facendo? <span class="translation" lang="ru">Где находятся эти люди и какой вид отдыха они выбрали?</span></li>
+          <li>Quali cartelli di divieto vedete a sinistra? Quale vi sembra il più assurdo o divertente? <span class="translation" lang="ru">Какие запрещающие таблички вы видите слева? Какая кажется вам самой абсурдной или смешной?</span></li>
+          <li>Che differenza c’è tra la parte sinistra del ponte e la parte destra con la scritta «1ª classe — tutto permesso»? <span class="translation" lang="ru">Какая разница между левой частью палубы и правой с надписью «1ª classe — tutto permesso»?</span></li>
+          <li>Perché secondo voi la coppia anziana sta discutendo con il comandante della nave? <span class="translation" lang="ru">Как вы думаете, почему пожилая пара спорит с капитаном корабля?</span></li>
+        </ol>
+      </section>
+
+      <section class="slide-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+        <h2 class="slide-title">Scheda 2 — Crociera, divieti e ipotesi</h2>
+        <p class="slide-lead">Condividete le vostre esperienze di viaggio e provate a immaginare che cosa succederà allo <strong>zio Pino</strong> e alla <strong>zia Pina</strong>.</p>
+        <ol class="discussion-list">
+          <li>Avete mai fatto una crociera o un viaggio organizzato in cui c’erano troppe regole? Come vi siete sentiti? <span class="translation" lang="ru">Вы когда-нибудь были в круизе или организованной поездке, где было слишком много правил? Как вы себя чувствовали?</span></li>
+          <li>Quali sono secondo voi i divieti più assurdi che si possono trovare in albergo, in aereo o in spiaggia? <span class="translation" lang="ru">Какие, по-вашему, самые абсурдные запреты можно встретить в отеле, самолёте или на пляже?</span></li>
+          <li>Se foste al posto dello zio Pino, che cosa fareste per protestare contro queste regole ingiuste? <span class="translation" lang="ru">Если бы вы были на месте дяди Пино, что бы вы сделали, чтобы выразить протест против таких несправедливых правил?</span></li>
+          <li>Secondo voi, come finirà questa crociera da Genova a Venezia per la seconda classe? <span class="translation" lang="ru">Как вы думаете, чем закончится этот круиз из Генуи в Венецию для второго класса?</span></li>
+        </ol>
+        <aside class="hypothesis"><strong>Prima di leggere / Перед чтением:</strong> fate un’ipotesi su perché i passeggeri di prima classe «non protestano mai» e sul finale a sorpresa della nave.</aside>
+        <h3 class="slide-title" style="margin-top: 22px">Piccola bussola lessicale</h3>
+        <p class="slide-lead">Parole chiave per seguire le disavventure dello zio Pino e della zia Pina tra cartelli e regolamenti.</p>
+        <aside class="vocab" aria-label="Lessico italiano e russo">
+          <strong>Parole utili / Полезные слова:</strong>
+          <ul class="word-chips">
+            <li class="word-chip"><strong>fare una crociera / la cabina di seconda classe / il ponte</strong> — <span lang="ru">отправиться в круиз / каюта второго класса / палуба</span></li>
+            <li class="word-chip"><strong>vietato fumare (bere, ballare) / contro il regolamento</strong> — <span lang="ru">курить (пить, танцевать) запрещено / против правил</span></li>
+            <li class="word-chip"><strong>il marinaio / il comandante / il passeggero / protestare</strong> — <span lang="ru">моряк / капитан / пассажир / протестовать</span></li>
+            <li class="word-chip"><strong>guardare il panorama / è una vergogna / affondare</strong> — <span lang="ru">любоваться видом / это позор / тонуть</span></li>
+          </ul>
+        </aside>
+      </section>
+
+      <nav class="slide-navigation" aria-label="Navigazione delle schede">
+        <button class="slide-control" id="previous-slide" type="button" disabled>← Precedente</button>
+        <span class="slide-counter" id="slide-counter" aria-live="polite">Scheda 1 di 2</span>
+        <button class="slide-control" id="next-slide" type="button">Successiva →</button>
+      </nav>
+    </section>
+
+    <div class="intro-cta-row">
+      <a class="intro-cta" href="027_lettura.html">Vai alla lettura / Читать рассказ →</a>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const tabs = Array.from(document.querySelectorAll('.intro-tab'));
+      const panels = Array.from(document.querySelectorAll('.slide-panel'));
+      const previous = document.getElementById('previous-slide');
+      const next = document.getElementById('next-slide');
+      const counter = document.getElementById('slide-counter');
+      let activeSlide = 0;
+
+      function showSlide(index, focusTab = false) {
+        activeSlide = Math.max(0, Math.min(index, tabs.length - 1));
+        tabs.forEach((tab, i) => {
+          const selected = i === activeSlide;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+        previous.disabled = activeSlide === 0;
+        next.disabled = activeSlide === tabs.length - 1;
+        counter.textContent = `Scheda ${activeSlide + 1} di ${tabs.length}`;
+        if (focusTab) tabs[activeSlide].focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showSlide(index));
+        tab.addEventListener('keydown', event => {
+          let target = index;
+          if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') target = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') target = 0;
+          else if (event.key === 'End') target = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          showSlide(target, true);
+        });
+      });
+      previous.addEventListener('click', () => showSlide(activeSlide - 1));
+      next.addEventListener('click', () => showSlide(activeSlide + 1));
+    })();
+  </script>
+  <script src="027_unit-nav.js?v=1"></script>
+</body>
+</html>
