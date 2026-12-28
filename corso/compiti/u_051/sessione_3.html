@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 51, Sessione 3: pragmatica, cortesia e condizionale.">
+  <title>Unità 51 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_051/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 150px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    #session-section-1 .session-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .85fr); align-items: center; gap: 14px 22px; padding: 18px 20px; border-color: #e1e9df; border-radius: 15px; background: linear-gradient(135deg, #fffefa, #f6f9f3); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    #session-section-1 .session-item:hover { border-color: #b8cdb7; box-shadow: 0 7px 18px rgba(43,69,46,.08); transform: translateY(-1px); }
+    #session-section-1 .session-prompt { margin: 0; }
+    #session-section-1 .session-match-select { width: 100%; min-height: 48px; padding: 10px 42px 10px 13px; border: 1px solid #cbdacb; border-radius: 11px; appearance: none; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%232f5739' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; color: #28342c; font: inherit; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+    #session-section-1 .session-match-select:hover { border-color: #89a88b; }
+    #session-section-1 .session-match-select:focus-visible { outline: 3px solid rgba(47,87,57,.18); outline-offset: 2px; border-color: var(--green); }
+    #session-section-1 .session-match-select.is-correct { border-color: #267346; background-color: #e7f4e9; }
+    #session-section-1 .session-match-select.is-incorrect { border-color: #b3443d; background-color: #fff0ed; }
+    #session-section-1 .session-auto-feedback { grid-column: 1 / -1; margin: 0; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.7; }
+    .session-gap-input { width: min(100%, 20rem); min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; }
+    .session-gap-input.long-answer { width: min(100%, 42rem); text-align: left; }
+    .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 3.5em; text-align: left; resize: vertical; }
+    .session-gap-input.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 620px) { #session-section-1 .session-item { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 15px; } }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } }
+    @media (prefers-reduced-motion: reduce) { #session-section-1 .session-item, #session-section-1 .session-match-select { transition: none; } #session-section-1 .session-item:hover { transform: none; } }
+  </style>
+</head>
+<body class="u051-sessione-3">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u051_s3",
+    "title": "Unità 51 · Sessione 3 · Pragmatica: consigli, cortesia e ostacoli",
+    "eyebrow": "🏠 Compiti a casa · Unità 51 · Sessione 3",
+    "instructions": "Il condizionale per attenuare richieste e consigli, collegare intenzioni e ostacoli e correggere gli errori.",
+    "sections": [
+      {
+        "id": "riformulazione_cortesia",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "ignorePunctuation": true,
+        "title": "1. Riformulazione · Attenuare la richiesta o il consiglio",
+        "instructions": "Riscrivete le frasi al condizionale presente.",
+        "hideItemNumbers": false,
+        "items": [
+          {"id":"cortesia1_responsabile","prompt":"Devi parlare con il responsabile.","answers":["Dovresti parlare con il responsabile.","Dovrebbe parlare con il responsabile."],"maxLength":100,"multiline":true,"rows":2},
+          {"id":"cortesia2_professore","prompt":"Professore, voglio farLe una domanda.","answer":"Professore, vorrei farLe una domanda.","maxLength":100,"multiline":true,"rows":2},
+          {"id":"cortesia3_computer","prompt":"Mi presti il tuo computer per un’ora.","answers":["Mi presteresti il tuo computer per un’ora.","Potresti prestarmi il tuo computer per un’ora."],"maxLength":120,"multiline":true,"rows":2},
+          {"id":"cortesia4_porta","prompt":"Ti dispiace chiudere la porta?","answer":"Ti dispiacerebbe chiudere la porta?","maxLength":100,"multiline":true,"rows":2},
+          {"id":"cortesia5_progetto","prompt":"Possiamo rivedere il progetto domani?","answer":"Potremmo rivedere il progetto domani?","maxLength":100,"multiline":true,"rows":2},
+          {"id":"cortesia6_partire","prompt":"È meglio partire prima del traffico.","answer":"Sarebbe meglio partire prima del traffico.","maxLength":100,"multiline":true,"rows":2},
+          {"id":"cortesia7_te","prompt":"Ti va un tè caldo?","answer":"Ti andrebbe un tè caldo?","maxLength":100,"multiline":true,"rows":2},
+          {"id":"cortesia8_file","prompt":"Mi aiuti a controllare questo file?","answers":["Mi aiuteresti a controllare questo file?","Potresti aiutarmi a controllare questo file?"],"maxLength":120,"multiline":true,"rows":2}
+        ]
+      },
+      {
+        "id": "intenzione_ostacolo",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "title": "2. Abbinamento · Intenzione + ostacolo",
+        "instructions": "Collegate ogni inizio di frase al suo ostacolo logico.",
+        "options": [
+          {"value":"a","label":"ma fuori piove a dirotto."},
+          {"value":"b","label":"ma ho paura di rischiare il posto."},
+          {"value":"c","label":"ma la sveglia suona tra cinque minuti."},
+          {"value":"d","label":"ma non ho ancora abbastanza risparmi."},
+          {"value":"e","label":"ma ho già un altro impegno importante."},
+          {"value":"f","label":"ma temo che non accetterebbe."}
+        ],
+        "hideItemNumbers": false,
+        "items": [
+          {"id":"ostacolo1_riunione","prompt":"Verrei volentieri alla riunione, ___","answer":"e"},
+          {"id":"ostacolo2_macchina","prompt":"Comprerei quella macchina, ___","answer":"d"},
+          {"id":"ostacolo3_direttore","prompt":"Glielo chiederei chiaro e tondo, ___","answer":"b"},
+          {"id":"ostacolo4_passeggiata","prompt":"Farei una passeggiata al parco, ___","answer":"a"},
+          {"id":"ostacolo5_cena","prompt":"Lo inviterei a cena, ___","answer":"f"},
+          {"id":"ostacolo6_dormire","prompt":"Dormirei ancora mezz’ora, ___","answer":"c"}
+        ]
+      },
+      {
+        "id": "correzione_errore",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "ignorePunctuation": true,
+        "title": "3. Correzione dell’errore",
+        "instructions": "Ogni frase contiene un errore. Riscrivetela corretta.",
+        "hideItemNumbers": false,
+        "items": [
+          {"id":"errore1_se","prompt":"Se avrei più tempo, imparerei lo spagnolo.","answer":"Se avessi più tempo, imparerei lo spagnolo.","maxLength":120,"multiline":true,"rows":2},
+          {"id":"errore2_abitudine","prompt":"Ieri siamo andati al bar: noi faremmo sempre il solito ordine.","answer":"Ieri siamo andati al bar: noi facevamo sempre il solito ordine.","maxLength":140,"multiline":true,"rows":2},
+          {"id":"errore3_direttore","prompt":"Al tuo posto, io non le chiederei un aumento al direttore.","answer":"Al tuo posto, io non gli chiederei un aumento.","maxLength":120,"multiline":true,"rows":2},
+          {"id":"errore4_verita","prompt":"Vorrei dire a Giulia la verità, ma non ho il coraggio di dirglielo.","answer":"Vorrei dire a Giulia la verità, ma non ho il coraggio di dirgliela.","maxLength":140,"multiline":true,"rows":2},
+          {"id":"errore5_lei","prompt":"Scusi, Signora, potresti ripetere più lentamente?","answer":"Scusi, Signora, potrebbe ripetere più lentamente?","maxLength":120,"multiline":true,"rows":2},
+          {"id":"errore6_dovere","prompt":"Secondo me, voi dovereste provare un altro approccio.","answer":"Secondo me, voi dovreste provare un altro approccio.","maxLength":130,"multiline":true,"rows":2}
+        ]
+      },
+      {
+        "id": "dialogo_ufficio",
+        "title": "4. Produzione scritta · Un dialogo in ufficio (10–12 righe)",
+        "instructions": "Scrivete un dialogo in ufficio: chiedete un giorno di permesso o un piccolo aumento. Usate tre formule di cortesia al condizionale; il responsabile presenta un ostacolo e propone un compromesso.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1",
+        "aiConsegna": "Scrivi un dialogo di 10–12 righe in ufficio. Un impiegato chiede un giorno di permesso oppure un piccolo aumento usando almeno tre formule di cortesia al condizionale. Il responsabile presenta un ostacolo (per esempio: Lo farei volentieri, ma…) e il dialogo si chiude con un compromesso.",
+        "aiInstructions": "Sei un insegnante esperto di italiano L2 per studenti russofoni di livello B1. Valuta in russo un dialogo di 10–12 righe ambientato in ufficio. Un impiegato chiede un giorno di permesso oppure un piccolo aumento; deve usare almeno tre formule di cortesia al condizionale. Il responsabile presenta un ostacolo, per esempio «Lo farei volentieri, ma…», e il dialogo si conclude con un compromesso. Valuta: rispetto della consegna e sviluppo coerente del dialogo 30%; uso appropriato delle formule di cortesia al condizionale 25%; ostacolo e compromesso 20%; coesione, chiarezza e registro Lei 15%; grammatica, ortografia e punteggiatura 10%. Accetta formulazioni personali corrette e coerenti, senza pretendere una formulazione identica al modello. Fornisci un feedback breve e specifico in russo, indica cosa è riuscito e cosa correggere, senza riscrivere tutto il testo e senza saluti. Se la consegna è pienamente soddisfatta e il testo è corretto e comprensibile, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 10,
+        "items": [
+          {"id":"dialogo_permesso_aumento","prompt":"Scrivi qui il dialogo (10–12 righe).","placeholder":"Impiegato: Buongiorno, vorrei…\nResponsabile: …"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

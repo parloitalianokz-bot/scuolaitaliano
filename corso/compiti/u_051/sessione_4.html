@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 51, Sessione 4: discorso riportato, condizionale e sintesi.">
+  <title>Unità 51 · Sessione 4</title>
+  <link rel="stylesheet" href="../../u_051/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 150px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.7; }
+    .session-gap-input { width: min(100%, 20rem); min-height: 40px; padding: 5px 8px; border: 1px solid #a9bda9; border-radius: 8px; background: white; color: inherit; font: inherit; }
+    .session-gap-input.long-answer { width: min(100%, 42rem); text-align: left; }
+    .session-gap-input.multiline-answer { flex: 1 0 100%; width: 100%; min-height: 3.5em; text-align: left; resize: vertical; }
+    .session-gap-input.is-correct { border: 2px solid #267346; background: #e7f4e9; }
+    .session-gap-input.is-incorrect { border: 2px solid #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-item {
+      padding: 18px;
+      border-color: #e0e8dc;
+      background: linear-gradient(135deg, #fff 0%, #f5f8f1 100%);
+      box-shadow: 0 3px 12px rgba(43,69,46,.045);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-item:hover {
+      transform: translateY(-1px);
+      border-color: #b8cdb8;
+      box-shadow: 0 7px 18px rgba(43,69,46,.09);
+    }
+    .u051-sessione-4 #session-section-1 .session-prompt { margin: 0; }
+    .u051-sessione-4 #session-section-2 .session-item { display: block; }
+    .u051-sessione-4 #session-section-2 .session-item > .session-prompt { margin: 0; }
+    .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-match-select {
+      min-height: 46px;
+      padding: 9px 40px 9px 13px;
+      border: 1px solid #bdcdbb;
+      border-radius: 12px;
+      appearance: none;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232f5739' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+      color: #28342c;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    .u051-sessione-4 #session-section-1 .session-match-select.is-inline {
+      width: auto;
+      min-width: 145px;
+      max-width: 100%;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+    .u051-sessione-4 #session-section-2 .session-match-select {
+      width: auto;
+      min-width: 120px;
+      max-width: 100%;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+    .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-match-select:hover { border-color: #789779; }
+    .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-match-select:focus-visible {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(47,87,57,.14);
+    }
+    .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-match-select.is-correct { border-color: #378052; background-color: #edf8ef; }
+    .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-match-select.is-incorrect { border-color: #c47a49; background-color: #fff5ec; }
+    .u051-sessione-4 #session-section-2 .session-auto-feedback { grid-column: 1 / -1; margin: 0; }
+    @media (max-width: 620px) {
+      .u051-sessione-4 #session-section-2 .session-item { padding: 15px; }
+      .u051-sessione-4 #session-section-1 .session-match-select.is-inline { min-width: 125px; }
+      .u051-sessione-4 #session-section-2 .session-match-select { min-width: 110px; }
+    }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } }
+    @media (prefers-reduced-motion: reduce) { .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-item, .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-match-select { transition: none; } .u051-sessione-4 :is(#session-section-1, #session-section-2) .session-item:hover { transform: none; } }
+  </style>
+</head>
+<body class="u051-sessione-4">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u051_s4",
+    "title": "Unità 51 · Sessione 4 · Discorso riportato, pronuncia e sintesi",
+    "eyebrow": "🏠 Compiti a casa · Unità 51 · Sessione 4",
+    "instructions": "Discorso riportato, distinzione tra futuro e condizionale, ripasso delle regole e sintesi del racconto.",
+    "sections": [
+      {
+        "id": "discorso_riportato",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "ignorePunctuation": true,
+        "title": "1. Dal discorso diretto al discorso riportato",
+        "instructions": "Riscrivete le battute al condizionale, seguendo il modello.",
+        "hideItemNumbers": false,
+        "items": [
+          {"id":"riportato1_ufficio","prompt":"«Vai subito nel suo ufficio!» (il quarto collega → al posto di Paolo)","answer":"Il quarto collega dice che al posto di Paolo andrebbe subito nel suo ufficio.","maxLength":180,"multiline":true,"rows":2},
+          {"id":"riportato2_cena","prompt":"«Non invitare il direttore a cena.» (il terzo collega → Paolo)","answer":"Il terzo collega dice a Paolo che non dovrebbe invitare il direttore a cena.","maxLength":180,"multiline":true,"rows":2},
+          {"id":"riportato3_mengacci","prompt":"«Chiedi prima informazioni a Mengacci.» (il primo collega → secondo lui Paolo…)","answer":"Il primo collega dice che secondo lui Paolo dovrebbe chiedere prima informazioni a Mengacci.","maxLength":180,"multiline":true,"rows":2},
+          {"id":"riportato4_sposa","prompt":"«Sposa la madre del direttore!» (Persichetti → al posto di Paolo)","answer":"Persichetti dice che al posto di Paolo sposerebbe la madre del direttore.","maxLength":180,"multiline":true,"rows":2},
+          {"id":"riportato5_divorziare","prompt":"«Prima devo divorziare.» (Paolo → risponde che per sposarla…)","answer":"Paolo risponde che per sposarla dovrebbe prima divorziare.","maxLength":180,"multiline":true,"rows":2},
+          {"id":"riportato6_licenziamento","prompt":"«Stai attento: rischi il licenziamento.» (Persichetti → lo avverte che il direttore…)","answer":"Persichetti lo avverte che il direttore potrebbe anche licenziarlo.","maxLength":180,"multiline":true,"rows":2}
+        ]
+      },
+      {
+        "id": "futuro_condizionale",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "inlineSelects": true,
+        "title": "2. Futuro semplice o condizionale presente?",
+        "instructions": "Scegliete la forma corretta in base al senso della frase.",
+        "options": [
+          {"value":"parlero","label":"parlerò"},
+          {"value":"parlerei","label":"parlerei"},
+          {"value":"faremo","label":"faremo"},
+          {"value":"faremmo","label":"faremmo"},
+          {"value":"accettera","label":"accetterà"},
+          {"value":"accetterebbe","label":"accetterebbe"},
+          {"value":"andremo","label":"andremo"},
+          {"value":"andremmo","label":"andremmo"},
+          {"value":"vivrei","label":"vivrei"},
+          {"value":"vivro","label":"vivrò"},
+          {"value":"presto","label":"presto"},
+          {"value":"presterei","label":"presterei"}
+        ],
+        "hideItemNumbers": false,
+        "items": [
+          {"id":"tempo1_appuntamento","prompt":"Domani io ___ con il capo: l’appuntamento è già fissato.","answer":"parlero"},
+          {"id":"tempo2_consiglio","prompt":"Al tuo posto, io ___ con il capo subito.","answer":"parlerei"},
+          {"id":"tempo3_ferie","prompt":"Noi ___ un viaggio in Sicilia, ma non abbiamo ancora le ferie.","answer":"faremmo"},
+          {"id":"tempo4_biglietti","prompt":"L’estate prossima noi ___ un viaggio in Sicilia: abbiamo già i biglietti.","answer":"faremo"},
+          {"id":"tempo5_opinione","prompt":"Secondo i colleghi, lui non ___ mai un invito.","answer":"accetterebbe"},
+          {"id":"tempo6_probabilmente","prompt":"Non so ancora, ma domani ___ probabilmente in banca.","answer":"andremo"},
+          {"id":"tempo7_desiderio","prompt":"Se potessi scegliere, ___ vicino al mare.","answer":"vivrei"},
+          {"id":"tempo8_cortesia","prompt":"Ti ___ l’auto, ma mi serve tutto il giorno.","answer":"presterei"}
+        ]
+      },
+      {
+        "id": "regole_vero_falso",
+        "type": "true_false",
+        "autoCorrection": "color",
+        "title": "3. Vero o Falso · Ripasso delle regole B1",
+        "instructions": "Indicate se ogni affermazione è vera o falsa. Le frasi sono tradotte anche in russo.",
+        "options": [
+          {"value":"V","label":"Vero"},
+          {"value":"F","label":"Falso"}
+        ],
+        "hideItemNumbers": false,
+        "items": [
+          {"id":"regola1_desinenze","prompt":"Le desinenze del condizionale presente sono identiche per -are, -ere e -ire.\nОкончания настоящего условного наклонения одинаковы у глаголов на -are, -ere и -ire.","answer":"V"},
+          {"id":"regola2_faremo","prompt":"Per la persona noi, faremo (futuro) e faremmo (condizionale) si distinguono per la doppia m.\nВ форме noi слова faremo (будущее время) и faremmo (условное наклонение) различаются удвоенной буквой m.","answer":"V"},
+          {"id":"regola3_se","prompt":"Nella frase ipotetica «Se potrei…», il condizionale è corretto.\nВ условном предложении «Se potrei…» употребление condizionale правильно.","answer":"F"},
+          {"id":"regola4_notizia","prompt":"Il condizionale presente può esprimere una notizia non confermata: «Il sospettato avrebbe 28 anni».\nНастоящее условное наклонение может выражать неподтверждённую информацию: «Подозреваемому якобы 28 лет».","answer":"V"},
+          {"id":"regola5_riflessivi","prompt":"Con i verbi riflessivi, la risalita del pronome non è possibile.\nС возвратными глаголами перенос местоимения перед модальным глаголом невозможен.","answer":"F"},
+          {"id":"regola6_cortesia","prompt":"«Vorrei» e «potresti» servono a rendere meno diretto e più cortese un atto comunicativo.\nФормы «vorrei» и «potresti» делают высказывание менее прямым и более вежливым.","answer":"V"}
+        ]
+      },
+      {
+        "id": "sintesi_aumento",
+        "title": "4. Produzione scritta · Riassunto di «L’aumento» (10–12 frasi)",
+        "instructions": "Riassumete la storia seguendo le sei tappe indicate. Usate almeno quattro connettivi.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1",
+        "aiConsegna": "Scrivi un riassunto di 10–12 frasi di «L’aumento». Segui le sei tappe: il problema di Paolo; i regali e la cena; i piccoli favori e l’approccio diretto; la proposta paradossale di Persichetti; il colpo di scena finale con Mengacci; un tuo commento personale. Collega il testo con almeno quattro connettivi, per esempio innanzitutto, invece, secondo un altro, a quel punto, alla fine.",
+        "aiInstructions": "Sei un insegnante esperto di italiano L2 per studenti russofoni di livello B1. Valuta in russo un riassunto di 10–12 frasi del racconto «L’aumento». Verifica che compaiano le sei tappe richieste: problema di Paolo; regali e cena; piccoli favori e approccio diretto; proposta paradossale di Persichetti; colpo di scena finale con Mengacci; commento personale. Controlla l’uso di almeno quattro connettivi e la coerenza del riassunto. Valuta: completezza delle tappe e rispetto della lunghezza 35%; coerenza e comprensione della storia 25%; connettivi e coesione 15%; commento personale 10%; grammatica, lessico, ortografia e punteggiatura 15%. Accetta formulazioni personali corrette e coerenti; non pretendere parole identiche all’esempio. Fornisci un feedback breve e specifico in russo, indica cosa è riuscito e cosa correggere, senza riscrivere tutto il testo e senza saluti. Se la consegna è pienamente soddisfatta e il testo è corretto e comprensibile, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 12,
+        "items": [
+          {"id":"riassunto_aumento","prompt":"Scrivi qui il riassunto (10–12 frasi).","placeholder":"Innanzitutto, Paolo…\nInvece…\nAlla fine…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
