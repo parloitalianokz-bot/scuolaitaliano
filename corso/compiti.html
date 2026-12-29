@@ -116,7 +116,7 @@
     .question-card { flex: 0 0 min(320px, 85vw); padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: white; scroll-snap-align: start; }
     .question-card p { margin: 0 0 12px; }
     .question-number { color: var(--accent); font-size: .82rem; font-weight: 800; }
-    .question-card textarea { min-height: 82px; }
+    .question-card textarea { min-height: 120px; resize: vertical; }
     .question-options { display: grid; gap: 8px; }
     .question-options label { display: flex; align-items: flex-start; gap: 8px; color: var(--text); font-weight: 500; }
     .question-options input { width: auto; min-height: auto; margin-top: 4px; }
@@ -152,9 +152,9 @@
         <div class="field">
           <label for="student-status">Mostra</label>
           <select id="student-status">
-            <option value="assigned">Da svolgere / da modificare</option>
-            <option value="pending">In attesa di correzione</option>
-            <option value="reviewed">Archivio — revisionati</option>
+            <option value="assigned">Для выполнения / исправления · Da svolgere / da modificare</option>
+            <option value="pending">Ожидают проверки · In attesa di correzione</option>
+            <option value="reviewed">Архив — проверены · Archivio — revisionati</option>
           </select>
         </div>
       </div>
@@ -461,10 +461,34 @@
           if (wanted === "pending") {
             const controls = makeElement("div", "grading-controls");
             const comment = makeElement("textarea");
+            comment.rows = 4;
             comment.maxLength = 1000;
             comment.placeholder = "Commento per questa risposta (facoltativo)";
             comment.value = response.comment || "";
             comment.setAttribute("aria-label", `Commento per la domanda ${index + 1}`);
+            const commentStatus = makeElement("p", "task-meta", response.comment ? "Commento salvato." : "Il commento si salva automaticamente.");
+            let commentTimer;
+            const saveComment = async () => {
+              clearTimeout(commentTimer);
+              const value = comment.value.trim();
+              commentStatus.textContent = "Salvataggio…";
+              try {
+                await homeworkRef.child(`${assignmentId}/consegne/${studentKey}/answers/${question.id}/comment`).set(value);
+                response.comment = value;
+                if (submission.answers?.[question.id]) submission.answers[question.id].comment = value;
+                commentStatus.textContent = "Commento salvato.";
+                return true;
+              } catch (_) {
+                commentStatus.textContent = "Errore nel salvataggio: riprova.";
+                return false;
+              }
+            };
+            comment.addEventListener("input", () => {
+              clearTimeout(commentTimer);
+              commentStatus.textContent = "Salvataggio…";
+              commentTimer = setTimeout(saveComment, 500);
+            });
+            comment.addEventListener("blur", saveComment);
             const buttons = makeElement("div", "grade-buttons");
             [["approved", "Approva", ""], ["rejected", "Non approva", "reject"]].forEach(([grade, label, className]) => {
               const button = makeElement("button", className, label);
@@ -472,13 +496,16 @@
               if (response.grade === grade) button.classList.add("selected");
               button.addEventListener("click", async () => {
                 button.disabled = true;
+                clearTimeout(commentTimer);
+                const commentSaved = await saveComment();
+                if (!commentSaved) {
+                  button.disabled = false;
+                  return;
+                }
                 const updatedAnswers = { ...(submission.answers || {}), [question.id]: { ...response, grade, comment: comment.value.trim() } };
                 const complete = questions.every(item => updatedAnswers[item.id]?.grade === "approved" || updatedAnswers[item.id]?.grade === "rejected");
                 const update = { answers: updatedAnswers };
-                if (complete) {
-                  const needsRevision = Object.values(updatedAnswers).some(answer => answer?.grade === "rejected");
-                  Object.assign(update, { status: needsRevision ? "revision-needed" : "reviewed", reviewedAt: Date.now(), reviewedBy: session.teacher });
-                }
+                if (complete) Object.assign(update, { status: "reviewed", reviewedAt: Date.now(), reviewedBy: session.teacher });
                 try {
                   await homeworkRef.child(`${assignmentId}/consegne/${studentKey}`).update(update);
                   showMessage(complete ? (Object.values(updatedAnswers).some(answer => answer?.grade === "rejected") ? `Compito di ${studentName} restituito per le modifiche.` : `Tutte le risposte di ${studentName} sono state corrette e archiviate.`) : `Esito salvato per la risposta di ${studentName}.`, "success");
@@ -489,7 +516,7 @@
               });
               buttons.appendChild(button);
             });
-            controls.append(comment, buttons);
+            controls.append(comment, commentStatus, buttons);
             questionCard.appendChild(controls);
           } else {
             questionCard.appendChild(makeElement("span", "status", response.grade === "approved" ? "Approvata" : "Non approvata"));

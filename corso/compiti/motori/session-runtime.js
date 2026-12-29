@@ -28,6 +28,7 @@
   let aiCorrectionGrades = {};
   const pendingAnswerTimers = new Map();
   const pendingAnswerWrites = new Set();
+  const pendingReviewSaves = new Map();
   let isTeacher = false;
   let isPreview = false;
   let activeSectionIndex = 0;
@@ -1146,6 +1147,56 @@
     comment.style.height = `${comment.scrollHeight}px`;
   }
 
+  function updateTeacherReviewItem(sectionId, itemId, record) {
+    const sectionKey = safeFirebaseKey(sectionId);
+    const itemKey = safeFirebaseKey(itemId);
+    teacherReview.items = {
+      ...(teacherReview.items || {}),
+      [sectionKey]: {
+        ...(teacherReview.items?.[sectionKey] || {}),
+        [itemKey]: record
+      }
+    };
+  }
+
+  function persistTeacherReviewValue(path, value, statusNode, key = path) {
+    if (!submissionRef) return Promise.resolve(false);
+    const previous = pendingReviewSaves.get(key);
+    if (previous) {
+      clearTimeout(previous.timer);
+      previous.resolve(false);
+    }
+    statusNode.textContent = "Salvataggio…";
+    return new Promise(resolve => {
+      const entry = { path, value, statusNode, resolve, timer: null };
+      entry.timer = setTimeout(() => writeTeacherReviewValue(key, entry), 500);
+      pendingReviewSaves.set(key, entry);
+    });
+  }
+
+  async function writeTeacherReviewValue(key, entry) {
+    if (pendingReviewSaves.get(key) !== entry) return false;
+    pendingReviewSaves.delete(key);
+    try {
+      await submissionRef.child(entry.path).set(entry.value);
+      entry.statusNode.textContent = "Commento salvato.";
+      entry.resolve(true);
+      return true;
+    } catch (_) {
+      entry.statusNode.textContent = "Errore nel salvataggio: riprova.";
+      entry.resolve(false);
+      return false;
+    }
+  }
+
+  async function flushTeacherReviewSaves() {
+    const entries = [...pendingReviewSaves.entries()];
+    return Promise.all(entries.map(([key, entry]) => {
+      clearTimeout(entry.timer);
+      return writeTeacherReviewValue(key, entry);
+    }));
+  }
+
   function teacherExpectedAnswer(section, item) {
     const labelForOption = value => {
       const options = item.options || section.options || [];
@@ -1290,40 +1341,54 @@
       card.appendChild(element("p", "session-ai-result", `Correzione IA: ${savedAiCorrection}`));
     }
 
+    if (isTeacher && submission.status === "reviewed") {
+      if (review.comment) card.appendChild(element("p", "session-feedback", `Commento dell’insegnante: ${review.comment}`));
+      if (review.grade) card.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Da rivedere"));
+      return card;
+    }
+
     const comment = document.createElement("textarea");
     comment.className = "session-comment";
     comment.maxLength = 1000;
     comment.placeholder = "Commento per questa risposta (facoltativo)";
-    comment.rows = 1;
-    comment.style.minHeight = "0";
-    comment.style.overflowY = "hidden";
-    comment.style.resize = "none";
+    comment.rows = 4;
+    comment.style.minHeight = "6rem";
+    comment.style.resize = "vertical";
     comment.value = review.comment || "";
-    comment.addEventListener("input", () => resizeCommentField(comment));
+    comment.addEventListener("input", () => {
+      resizeCommentField(comment);
+      const record = { ...reviewFor(section.id, item.id), comment: comment.value, updatedAt: Date.now() };
+      updateTeacherReviewItem(section.id, item.id, record);
+      persistTeacherReviewValue(
+        `teacherReview/items/${safeFirebaseKey(section.id)}/${safeFirebaseKey(item.id)}`,
+        record,
+        commentSaveStatus,
+        `item:${safeFirebaseKey(section.id)}:${safeFirebaseKey(item.id)}`
+      );
+    });
     resizeCommentField(comment);
     comment.setAttribute("aria-label", `Commento per ${item.prompt}`);
+    const commentSaveStatus = element("p", "session-comment-status", review.comment ? "Commento salvato." : "Il commento si salva automaticamente.");
+    commentSaveStatus.setAttribute("role", "status");
+    commentSaveStatus.setAttribute("aria-live", "polite");
 
     const controls = element("div", "session-review-controls");
-          [["approved", "Approva"], ["rejected", "Non approvare"]].forEach(([grade, label]) => {
+    [["approved", "Approva"], ["rejected", "Non approvare"]].forEach(([grade, label]) => {
       const button = element("button", grade === "rejected" ? "secondary" : "", label);
       button.type = "button";
       button.setAttribute("aria-pressed", String(review.grade === grade));
       button.addEventListener("click", async () => {
         button.disabled = true;
+        await flushTeacherReviewSaves();
+        const currentReview = reviewFor(section.id, item.id);
         const record = {
-          ...review,
+          ...currentReview,
           grade,
           comment: comment.value.trim(),
           reviewedBy: session.teacher,
           updatedAt: Date.now()
         };
-        teacherReview.items = {
-          ...(teacherReview.items || {}),
-          [safeFirebaseKey(section.id)]: {
-            ...(teacherReview.items?.[safeFirebaseKey(section.id)] || {}),
-            [safeFirebaseKey(item.id)]: record
-          }
-        };
+        updateTeacherReviewItem(section.id, item.id, record);
         try {
           await submissionRef.child(`teacherReview/items/${safeFirebaseKey(section.id)}/${safeFirebaseKey(item.id)}`).set(record);
           say("Esito della risposta salvato.", "success");
@@ -1335,7 +1400,7 @@
       });
       controls.appendChild(button);
     });
-    card.append(comment, controls);
+    card.append(comment, commentSaveStatus, controls);
     if (review.grade) card.appendChild(element("span", `session-grade ${review.grade}`, review.grade === "approved" ? "Approvata" : "Da rivedere"));
     return card;
   }
@@ -1632,7 +1697,7 @@
     root.appendChild(heading);
 
     const sections = data.sections || [];
-    if (sections.length) {
+    if (sections.length && !isTeacher) {
       const navigation = element("nav", "session-navigation");
       navigation.setAttribute("aria-label", "Navigazione esercizi");
       sections.forEach((section, index) => {
@@ -1658,7 +1723,7 @@
     sections.forEach((section, sectionIndex) => {
       const sectionNode = element("section", "session-section");
       sectionNode.id = `session-section-${sectionIndex}`;
-             sectionNode.hidden = sectionIndex !== activeSectionIndex;
+             sectionNode.hidden = !isTeacher && sectionIndex !== activeSectionIndex;
        sectionNode.append(element("h2", "", section.title));
        if (section.videoId) {
          const videoFrame = element("div", "session-video-frame");
@@ -1987,10 +2052,8 @@
        });
      }
 
-     if (sections.length && activeSectionIndex === sections.length - 1) {
-       if (isTeacher) renderTeacherActions(data);
-       else renderStudentActions(data);
-     }
+           if (sections.length && isTeacher) renderTeacherActions(data);
+      else if (sections.length && activeSectionIndex === sections.length - 1) renderStudentActions(data);
 
   }
 
@@ -2050,38 +2113,52 @@
 
   function renderTeacherActions(data) {
     const box = element("section", "session-submit");
+    if (submission.status === "reviewed") {
+      box.append(element("p", "", `Compito corretto e archiviato${submission.reviewedAt ? ` il ${new Date(submission.reviewedAt).toLocaleDateString("it-IT")}` : ""}. La revisione è in sola lettura.`));
+      if (teacherReview.finalComment) box.append(element("p", "session-feedback", `Giudizio inviato: ${teacherReview.finalComment}`));
+      root.appendChild(box);
+      return;
+    }
+
     const label = element("label", "", "Giudizio generale per lo studente (facoltativo)");
     const finalComment = document.createElement("textarea");
     finalComment.maxLength = 3000;
+    finalComment.rows = 5;
+    finalComment.style.minHeight = "8rem";
     finalComment.value = teacherReview.finalComment || "";
+    const finalCommentSaveStatus = element("p", "session-comment-status", teacherReview.finalComment ? "Commento salvato." : "Il commento si salva automaticamente.");
+    finalCommentSaveStatus.setAttribute("role", "status");
+    finalCommentSaveStatus.setAttribute("aria-live", "polite");
+    finalComment.addEventListener("input", () => {
+      teacherReview.finalComment = finalComment.value;
+      persistTeacherReviewValue("teacherReview/finalComment", finalComment.value, finalCommentSaveStatus, "finalComment");
+    });
     label.appendChild(finalComment);
     const finish = element("button", "", "Invia la revisione allo studente");
     finish.type = "button";
     finish.addEventListener("click", async () => {
       finish.disabled = true;
-      const hasRejections = Object.values(teacherReview.items || {}).some(section =>
-        Object.values(section || {}).some(item => item?.grade === "rejected"));
-      const nextStatus = hasRejections ? "revision-needed" : "reviewed";
-      const now = Date.now();
-      teacherReview.finalComment = finalComment.value.trim();
-      teacherReview.finalCommentBy = session.teacher;
-      teacherReview.finalCommentUpdatedAt = now;
       try {
+        await flushTeacherReviewSaves();
+        const now = Date.now();
+        teacherReview.finalComment = finalComment.value.trim();
+        teacherReview.finalCommentBy = session.teacher;
+        teacherReview.finalCommentUpdatedAt = now;
         await submissionRef.update({
-          status: nextStatus,
+          status: "reviewed",
           reviewedAt: now,
           reviewedBy: session.teacher,
           teacherReview
         });
-        submission.status = nextStatus;
-        say(hasRejections ? "Compito restituito allo studente per le modifiche." : "Revisione inviata allo studente.", "success");
-        finish.textContent = hasRejections ? "In attesa delle modifiche" : "Revisione inviata";
+        submission.status = "reviewed";
+        say("Compito corretto e archiviato. Lo studente può leggere i commenti, ma non modificare le risposte.", "success");
+        render();
       } catch (_) {
-        say("Errore durante l’invio della revisione.", "error");
+        say("Errore durante il salvataggio della revisione. Riprova.", "error");
         finish.disabled = false;
       }
     });
-    box.append(label, finish);
+    box.append(label, finalCommentSaveStatus, finish);
     root.appendChild(box);
   }
 
