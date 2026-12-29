@@ -729,6 +729,25 @@
           card.appendChild(makeElement("div", "task-meta", `${unitOptionLabel(Number(assignment.unitNumber))} · assegnato il ${formatDate(assignment.createdAt) || "data non disponibile"}`));
           if (assignment.description) card.appendChild(makeElement("p", "task-description", assignment.description));
           card.appendChild(makeElement("span", "status", submission?.status === "revision-needed" ? "Restituito · in attesa delle modifiche" : submission?.status === "in-progress" ? "In corso · non consegnato" : "Non consegnato"));
+          if (submission?.status === "revision-needed") {
+            const archiveButton = makeElement("button", "", "Segna come corretto e archivia");
+            archiveButton.type = "button";
+            archiveButton.addEventListener("click", async () => {
+              archiveButton.disabled = true;
+              try {
+                await homeworkRef.child(`${rows.find(row => row.assignment === assignment && row.studentName === studentName)?.assignmentId}/consegne/${safeNameKey(studentName)}`).update({
+                  status: "reviewed",
+                  reviewedAt: Date.now(),
+                  reviewedBy: session.teacher
+                });
+                showMessage(`Compito di ${studentName} archiviato come corretto.`, "success");
+              } catch (_) {
+                showMessage("Impossibile archiviare il compito. Controlla la connessione.");
+                archiveButton.disabled = false;
+              }
+            });
+            card.appendChild(archiveButton);
+          }
           teacherTasks.appendChild(card);
         });
         return;
