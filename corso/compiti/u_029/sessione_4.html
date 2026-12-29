@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 29, Sessione 4: connettivi temporali, funzioni narrative e recensione. ">
+  <title>Unità 29 · Sessione 4 · Connettivi temporali e sintesi critica</title>
+  <link rel="stylesheet" href="../../u_029/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 42px; padding: 7px 34px 7px 10px; border: 1px solid #b9cbb9; border-radius: 10px; background: #fff; color: #2f4734; font: inherit; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .session-inline-row { display: flex; align-items: flex-start; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    .session-gap-input { width: min(100%, 44rem); min-height: 42px; padding: 7px 10px; border: 1px solid #a9bda9; border-radius: 9px; background: white; color: inherit; font: inherit; text-align: left; }
+    .session-gap-input.long-answer { width: min(100%, 44rem); }
+    .session-gap-input.is-correct, textarea.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { justify-content: flex-start; width: 100%; border-radius: 16px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u029_s4",
+    "title": "Unità 29 · Sessione 4 · Connettivi temporali e sintesi critica",
+    "eyebrow": "🏠 Compiti a casa · Unità 29 · Sessione 4",
+    "instructions": "La settimana bianca · Connettivi temporali, funzioni narrative e rilettura critica del racconto.",
+    "sections": [
+      {
+        "id": "collegamento_frasi",
+        "type": "select_match",
+        "inlineSelects": true,
+        "autoCorrection": "color",
+        "title": "1. Collegamento di frasi · Eventi puntuali e scene in corso",
+        "instructions": "Collegate le due frasi scegliendo dal menu il connettivo temporale corretto. Le opzioni sono: mentre, appena, quando e all’arrivo.",
+        "items": [
+          {"id":"connettivo_arrivo","prompt":"___ in montagna, quando siamo scesi dal treno, c’era un vento fortissimo.","selects":[{"answer":"All’arrivo","options":["Mentre","Appena","Quando","All’arrivo"]}]},
+          {"id":"connettivo_mentre_pista","prompt":"___ Bruno scendeva la pista nera, ha perso l’equilibrio.","selects":[{"answer":"Mentre","options":["Mentre","Appena","Quando","All’arrivo"]}]},
+          {"id":"connettivo_appena_rifugio","prompt":"___ abbiamo aperto la porta del rifugio, siamo entrati al caldo.","selects":[{"answer":"Appena","options":["Mentre","Appena","Quando","All’arrivo"]}]},
+          {"id":"connettivo_quando_torneo","prompt":"___ Marco ha proposto il torneo, gli amici erano già seduti al tavolo.","selects":[{"answer":"Quando","options":["Mentre","Appena","Quando","All’arrivo"]}]},
+          {"id":"connettivo_mentre_amico","prompt":"___ io e mia moglie camminavamo sotto la neve, abbiamo incontrato un amico.","selects":[{"answer":"Mentre","options":["Mentre","Appena","Quando","All’arrivo"]}]},
+          {"id":"connettivo_appena_partita","prompt":"___ è iniziata la partita allo stadio, ha cominciato subito a piovere.","selects":[{"answer":"Appena","options":["Mentre","Appena","Quando","All’arrivo"]}]},
+          {"id":"connettivo_quando_albergo","prompt":"___ siamo usciti dall’albergo, c’era una nebbia fitta.","selects":[{"answer":"Quando","options":["Mentre","Appena","Quando","All’arrivo"]}]},
+          {"id":"connettivo_mentre_carte","prompt":"___ il gruppo giocava a scala quaranta, gli altri ospiti sciavano sulle piste.","selects":[{"answer":"Mentre","options":["Mentre","Appena","Quando","All’arrivo"]}]}
+        ]
+      },
+      {
+        "id": "classificazione_tempi",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "title": "2. Classificazione · Funzione dei tempi nel racconto",
+        "instructions": "Etichettate ogni frase scegliendo la categoria corretta. Le opzioni sono in russo.",
+        "options": [
+          {"value":"sfondo","label":"Фон / описание"},
+          {"value":"abitudine","label":"Привычное действие"},
+          {"value":"evento","label":"Однократное событие"},
+          {"value":"bilancio","label":"Итоговая оценка"}
+        ],
+        "items": [
+          {"id":"funzione_piste","prompt":"Le piste erano coperte di neve.","answer":"sfondo"},
+          {"id":"funzione_bambini","prompt":"Da bambini andavamo spesso a sciare in montagna.","answer":"abitudine"},
+          {"id":"funzione_proposta","prompt":"Marco ha proposto di finire il torneo di carte.","answer":"evento"},
+          {"id":"funzione_campione","prompt":"Alla fine Bruno è diventato un campione di carte.","answer":"bilancio"},
+          {"id":"funzione_mattina","prompt":"Ogni mattina ci alzavamo presto per fare colazione.","answer":"abitudine"},
+          {"id":"funzione_tempo","prompt":"Il terzo giorno il tempo era variabile.","answer":"sfondo"},
+          {"id":"funzione_deciso","prompt":"Abbiamo deciso di restare in albergo per evitare litigi.","answer":"evento"},
+          {"id":"funzione_bellissima","prompt":"È stata un’esperienza bellissima, anche se diversa dal previsto.","answer":"bilancio"}
+        ]
+      },
+      {
+        "id": "rilettura_critica",
+        "title": "3. Domande aperte brevi · Rilettura critica dei personaggi",
+        "instructions": "Rispondete a ogni domanda in 1–2 frasi. Esprimete un’opinione motivata, senza ripetere l’elenco cronologico dei giorni del racconto.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Rispondi in italiano a sei domande di rilettura critica sulla storia della settimana bianca, usando 1–2 frasi per risposta. Esprimi opinioni motivate e non ripetere semplicemente la cronologia del racconto.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta le sei risposte brevi dello studente sulla settimana bianca. Le domande chiedono di valutare se Bruno è saggio o passivo, il ruolo di Marco, perché il gruppo resta in albergo mentre altri ospiti sciano, se il finale è sincero o ironico, cosa manca a questa settimana bianca e che cosa lo studente avrebbe proposto il sesto giorno. Accetta opinioni diverse se motivate e coerenti; non imporre una risposta modello né richiedere la ripetizione cronologica degli eventi. Considera l’uso di espressioni come secondo me e perché, la chiarezza dell’argomentazione e la correttezza morfologica di base. Rispondi in russo con tono incoraggiante: indica brevemente i punti riusciti e gli aspetti da migliorare, segnala solo errori effettivi nel formato originale → corretto → breve spiegazione in russo e concludi con un consiglio pratico. Non inventare errori.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"critica_bruno","prompt":"Secondo voi, la scelta di Bruno di restare in albergo «per evitare litigi» è stata saggia o troppo passiva?","placeholder":"Secondo me… perché…"},
+          {"id":"critica_marco","prompt":"Qual è il ruolo di Marco all’interno del gruppo: guida, freno o animatore?","placeholder":"Marco mi sembra… perché…"},
+          {"id":"critica_ospiti","prompt":"Perché, a vostro parere, gli altri ospiti dell’albergo riescono a sciare mentre il gruppo di Bruno resta quasi sempre dentro?","placeholder":"Forse gli altri ospiti…"},
+          {"id":"critica_finale","prompt":"Nel finale, la frase «è stata un’esperienza bellissima» è sincera o un po’ ironica?","placeholder":"Penso che sia… perché…"},
+          {"id":"critica_settimana","prompt":"Che cosa manca in questa storia per sembrare una vera «settimana bianca»?","placeholder":"Secondo me manca…"},
+          {"id":"critica_sesto_giorno","prompt":"Che cosa avresti proposto tu il sesto giorno, quando il tempo era bello?","placeholder":"Avrei proposto…"}
+        ]
+      },
+      {
+        "id": "recensione_soggiorno",
+        "title": "4. Produzione scritta · Recensione di un soggiorno (8–10 righe)",
+        "instructions": "Scrivete una breve recensione di un soggiorno in cui l’esperienza reale è stata diversa dalle attese (può essere ispirata a Cortina o a un’altra vacanza). Indicate un punto di forza (per esempio accoglienza, atmosfera o compagnia), un punto debole (per esempio meteo, organizzazione o imprevisti), usate almeno due connettivi temporali o avversativi (mentre, invece, alla fine, tuttavia) e chiudete con un consiglio pratico.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi una recensione di un soggiorno di 8–10 righe in cui l’esperienza reale è stata diversa dalle attese. Indica almeno un punto di forza e uno debole, usa almeno due connettivi temporali o avversativi (per esempio mentre, invece, alla fine, tuttavia) e termina con un consiglio pratico.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta una recensione personale di un soggiorno (può riguardare Cortina o un’altra vacanza). Verifica la lunghezza indicativa di 8–10 righe, la presenza di almeno un punto di forza e un punto debole, di almeno due connettivi temporali o avversativi e di un consiglio pratico conclusivo. Accetta esperienze e giudizi personali diversi e non richiedere dettagli specifici su Cortina. Valuta chiarezza, coesione, uso dei connettivi, lessico e correttezza di base dei tempi passati, degli accordi e delle preposizioni. Rispondi in russo con tono incoraggiante e specifico; indica brevemente cosa funziona e cosa migliorare, segnala soltanto errori reali nel formato originale → corretto → breve spiegazione in russo. Non riscrivere tutta la recensione e non inventare errori. Se la consegna è soddisfatta e il testo è corretto e comprensibile, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"recensione","prompt":"Scrivete qui la recensione (8–10 righe).","placeholder":"Il soggiorno è stato diverso da come me lo aspettavo. All’inizio…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 29, Sessione 2: preposizioni di luogo, geografia delle vacanze e registro formale.">
+  <title>Unità 29 · Sessione 2 · Preposizioni di luogo e geografia delle vacanze</title>
+  <link rel="stylesheet" href="../../u_029/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    #session-section-2 textarea { min-height: 0; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-inline-row { display: flex; align-items: center; gap: 10px; }
+    .session-inline-number { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+    .session-inline-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-weight: 700; line-height: 1.8; }
+    .session-gap-input { width: 5ch; min-width: 5ch; max-width: 5ch; min-height: 42px; padding: 6px 4px; border: 2px solid #cbdacb; border-radius: 9px; background: white; color: inherit; font: inherit; }
+    .session-gap-input.long-answer { width: min(100%, 24rem); }
+    .session-gap-input.is-correct, textarea.is-correct { border-color: #267346; background: #dff2e4; color: #14532d; }
+    .session-gap-input.is-incorrect, textarea.is-incorrect { border-color: #b3443d; background: #fbe5e2; color: #8f2722; }
+    .session-word-order-bank, .session-word-order-answer { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .session-word-order-token { min-height: 40px; padding: 7px 12px; border: 1px solid #cbdacb; border-radius: 999px; background: #fffefa; color: var(--green); }
+    .session-word-order-token.in-answer { background: #e7f0e5; }
+    .session-word-order-controls { margin-top: 12px; }
+    .session-auto-feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; }
+    .session-auto-feedback.is-correct { background: #e7f4e9; color: #185b35; }
+    .session-auto-feedback.is-incorrect { background: #fff0ed; color: #842f29; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-inline-row { align-items: flex-start; } .session-navigation { justify-content: flex-start; width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u029_s2",
+    "title": "Unità 29 · Sessione 2 · Preposizioni di luogo e geografia delle vacanze",
+    "eyebrow": "🏠 Compiti a casa · Unità 29 · Sessione 2",
+    "instructions": "Preposizioni di luogo, destinazioni delle vacanze e domande sul viaggio.",
+    "sections": [
+      {
+        "id": "riordino_luoghi",
+        "type": "word_order",
+        "title": "1. Riordino di parole · Luoghi e spostamenti",
+        "instructions": "Riordinate i blocchi per formare frasi corrette. Cliccate sulle parole nell’ordine giusto; per correggere, cliccate una parola già inserita per rimuoverla.",
+        "items": [
+          {"id":"frase1","prompt":"La settimana scorsa siamo andati in montagna.","words":["montagna.","in","andati","siamo","La settimana scorsa"],"correctOrder":[4,3,2,1,0]},
+          {"id":"frase2","prompt":"I miei amici hanno dormito in un albergo.","words":["in","amici","I miei","dormito","albergo.","hanno","un"],"correctOrder":[2,1,5,3,0,6,4]},
+          {"id":"frase3","prompt":"Ogni agosto partiamo per Venezia.","words":["agosto","per","partiamo","Venezia.","Ogni"],"correctOrder":[4,0,2,1,3]},
+          {"id":"frase4","prompt":"L’estate scorsa mia sorella è stata in campagna.","words":["stata","è","estate","in","campagna.","L’","scorsa","mia sorella"],"correctOrder":[5,2,6,7,1,0,3,4]},
+          {"id":"frase5","prompt":"Siamo andati al mare con tutta la famiglia.","words":["Siamo","mare","al","con","andati","la famiglia.","tutta"],"correctOrder":[0,4,2,1,3,6,5]},
+          {"id":"frase6","prompt":"Bruno preferisce stare in campeggio o in albergo?","words":["o","in","campeggio","preferisce","stare","Bruno","in","albergo?"],"correctOrder":[5,3,4,1,2,0,6,7]},
+          {"id":"frase7","prompt":"A luglio molti turisti vanno al mare a Rimini.","words":["Rimini.","A","luglio","molti","vanno","al","mare","turisti","a"],"correctOrder":[1,2,3,7,4,5,6,8,0]},
+          {"id":"frase8","prompt":"Ogni inverno Bruno e i suoi amici vanno a sciare in Austria.","words":["e i suoi","inverno","Bruno","vanno","in","Ogni","a sciare","Austria.","amici"],"correctOrder":[5,1,2,0,8,3,6,4,7]}
+        ]
+      },
+      {
+        "id": "preposizioni_destinazioni",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "2. Completamento con preposizioni · Destinazioni e alloggi",
+        "instructions": "Inserite la preposizione semplice o articolata corretta. Ogni frase compare una sola volta; gli spazi accettano al massimo 5 caratteri.",
+        "hideItemNumbers": false,
+        "items": [
+          {"id":"prep1","prompt":"L’estate prossima andiamo ___ Sicilia con gli amici.","answer":"in","maxLength":5},
+          {"id":"prep2","prompt":"Per le feste di Natale torniamo ___ nostri genitori.","answer":"dai","maxLength":5},
+          {"id":"prep3","prompt":"Quest’anno abbiamo prenotato una camera ___ albergo vicino al centro.","answer":"in un","answers":["in un","nell'","nell’"],"maxLength":5},
+          {"id":"prep4","prompt":"Quando fa caldo, preferisco passare il weekend ___ mare.","answer":"al","maxLength":5},
+          {"id":"prep5","prompt":"Voi siete già stati ___ Verona?","answer":"a","maxLength":5},
+          {"id":"prep6","prompt":"Voi siete già stati ___ Francia?","answer":"in","maxLength":5},
+          {"id":"prep7","prompt":"Mentre eravamo ___ montagna, abbiamo visitato tre piccoli paesi.","answer":"in","maxLength":5},
+          {"id":"prep8","prompt":"Sabato sera siamo andati ___ stadio a vedere la partita.","answer":"allo","maxLength":5},
+          {"id":"prep9","prompt":"Non so se partire ___ la Svizzera per la settimana bianca.","answer":"per","maxLength":5},
+          {"id":"prep10","prompt":"Non so se andare ___ Austria per la settimana bianca.","answer":"in","maxLength":5},
+          {"id":"prep11","prompt":"Da bambini andavamo spesso ___ campagna.","answer":"in","maxLength":5},
+          {"id":"prep12","prompt":"Da bambini andavamo spesso ___ nostri nonni.","answer":"dai","maxLength":5},
+          {"id":"prep13","prompt":"Dopo il viaggio siamo arrivati finalmente ___ hotel verso sera.","answer":"in","answers":["in","all'","all’"],"maxLength":5}
+        ]
+      },
+      {
+        "id": "registro_formale",
+        "title": "3. Trasformazione di registro · Dal tu al Lei",
+        "instructions": "Trasformate ogni domanda dal registro informale (tu) a quello formale (Lei), mantenendo il senso. Attenzione al passato prossimo e al possessivo Suo.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Trasforma in registro formale Lei le sei domande date in registro informale (tu), mantenendo il significato.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Correggi le trasformazioni dal tu al Lei. Chiavi di riferimento, accettando le varianti di genere dove necessario: «Dov’è stato/a in vacanza l’anno scorso?»; «Ha prenotato un albergo vicino al centro?»; «Con chi è partito/a per la montagna?»; «Ha già visitato Venezia in autunno?»; «Preferisce andare al mare o in campagna?»; «Quando torna dal Suo viaggio in Austria?». Controlla soprattutto i verbi alla terza persona singolare di cortesia e il possessivo Suo; accetta maiuscole/minuscole e apostrofi equivalenti. Rispondi in russo con feedback breve e specifico, segnalando soltanto errori presenti nel formato frase dello studente → correzione → spiegazione. Se tutte le trasformazioni sono corrette e comprensibili, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"registro1","prompt":"Dove sei stato in vacanza l’anno scorso?","placeholder":"Dov’è stato/a…"},
+          {"id":"registro2","prompt":"Hai prenotato un albergo vicino al centro?","placeholder":"Ha prenotato…"},
+          {"id":"registro3","prompt":"Con chi sei partito per la montagna?","placeholder":"Con chi è partito/a…"},
+          {"id":"registro4","prompt":"Hai già visitato Venezia in autunno?","placeholder":"Ha già visitato…"},
+          {"id":"registro5","prompt":"Preferisci andare al mare o in campagna?","placeholder":"Preferisce andare…"},
+          {"id":"registro6","prompt":"Quando torni dal tuo viaggio in Austria?","placeholder":"Quando torna dal Suo viaggio…"}
+        ]
+      },
+      {
+        "id": "cartolina",
+        "title": "4. Produzione scritta · Cartolina da una meta scelta",
+        "instructions": "Scrivete una breve cartolina a un amico o a un parente da una località a scelta (mare, città d’arte o campagna). Indicate dove siete e dove alloggiate (albergo, appartamento o campeggio), dite con chi siete partiti e raccontate due attività fatte finora.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi una breve cartolina a un amico o a un parente da una meta di vacanza a scelta. Indica dove sei e dove alloggi, con chi sei partito/a e racconta due attività fatte finora.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta una breve cartolina personale. Verifica che indichi una meta di vacanza, il luogo in cui lo studente si trova, l’alloggio (albergo, appartamento, campeggio o soluzione equivalente), le persone con cui è partito/a e due attività già svolte. Accetta mete e contenuti personali, formulazioni equivalenti e le varianti di genere. Controlla inoltre l’uso di essere/avere al passato prossimo, le preposizioni di luogo, gli articoli, gli accordi e la chiarezza. Rispondi in russo con tono incoraggiante e feedback conciso; cita solo errori reali nel formato originale → corretto → spiegazione breve. Non riscrivere l’intero testo e non inventare errori. Se la cartolina soddisfa la consegna ed è comprensibile, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"cartolina_testo","prompt":"Scrivete qui la vostra cartolina.","placeholder":"Caro/a… Siamo…"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 29, Sessione 1: comprensione, lessico e messaggio dalla settimana bianca.">
+  <title>Unità 29 · Sessione 1 · La settimana bianca</title>
+  <link rel="stylesheet" href="../../u_029/fondo.css">
+  <link rel="stylesheet" href="../motori/vero-falso-nondetto.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    #session-section-0 .session-item.session-true-false-item { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body class="u029-sessione-1">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u029_s1",
+    "title": "Unità 29 · Sessione 1 · La settimana bianca",
+    "eyebrow": "🏠 Compiti a casa · Unità 29 · Sessione 1",
+    "instructions": "La settimana bianca · Accoglienza, alloggio e primo bilancio.",
+    "sections": [
+      {
+        "id": "comprensione_arrivo",
+        "type": "true_false",
+        "title": "1. Scelta multipla · Dettagli di arrivo e sistemazione",
+        "instructions": "Scegliete l’opzione corretta in base al racconto «La settimana bianca».",
+        "items": [
+          {"id":"alloggio","prompt":"Il gruppo ha trascorso la settimana bianca:","options":[{"value":"a","label":"in montagna, in un albergo vicino a Cortina"},{"value":"b","label":"in una baita isolata"},{"value":"c","label":"in un appartamento in centro"}],"answer":"a","hintIt":"Il gruppo alloggia in un albergo vicino a Cortina."},
+          {"id":"idea_viaggio","prompt":"Prima di partire, la settimana bianca era:","options":[{"value":"a","label":"un’idea di Marco"},{"value":"b","label":"un sogno che avevano da tempo"},{"value":"c","label":"un regalo di famiglia"}],"answer":"b","hintIt":"Era un progetto desiderato da tempo."},
+          {"id":"viaggio_realizzato","prompt":"Bruno e i suoi amici sono riusciti a realizzare il viaggio:","options":[{"value":"a","label":"solo per un weekend"},{"value":"b","label":"finalmente, dopo averlo desiderato"},{"value":"c","label":"rinunciando a Cortina"}],"answer":"b","hintIt":"Finalmente sono partiti per la vacanza che desideravano."},
+          {"id":"livello_sci","prompt":"Rispetto allo sci, il gruppo di amici:","options":[{"value":"a","label":"non aveva mai visto la neve"},{"value":"b","label":"sapeva sciare abbastanza bene"},{"value":"c","label":"era iscritto a un corso"}],"answer":"b","hintIt":"Gli amici sapevano già sciare abbastanza bene."},
+          {"id":"obiettivo_bruno","prompt":"L’obiettivo iniziale di Bruno era:","options":[{"value":"a","label":"vincere un torneo di carte"},{"value":"b","label":"diventare un vero campione di sci"},{"value":"c","label":"riposarsi in camera"}],"answer":"b","hintIt":"Bruno voleva diventare un vero campione di sci."},
+          {"id":"arrivo_stanchi","prompt":"Il primo giorno, all’arrivo, gli amici erano:","options":[{"value":"a","label":"stanchi dal viaggio"},{"value":"b","label":"già sulle piste"},{"value":"c","label":"preoccupati per il conto"}],"answer":"a","hintIt":"Dopo il viaggio, gli amici erano stanchi."},
+          {"id":"gioco_carte","prompt":"Il primo gioco a carte nominato nel racconto è:","options":[{"value":"a","label":"briscola"},{"value":"b","label":"scala quaranta"},{"value":"c","label":"scopa"}],"answer":"b","hintIt":"Il primo gioco nominato è scala quaranta."},
+          {"id":"compagno_dialoghi","prompt":"Nel racconto, il compagno che interviene più spesso nei dialoghi è:","options":[{"value":"a","label":"Paolo"},{"value":"b","label":"Marco"},{"value":"c","label":"Andrea"}],"answer":"b","hintIt":"È Marco a intervenire più spesso nei dialoghi."}
+        ]
+      },
+      {
+        "id": "espressioni_racconto",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "title": "2. Abbinamento lessicale · Espressioni e reazioni del racconto",
+        "instructions": "Collegate ogni espressione alla sua parafrasi più adeguata.",
+        "options": [
+          {"value":"a","label":"non discutere per mantenere un clima tranquillo"},
+          {"value":"b","label":"come ci si aspettava (con una sfumatura ironica)"},
+          {"value":"c","label":"sette giorni completi, senza interruzioni"},
+          {"value":"d","label":"reazione entusiasta per una bella notizia"},
+          {"value":"e","label":"una situazione meteorologica simile, poco favorevole"},
+          {"value":"f","label":"esclamazione di delusione per un imprevisto"}
+        ],
+        "items": [
+          {"id":"che_bello","prompt":"Che bello!","answer":"d"},
+          {"id":"che_sfortuna","prompt":"Che sfortuna!","answer":"f"},
+          {"id":"evitare_litigi","prompt":"evitare litigi","answer":"a"},
+          {"id":"tempo_genere","prompt":"un tempo del genere","answer":"e"},
+          {"id":"ovviamente","prompt":"ovviamente","answer":"b"},
+          {"id":"settimana_intera","prompt":"una settimana intera","answer":"c"}
+        ]
+      },
+      {
+        "id": "ruoli_intenzioni",
+        "type": "true_false",
+        "title": "3. Vero o falso con correzione · Ruoli e intenzioni nel gruppo",
+        "instructions": "Indicate V (Vero) o F (Falso). Se l’affermazione è falsa, correggetela in una frase breve.",
+        "options": [{"value":"vero","label":"Vero (V)"},{"value":"falso","label":"Falso (F)"}],
+        "items": [
+          {"id":"bruno_sci","type":"true_false","prompt":"Bruno sapeva sciare già benissimo quanto i suoi amici.","answer":"falso","hintIt":"Bruno non sciava bene quanto i suoi amici."},
+          {"id":"bruno_piste","type":"true_false","prompt":"Bruno voleva passare le giornate sulle piste, dalla mattina alla sera.","answer":"vero"},
+          {"id":"primo_giorno_sci","type":"true_false","prompt":"Il primo giorno il gruppo ha deciso subito di sciare fino a sera.","answer":"falso","hintIt":"Il primo giorno sono rimasti in albergo a giocare a carte."},
+          {"id":"bruno_accetta","type":"true_false","prompt":"Per non creare tensioni con gli amici, Bruno ha accettato di restare in albergo.","answer":"vero"},
+          {"id":"proposta_marco","type":"true_false","prompt":"Il sesto giorno Marco ha proposto di andare subito a sciare.","answer":"falso","hintIt":"Marco ha chiesto di finire il torneo di carte."},
+          {"id":"campione_carte","type":"true_false","prompt":"Alla fine della vacanza, Bruno è diventato un campione di carte.","answer":"vero"},
+          {"id":"correzioni_false","prompt":"Correggete brevemente qui le frasi false.","multiline":true}
+        ]
+      },
+      {
+        "id": "messaggio_arrivo",
+        "title": "4. Produzione scritta · Messaggio di arrivo dall’albergo",
+        "instructions": "Scrivete un breve messaggio a un amico, appena arrivati vicino a Cortina per la settimana bianca. Presentate l’alloggio e il gruppo, raccontate l’aspettativa iniziale sulle piste e inserite almeno due espressioni dell’esercizio 2 (per esempio «Che bello!» e «una settimana intera»).",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi un breve messaggio informale a un amico, appena arrivato vicino a Cortina per la settimana bianca. Presenta l’alloggio e il gruppo, racconta l’aspettativa iniziale sulle piste e usa almeno due espressioni tra «Che bello!», «Che sfortuna!», «evitare litigi», «un tempo del genere», «ovviamente» e «una settimana intera».",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Valuta un breve messaggio informale: deve essere rivolto a un amico appena arrivati vicino a Cortina, presentare l’alloggio e il gruppo, raccontare l’aspettativa iniziale sulle piste e contenere almeno due espressioni tra «Che bello!», «Che sfortuna!», «evitare litigi», «un tempo del genere», «ovviamente», «una settimana intera». Accetta formulazioni personali coerenti con il racconto, senza richiedere una risposta identica al modello. Controlla chiarezza, grammatica, lessico, ortografia e punteggiatura; considera gli errori in modo proporzionato al livello A2. Rispondi in russo con tono incoraggiante, indicando brevemente ciò che funziona e un aspetto utile da migliorare. Segnala solo errori reali nel formato originale → correzione → breve spiegazione. Non riscrivere tutto il messaggio e non inventare errori. Se il testo è adeguato e comprensibile, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 6,
+        "items": [
+          {"id":"messaggio","prompt":"Scrivete qui il vostro messaggio.","placeholder":"Ciao! Siamo appena arrivati…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
