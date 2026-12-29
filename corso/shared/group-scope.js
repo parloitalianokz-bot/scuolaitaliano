@@ -143,7 +143,7 @@
 
     if (!document.querySelector('script[src*="classroom-notes.js"]')) {
         const notesScript = document.createElement("script");
-    notesScript.src = "../classroom-notes.js?v=5";
+    notesScript.src = "../classroom-notes.js?v=6";
     document.body.appendChild(notesScript);
   }
 

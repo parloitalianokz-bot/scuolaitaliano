@@ -4,6 +4,7 @@
 
   if (window.__parloClassroomNotesLoaded) return;
   window.__parloClassroomNotesLoaded = true;
+  let databaseWaitAttempts = 0;
 
   function boot() {
     try {
@@ -33,7 +34,13 @@
       }
 
       const db = getDb();
-      if (!db) return;
+      if (!db) {
+        if (databaseWaitAttempts < 40) {
+          databaseWaitAttempts++;
+          window.setTimeout(boot, 250);
+        }
+        return;
+      }
 
       const style = document.createElement("style");
       style.textContent = `
