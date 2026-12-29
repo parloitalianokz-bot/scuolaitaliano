@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Completa il racconto La settimana bianca con il presente, il passato prossimo e l’imperfetto, Unità 29, Esercizio B.">
+  <title>Unità 29 — La settimana bianca · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=7">
+</head>
+<body data-page-key="029_es_b" data-next-href="029_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 29 · Grammatica · A2</span>
+      <h1>La settimana bianca</h1>
+      <p class="hero-subtitle">Esercizio B · Presente, passato prossimo e imperfetto</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">💡 Esercizio B · Completa il racconto</h2>
+      <div class="instruction-text">
+        <p>Completate il racconto scegliendo tra presente indicativo, passato prossimo e imperfetto. Fate attenzione allo sfondo, alle azioni concluse e alle battute di dialogo.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Racconto da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una parte del racconto:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle parti del racconto">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="029_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="029_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const verb = (id, infinitive, correct) => ({
+      id,
+      input: true,
+      placeholder: `(${infinitive})`,
+      correct
+    });
+
+    ParloInlineFillExercise.init({
+      unitNumber: 29,
+      exercisePath: "029_es_b",
+      itemsLabel: "Parte del racconto",
+      selfCorrection: true,
+      specialChars: ["'", "à", "è", "ì", "ò", "ù", "È"],
+      sentences: [
+        {
+          id: "settimana-bianca-sogno",
+          parts: [
+            "Siamo stati una settimana in montagna! Che bello: finalmente anche noi ", verb("b1-fare", "FARE", "abbiamo fatto"),
+            " la settimana bianca. ", verb("b1-essere-sogno", "ESSERE", "Era"),
+            " un sogno che ", verb("b1-avere", "AVERE", "avevamo"),
+            " da tempo, e finalmente ", verb("b1-riuscire", "RIUSCIRE", "siamo riusciti"),
+            " a realizzarlo. ", verb("b1-essere-cortina", "ESSERE", "Eravamo"), " vicino a Cortina, in un albergo."
+          ]
+        },
+        {
+          id: "amici-sci",
+          parts: [
+            "I miei amici ", verb("b2-sapere", "SAPERE", "sapevano"),
+            " sciare abbastanza bene, ma io non tanto. Questa volta ", verb("b2-volere-imparare", "VOLERE", "volevo"),
+            " imparare: ", verb("b2-essere-occasione", "ESSERE", "era"),
+            " l’occasione giusta per diventare un vero campione di sci, così ", verb("b2-volere-passare", "VOLERE", "volevo"), " passare tutte le giornate sulle piste."
+          ]
+        },
+        {
+          id: "primo-giorno",
+          parts: [
+            "Il primo giorno, quando ", verb("b3-arrivare", "ARRIVARE", "siamo arrivati"),
+            " in montagna, il tempo ", verb("b3-essere", "ESSERE", "era"),
+            " molto bello: ", verb("b3-sole", "ESSERCI", "c’era"), " il sole, ", verb("b3-neve", "ESSERCI", "c’era"),
+            " molta neve e non ", verb("b3-fare", "FARE", "faceva"), " troppo freddo."
+          ]
+        },
+        {
+          id: "dialogo-sara",
+          parts: [
+            "«Perché non ", verb("b4-restare", "RESTARE", "restiamo"), " in albergo a riposare un po’?» ", verb("b4-chiedere", "CHIEDERE", "ha chiesto"),
+            " Sara. «Ma io ", verb("b4-volere", "VOLERE", "volevo"), " sciare, ", verb("b4-venire", "VENIRE", "sono venuto"),
+            " in montagna per questo», ", verb("b4-rispondere", "RISPONDERE", "ho risposto"), " io."
+          ]
+        },
+        {
+          id: "scala-quaranta",
+          parts: [
+            "Effettivamente ", verb("b5-essere", "ESSERE", "eravamo"), " molto stanchi dal viaggio; così ", verb("b5-decidere", "DECIDERE", "abbiamo deciso"),
+            " di restare in albergo e ", verb("b5-giocare", "GIOCARE", "abbiamo giocato"), " a scala quaranta invece di andare a sciare."
+          ]
+        },
+        {
+          id: "secondo-giorno",
+          parts: [
+            "Il secondo giorno il tempo ", verb("b6-essere", "ESSERE", "era"), " brutto, ", verb("b6-fare", "FARE", "faceva"),
+            " molto freddo e ", verb("b6-vento", "ESSERCI", "c’era"), " vento forte. Così non ", verb("b6-andare", "ANDARE", "siamo andati"),
+            " a sciare e ", verb("b6-restare", "RESTARE", "siamo rimasti"), " in albergo."
+          ]
+        },
+        {
+          id: "dialogo-marco-freddo",
+          parts: [
+            "«Che freddo! Non ", verb("b7-avere", "AVERE", "ho"), " voglia di uscire», ", verb("b7-dire", "DIRE", "ha detto"),
+            " Marco. «", verb("b7-potere", "POTERE", "Potremmo"), " anche bere del buon vin brulé per scaldarci un po’!»"
+          ]
+        },
+        {
+          id: "terzo-giorno",
+          parts: [
+            "Il terzo giorno il tempo ", verb("b8-essere", "ESSERE", "era"), " così e così: ", verb("b8-nuvole", "ESSERCI", "c’erano"),
+            " le nuvole e ", verb("b8-variabile", "ESSERE", "era"), " variabile. Gli altri ospiti ", verb("b8-andare", "ANDARE", "sono andati"),
+            " tutti a sciare, ma noi ", verb("b8-decidere", "DECIDERE", "abbiamo deciso"), " di aspettare una giornata migliore."
+          ]
+        },
+        {
+          id: "restare-carte",
+          parts: [
+            "Io non ", verb("b9-essere", "ESSERE", "ero"), " molto convinto, ma per non litigare ", verb("b9-concordare", "CONCORDARE", "ho concordato"),
+            " di restare in albergo a giocare a carte."
+          ]
+        },
+        {
+          id: "quarto-giorno",
+          parts: [
+            "Il quarto giorno ", verb("b10-nevicata", "ESSERCI", "c’è stata"), " una forte nevicata e ", verb("b10-nevicare", "NEVICARE", "nevicava"),
+            " sempre: le piste ", verb("b10-essere", "ESSERE", "erano"), " coperte di neve e non ", verb("b10-riuscire", "RIUSCIRE", "siamo riusciti"), " a sciare."
+          ]
+        },
+        {
+          id: "quinto-giorno",
+          parts: [
+            "Il quinto giorno, invece, ", verb("b11-nebbia", "ESSERCI", "c’era"), " la nebbia fitta. «Ma come ", verb("b11-fare", "FARE", "facciamo"),
+            " a sciare con questo tempo?» ", verb("b11-esclamare", "ESCLAMARE", "ha esclamato"), " Marco. Così ", verb("b11-passare", "PASSARE", "abbiamo passato"), " tutto il giorno in albergo."
+          ]
+        },
+        {
+          id: "sesto-giorno",
+          parts: [
+            "Il sesto giorno finalmente il tempo ", verb("b12-essere", "ESSERE", "era"), " splendido: «Andiamo subito a sciare!». «Un momento», ", verb("b12-dire", "DIRE", "ha detto"),
+            " Marco, «", verb("b12-dovere", "DOVERE", "dobbiamo"), " finire questo torneo di carte. Non ", verb("b12-potere", "POTERE", "possiamo"), " lasciarlo a metà»."
+          ]
+        },
+        {
+          id: "settimo-giorno",
+          parts: [
+            "Il settimo giorno ", verb("b13-essere-giorno", "ESSERE", "era"), " il giorno della partenza. «", verb("b13-essere-settimana", "ESSERE", "È stata"),
+            " una settimana intera in montagna, ", verb("b13-essere-fantastica", "ESSERE", "è stata"), " fantastica!» ", verb("b13-dire", "DIRE", "ha detto"), " Marco."
+          ]
+        },
+        {
+          id: "conclusione",
+          parts: [
+            "«Mi ", verb("b14-dispiacere", "DISPIACERE", "dispiace"), " non aver sciato tutti i giorni, ma almeno ", verb("b14-giocare", "GIOCARE", "abbiamo giocato"),
+            " a carte! Spero che la prossima volta ", verb("b14-riuscire", "RIUSCIRE", "riusciremo"), " a sciare di più», ", verb("b14-concludere", "CONCLUDERE", "ho concluso"), " io con un sorriso."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

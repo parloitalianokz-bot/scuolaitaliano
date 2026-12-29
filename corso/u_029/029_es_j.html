@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Completa le frasi scegliendo tra passato prossimo e imperfetto, Unità 29, Esercizio J.">
+  <title>Unità 29 — La settimana bianca · Esercizio J</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=7">
+  <style>
+    .teacher-answer-key { margin-bottom: 18px; padding: 14px 18px; border: 1px solid #e4d9a6; border-radius: 14px; background: #fffdf2; line-height: 1.55; }
+    .teacher-answer-key summary { color: var(--primary-dark); font-weight: 800; cursor: pointer; }
+    .teacher-answer-key li { margin: 7px 0; }
+  </style>
+</head>
+<body data-page-key="029_es_j">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 29 · Lessico e grammatica · A2</span>
+      <h1>La settimana bianca</h1>
+      <p class="hero-subtitle">Esercizio J · Passato prossimo e imperfetto (sintesi)</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">💡 Passato prossimo o imperfetto?</h2>
+      <div class="instruction-text">
+        <p>Completate le frasi scegliendo tra passato prossimo (azioni concluse, eventi puntuali, bilanci) e imperfetto (sfondi, abitudini, descrizioni, azioni in corso).</p>
+      </div>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiavi orientative (modello)</summary>
+      <ol>
+        <li>faceva · ha splenduto (oppure è splenduto)</li>
+        <li>eravamo · andavamo</li>
+        <li>ha nevicato (oppure è nevicato) · ha smesso</li>
+        <li>scendevo · sono caduto/a</li>
+        <li>ci alzavamo</li>
+        <li>è stata · era · era</li>
+        <li>ha iniziato · abbiamo deciso</li>
+        <li>ho visitato</li>
+        <li>camminavamo · abbiamo incontrato · era</li>
+        <li>raccontava · era · sciava</li>
+        <li>ero · ha insegnato · abbiamo passato</li>
+      </ol>
+    </details>
+
+    <section class="card" aria-label="Completa le frasi con il passato prossimo o l’imperfetto">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una frase:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle frasi"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle frasi">
+        <a class="exercise-link" href="029_es_i.html">← Esercizio I</a>
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="029_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    ParloInlineFillExercise.init({
+      unitNumber: 29,
+      exercisePath: "029_es_j",
+      itemsLabel: "Frase",
+      sentences: [
+        {
+          id: "la-settimana-bianca-j-01",
+          parts: [
+            "Due giorni fa ", { id: "j01-fare", input: true, placeholder: "(FARE)", correct: "faceva" },
+            " freddo, ma ieri il sole ", { id: "j01-splendere", input: true, placeholder: "(SPLENDERE)", correct: ["ha splenduto", "è splenduto"] },
+            " già dalla mattina."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-02",
+          parts: [
+            "Quando ", { id: "j02-essere", input: true, placeholder: "(NOI · ESSERE)", correct: "eravamo" },
+            " bambini, ", { id: "j02-andare", input: true, placeholder: "(ANDARE)", correct: "andavamo" },
+            " spesso a sciare in montagna."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-03",
+          parts: [
+            "Ieri ", { id: "j03-nevicare", input: true, placeholder: "(NEVICARE)", correct: ["ha nevicato", "è nevicato"] },
+            " tutto il giorno, ma poi ", { id: "j03-smettere", input: true, placeholder: "(SMETTERE)", correct: "ha smesso" },
+            " di sera."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-04",
+          parts: [
+            "Mentre ", { id: "j04-scendere", input: true, placeholder: "(IO · SCENDERE)", correct: "scendevo" },
+            " la pista nera, ho perso l’equilibrio e ", { id: "j04-cadere", input: true, placeholder: "(CADERE)", correct: ["sono caduto", "sono caduta"] },
+            "."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-05",
+          parts: [
+            "Durante la settimana bianca, tutte le mattine ", { id: "j05-alzarsi", input: true, placeholder: "(NOI · ALZARSI)", correct: "ci alzavamo" },
+            " presto per andare sulle piste."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-06",
+          parts: [
+            "Ieri ", { id: "j06-essere-1", input: true, placeholder: "(ESSERE)", correct: "è stata" },
+            " una giornata perfetta per sciare: la neve ", { id: "j06-essere-2", input: true, placeholder: "(ESSERE)", correct: "era" },
+            " fresca e il cielo ", { id: "j06-essere-3", input: true, placeholder: "(ESSERE)", correct: "era" },
+            " sereno."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-07",
+          parts: [
+            "Quando ", { id: "j07-iniziare", input: true, placeholder: "(INIZIARE)", correct: "ha iniziato" },
+            " a nevicare, ", { id: "j07-decidere", input: true, placeholder: "(NOI · DECIDERE)", correct: "abbiamo deciso" },
+            " di rinunciare alla gita."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-08",
+          parts: [
+            "L’anno scorso, durante la settimana bianca, ", { id: "j08-visitare", input: true, placeholder: "(IO · VISITARE)", correct: "ho visitato" },
+            " molte località diverse."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-09",
+          parts: [
+            "Ieri sera, mentre io e mia moglie ", { id: "j09-camminare", input: true, placeholder: "(CAMMINARE)", correct: "camminavamo" },
+            " sotto la neve, ", { id: "j09-incontrare", input: true, placeholder: "(INCONTRARE)", correct: "abbiamo incontrato" },
+            " un amico che ", { id: "j09-essere", input: true, placeholder: "(ESSERE)", correct: "era" },
+            " felice di vederci."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-10",
+          parts: [
+            "Mio nonno ", { id: "j10-raccontare", input: true, placeholder: "(RACCONTARE)", correct: "raccontava" },
+            " sempre che, quando ", { id: "j10-essere", input: true, placeholder: "(ESSERE)", correct: "era" },
+            " giovane, ", { id: "j10-sciare", input: true, placeholder: "(SCIARE)", correct: "sciava" },
+            " molto meglio di me."
+          ]
+        },
+        {
+          id: "la-settimana-bianca-j-11",
+          parts: [
+            "Quando ", { id: "j11-essere", input: true, placeholder: "(ESSERE)", correct: "ero" },
+            " bambino, mio padre mi ", { id: "j11-insegnare", input: true, placeholder: "(INSEGNARE)", correct: "ha insegnato" },
+            " a sciare e ", { id: "j11-passare", input: true, placeholder: "(NOI · PASSARE)", correct: "abbiamo passato" },
+            " molte giornate in montagna insieme."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

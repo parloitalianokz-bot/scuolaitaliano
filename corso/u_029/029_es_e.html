@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Attività interattive sul tempo atmosferico al presente e all’imperfetto, Unità 29, Esercizio E.">
+  <title>Unità 29 — La settimana bianca · Esercizio E</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/embedded-activities.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=7">
+</head>
+<body data-page-key="029_es_e" data-next-href="029_es_f.html" data-next-label="Vai all’esercizio F →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 29 · Lessico e grammatica · A2</span>
+      <h1>La settimana bianca</h1>
+      <p class="hero-subtitle">Esercizio E · Che tempo fa?</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">🌦️ Che tempo fa?</h2>
+      <div class="instruction-text">
+        <p>Svolgete le due attività interattive in sequenza. Usate il menu per passare da una scheda all’altra: prima ripassate il meteo al presente, poi ricomponete le frasi all’imperfetto.</p>
+      </div>
+    </section>
+
+    <section class="activities-card" aria-label="Attività interattive sul tempo atmosferico">
+      <nav class="activity-tabs" role="tablist" aria-label="Schede dell’esercizio E">
+        <button class="activity-tab" id="tab-quiz" type="button" role="tab" aria-selected="true" aria-controls="panel-quiz" tabindex="0">Scheda 1 · Quiz</button>
+        <button class="activity-tab" id="tab-anagram" type="button" role="tab" aria-selected="false" aria-controls="panel-anagram" tabindex="-1">Scheda 2 · Anagramma</button>
+      </nav>
+
+      <article class="activity-card" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+        <h2 class="activity-title">Che tempo fa? (Quiz)</h2>
+        <p>Osservate ogni immagine e scegliete l’espressione meteorologica corretta (nevicare, esserci il temporale, esserci il sole, fare caldo…).</p>
+        <iframe
+          src="https://wordwall.net/embed/4a2e58c85082402f9d6a45a5d6f5c973?themeId=1&amp;templateId=5&amp;fontStackId=0"
+          title="Il tempo — quiz sulle espressioni meteorologiche"
+          width="500"
+          height="380"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+        <p><strong>Dopo il quiz, a voce:</strong> ripetete ad alta voce le espressioni che avete trovato e aggiungete una breve frase (per esempio: «Oggi c’è il sole e fa caldo»).</p>
+      </article>
+
+      <article class="activity-card" id="panel-anagram" role="tabpanel" aria-labelledby="tab-anagram" hidden>
+        <h2 class="activity-title">Che tempo faceva? (Anagramma)</h2>
+        <p>Rimettete in ordine le lettere per formare la descrizione del tempo atmosferico all’imperfetto (c’era il sole, pioveva, nevicava, faceva freddo…).</p>
+        <iframe
+          src="https://wordwall.net/embed/2eee138a25e54e7293b50c7fff6a6a02?themeId=1&amp;templateId=38&amp;fontStackId=0"
+          title="Che tempo faceva? — anagramma all’imperfetto"
+          width="500"
+          height="380"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+        <p><strong>Nota per la coppia:</strong> una volta risolta la scheda, uno studente chiede «Che tempo faceva?» e l’altro risponde con la frase completa. Poi scambiate i ruoli.</p>
+      </article>
+
+      <nav class="activity-navigation" aria-label="Navigazione delle schede e degli esercizi">
+        <a class="exercise-link" href="029_es_d.html">← Esercizio D</a>
+        <button id="previous-activity" type="button" disabled>← Scheda precedente</button>
+        <span id="activity-counter" class="activity-counter" aria-live="polite">Scheda 1 di 2</span>
+        <button id="next-activity" type="button">Scheda successiva →</button>
+        <a class="exercise-link next-exercise" href="029_es_f.html">Vai all’esercizio F →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+      const previousButton = document.getElementById('previous-activity');
+      const nextButton = document.getElementById('next-activity');
+      const counter = document.getElementById('activity-counter');
+      let activeIndex = 0;
+
+      function showActivity(index, moveFocus = false) {
+        activeIndex = (index + tabs.length) % tabs.length;
+        tabs.forEach((tab, i) => {
+          const isActive = i === activeIndex;
+          tab.setAttribute('aria-selected', String(isActive));
+          tab.tabIndex = isActive ? 0 : -1;
+          panels[i].hidden = !isActive;
+        });
+        previousButton.disabled = activeIndex === 0;
+        nextButton.disabled = activeIndex === tabs.length - 1;
+        counter.textContent = `Scheda ${activeIndex + 1} di ${tabs.length}`;
+        if (moveFocus) tabs[activeIndex].focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showActivity(index));
+        tab.addEventListener('keydown', event => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'Home' || event.key === 'End') {
+            event.preventDefault();
+            if (event.key === 'Home') showActivity(0, true);
+            else if (event.key === 'End') showActivity(tabs.length - 1, true);
+            else showActivity(index + (event.key === 'ArrowRight' ? 1 : -1), true);
+          }
+        });
+      });
+
+      previousButton.addEventListener('click', () => showActivity(activeIndex - 1));
+      nextButton.addEventListener('click', () => showActivity(activeIndex + 1));
+    })();
+  </script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="029_unit-nav.js?v=1"></script>
+</body>
+</html>
