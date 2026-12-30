@@ -118,6 +118,10 @@
     const activityMode = ["distance", "individual"].includes(session.activityMode) ? session.activityMode : "online";
     const isTeacherView = Boolean(session.isTeacher);
     const isPersonalPractice = !isTeacherView && activityMode !== "online";
+    const selfCorrection = Boolean(config.selfCorrection);
+    const responseBox = config.responseBox ? (config.responseBox === true ? {} : config.responseBox) : null;
+    const COMMENT_FIELD_ID = "__reflection_comment__";
+    const revealSolutions = selfCorrection && activityMode === "distance";
     const safeGroup = session.safeGroup || "sconosciuto";
     const groupName = session.group || "";
     const myIdentityName = isTeacherView ? "Insegnante" : String(session.name || "").trim();
@@ -259,7 +263,11 @@
 
       setCardFeedback(cardIndex, "saving", "⏳ Salvataggio...");
       try {
-        await sync.write(`inputs/${fieldId}`, value, slotId);
+                if (fieldId === COMMENT_FIELD_ID) {
+          await sync.write("comments", value, slotId);
+        } else {
+          await sync.write(`inputs/${fieldId}`, value, slotId);
+        }
         await sync.write("checked", false, slotId);
         dirtyFields.delete(fieldKey);
         setCardFeedback(cardIndex, "saved", "✓ Salvato", 2000);
@@ -282,7 +290,7 @@
         async function flushCardSaves(cardIndex) {
       const sentence = sentences[cardIndex];
       const pendingSaves = [];
-      sentence.parts.forEach(part => {
+            sentence.parts.forEach(part => {
                 if (!isFieldPart(part)) return;
         const fieldKey = `${cardIndex}_${part.id}`;
         if (saveTimers.has(fieldKey)) {
@@ -294,6 +302,14 @@
           pendingSaves.push(persistField(cardIndex, part.id, val));
         }
       });
+      const commentKey = `${cardIndex}_${COMMENT_FIELD_ID}`;
+      if (responseBox && saveTimers.has(commentKey)) {
+        clearTimeout(saveTimers.get(commentKey));
+        saveTimers.delete(commentKey);
+      }
+      if (responseBox && dirtyFields.has(commentKey)) {
+        pendingSaves.push(persistField(cardIndex, COMMENT_FIELD_ID, cardUI[cardIndex]?.commentInput?.value || ""));
+      }
       await Promise.all(pendingSaves);
     }
 
@@ -306,7 +322,8 @@
       const entry = {
         author: authorName,
         timestamp: Date.now(),
-        inputs: values,
+                inputs: values,
+        comment: responseBox ? String(cardUI[cardIndex]?.commentInput?.value || "").trim() : "",
         renderedText: buildRenderedText(sentence, values)
       };
 
@@ -316,8 +333,11 @@
     questionsContainer.replaceChildren();
     if (exerciseProgress) exerciseProgress.replaceChildren();
 
-    sentences.forEach((sentence, cardIndex) => {
-      const box = document.createElement("div");
+        sentences.forEach((sentence, cardIndex) => {
+       const itemResponseBox = sentence.responseBox
+         ? { ...responseBox, ...sentence.responseBox }
+         : responseBox;
+       const box = document.createElement("div");
       box.className = "section-box";
       box.hidden = cardIndex !== activeCard;
 
@@ -453,6 +473,11 @@
             lastFocusedInput = input;
           });
           input.addEventListener(part.select ? "change" : "input", () => {
+            if (selfCorrection) {
+              input.classList.remove("is-correct", "is-incorrect");
+              mark.classList.remove("has-solution");
+              mark.textContent = "";
+            }
             scheduleFieldSave(cardIndex, part.id, input.value);
           });
           input.addEventListener("blur", () => {
@@ -493,7 +518,7 @@
       const checkBtn = document.createElement("button");
       checkBtn.type = "button";
             checkBtn.className = "btn-check";
-      checkBtn.textContent = isPersonalPractice ? "✓ Invia le tue risposte" : "✓ Controlla le risposte";
+      checkBtn.textContent = selfCorrection ? "✓ Verifica le risposte" : (isPersonalPractice ? "✓ Invia le tue risposte" : "✓ Controlla le risposte");
       checkBtn.disabled = true;
 
       const syncFeedback = document.createElement("span");
@@ -506,20 +531,78 @@
       checkBtn.addEventListener("click", async () => {
         const slotId = slots[cardIndex].id;
         if (!safeCanWrite(slotId)) return;
-        const submittedValues = getFieldValues(cardIndex);
+                const submittedValues = getFieldValues(cardIndex);
+        let correctionMessage = "";
+        if (selfCorrection) {
+          const fields = sentences[cardIndex].parts.filter(isFieldPart);
+          const incomplete = fields.some(part => !String(submittedValues[part.id] || "").trim());
+          if (incomplete) {
+            setCardFeedback(cardIndex, "error", "Completa tutti gli spazi prima di chiedere la verifica.");
+            return;
+          }
+          let correctCount = 0;
+          fields.forEach(part => {
+            const entry = cardUI[cardIndex].inputsById[part.id];
+            const isCorrect = isFieldCorrect(submittedValues[part.id], part.correct);
+            if (isCorrect) correctCount += 1;
+            entry.input.classList.toggle("is-correct", isCorrect);
+            entry.input.classList.toggle("is-incorrect", !isCorrect);
+            entry.mark.textContent = revealSolutions ? `Soluzione: ${Array.isArray(part.correct) ? part.correct[0] : part.correct}` : "";
+            entry.mark.classList.toggle("has-solution", revealSolutions);
+          });
+          correctionMessage = `Corrette ${correctCount} risposte su ${fields.length}.`;
+        }
         try {
           await flushCardSaves(cardIndex);
           await sync.write("checked", true, slotId);
           await appendContribution(cardIndex, myIdentityName || "Studente", submittedValues);
-          setCardFeedback(cardIndex, "saved", isPersonalPractice
-            ? "✓ Risposte salvate"
-            : "✓ Contributo registrato", 2500);
+          setCardFeedback(cardIndex, "saved", selfCorrection
+            ? `✓ ${correctionMessage} ${isPersonalPractice ? "Risposte salvate." : "Contributo registrato."}`
+            : (isPersonalPractice ? "✓ Risposte salvate" : "✓ Contributo registrato"), 4000);
         } catch (error) {
           setCardFeedback(cardIndex, "error", `⚠️ Errore di invio: ${error?.message || "riprova"}`);
         }
       });
 
-      worksheetCard.append(worksheetHeader, accentToolbar, sentenceBox);
+            const illustration = sentence.image ? document.createElement("img") : null;
+      if (illustration) {
+        illustration.className = "inline-fill-illustration";
+        illustration.src = sentence.image;
+        illustration.alt = sentence.imageAlt || `Immagine per ${itemLabel.toLowerCase()} ${cardIndex + 1}`;
+        illustration.loading = "lazy";
+        illustration.addEventListener("error", () => { illustration.hidden = true; }, { once: true });
+      }
+
+      worksheetCard.append(worksheetHeader);
+      if (illustration) worksheetCard.appendChild(illustration);
+            worksheetCard.append(accentToolbar, sentenceBox);
+
+      let commentInput = null;
+            if (itemResponseBox) {
+         const reflectionBox = document.createElement("div");
+        reflectionBox.className = "reflection-box";
+        commentInput = document.createElement("textarea");
+        commentInput.rows = 4;
+                 commentInput.setAttribute("aria-label", itemResponseBox.label || "Commento sulle differenze rispetto al racconto");
+         commentInput.placeholder = itemResponseBox.placeholder || "Scrivi qui la tua osservazione…";
+        commentInput.disabled = true;
+        const commentLabel = document.createElement("label");
+        commentLabel.htmlFor = `reflection-${cardIndex}`;
+        commentInput.id = `reflection-${cardIndex}`;
+                 commentLabel.appendChild(document.createTextNode(itemResponseBox.label || "Commento sulle differenze rispetto al racconto"));
+         if (itemResponseBox.prompt || itemResponseBox.russianPrompt) {
+           const prompt = document.createElement("span");
+           prompt.textContent = [itemResponseBox.prompt, itemResponseBox.russianPrompt].filter(Boolean).join(" ");
+          commentLabel.appendChild(prompt);
+        }
+        commentInput.addEventListener("input", () => {
+          scheduleFieldSave(cardIndex, COMMENT_FIELD_ID, commentInput.value);
+        });
+        commentInput.addEventListener("blur", () => flushCardSaves(cardIndex));
+        reflectionBox.append(commentLabel, commentInput);
+        worksheetCard.appendChild(reflectionBox);
+      }
+
       if (hintsDetails) worksheetCard.appendChild(hintsDetails);
       worksheetCard.append(actionsRow);
 
@@ -546,8 +629,9 @@
         worksheetCard,
         turnHintTag,
                 accentButtons,
-        inputsById,
+                inputsById,
         inputList,
+        commentInput,
         checkBtn,
         syncFeedback,
         historyList
@@ -616,7 +700,13 @@
           }
         });
 
-        card.append(meta, body);
+                card.append(meta, body);
+        if (responseBox && String(item.comment || "").trim()) {
+          const comment = document.createElement("p");
+          comment.className = "history-sentence";
+          comment.textContent = `Osservazione: ${item.comment}`;
+          card.appendChild(comment);
+        }
         ui.historyList.appendChild(card);
       });
     }
@@ -673,9 +763,10 @@
       ui.turnPill.classList.toggle("is-me", canEdit);
 
       ui.worksheetCard.classList.toggle("active-turn", canEdit);
-      ui.turnHintTag.textContent = canEdit
-        ? "È il tuo turno — completa gli spazi nella frase"
+            ui.turnHintTag.textContent = canEdit
+        ? (ui.commentInput ? "È il tuo turno — completa la scheda e scrivi la tua scelta" : "È il tuo turno — completa gli spazi nella frase")
         : assignee
+
           ? `In turno: ${formatAssigneeLabel(assignee, onlineSet)}`
           : "In attesa di assegnazione";
 
@@ -685,7 +776,7 @@
 
       const remoteInputs = safeRead("inputs", slotId) || {};
 
-      sentence.parts.forEach(part => {
+            sentence.parts.forEach(part => {
                 if (!isFieldPart(part)) return;
         const entry = ui.inputsById[part.id];
         const fieldKey = `${cardIndex}_${part.id}`;
@@ -695,8 +786,16 @@
           entry.input.value = remoteVal;
         }
       });
+      if (ui.commentInput) {
+        const commentKey = `${cardIndex}_${COMMENT_FIELD_ID}`;
+        const remoteComment = String(safeRead("comments", slotId) || "");
+        ui.commentInput.disabled = !canEdit;
+        if (!dirtyFields.has(commentKey) && document.activeElement !== ui.commentInput && ui.commentInput.value !== remoteComment) {
+          ui.commentInput.value = remoteComment;
+        }
+      }
 
-            ui.checkBtn.disabled = !canEdit;
+              ui.checkBtn.disabled = !canEdit;
       renderHistory(cardIndex);
     }
 
