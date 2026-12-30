@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 52, Sessione 2: passato prossimo, trapassato prossimo e condizionale composto.">
+  <title>Unità 52 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_052/fondo.css">
+  <link rel="stylesheet" href="../motori/cloze.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    #session-section-0 .session-cloze-item { padding: 18px 20px; border: 1px solid #dce7dc; border-left: 4px solid #6e9a73; border-radius: 16px; background: linear-gradient(135deg, #fff 0%, #f5faf4 100%); box-shadow: 0 5px 16px rgba(43,69,46,.07); }
+    #session-section-0 .session-cloze-number { color: var(--green); }
+    #session-section-0 .session-cloze-input { width: min(210px, 100%); min-height: 46px; padding: 9px 14px; border: 1px solid #b7cbb9; border-radius: 13px; background: linear-gradient(180deg, #fff 0%, #f8fbf8 100%); color: #28342c; font: inherit; font-weight: 600; box-shadow: 0 2px 5px rgba(43,69,46,.06), inset 0 1px 2px rgba(43,69,46,.03); transition: border-color .18s, box-shadow .18s, background .18s, transform .18s; }
+    #session-section-0 .session-cloze-input::placeholder { color: #718273; font-size: .9em; font-weight: 600; opacity: 1; }
+    #session-section-0 .session-cloze-input:hover:not(:disabled) { border-color: #779b7b; box-shadow: 0 3px 9px rgba(43,69,46,.1); }
+    #session-section-0 .session-cloze-input:focus { border-color: #4f8058; outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(79,128,88,.15), 0 3px 9px rgba(43,69,46,.08); }
+    #session-section-0 .session-cloze-input.is-correct { border-color: #398555; background: #f0faf2; }
+    #session-section-0 .session-cloze-input.is-incorrect { border-color: #c8794b; background: #fff8f3; }
+    #session-section-2 .session-word-order-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 58px; margin: 14px 0; padding: 12px; border: 1px dashed #aebfac; border-radius: 13px; background: #f8faf5; }
+    #session-section-2 .session-word-order-answer.is-correct { border-color: #398555; background: #f0faf2; }
+    #session-section-2 .session-word-order-answer.is-incorrect { border-color: #c8794b; background: #fff8f3; }
+    #session-section-2 .session-word-order-label { margin: 12px 0 6px; color: #536658; font-weight: 700; }
+    #session-section-2 .session-word-order-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; border: 1px solid #e2e8dd; border-radius: 13px; background: #fffefa; }
+    #session-section-2 button.session-word-order-token { min-height: 40px; padding: 7px 13px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: #35483a; font: inherit; font-weight: 650; box-shadow: 0 2px 5px rgba(43,69,46,.06); transition: transform .16s, border-color .16s, background .16s, box-shadow .16s; }
+    #session-section-2 button.session-word-order-token:hover:not(:disabled) { transform: translateY(-1px); border-color: #8eaa91; background: #f3f8f1; box-shadow: 0 4px 9px rgba(43,69,46,.1); }
+    #session-section-2 button.session-word-order-token.in-answer { border-color: #9bb59e; background: #edf4ed; color: #284c33; }
+    #session-section-2 .session-word-order-controls { display: flex; justify-content: flex-end; margin-top: 12px; }
+    #session-section-2 .session-word-order-controls button { background: var(--green); }
+    #session-section-1 textarea { min-height: 3.4em; }
+    #session-section-3 textarea { min-height: 200px; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } }
+  </style>
+</head>
+<body class="u052-sessione-2">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u052_s2",
+    "title": "Unità 52 · Sessione 2 · Passato prossimo, trapassato prossimo e condizionale composto",
+    "eyebrow": "🏠 Compiti a casa · Unità 52 · Sessione 2",
+    "instructions": "Una serata saltata · Sequenze temporali nel passato, correzione degli errori e produzione scritta.",
+    "sections": [
+      {
+        "id": "serata_saltata_cloze",
+        "type": "cloze",
+        "autoCorrection": "color",
+        "title": "1. Cloze grammaticale · Una serata saltata",
+        "instructions": "Completate ogni spazio con il verbo tra parentesi al passato prossimo, al trapassato prossimo o al condizionale composto, seguendo i segnali temporali. Ogni spazio si completa separatamente. Per le forme che cambiano secondo il genere, sono accettate entrambe le varianti.",
+        "items": [
+          {"id":"cloze_chiamare_andare","prompt":"Ieri mattina Elena mi ___ (chiamare) per sapere perché non ___ (andare) al suo compleanno la sera prima.","gaps":[{"answer":"ha chiamato","placeholder":"chiamare","maxLength":30},{"answer":"ero andato","answers":["ero andato","ero andata"],"placeholder":"andare","maxLength":30}]},
+          {"id":"cloze_raccontare_divertirsi","prompt":"Lei mi ___ (raccontare) che tutti ___ (divertirsi) moltissimo fino a tardi.","gaps":[{"answer":"ha raccontato","placeholder":"raccontare","maxLength":30},{"answer":"si erano divertiti","answers":["si erano divertiti","si erano divertite"],"placeholder":"divertirsi","maxLength":35}]},
+          {"id":"cloze_apprezzare_conoscere","prompt":"Secondo lei, anche io ___ (apprezzare) la musica dal vivo e ___ (conoscere) un sacco di gente simpatica.","gaps":[{"answer":"avrei apprezzato","placeholder":"apprezzare","maxLength":35},{"answer":"avrei conosciuto","placeholder":"conoscere","maxLength":35}]},
+          {"id":"cloze_uscire_litigare","prompt":"In realtà io non ___ (uscire) perché due ore prima ___ (litigare) con il mio capo in ufficio.","gaps":[{"answer":"sono uscito","answers":["sono uscito","sono uscita"],"placeholder":"uscire","maxLength":30},{"answer":"avevo litigato","placeholder":"litigare","maxLength":35}]},
+          {"id":"cloze_rimanere_annoiare","prompt":"Se fossi andato/a alla festa, ___ (rimanere) in silenzio tutto il tempo e mi ___ (annoiarsi) ancora di più.","gaps":[{"answer":"sarei rimasto","answers":["sarei rimasto","sarei rimasta"],"placeholder":"rimanere","maxLength":35},{"answer":"mi sarei annoiato","answers":["mi sarei annoiato","mi sarei annoiata"],"placeholder":"annoiarsi","maxLength":40}]},
+          {"id":"cloze_preferire","prompt":"Così, invece della festa, ___ (preferire) restare a casa sul divano.","answer":"ho preferito","maxLength":35}
+        ]
+      },
+      {
+        "id": "correzione_tempi_passati",
+        "autoCorrection": "exact",
+        "ignorePunctuation": true,
+        "title": "2. Correzione dell’errore · Ausiliari, accordi e tempi",
+        "instructions": "Ogni frase contiene un errore verbale o di accordo. Individuatelo e riscrivete tutta la frase corretta. Le forme con genere variabile possono essere adattate al soggetto o al destinatario.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"errore_lavoro","prompt":"Ieri sera sarei venuto volentieri, ma ho dovuto finire un lavoro che ho iniziato lunedì.","answer":"Ieri sera sarei venuto volentieri, ma ho dovuto finire un lavoro che avevo iniziato lunedì.","placeholder":"Riscrivete la frase corretta…"},
+          {"id":"errore_mostra","prompt":"Laura mi ha detto che la mostra era chiusa, ma il giorno prima sarebbe andata a visitarla.","answer":"Laura mi ha detto che la mostra era chiusa, ma il giorno prima era andata a visitarla.","placeholder":"Riscrivete la frase corretta…"},
+          {"id":"errore_concerto","prompt":"Purtroppo non abbiamo trovato biglietti, altrimenti saremmo andato al concerto.","answer":"Purtroppo non abbiamo trovato biglietti, altrimenti saremmo andati al concerto.","answers":["Purtroppo non abbiamo trovato biglietti, altrimenti saremmo andati al concerto.","Purtroppo non abbiamo trovato biglietti, altrimenti saremmo andate al concerto."],"placeholder":"Riscrivete la frase corretta…"},
+          {"id":"errore_cadere","prompt":"Sono sicuro che con quel freddo ti saresti preso una bronchite e avresti caduto sul ghiaccio.","answer":"Sono sicuro che con quel freddo ti saresti preso una bronchite e saresti caduto sul ghiaccio.","answers":["Sono sicuro che con quel freddo ti saresti preso una bronchite e saresti caduto sul ghiaccio.","Sono sicura che con quel freddo ti saresti presa una bronchite e saresti caduta sul ghiaccio."],"placeholder":"Riscrivete la frase corretta…"},
+          {"id":"errore_dimenticarsi","prompt":"Marco si ha dimenticato di chiudere la finestra prima del temporale.","answer":"Marco si è dimenticato di chiudere la finestra prima del temporale.","placeholder":"Riscrivete la frase corretta…"},
+          {"id":"errore_arrivare","prompt":"Pensavo che voi avreste arrivato prima di cena.","answer":"Pensavo che voi sareste arrivati prima di cena.","answers":["Pensavo che voi sareste arrivati prima di cena.","Pensavo che voi sareste arrivate prima di cena."],"placeholder":"Riscrivete la frase corretta…"},
+          {"id":"errore_statua","prompt":"La statua che il professore aveva comprati il giorno prima si è rotta in mille pezzi.","answer":"La statua che il professore aveva comprato il giorno prima si è rotta in mille pezzi.","placeholder":"Riscrivete la frase corretta…"},
+          {"id":"errore_aspettare","prompt":"Non so perché ieri non ci hai chiamato: saremmo venuto ad aspettarti almeno un’ora.","answer":"Non so perché ieri non ci hai chiamato: saremmo venuti ad aspettarti almeno un’ora.","answers":["Non so perché ieri non ci hai chiamato: saremmo venuti ad aspettarti almeno un’ora.","Non so perché ieri non ci hai chiamato: saremmo venute ad aspettarti almeno un’ora."],"placeholder":"Riscrivete la frase corretta…"}
+        ]
+      },
+      {
+        "id": "riordino_sequenze_passate",
+        "type": "word_order",
+        "title": "3. Riordino di frasi — Sequenze temporali nel passato",
+        "instructions": "Riordinate i blocchi per ottenere frasi sintatticamente corrette e logiche.",
+        "items": [
+          {"id":"riordino_riunione","prompt":"Componi la frase.","words":["la sera prima.","non era venuto","perché","alla riunione","gli ha chiesto","Giulia"],"correctOrder":[5,4,2,1,3,0]},
+          {"id":"riordino_cinema","prompt":"Componi la frase.","words":["avrebbe dormito","tutto il tempo.","era sicuro","al cinema","che","Marco"],"correctOrder":[5,2,4,3,0,1]},
+          {"id":"riordino_treno","prompt":"Componi la frase.","words":["Avremmo dovuto","correre","per arrivare","prima","della partenza","del treno."],"correctOrder":[0,1,2,3,4,5]},
+          {"id":"riordino_pioggia","prompt":"Componi la frase.","words":["ti prenderai","senza ombrello,","di sicuro.","Se esci"],"correctOrder":[3,1,0,2]},
+          {"id":"riordino_statua","prompt":"Componi la frase.","words":["La statua","che","aveva comprato","il professore","è distrutta.","adesso"],"correctOrder":[0,1,3,2,5,4]},
+          {"id":"riordino_libro","prompt":"Componi la frase.","words":["Avrebbe voluto","ma","il negozio","era già chiuso.","comprare il libro,"],"correctOrder":[0,4,1,2,3]}
+        ]
+      },
+      {
+        "id": "diario_piano_saltato",
+        "title": "4. Produzione scritta · Pagina di diario: un piano saltato",
+        "instructions": "Scrivete una breve pagina di diario su un evento recente a cui non avete partecipato (una cena, una gita, un corso). Spiegate che cosa era successo prima usando il trapassato prossimo; raccontate la decisione presa usando il passato prossimo; immaginate che cosa sarebbe successo se invece aveste partecipato, usando il condizionale composto.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1",
+        "aiConsegna": "Scrivi una breve pagina di diario su un evento recente a cui non hai partecipato (per esempio una cena, una gita o un corso). Spiega che cosa era successo prima usando il trapassato prossimo, racconta la decisione presa usando il passato prossimo e immagina che cosa sarebbe successo se invece avessi partecipato usando il condizionale composto.",
+        "aiInstructions": "Sei un insegnante esperto di italiano L2 per studenti russofoni di livello B1. Valuta una breve pagina di diario su un evento recente a cui lo studente non ha partecipato. Criteri: aderenza alla consegna e chiarezza della vicenda (25%: evento, motivo e decisione); uso del trapassato prossimo per ciò che era accaduto prima (20%); uso del passato prossimo per la decisione e gli eventi principali (20%); uso del condizionale composto per immaginare che cosa sarebbe successo partecipando (20%); coesione, lessico, grammatica e ortografia (15%). Accetta situazioni e formulazioni personali coerenti; non pretendere un modello identico. Rispondi in russo con un feedback breve e specifico, segnala solo errori realmente presenti e correggili senza riscrivere l’intero testo. Se il testo soddisfa tutti i punti ed è corretto e comprensibile, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"diario","prompt":"Scrivi qui la tua pagina di diario.","placeholder":"Prima era successo che… Poi ho deciso… Se avessi partecipato, …"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

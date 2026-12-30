@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 52, Sessione 5: preposizioni, connettivi di contrasto e bivi storici.">
+  <title>Unità 52 · Sessione 5</title>
+  <link rel="stylesheet" href="../../u_052/fondo.css">
+  <link rel="stylesheet" href="../motori/categorize.css">
+  <link rel="stylesheet" href="../motori/cloze.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    #session-section-0 .session-cloze-item { padding: 18px 20px; border: 1px solid #dce7dc; border-left: 4px solid #6e9a73; border-radius: 16px; background: linear-gradient(135deg,#fff 0%,#f5faf4 100%); box-shadow: 0 5px 16px rgba(43,69,46,.07); }
+    #session-section-0 .session-cloze-input { width: min(150px, 100%); min-height: 44px; padding: 8px 12px; border: 1px solid #b7cbb9; border-radius: 12px; background: #fff; color: #28342c; font: inherit; font-weight: 600; }
+    #session-section-0 .session-cloze-input:focus { border-color: #4f8058; outline: none; box-shadow: 0 0 0 4px rgba(79,128,88,.15); }
+    #session-section-1 .session-cloze-item { padding: 18px 20px; border-color: #dce7dc; border-left: 4px solid #6e9a73; background: linear-gradient(135deg,#fff 0%,#f5faf4 100%); box-shadow: 0 5px 16px rgba(43,69,46,.07); }
+    #session-section-1 .session-cloze-input { width: auto; max-width: 100%; min-height: 42px; margin: 2px 6px; padding: 7px 34px 7px 12px; border: 1px solid #b7cbb9; border-radius: 11px; background: #fff; color: #28342c; font: inherit; font-weight: 700; cursor: pointer; vertical-align: middle; }
+    #session-section-1 .session-cloze-input:focus { border-color: #4f8058; outline: none; box-shadow: 0 0 0 4px rgba(79,128,88,.15); }
+    #session-section-2 .session-categorize-column { min-width: 0; }
+    #session-section-3 textarea { min-height: 190px; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } }
+  </style>
+</head>
+<body class="u052-sessione-5">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u052_s5",
+    "title": "Unità 52 · Sessione 5 · Preposizioni, connettivi di contrasto e bivi storici",
+    "eyebrow": "🏠 Compiti a casa · Unità 52 · Sessione 5",
+    "instructions": "Preposizioni, connettivi di contrasto e conseguenza, bivi al condizionale composto e cronaca ironica.",
+    "sections": [
+      {
+        "id": "preposizioni_cloze",
+        "type": "cloze",
+        "autoCorrection": "color",
+        "title": "1. Completamento · Preposizioni semplici e articolate",
+        "instructions": "Inserite le preposizioni corrette, usando la forma articolata dove serve. Ogni frase contiene più spazi da completare.",
+        "items": [
+          {"id":"prep_treno","prompt":"Il treno ___ Venezia parte ___ quarto binario ___ cinque minuti.","gaps":[{"answer":"per","placeholder":"preposizione","maxLength":12},{"answer":"dal","placeholder":"preposizione","maxLength":12},{"answers":["tra","fra"],"placeholder":"tra / fra","maxLength":12}]},
+          {"id":"prep_bicicletta","prompt":"Mia sorella è caduta ___ bicicletta, ma fortunatamente non è andata ___ ospedale.","gaps":[{"answers":["dalla","in"],"placeholder":"preposizione","maxLength":14},{"answers":["in","all’","all'"],"placeholder":"preposizione","maxLength":14}]},
+          {"id":"prep_tre_mesi","prompt":"Non ci vediamo ___ tre mesi: passate ___ me questo weekend!","gaps":[{"answer":"da","placeholder":"preposizione","maxLength":12},{"answer":"da","placeholder":"preposizione","maxLength":12}]},
+          {"id":"prep_punta","prompt":"___ ora ___ punta la metropolitana è sempre piena ___ gente.","gaps":[{"answers":["nell’","nell'"],"placeholder":"preposizione articolata","maxLength":14},{"answer":"di","placeholder":"preposizione","maxLength":12},{"answer":"di","placeholder":"preposizione","maxLength":12}]},
+          {"id":"prep_collega","prompt":"La mia collega ___ inglese abita vicino ___ stazione, lontano ___ centro.","gaps":[{"answer":"di","placeholder":"preposizione","maxLength":12},{"answer":"alla","placeholder":"preposizione articolata","maxLength":14},{"answer":"dal","placeholder":"preposizione articolata","maxLength":14}]},
+          {"id":"prep_cassetto","prompt":"Ho trovato le chiavi ___ primo cassetto ___ cucina, accanto ___ occhiali da sole.","gaps":[{"answer":"nel","placeholder":"preposizione articolata","maxLength":14},{"answer":"della","placeholder":"preposizione articolata","maxLength":14},{"answer":"agli","placeholder":"preposizione articolata","maxLength":14}]},
+          {"id":"prep_ombrello","prompt":"Ieri sono uscito ___ casa ___ ombrello e ho preso un temporale.","gaps":[{"answer":"di","placeholder":"preposizione","maxLength":12},{"answer":"senza","placeholder":"preposizione","maxLength":12}]},
+          {"id":"prep_ascensore","prompt":"Non voglio parlare ___ lavoro ___ ascensore: passiamo ___ mio ufficio.","gaps":[{"answer":"di","placeholder":"preposizione","maxLength":12},{"answer":"in","placeholder":"preposizione","maxLength":12},{"answer":"nel","placeholder":"preposizione articolata","maxLength":14}]},
+          {"id":"prep_tesina","prompt":"Il professore ci ha chiesto ___ consegnare la tesina ___ venerdì.","gaps":[{"answer":"di","placeholder":"preposizione","maxLength":12},{"answers":["entro","per"],"placeholder":"preposizione","maxLength":12}]},
+          {"id":"prep_pasta","prompt":"A casa nostra mangiamo spesso pasta ___ dente e frutta ___ stagione.","gaps":[{"answer":"al","placeholder":"preposizione","maxLength":12},{"answer":"di","placeholder":"preposizione","maxLength":12}]}
+        ]
+      },
+      {
+        "id": "connettivi_contrasto",
+        "type": "cloze",
+        "autoCorrection": "color",
+        "title": "2. Collegamento di frasi · Connettivi di contrasto e conseguenza",
+        "instructions": "Completate le frasi scegliendo il connettivo corretto dal menu a tendina.",
+        "items": [
+          {"id":"conn_ugo","prompt":"Aveva giurato di non voler più uscire con Ugo, ___ ieri è salito in macchina con lui.","gaps":[{"answer":"eppure","placeholder":"Scegli il connettivo","options":["al contrario","altrimenti","eppure","invece","mentre","senza contare che"]}]},
+          {"id":"conn_mostra","prompt":"Mariapaola definisce la mostra un capolavoro; ___ Giacomino la trova orribile.","gaps":[{"answer":"al contrario","placeholder":"Scegli il connettivo","options":["al contrario","altrimenti","eppure","invece","mentre","senza contare che"]}]},
+          {"id":"conn_montagna","prompt":"Non sono venuto con voi in montagna perché non avevo voglia di andare in bici con la pioggia; ___ ho ancora un po’ di raffreddore.","gaps":[{"answer":"senza contare che","placeholder":"Scegli il connettivo","options":["al contrario","altrimenti","eppure","invece","mentre","senza contare che"]}]},
+          {"id":"conn_mappa","prompt":"Per fortuna abbiamo preso la mappa; ___ ci saremmo persi nel bosco.","gaps":[{"answer":"altrimenti","placeholder":"Scegli il connettivo","options":["al contrario","altrimenti","eppure","invece","mentre","senza contare che"]}]},
+          {"id":"conn_pianoforte","prompt":"Gli altri ascoltavano incantati il pianoforte, ___ io guardavo l’orologio ogni cinque minuti.","gaps":[{"answer":"mentre","placeholder":"Scegli il connettivo","options":["al contrario","altrimenti","eppure","invece","mentre","senza contare che"]}]},
+          {"id":"conn_film","prompt":"Pensavo che il film mi sarebbe piaciuto; ___ dopo venti minuti mi sono addormentato.","gaps":[{"answer":"invece","placeholder":"Scegli il connettivo","options":["al contrario","altrimenti","eppure","invece","mentre","senza contare che"]}]}
+        ]
+      },
+      {
+        "id": "bivi_storici",
+        "type": "categorize",
+        "title": "3. Abbinamento · Nuovi bivi al condizionale composto",
+        "instructions": "Abbinate ogni situazione iniziale alla reazione più coerente al condizionale composto. Trascinate ogni situazione nella casella della reazione oppure cliccate prima sulla situazione e poi sull’intestazione della casella.",
+        "bankTitle": "Situazioni iniziali",
+        "categories": [
+          {"id":"c","label":"Sarebbe tornato al porto ad aspettare il bel tempo."},
+          {"id":"f","label":"Avrebbe regalato un quadro pur di farsi conoscere."},
+          {"id":"a","label":"Avrebbe improvvisato con il miele pur di salvare il dolce."},
+          {"id":"d","label":"Avrebbe suonato lo stesso usando solo le altre corde."},
+          {"id":"b","label":"Non l’avrebbe firmato e avrebbe avvisato subito la direzione."},
+          {"id":"e","label":"Avrebbe convinto il professore a farglielo sostenere comunque."}
+        ],
+        "items": [
+          {"id":"bivio_viaggiatore","prompt":"Un viaggiatore del ’700 davanti a un mare tempestoso:","answer":"c"},
+          {"id":"bivio_pittore","prompt":"Un pittore senza denaro davanti a una galleria d’arte:","answer":"f"},
+          {"id":"bivio_cuoco","prompt":"Un cuoco rimasto senza zucchero per la torta di nozze:","answer":"a"},
+          {"id":"bivio_musicista","prompt":"Un musicista a cui si è rotta una corda prima del concerto:","answer":"d"},
+          {"id":"bivio_impiegato","prompt":"Un impiegato che ha trovato un errore grave nel contratto:","answer":"b"},
+          {"id":"bivio_studente","prompt":"Uno studente che ha dimenticato la tessera dell’esame:","answer":"e"}
+        ]
+      },
+      {
+        "id": "cronaca_ironica",
+        "title": "4. Produzione scritta · Mini-cronaca ironica",
+        "instructions": "Raccontate in modo ironico una giornata storta o un programma finito male (per esempio una gita, una cena o un trasloco).\nNel vostro testo:\n1. Spiegate che cosa è successo.\n2. Immaginate come sarebbe potuta andare diversamente usando il condizionale composto.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1",
+        "aiConsegna": "Racconta in modo ironico una giornata storta o un programma finito male, per esempio una gita, una cena o un trasloco. Spiega che cosa è successo e immagina come sarebbe potuta andare diversamente usando il condizionale composto.",
+        "aiInstructions": "Valuta una breve cronaca ironica su un piccolo imprevisto quotidiano. Controlla che l’episodio sia chiaro, che il tono sia ironico e che il condizionale composto sia usato correttamente per immaginare un esito diverso. Accetta liberamente situazioni e formulazioni personali; segnala solo errori realmente presenti. Fornisci un feedback breve e specifico in russo. Se il testo è corretto e soddisfa la consegna, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"cronaca","prompt":"Scrivete qui la vostra mini-cronaca ironica.","placeholder":"Tutto era cominciato quando… Se avessimo…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/categorize.js"></script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

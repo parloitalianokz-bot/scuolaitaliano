@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 52, Sessione 3: condizionale semplice e composto.">
+  <title>Unità 52 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_052/fondo.css">
+  <link rel="stylesheet" href="../motori/categorize.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    #session-section-1 .session-inline-number { display: none; }
+    #session-section-1 textarea.session-gap-input { width: 100%; height: calc(2 * 1.45em + 22px); min-height: calc(2 * 1.45em + 22px); max-height: calc(2 * 1.45em + 22px); padding: 10px 13px; border: 1px solid #c5d6c5; border-radius: 12px; background: linear-gradient(135deg, #fff, #f9fbf7); box-shadow: 0 3px 10px rgba(43,69,46,.06); line-height: 1.45; text-align: left; resize: none; overflow-y: auto; transition: border-color .18s ease, box-shadow .18s ease; }
+    #session-section-1 textarea.session-gap-input:focus { border-color: #6e9874; box-shadow: 0 0 0 4px rgba(110,152,116,.15); outline: none; }
+    #session-section-2 .session-dialogue-group { margin-top: 16px; padding: 16px 18px; border: 1px solid #d8e3d5; border-left: 4px solid #7e9f7b; border-radius: 14px; background: linear-gradient(135deg,#fffefa,#f6f9f3); }
+    #session-section-2 .session-dialogue-heading { margin: 0 0 8px; color: var(--green); font-size: .9rem; font-weight: 800; }
+    #session-section-2 .session-item { padding: 8px 2px; border: 0; background: transparent; }
+    #session-section-2 .session-inline-sentence { white-space: pre-line; }
+    #session-section-2 .session-gap-input { width: min(260px, 100%); min-height: 48px; padding: 10px 14px; border: 1px solid #bfd2c0; border-radius: 12px; background: #fff; box-shadow: 0 3px 10px rgba(43,69,46,.07); color: #28342c; font: inherit; font-weight: 600; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+    #session-section-2 .session-gap-input:focus { border-color: #6e9874; background: #fffefa; box-shadow: 0 0 0 4px rgba(110,152,116,.15); outline: none; }
+    #session-section-3 textarea { min-height: 210px; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } #session-section-2 .session-dialogue-group { padding: 12px; } }
+  </style>
+</head>
+<body class="u052-sessione-3">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u052_s3",
+    "title": "Unità 52 · Sessione 3 · Condizionale semplice vs condizionale composto",
+    "eyebrow": "🏠 Compiti a casa · Unità 52 · Sessione 3",
+    "instructions": "Desideri, occasioni mancate e futuro nel passato: scegliete e usate il condizionale adatto al contesto.",
+    "sections": [
+      {
+        "id": "classificazione_condizionale",
+        "type": "categorize",
+        "title": "1. Classificazione funzionale · Che valore ha il condizionale?",
+        "instructions": "Etichettate ogni frase con una delle categorie: desiderio aperto (presente), occasione mancata (passato), futuro nel passato, condizionale giornalistico.",
+        "bankTitle": "Frasi da classificare",
+        "categories": [
+          {"id":"desiderio_aperto","label":"Desiderio aperto (presente)"},
+          {"id":"occasione_mancata","label":"Occasione mancata (passato)"},
+          {"id":"futuro_nel_passato","label":"Futuro nel passato"},
+          {"id":"giornalistico","label":"Condizionale giornalistico"}
+        ],
+        "items": [
+          {"id":"classifica_tisana","prompt":"Stasera berrei volentieri una tisana calda, ma non ho il miele.","answer":"desiderio_aperto"},
+          {"id":"classifica_incidente","prompt":"Secondo le prime notizie, nell’incidente non ci sarebbero stati feriti gravi.","answer":"giornalistico"},
+          {"id":"classifica_marco","prompt":"Marco aveva promesso che sarebbe passato alle nove in punto.","answer":"futuro_nel_passato"},
+          {"id":"classifica_mare","prompt":"Ieri saremmo andati al mare, ma il cielo era coperto di nuvole.","answer":"occasione_mancata"},
+          {"id":"classifica_metro","prompt":"Da questo weekend, la nuova linea della metro sarebbe finalmente attiva.","answer":"giornalistico"},
+          {"id":"classifica_panini","prompt":"Avevo capito che tu avresti preparato i panini per il viaggio.","answer":"futuro_nel_passato"},
+          {"id":"classifica_giacca","prompt":"Comprerei quella giacca, ma costa davvero troppo per il mio budget.","answer":"desiderio_aperto"},
+          {"id":"classifica_lavoro","prompt":"L’anno scorso avrei voluto cambiare lavoro, ma non ho trovato l’occasione giusta.","answer":"occasione_mancata"}
+        ]
+      },
+      {
+        "id": "trasformazione_desiderio_occasione",
+        "type": "inline_gap_fill",
+        "title": "2. Trasformazione · Da desiderio aperto a occasione mancata",
+        "instructions": "Volgete ogni frase dal presente (condizionale semplice) al passato (condizionale composto), adattando anche l’avverbio e l’ostacolo. Esempio: Oggi andrei in piscina, ma piove. → Ieri sarei andato/a in piscina, ma pioveva.",
+        "ignorePunctuation": true,
+        "hideItemNumbers": true,
+        "items": [
+          {"id":"trasforma_uscire","prompt":"Oggi uscirei con voi, ma devo studiare.","answers":["Ieri sarei uscito con voi, ma dovevo studiare.","Ieri sarei uscita con voi, ma dovevo studiare."],"multiline":true,"rows":2,"maxLength":180},
+          {"id":"trasforma_film","prompt":"Stasera guarderemmo un film, ma la TV non funziona.","answer":"Ieri sera avremmo guardato un film, ma la TV non funzionava.","multiline":true,"rows":2,"maxLength":180},
+          {"id":"trasforma_treno","prompt":"Oggi Luca prenderebbe il treno, ma è in ritardo.","answer":"Ieri Luca avrebbe preso il treno, ma era in ritardo.","multiline":true,"rows":2,"maxLength":180},
+          {"id":"trasforma_passeggiata","prompt":"Questo pomeriggio farei una passeggiata, ma fa troppo freddo.","answer":"Ieri pomeriggio avrei fatto una passeggiata, ma faceva troppo freddo.","multiline":true,"rows":2,"maxLength":180},
+          {"id":"trasforma_caffe","prompt":"Adesso berrei un caffè, ma il bar è chiuso.","answer":"Prima avrei bevuto un caffè, ma il bar era chiuso.","multiline":true,"rows":2,"maxLength":180},
+          {"id":"trasforma_vestito","prompt":"Oggi Chiara comprerebbe il vestito, ma non ha abbastanza soldi.","answer":"Ieri Chiara avrebbe comprato il vestito, ma non aveva abbastanza soldi.","multiline":true,"rows":2,"maxLength":180},
+          {"id":"trasforma_paolo","prompt":"Stasera inviteremmo anche Paolo, ma non c’è posto a tavola.","answer":"Ieri sera avremmo invitato anche Paolo, ma non c’era posto a tavola.","multiline":true,"rows":2,"maxLength":180},
+          {"id":"trasforma_partire","prompt":"Oggi partirei volentieri, ma non ho ancora le valigie pronte.","answers":["Ieri sarei partito volentieri, ma non avevo ancora le valigie pronte.","Ieri sarei partita volentieri, ma non avevo ancora le valigie pronte."],"multiline":true,"rows":2,"maxLength":180}
+        ]
+      },
+      {
+        "id": "dialoghi_condizionale",
+        "type": "inline_gap_fill",
+        "autoCorrection": "color",
+        "title": "3. Completamento di dialoghi brevi · Presente o passato?",
+        "instructions": "Inserite il verbo tra parentesi al condizionale semplice o composto. Ogni coppia di battute è presentata in un blocco separato.",
+        "hideItemNumbers": true,
+        "items": [
+          {"id":"dialogo_venire","dialogueGroup":"Dialogo 1","prompt":"— Vieni al cinema con noi stasera?\n— ___ (venire) volentieri, ma domani ho un esame presto.","answer":"Verrei","maxLength":32},
+          {"id":"dialogo_esserci","dialogueGroup":"Dialogo 2","prompt":"— Come mai non eri alla riunione di ieri?\n— ___ (esserci), ma mi si è fermata la macchina per strada.","answers":["Ci sarei stato","Ci sarei stata"],"maxLength":40},
+          {"id":"dialogo_volere","dialogueGroup":"Dialogo 3","prompt":"— Che cosa fai sabato?\n— ___ (volere) andare in montagna, ma le previsioni danno pioggia.","answer":"Vorrei","maxLength":32},
+          {"id":"dialogo_prenotare","dialogueGroup":"Dialogo 4","prompt":"— Perché non avete prenotato quel ristorante?\n— Lo ___ (prenotare), ma era già tutto pieno due settimane fa.","answer":"avremmo prenotato","maxLength":48},
+          {"id":"dialogo_mangiare","dialogueGroup":"Dialogo 5","prompt":"— Vuoi un altro pezzo di torta?\n— La ___ (mangiare) subito, ma sono davvero pieno.","answer":"mangerei","maxLength":36},
+          {"id":"dialogo_leggere","dialogueGroup":"Dialogo 6","prompt":"— E il libro che ti avevo consigliato?\n— Lo ___ (leggere), ma non l’ho trovato in libreria.","answer":"avrei letto","maxLength":40},
+          {"id":"dialogo_piace","dialogueGroup":"Dialogo 7","prompt":"— Ti unisci al corso di spagnolo?\n— Mi ___ (piacere) molto, ma gli orari coincidono con il lavoro.","answer":"piacerebbe","maxLength":36},
+          {"id":"dialogo_salutare","dialogueGroup":"Dialogo 8","prompt":"— Perché non hai salutato Elena al supermercato?\n— La ___ (salutare), ma stavo parlando al telefono e non l’ho vista.","answers":["avrei salutata","avrei salutato","l’avrei salutata","l’avrei salutato"],"maxLength":42}
+        ]
+      },
+      {
+        "id": "email_ieri_domani",
+        "title": "4. Produzione scritta · Email: ieri saltato, domani possibile",
+        "instructions": "Scrivete una breve email a un amico per raccontare 2 cose che avreste voluto fare ieri ma non siete riusciti a fare (condizionale composto) e proporre 2 alternative fattibili per il prossimo weekend (condizionale semplice).",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1",
+        "aiConsegna": "Scrivi una breve email a un amico. Racconta due cose che avresti voluto fare ieri ma non sei riuscito/a a fare, usando il condizionale composto, e proponi due alternative fattibili per il prossimo weekend, usando il condizionale semplice.",
+        "aiInstructions": "Sei un insegnante esperto di italiano L2. Valuta una breve email informale a un amico secondo la consegna: deve raccontare due attività che lo studente avrebbe voluto fare ieri ma non è riuscito/a a fare, usando il condizionale composto, e proporre due alternative fattibili per il prossimo weekend, usando il condizionale semplice. Considera corrette formulazioni personali e variazioni di genere coerenti. Fornisci un feedback breve e specifico in russo, segnala solo errori reali e indica eventuali punti mancanti senza riscrivere tutta l’email. Se la consegna è soddisfatta e il testo è corretto e comprensibile, rispondi esclusivamente: Текст правильный. Ошибок нет.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"email","prompt":"Scrivi qui la tua email.","placeholder":"Ciao! Ieri avrei voluto… Per il prossimo weekend potremmo…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/categorize.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

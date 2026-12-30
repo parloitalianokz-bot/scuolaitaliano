@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 52, Sessione 1: comprensione, lessico idiomatico e doppio punto di vista in «Un’occasione mancata».">
+  <title>Unità 52 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_052/fondo.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 150px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    #session-section-0 .session-item.session-true-false-item { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    #session-section-0 .session-true-false-options { flex-direction: column; align-items: stretch; }
+    #session-section-0 .session-true-false-option { width: 100%; justify-content: flex-start; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body class="u052-sessione-1">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u052_s1",
+    "title": "Unità 52 · Sessione 1 · Comprensione, lessico idiomatico e doppio punto di vista",
+    "eyebrow": "🏠 Compiti a casa · Unità 52 · Sessione 1",
+    "instructions": "«Un’occasione mancata» · Comprensione del racconto, espressioni idiomatiche e produzione scritta ironica.",
+    "sections": [
+      {
+        "id": "comprensione",
+        "type": "true_false",
+        "title": "1. Scelta multipla · Eventi e reazioni nel racconto",
+        "instructions": "Scegliete l’opzione corretta in base a «Un’occasione mancata».",
+        "items": [
+          {"id":"festa_ugo","prompt":"Perché Giacomino non è andato alla festa di Ugo?","options":[{"value":"a","label":"Aveva la febbre"},{"value":"b","label":"Ha dato una scusa vaga dicendo che aveva da fare"},{"value":"c","label":"Non era stato invitato"}],"answer":"b","hintIt":"Giacomino dice soltanto che aveva da fare.","hintRu":"Джакомино лишь говорит, что был занят."},
+          {"id":"concerto","prompt":"Secondo Mariapaola, il concerto di pianoforte di Ugo è stato:","options":[{"value":"a","label":"indimenticabile"},{"value":"b","label":"un po’ noioso"},{"value":"c","label":"interrotto dalla pioggia"}],"answer":"a","hintIt":"Mariapaola racconta il concerto con entusiasmo.","hintRu":"Мариапаола с энтузиазмом рассказывает о концерте."},
+          {"id":"spumante","prompt":"Giacomino evita lo spumante perché:","options":[{"value":"a","label":"non gli piace il sapore dolce"},{"value":"b","label":"con le bollicine non dorme tutta la notte"},{"value":"c","label":"preferisce il vino rosso"}],"answer":"b","hintIt":"Il problema per Giacomino sono le bollicine e il sonno.","hintRu":"Проблема Джакомино — пузырьки и сон."},
+          {"id":"gita_bicicletta","prompt":"Durante la gita in bicicletta in montagna, il gruppo:","options":[{"value":"a","label":"si è perso e ha preso il diluvio"},{"value":"b","label":"ha fatto un picnic al sole"},{"value":"c","label":"è tornato subito a casa"}],"answer":"a","hintIt":"Mariapaola presenta la gita come un’avventura divertente, nonostante il maltempo.","hintRu":"Мариапаола описывает поездку как весёлое приключение, несмотря на непогоду."},
+          {"id":"sfortuna_ugo","prompt":"Qual è la convinzione segreta di Giacomino su Ugo?","options":[{"value":"a","label":"Che sia un ottimo autista"},{"value":"b","label":"Che porti sfortuna"},{"value":"c","label":"Che sia un esperto d’arte"}],"answer":"b","hintIt":"Giacomino collega a Ugo una serie di contrattempi e sfortune.","hintRu":"Джакомино связывает с Уго череду неприятностей и неудач."},
+          {"id":"artisti","prompt":"Il regista polacco Krzykowski e lo scultore ungherese Pelmenyi sono giudicati da Giacomino:","options":[{"value":"a","label":"geniali ma troppo cari"},{"value":"b","label":"noiosi e incomprensibili"},{"value":"c","label":"divertenti da vedere una volta"}],"answer":"b","hintIt":"La valutazione di Giacomino è molto meno entusiasta di quella di Mariapaola.","hintRu":"Оценка Джакомино гораздо менее восторженная, чем у Мариапаолы."},
+          {"id":"ritiro_statua","prompt":"Che cosa è successo mentre andavano a ritirare la statua?","options":[{"value":"a","label":"Hanno sbagliato strada"},{"value":"b","label":"C’è stato un incidente d’auto"},{"value":"c","label":"La galleria era chiusa"}],"answer":"b","hintIt":"Durante il tragitto è avvenuto un incidente d’auto.","hintRu":"По дороге произошла автомобильная авария."},
+          {"id":"patente","prompt":"Alla fine della storia, chi è rimasto illeso ma ha perso la patente?","options":[{"value":"a","label":"Piersilvio"},{"value":"b","label":"Il professor Stramaglia"},{"value":"c","label":"Ugo"}],"answer":"c","hintIt":"È Ugo a restare illeso; la patente, però, non gli viene risparmiata.","hintRu":"Уго остаётся невредимым, но лишается водительских прав."}
+        ]
+      },
+      {
+        "id": "lessico_idiomatico",
+        "type": "select_match",
+        "autoCorrection": "color",
+        "title": "2. Abbinamento lessicale · Espressioni idiomatiche",
+        "instructions": "Collegate ogni espressione del racconto alla sua parafrasi.",
+        "options": [
+          {"value":"a","label":"ascoltare controvoglia discorsi lunghi e pesanti"},
+          {"value":"b","label":"pasta troppo cotta e molle"},
+          {"value":"c","label":"avere un’espressione molto cupa o sconvolta"},
+          {"value":"d","label":"dormire profondamente senza svegliarsi"},
+          {"value":"e","label":"risarcire economicamente ciò che si è rotto"},
+          {"value":"f","label":"piovere a dirotto, in modo torrenziale"},
+          {"value":"g","label":"causare una serie di sfortune a chi gli sta vicino"},
+          {"value":"h","label":"vivere una noia estrema e insopportabile"}
+        ],
+        "items": [
+          {"id":"spaghetti_scotti","prompt":"spaghetti scotti","answer":"b"},
+          {"id":"annoiarsi_morte","prompt":"annoiarsi a morte","answer":"h"},
+          {"id":"diluvio","prompt":"è venuto giù il diluvio","answer":"f"},
+          {"id":"porta_sfiga","prompt":"porta sfiga","answer":"g"},
+          {"id":"dormire_sasso","prompt":"dormire come un sasso","answer":"d"},
+          {"id":"sorbirsi_chiacchiere","prompt":"sorbirsi le chiacchiere","answer":"a"},
+          {"id":"faccia_funerale","prompt":"una faccia da funerale","answer":"c"},
+          {"id":"pagare_danni","prompt":"pagare i danni","answer":"e"}
+        ]
+      },
+      {
+        "id": "punti_vista",
+        "type": "true_false",
+        "title": "3. Vero o falso con correzione · I due punti di vista",
+        "instructions": "Indicate V (Vero) o F (Falso). Se l’affermazione è falsa, correggetela in poche parole. L’indizio automatico vi aiuta a controllare la correzione.",
+        "options": [{"value":"vero","label":"Vero"},{"value":"falso","label":"Falso"}],
+        "items": [
+          {"id":"incontro_bar","prompt":"Mariapaola e Giacomino si incontrano sempre al bar sotto casa.","answer":"falso","hintIt":"Si incontrano per le scale del palazzo.","hintRu":"Они встречаются на лестнице в доме."},
+          {"id":"citofono","prompt":"Secondo Giacomino, Ugo è più bravo a suonare il citofono che il pianoforte.","answer":"vero","hintIt":"È una delle battute ironiche di Giacomino su Ugo.","hintRu":"Это одна из ироничных шуток Джакомино об Уго."},
+          {"id":"pioggia_gita","prompt":"Mariapaola si è lamentata molto per la pioggia durante la gita in montagna.","answer":"falso","hintIt":"Ha definito la gita un’avventura divertente.","hintRu":"Она назвала поездку весёлым приключением."},
+          {"id":"scultura","prompt":"Il professor Stramaglia ha comprato una scultura alla mostra di Pelmenyi.","answer":"vero","hintIt":"La scultura è stata ritirata dopo l’acquisto del professore.","hintRu":"Скульптуру забрали после покупки профессора."},
+          {"id":"incidente","prompt":"Nell’incidente, Piersilvio si è rotto il naso e la statua è rimasta intatta.","answer":"falso","hintIt":"Piersilvio si è rotto le gambe, il professore il naso e la statua è stata distrutta.","hintRu":"Пьерсильвио сломал ноги, профессор — нос, а скульптура разбилась."},
+          {"id":"finale_giacomino","prompt":"Nel finale, Giacomino è davvero felice di aver evitato la scena dell’incidente.","answer":"falso","hintIt":"Rimpiange ironicamente di non aver visto la scena.","hintRu":"Он иронично сожалеет, что не увидел эту сцену."}
+        ]
+      },
+      {
+        "id": "messaggio_pianerottolo",
+        "title": "4. Produzione scritta · Messaggio sul pianerottolo",
+        "instructions": "Scrivete un breve messaggio WhatsApp a un amico per raccontargli l’ultimo incontro con un vicino un po’ invadente (stile Mariapaola) che vi ha appena descritto un evento a cui non siete andati. Riferite con entusiasmo la versione del vicino, spiegate con ironia perché siete contenti di aver evitato la serata e usate almeno 3 espressioni dell’esercizio 2.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "B1",
+        "aiConsegna": "Scrivi un breve messaggio WhatsApp a un amico: racconta con entusiasmo la versione di un vicino invadente su un evento a cui non sei andato, spiega con ironia perché sei contento di averlo evitato e usa almeno tre espressioni idiomatiche dell’esercizio 2.",
+        "aiInstructions": "Sei un insegnante esperto di italiano L2 per studenti russofoni di livello B1. Valuta un breve messaggio WhatsApp informale secondo questi criteri: aderenza alla consegna (25%: destinatario amico, incontro con vicino invadente, evento non frequentato); doppio punto di vista (25%: versione del vicino raccontata con entusiasmo e commento ironico del narratore contento di aver evitato la serata); uso naturale di almeno tre espressioni tra «spaghetti scotti», «annoiarsi a morte», «è venuto giù il diluvio», «porta sfiga», «dormire come un sasso», «sorbirsi le chiacchiere», «una faccia da funerale», «pagare i danni» (25%); coesione, registro informale, grammatica e ortografia (25%). Accetta dettagli inventati purché coerenti con la consegna e non richiedere una formulazione identica al racconto. Se il testo è completo, comprensibile e usa in modo appropriato almeno tre espressioni, rispondi esclusivamente: Текст правильный. Ошибок нет. Altrimenti dai un feedback breve e specifico in russo su cosa migliorare, senza riscrivere tutto il messaggio e senza saluti.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"messaggio","prompt":"Scrivi qui il tuo messaggio WhatsApp.","placeholder":"Ciao! Oggi ho incontrato il vicino sul pianerottolo…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/vero-falso-nondetto.js"></script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
