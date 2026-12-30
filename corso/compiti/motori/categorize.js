@@ -34,7 +34,12 @@
     categories.forEach(category => {
       const column = element("section", "session-categorize-column");
       column.dataset.category = category.id;
-      column.appendChild(element("h3", "session-categorize-heading", category.label));
+      const heading = element("h3", "session-categorize-heading");
+      const headingButton = element("button", "session-categorize-heading-button", category.label);
+      headingButton.type = "button";
+      headingButton.title = "Clicca per assegnare qui la frase selezionata";
+      heading.appendChild(headingButton);
+      column.appendChild(heading);
       const words = element("div", "session-categorize-words");
       column.addEventListener("click", event => {
         if (disabled || !selectedId || event.target.closest(".session-categorize-word")) return;

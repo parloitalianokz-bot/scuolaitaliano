@@ -33,32 +33,73 @@
     }
 
     const prompt = String(item.prompt || "");
-    const verbHint = prompt.match(/\(([^()]*)\)\s*$/)?.[1]?.trim() || "";
-    const sentenceText = verbHint ? prompt.replace(/\s*\([^()]*\)\s*$/, "") : prompt;
-    const parts = sentenceText.split("___");
+    const markers = [...prompt.matchAll(/___(?:\s*\(([^()]*)\))?/g)];
+    const parts = [];
+    let lastIndex = 0;
+    markers.forEach(marker => {
+      parts.push(prompt.slice(lastIndex, marker.index));
+      parts.push(marker[1]?.trim() || "");
+      lastIndex = marker.index + marker[0].length;
+    });
+    parts.push(prompt.slice(lastIndex));
+    const gapDefinitions = item.gaps || markers.map((marker, gapIndex) => ({
+      answer: item.answer,
+      answers: item.answers,
+      placeholder: marker[1]?.trim() || (markers.length === 1 ? prompt.match(/\(([^()]*)\)\s*$/)?.[1]?.trim() : ""),
+      maxLength: item.maxLength,
+      id: gapIndex
+    }));
+    const values = (() => {
+      if (gapDefinitions.length === 1 && !item.gaps) return [String(current || "")];
+      try {
+        const parsed = typeof current === "string" ? JSON.parse(current) : current;
+        return Array.isArray(parsed) ? parsed.map(value => String(value || "")) : gapDefinitions.map(() => "");
+      } catch (_) {
+        return gapDefinitions.map(() => "");
+      }
+    })();
     const sentence = element("p", "session-cloze-sentence");
-    const input = document.createElement(item.multiline ? "textarea" : "input");
-    if (item.multiline) {
-      input.rows = item.rows || 2;
-      input.classList.add("multiline-answer");
-    } else {
-      input.type = "text";
-    }
-    input.className = "session-gap-input session-cloze-input";
-    input.value = current;
-    input.placeholder = verbHint;
-    input.maxLength = item.maxLength || 80;
-    input.autocomplete = "off";
-    input.autocapitalize = "off";
-    input.spellcheck = false;
-    input.disabled = disabled;
-    input.setAttribute("aria-label", item.prompt || `Risposta ${index + 1}`);
+    const inputs = gapDefinitions.map((gap, gapIndex) => {
+      const isSelect = Array.isArray(gap.options);
+      const input = isSelect
+        ? document.createElement("select")
+        : document.createElement(item.multiline ? "textarea" : "input");
+      if (isSelect) {
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = gap.placeholder || "Scegli un’opzione…";
+        input.appendChild(placeholder);
+        gap.options.forEach(option => {
+          const optionElement = document.createElement("option");
+          optionElement.value = typeof option === "string" ? option : option.value;
+          optionElement.textContent = typeof option === "string" ? option : option.label;
+          input.appendChild(optionElement);
+        });
+      } else if (item.multiline) {
+        input.rows = item.rows || 2;
+        input.classList.add("multiline-answer");
+      } else {
+        input.type = "text";
+        input.placeholder = gap.placeholder || gap.verb || "";
+        input.maxLength = gap.maxLength || item.maxLength || 80;
+        input.autocomplete = "off";
+        input.autocapitalize = "off";
+        input.spellcheck = false;
+      }
+      input.className = "session-gap-input session-cloze-input";
+      input.value = values[gapIndex] || "";
+      input.disabled = disabled;
+      input.setAttribute("aria-label", `${gap.placeholder || gap.verb || "Risposta"} · ${item.prompt || `item ${index + 1}`}`);
+      return input;
+    });
 
     sentence.appendChild(document.createTextNode(parts[0] || ""));
-    if (!item.multiline) sentence.appendChild(input);
-    sentence.appendChild(document.createTextNode(parts.slice(1).join("___")));
+    inputs.forEach((input, gapIndex) => {
+      if (!item.multiline) sentence.appendChild(input);
+      sentence.appendChild(document.createTextNode(parts[gapIndex * 2 + 2] || ""));
+    });
     card.appendChild(sentence);
-    if (item.multiline) card.appendChild(input);
+    if (item.multiline) inputs.forEach(input => card.appendChild(input));
 
     const feedback = element("p", "session-auto-feedback session-cloze-feedback");
     feedback.setAttribute("role", "status");
@@ -70,44 +111,57 @@
       ? normalize
       : value => String(value || "").trim().toLocaleLowerCase("it").replace(/\s+/g, " ");
 
+    const gapIsCorrect = (gap, value) => {
+      if (!value.trim()) return null;
+      const accepted = (gap.answers || [gap.answer]).filter(Boolean).map(compare);
+      return accepted.includes(compare(value));
+    };
     const check = () => {
-      const value = input.value.trim();
-      if (!value) {
-        input.classList.remove("is-correct", "is-incorrect");
-        card.classList.remove("is-correct", "is-incorrect");
-        feedback.hidden = true;
-        return;
-      }
-
-      const accepted = (item.answers || [item.answer]).filter(Boolean).map(compare);
-      const correct = accepted.includes(compare(value));
-      input.classList.toggle("is-correct", correct);
-      input.classList.toggle("is-incorrect", !correct);
-      card.classList.toggle("is-correct", correct);
-      card.classList.toggle("is-incorrect", !correct);
-      feedback.classList.toggle("is-correct", correct);
-      feedback.classList.toggle("is-incorrect", !correct);
-      feedback.hidden = correct;
-
-      if (!correct) {
-        const hints = [
-          item.hintIt && ` ${item.hintIt}`,
-          item.hintRu && ` ${item.hintRu}`
-        ].filter(Boolean);
+      const statuses = inputs.map((input, gapIndex) => gapIsCorrect(gapDefinitions[gapIndex], input.value));
+      inputs.forEach((input, gapIndex) => {
+        input.classList.toggle("is-correct", statuses[gapIndex] === true);
+        input.classList.toggle("is-incorrect", statuses[gapIndex] === false);
+      });
+      const complete = statuses.every(status => status === true);
+      const hasError = statuses.some(status => status === false);
+      card.classList.toggle("is-correct", complete);
+      card.classList.toggle("is-incorrect", hasError);
+      feedback.classList.toggle("is-correct", complete);
+      feedback.classList.toggle("is-incorrect", hasError);
+      feedback.hidden = !hasError;
+      if (hasError) {
+        const hints = [item.hintIt && ` ${item.hintIt}`, item.hintRu && ` ${item.hintRu}`].filter(Boolean);
         feedback.textContent = `✗ Risposta sbagliata, riprova. / Неправильный ответ, попробуй ещё раз.${hints.length ? `\n${hints.join("\n")}` : ""}`;
       }
     };
 
-    input.addEventListener("input", () => {
-      input.classList.remove("is-correct", "is-incorrect");
-      card.classList.remove("is-correct", "is-incorrect");
-      feedback.classList.remove("is-correct", "is-incorrect");
-      feedback.hidden = true;
-      onAnswer(input.value.trim());
-    });
-    input.addEventListener("blur", () => {
-      check();
-      onAnswer(input.value.trim(), true);
+    const saveValues = immediate => {
+      const answer = item.gaps ? JSON.stringify(inputs.map(input => input.value.trim())) : inputs[0].value.trim();
+      onAnswer(answer, immediate);
+    };
+    inputs.forEach(input => {
+      if (input.tagName === "SELECT") {
+        input.addEventListener("change", () => {
+          input.classList.remove("is-correct", "is-incorrect");
+          card.classList.remove("is-correct", "is-incorrect");
+          feedback.classList.remove("is-correct", "is-incorrect");
+          feedback.hidden = true;
+          check();
+          saveValues(true);
+        });
+        return;
+      }
+      input.addEventListener("input", () => {
+        input.classList.remove("is-correct", "is-incorrect");
+        card.classList.remove("is-correct", "is-incorrect");
+        feedback.classList.remove("is-correct", "is-incorrect");
+        feedback.hidden = true;
+        saveValues(false);
+      });
+      input.addEventListener("blur", () => {
+        check();
+        saveValues(true);
+      });
     });
   }
 

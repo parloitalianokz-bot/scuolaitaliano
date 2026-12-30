@@ -182,6 +182,15 @@
   }
 
   function autoAnswerIsCorrect(section, item, value) {
+    if (Array.isArray(item.gaps)) {
+      let values;
+      try { values = typeof value === "string" ? JSON.parse(value) : value; } catch (_) { return false; }
+      return Array.isArray(values) && values.length === item.gaps.length && item.gaps.every((gap, index) => {
+        const accepted = (gap.answers || [gap.answer]).filter(Boolean)
+          .map(answer => normalizedForComparison(section, answer));
+        return accepted.includes(normalizedForComparison(section, values[index]));
+      });
+    }
     const accepted = (item.answers || [item.answer]).filter(Boolean)
       .map(answer => normalizedForComparison(section, answer));
     return accepted.includes(normalizedForComparison(section, value));
@@ -1223,6 +1232,12 @@
     if (item.positionSlots) {
       return `${item.answer || ""} (posizione migliore: ${item.bestSlot || 1})`;
     }
+    if (Array.isArray(item.gaps)) {
+      return item.gaps.map((gap, index) => {
+        const accepted = (gap.answers || [gap.answer]).filter(Boolean).join(" / ");
+        return `${index + 1}. ${accepted}`;
+      }).join("; ");
+    }
     if (section.type === "sortable_dialogue" && item.answer) {
       const turnsById = new Map((section.turns || []).map(turn => [turn.id, turn]));
       return String(item.answer).split(",").map(id => turnsById.get(id)?.text || id).join(" → ");
@@ -1274,6 +1289,9 @@
     card.appendChild(element("p", "session-prompt", promptText));
     const saved = savedAnswer(section.id, item.id);
     let answer = saved;
+    if (Array.isArray(item.gaps) && answer) {
+      try { answer = JSON.parse(answer).join(" · "); } catch (_) { /* Mantiene il valore originale se il formato salvato non è valido. */ }
+    }
     if ((section.type === "true_false" || item.type === "true_false") && answer !== "") {
       answer = window.CompitiVeroFalsoND.formatAnswer(section, item, answer);
     } else if ((item.options || section.options) && answer !== "") {
