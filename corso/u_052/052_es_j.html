@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Condizionale presente e scelte personali. Unità 52, Esercizio J.">
+  <title>Unità 52 — E tu cosa faresti? · Esercizio J</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=7">
+</head>
+<body data-page-key="052_es_j">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 52 · Grammatica · B1</span>
+      <h1>E tu cosa faresti?</h1>
+      <p class="hero-subtitle">Esercizio J · Scelte e ipotesi</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">🎭 Completa le schede e scegli</h2>
+      <div class="instruction-text">
+        <p>Sfoglia le 12 schede. Per ogni personaggio, leggi il bivio e completa le due alternative coniugando i verbi al condizionale presente.</p>
+        <p>Poi aggiungi una breve frase personale: spiega che cosa avresti scelto tu al suo posto e perché. Puoi iniziare con <em>Al suo posto io avrei… / sarei…</em>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Schede individuali sul condizionale composto">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona una scheda:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento delle schede"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione delle schede">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=5"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="052_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=1"></script>
+  <script>
+    ParloInlineFillExercise.init({
+      unitNumber: 52,
+      exercisePath: "052_es_j",
+      itemsLabel: "Scheda",
+      selfCorrection: true,
+      responseBox: {
+        label: "La tua scelta",
+        prompt: "Spiega brevemente che cosa avresti scelto e perché.",
+        placeholder: "Al suo posto, io…"
+      },
+      sentences: [
+        {
+          id: "einstein",
+          parts: [
+            "<strong>Scheda 1 — Albert Einstein</strong><br><em>Il bivio:</em> Davanti a una formula che dimostra che il tempo è relativo e può essere piegato… Tu ",
+            { id: "usare", input: true, placeholder: "usare", correct: "useresti" },
+            " quel segreto per viaggiare nel futuro, o ",
+            { id: "rimanere", input: true, placeholder: "rimanere", correct: "rimarresti" },
+            " nel tuo secolo per non riscrivere la storia?"
+          ]
+        },
+        {
+          id: "anna-karenina",
+          parts: [
+            "<strong>Scheda 2 — Anna Karenina</strong><br><em>Il bivio:</em> Davanti alla valigia pronta e al biglietto per l’Italia sul tavolo, mentre nella stanza accanto dorme tuo figlio Serëža… Tu ",
+            { id: "seguire", input: true, placeholder: "seguire", correct: "seguiresti" },
+            " l’amore e ",
+            { id: "partire", input: true, placeholder: "partire", correct: "partiresti" },
+            " con Vronskij, o ",
+            { id: "rinunciare", input: true, placeholder: "rinunciare", correct: "rinunceresti" },
+            " a tutto per restare con lui?"
+          ]
+        },
+        {
+          id: "cleopatra",
+          parts: [
+            "<strong>Scheda 3 — Cleopatra</strong><br><em>Il bivio:</em> I soldati romani stanno per entrare nel tuo palazzo e vogliono portarti a Roma come prigioniera… Tu ",
+            { id: "accettare", input: true, placeholder: "accettare", correct: "accetteresti" },
+            " di vivere senza libertà, o ",
+            { id: "scegliere", input: true, placeholder: "scegliere", correct: "sceglieresti" },
+            " il veleno per restare una regina fino alla fine?"
+          ]
+        },
+        {
+          id: "colombo",
+          parts: [
+            "<strong>Scheda 4 — Cristoforo Colombo</strong><br><em>Il bivio:</em> Tutte le mappe dicono che navigare verso ovest è una follia senza ritorno… Tu ",
+            { id: "ascoltare", input: true, placeholder: "ascoltare", correct: "ascolteresti" },
+            " gli esperti e ",
+            { id: "restare", input: true, placeholder: "restare", correct: "resteresti" },
+            " in Spagna, o ",
+            { id: "partire", input: true, placeholder: "partire", correct: "partiresti" },
+            " lo stesso per dimostrare la tua idea?"
+          ]
+        },
+        {
+          id: "dante",
+          parts: [
+            "<strong>Scheda 5 — Dante Alighieri</strong><br><em>Il bivio:</em> Ti sei perso in un bosco buio e spaventoso, ma Virgilio ti offre di guidarti attraverso l’Inferno per ritrovare la strada… Tu ",
+            { id: "tornare", input: true, placeholder: "tornare", correct: "torneresti" },
+            " indietro per la paura, o ",
+            { id: "seguire", input: true, placeholder: "seguire", correct: "seguiresti" },
+            " la tua guida verso l’ignoto?"
+          ]
+        },
+        {
+          id: "kurmangazy",
+          parts: [
+            "<strong>Scheda 6 — Kurmangazy Sagyrbayuly</strong><br><em>Il bivio:</em> I potenti ti ordinano di suonare solo musica allegra alle loro feste e di dimenticare il dolore del tuo popolo… Tu ",
+            { id: "ubbidire", input: true, placeholder: "ubbidire", correct: "ubbidiresti" },
+            " per vivere in pace, o ",
+            { id: "continuare", input: true, placeholder: "continuare", correct: "continueresti" },
+            " a suonare la verità con la tua dombra?"
+          ]
+        },
+        {
+          id: "gagarin",
+          parts: [
+            "<strong>Scheda 7 — Yuri Gagarin</strong><br><em>Il bivio:</em> Ti propongono una missione segreta che può portarti oltre il cielo, ma il rischio di non tornare è altissimo… Tu ",
+            { id: "rifiutare", input: true, placeholder: "rifiutare", correct: "rifiuteresti" },
+            " per restare al sicuro sulla Terra, o ",
+            { id: "accettare", input: true, placeholder: "accettare", correct: "accetteresti" },
+            " di diventare il primo uomo nello spazio?"
+          ]
+        },
+        {
+          id: "leonardo",
+          parts: [
+            "<strong>Scheda 8 — Leonardo da Vinci</strong><br><em>Il bivio:</em> Dopo anni di lavoro sul ritratto della Gioconda, il cliente chiede di avere finalmente il quadro… Tu ",
+            { id: "consegnare", input: true, placeholder: "consegnare", correct: "consegneresti" },
+            " subito l’opera, o ",
+            { id: "portare", input: true, placeholder: "portare", correct: "porteresti" },
+            " il dipinto con te per tutta la vita per continuare a perfezionarlo?"
+          ]
+        },
+        {
+          id: "galileo",
+          parts: [
+            "<strong>Scheda 9 — Galileo Galilei</strong><br><em>Il bivio:</em> I giudici ti ordinano di dire che la Terra è ferma al centro dell’universo, altrimenti rischi la vita… Tu ",
+            { id: "dire", input: true, placeholder: "dire", correct: "diresti" },
+            " una bugia per salvarti, o ",
+            { id: "rimanere", input: true, placeholder: "rimanere", correct: "rimaresti" },
+            " fedele alla verità scientifica fino alla fine?"
+          ]
+        },
+        {
+          id: "cesare",
+          parts: [
+            "<strong>Scheda 10 — Giulio Cesare</strong><br><em>Il bivio:</em> Tua moglie ha fatto un brutto sogno e ti prega di non uscire di casa, perché al Senato c’è un pericolo mortale… Tu ",
+            { id: "ascoltare", input: true, placeholder: "ascoltare", correct: "ascolteresti" },
+            " i suoi consigli, o ",
+            { id: "andare", input: true, placeholder: "andare", correct: "andresti" },
+            " lo stesso alla riunione senza paura?"
+          ]
+        },
+        {
+          id: "shakespeare",
+          parts: [
+            "<strong>Scheda 11 — William Shakespeare</strong><br><em>Il bivio:</em> Stai scrivendo le ultime pagine di Romeo e Giulietta e hai il potere di decidere il loro destino… Tu ",
+            { id: "salvare", input: true, placeholder: "salvare", correct: "salveresti" },
+            " i due giovani innamorati con un lieto fine, o ",
+            { id: "rimanere", input: true, placeholder: "rimanere", correct: "rimaresti" },
+            " fedele alla tragedia per rendere il loro amore eterno?"
+          ]
+        },
+        {
+          id: "maria-antonietta",
+          parts: [
+            "<strong>Scheda 12 — Maria Antonietta</strong><br><em>Il bivio:</em> Fuori dal palazzo di Versailles migliaia di persone chiedono il pane mentre alla corte si organizzano feste… Tu ",
+            { id: "continuare", input: true, placeholder: "continuare", correct: "continueresti" },
+            " a vivere nel lusso senza ascoltare nessuno, o ",
+            { id: "uscire", input: true, placeholder: "uscire", correct: "usciresti" },
+            " sul balcone per parlare con il popolo?"
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
