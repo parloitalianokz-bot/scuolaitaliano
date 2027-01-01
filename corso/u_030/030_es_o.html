@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Due attività Wordwall sul lessico del ristorante e sulle azioni in corso al passato, Unità 30, Esercizio O.">
+  <title>Unità 30 — Il pranzo del turista tedesco · Esercizio O</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/embedded-activities.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=7">
+</head>
+<body data-page-key="030_es_o">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 30 · Lessico e grammatica · A2</span>
+      <h1>Il pranzo del turista tedesco</h1>
+      <p class="hero-subtitle">Esercizio O · Per giocare un po’</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">💡 Due attività interattive</h2>
+      <div class="instruction-text">
+        <p>Scegliete una scheda, oppure giocate in coppia a turni, per ripassare il lessico del ristorante e le azioni in corso al passato.</p>
+      </div>
+    </section>
+
+    <section class="activities-card" aria-label="Attività interattive Wordwall">
+      <nav class="activity-tabs" role="tablist" aria-label="Schede dell’esercizio O">
+        <button class="activity-tab" id="tab-restaurant" type="button" role="tab" aria-selected="true" aria-controls="panel-restaurant" tabindex="0">Scheda 1 · Al ristorante</button>
+        <button class="activity-tab" id="tab-actions" type="button" role="tab" aria-selected="false" aria-controls="panel-actions" tabindex="-1">Scheda 2 · Cosa stavi facendo?</button>
+      </nav>
+
+      <article class="activity-card" id="panel-restaurant" role="tabpanel" aria-labelledby="tab-restaurant">
+        <h2 class="activity-title">Scheda 1 — Al ristorante</h2>
+        <iframe
+          src="https://wordwall.net/embed/a7d0c09eb89542bb959373a3907f899c?themeId=43&amp;templateId=30&amp;fontStackId=0"
+          title="Al ristorante — attività Wordwall"
+          width="500"
+          height="380"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </article>
+
+      <article class="activity-card" id="panel-actions" role="tabpanel" aria-labelledby="tab-actions" hidden>
+        <h2 class="activity-title">Scheda 2 — Cosa stavi facendo?</h2>
+        <iframe
+          src="https://wordwall.net/embed/8c811b0fe5a94f66862680d584eba1de?themeId=41&amp;templateId=30&amp;fontStackId=0"
+          title="Cosa stavi facendo? — attività Wordwall"
+          width="500"
+          height="380"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </article>
+
+      <nav class="activity-navigation" aria-label="Navigazione delle schede e degli esercizi">
+        <a class="exercise-link" href="030_es_n.html">← Esercizio N</a>
+        <button id="previous-activity" type="button" disabled>← Scheda precedente</button>
+        <span id="activity-counter" class="activity-counter" aria-live="polite">Scheda 1 di 2</span>
+        <button id="next-activity" type="button">Scheda successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+      const previousButton = document.getElementById('previous-activity');
+      const nextButton = document.getElementById('next-activity');
+      const counter = document.getElementById('activity-counter');
+      let activeIndex = 0;
+
+      function showActivity(index, moveFocus = false) {
+        activeIndex = Math.max(0, Math.min(index, tabs.length - 1));
+        tabs.forEach((tab, i) => {
+          const isActive = i === activeIndex;
+          tab.setAttribute('aria-selected', String(isActive));
+          tab.tabIndex = isActive ? 0 : -1;
+          panels[i].hidden = !isActive;
+        });
+        previousButton.disabled = activeIndex === 0;
+        nextButton.disabled = activeIndex === tabs.length - 1;
+        counter.textContent = `Scheda ${activeIndex + 1} di ${tabs.length}`;
+        if (moveFocus) tabs[activeIndex].focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showActivity(index));
+        tab.addEventListener('keydown', event => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'Home' || event.key === 'End') {
+            event.preventDefault();
+            if (event.key === 'Home') showActivity(0, true);
+            else if (event.key === 'End') showActivity(tabs.length - 1, true);
+            else showActivity(index + (event.key === 'ArrowRight' ? 1 : -1), true);
+          }
+        });
+      });
+
+      previousButton.addEventListener('click', () => showActivity(activeIndex - 1));
+      nextButton.addEventListener('click', () => showActivity(activeIndex + 1));
+    })();
+  </script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="030_unit-nav.js?v=1"></script>
+</body>
+</html>

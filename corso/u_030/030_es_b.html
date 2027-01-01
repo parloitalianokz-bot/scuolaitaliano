@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Completa il racconto Il pranzo del turista tedesco con il passato prossimo e l’imperfetto, Unità 30, Esercizio B.">
+  <title>Unità 30 — Il pranzo del turista tedesco · Esercizio B</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/inline-fill-exercise.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=7">
+</head>
+<body data-page-key="030_es_b" data-next-href="030_es_c.html" data-next-label="Vai all’esercizio C →">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 30 · Grammatica e comprensione · A2</span>
+      <h1>Il pranzo del turista tedesco</h1>
+      <p class="hero-subtitle">Esercizio B · Passato prossimo e imperfetto</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">✍️ Raccontare al passato</h2>
+      <div class="instruction-text">
+        <p>Completate i paragrafi coniugando i verbi tra parentesi al passato prossimo o all’imperfetto (usate il presente solo dove il discorso diretto lo richiede). Fate attenzione alle azioni simultanee con <em>mentre</em> e all’accordo del participio passato con <em>essere</em>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Racconto da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Seleziona un paragrafo:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Avanzamento del racconto"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei paragrafi">
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+        <a id="next-exercise" href="030_es_c.html" hidden>Vai all’esercizio C →</a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="030_unit-nav.js?v=1"></script>
+  <script src="../shared/inline-fill-exercise.js?v=2"></script>
+  <script>
+    const verb = (id, infinitive, correct) => ({
+      id,
+      input: true,
+      placeholder: `(${infinitive})`,
+      correct
+    });
+
+    ParloInlineFillExercise.init({
+      unitNumber: 30,
+      exercisePath: "030_es_b",
+      itemsLabel: "Paragrafo",
+      selfCorrection: true,
+      specialChars: ["'", "à", "è", "ì", "ò", "ù", "È"],
+      sentences: [
+        {
+          id: "turista-arrivo",
+          parts: [
+            "Durante un viaggio, un turista tedesco ", verb("b1-capitare", "CAPITARE", "è capitato"),
+            " a Napoli. Mentre ", verb("b1-camminare", "CAMMINARE", "camminava"),
+            " per una via del centro, di colpo ", verb("b1-sentire", "SENTIRE", "ha sentito"),
+            " di avere fame. ", verb("b1-vedere", "VEDERE", "ha visto"),
+            " un ristorante e ", verb("b1-decidere", "DECIDERE", "ha deciso"), " di entrare."
+          ]
+        },
+        {
+          id: "ristorante-vuoto",
+          parts: [
+            "Appena ", verb("b2-entrare", "ENTRARE", "è entrato"),
+            ", il turista ", verb("b2-notare", "NOTARE", "ha notato"),
+            " che il ristorante ", verb("b2-essere", "ESSERE", "era"),
+            " vuoto. Non ", verb("b2-esserci", "ESSERCI", "c’era"), " nessuno: né clienti, né camerieri."
+          ]
+        },
+        {
+          id: "locale-antico",
+          parts: [
+            "Era molto strano. Il locale ", verb("b3-essere", "ESSERE", "era"),
+            " antico e buio, con tavoli e sedie molto vecchi. Il turista tedesco ",
+            verb("b3-sedersi", "SEDERSI", "si è seduto"),
+            " a un tavolo e ", verb("b3-cominciare", "COMINCIARE", "ha cominciato"), " ad aspettare."
+          ]
+        },
+        {
+          id: "attesa-turista",
+          parts: [
+            verb("b4-aspettare", "ASPETTARE", "ha aspettato"),
+            " per molto tempo e nel frattempo ", verb("b4-pulire", "PULIRE", "ha pulito"),
+            " un po’ il tavolo (perché ", verb("b4-essere", "ESSERE", "era"),
+            " ordinato), ", verb("b4-leggere", "LEGGERE", "ha letto"),
+            " un giornale tedesco e ", verb("b4-fumare", "FUMARE", "ha fumato"),
+            " una sigaretta. Ma non ", verb("b4-arrivare", "ARRIVARE", "è arrivato"), " nessuno."
+          ]
+        },
+        {
+          id: "chiamare-cameriere",
+          parts: [
+            "Così il turista ", verb("b5-decidere", "DECIDERE", "ha deciso"),
+            " di chiamare, ma non ", verb("b5-ottenere", "OTTENERE", "ha ottenuto"),
+            " risposta. Poi ", verb("b5-battere", "BATTERE", "ha battuto"),
+            " le mani, ma non ", verb("b5-succedere", "SUCCEDERE", "è successo"),
+            " niente; ", verb("b5-battere-coltello", "BATTERE", "ha battuto"),
+            " il coltello sul bicchiere e ", verb("b5-gridare", "GRIDARE", "ha gridato"), " «Cameriere!»."
+          ]
+        },
+        {
+          id: "disperazione-cameriere",
+          parts: [
+            "Disperato, il tedesco ", verb("b6-fischiare", "FISCHIARE", "ha fischiato"),
+            ", ", verb("b6-cantare", "CANTARE", "ha cantato"),
+            ", ", verb("b6-urlare", "URLARE", "ha urlato"),
+            " e infine ", verb("b6-piangere", "PIANGERE", "ha pianto"),
+            ". Solo allora una porta ", verb("b6-aprirsi", "APRIRSI", "si è aperta"),
+            " e un cameriere ", verb("b6-uscire", "USCIRE", "è uscito"), " dalla cucina."
+          ]
+        },
+        {
+          id: "cameriere-anziano",
+          parts: [
+            verb("b7-essere", "ESSERE", "Era"),
+            " un cameriere molto anziano, con la barba bianca. Mentre ", verb("b7-camminare", "CAMMINARE", "camminava"),
+            " lentamente, ", verb("b7-tossire", "TOSSIRE", "tossiva"),
+            ", ", verb("b7-zoppicare", "ZOPPICARE", "zoppicava"),
+            " e ", verb("b7-parlare", "PARLARE", "parlava"),
+            " da solo. Quando il turista ", verb("b7-vedere", "VEDERE", "ha visto"),
+            " quel vecchietto, ", verb("b7-pensare", "PENSARE", "ha pensato"), ": «Che cameriere antico!»."
+          ]
+        },
+        {
+          id: "ordinazione",
+          parts: [
+            "Finalmente il cameriere ", verb("b8-arrivare", "ARRIVARE", "è arrivato"),
+            " al tavolo e ", verb("b8-chiedere", "CHIEDERE", "ha chiesto"),
+            " cosa ", verb("b8-desiderare", "DESIDERARE", ["desiderasse", "voleva"]),
+            " ordinare. Mentre il tedesco ", verb("b8-leggere", "LEGGERE", "leggeva"),
+            " il menù, il cameriere ", verb("b8-aspettare", "ASPETTARE", "aspettava"),
+            " seduto su una sedia, perché ", verb("b8-essere", "ESSERE", "era"), " stanco."
+          ]
+        },
+        {
+          id: "cameriere-fretta",
+          parts: [
+            "Dopo un po’ il cameriere ", verb("b9-chiedere", "CHIEDERE", "ha chiesto"),
+            " al cliente che cosa ", verb("b9-volere", "VOLERE", ["volesse", "voleva"]),
+            " ordinare, perché non ", verb("b9-potere", "POTERE", "poteva"), " aspettare lì tutta la vita."
+          ]
+        },
+        {
+          id: "turista-attesa",
+          parts: [
+            "Il turista ", verb("b10-rispondere", "RISPONDERE", "ha risposto"),
+            " che ", verb("b10-aspettare", "ASPETTARE", "aspettava"),
+            " già da due ore e ", verb("b10-chiedere", "CHIEDERE", "ha chiesto"),
+            " dove ", verb("b10-essere", "ESSERE", ["fosse", "era"]),
+            " il cameriere, mentre lui ", verb("b10-aspettare-invano", "ASPETTARE", "aspettava"), " invano."
+          ]
+        },
+        {
+          id: "cameriere-cucina",
+          parts: [
+            "Il cameriere ", verb("b11-rispondere", "RISPONDERE", "ha risposto"),
+            " che ", verb("b11-essere", "ESSERE", "era"),
+            " in cucina e ", verb("b11-guardare", "GUARDARE", "guardava"), " la televisione."
+          ]
+        },
+        {
+          id: "pesce-fresco",
+          parts: [
+            "Poi il turista ", verb("b12-chiedere", "CHIEDERE", "ha chiesto"),
+            " se il pesce ", verb("b12-essere", "ESSERE", ["fosse", "era"]),
+            " fresco; il cameriere ", verb("b12-assicurare", "ASSICURARE", "ha assicurato"),
+            " che ", verb("b12-essere-buonissimo", "ESSERE", "era"),
+            " buonissimo, aggiungendo che ", verb("b12-andare", "ANDARE", "andava"),
+            " a pescare solo quando ", verb("b12-essere-giovane", "ESSERE", "era"), " giovane."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

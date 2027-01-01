@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Riordina tre dialoghi al ristorante, Unità 30, Esercizio K.">
+  <title>Unità 30 — Il pranzo del turista tedesco · Esercizio K</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="../shared/inbox-exercise.css?v=1">
+  <link rel="stylesheet" href="../shared/ordina-parole-frase.css?v=1">
+  <link rel="stylesheet" href="fondo.css?v=7">
+  <style>
+    .dialogue-layout { display: grid; gap: 12px; }
+    .dialogue-lines { display: grid; gap: 10px; }
+    .line-item { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .line-item.fixed { background: var(--primary-light); }
+    .line-badge { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; background: #edf4ed; color: var(--primary-dark); font-weight: 800; }
+    .line-item.fixed .line-badge { background: var(--primary); color: #fff; }
+    .line-content { display: grid; gap: 4px; min-width: 0; }
+    .line-text { line-height: 1.45; overflow-wrap: anywhere; }
+    .line-check-tag { color: var(--text-muted); font-size: .82rem; }
+    .line-correct { border-color: #9bcba7; background: var(--success-bg); }
+    .line-incorrect { border-color: #e5aaa5; background: var(--error-bg); }
+    .arrow-btns { display: flex; gap: 5px; }
+    .btn-arrow { min-width: 36px; min-height: 36px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 800; cursor: pointer; }
+    .btn-arrow:disabled { opacity: .45; cursor: not-allowed; }
+    .automatic-score { margin: 0; }
+    @media (max-width: 560px) {
+      .line-item { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; }
+      .arrow-btns { grid-column: 2; }
+    }
+  </style>
+</head>
+<body data-page-key="030_es_k">
+  <main class="container">
+    <div id="unit-navigation"></div>
+
+    <header class="hero">
+      <span class="eyebrow">Unità 30 · Lessico e grammatica · A2</span>
+      <h1>Il pranzo del turista tedesco</h1>
+      <p class="hero-subtitle">Esercizio K · Riordina i dialoghi al ristorante</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 class="instruction-title" id="exercise-instructions-title">💬 Riordinate i dialoghi</h2>
+      <div class="instruction-text">
+        <p>Rimettete in ordine le battute di ciascun dialogo. La battuta <strong>[1]</strong> è già al suo posto: spostate le altre con le frecce e poi verificate l’ordine.</p>
+        <p>Dopo aver controllato, provate a leggere il dialogo a voce in coppia.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Tre dialoghi da riordinare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <p class="progress-label">Avanzamento · Selezionate un dialogo:</p>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona un dialogo"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei dialoghi">
+        <a class="exercise-link" href="030_es_j.html">← Esercizio J</a>
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/dialogue-order-exercise.js?v=1"></script>
+  <script src="030_unit-nav.js?v=1"></script>
+  <script>
+    ParloDialogueOrderExercise.init({
+      unitNumber: 30,
+      exercisePath: "030_es_k",
+      dialogues: [
+        {
+          id: "turista-pranzo-k-a",
+          title: "A · Ordinare il primo e il secondo",
+          fixed: "— Cameriere!",
+          initialOrder: [
+            "— La nostra specialità è il pesce, Signore.",
+            "— Qual è la vostra specialità?",
+            "— Certo, Signore, freschissimo!",
+            "— Sì, mi dica. Vuole ordinare?",
+            "— I bucatini ai frutti di mare: sono davvero ottimi.",
+            "— Ma è fresco?",
+            "— Bene, allora per secondo prenderò il pesce. E per primo cosa mi consiglia?"
+          ],
+          correctOrder: [
+            "— Sì, mi dica. Vuole ordinare?",
+            "— Qual è la vostra specialità?",
+            "— La nostra specialità è il pesce, Signore.",
+            "— Ma è fresco?",
+            "— Certo, Signore, freschissimo!",
+            "— Bene, allora per secondo prenderò il pesce. E per primo cosa mi consiglia?",
+            "— I bucatini ai frutti di mare: sono davvero ottimi."
+          ]
+        },
+        {
+          id: "turista-pranzo-k-b",
+          title: "B · Caffè e conto",
+          fixed: "— Cameriere!",
+          initialOrder: [
+            "— Espresso? Corretto? Lungo?",
+            "— Va bene.",
+            "— Due espressi. E poi il conto, per favore; abbiamo un po’ di fretta.",
+            "— No, grazie. Solo il caffè.",
+            "— Ancora qualcosa, Signori? Un dolce?"
+          ],
+          correctOrder: [
+            "— Ancora qualcosa, Signori? Un dolce?",
+            "— No, grazie. Solo il caffè.",
+            "— Espresso? Corretto? Lungo?",
+            "— Due espressi. E poi il conto, per favore; abbiamo un po’ di fretta.",
+            "— Va bene."
+          ]
+        },
+        {
+          id: "turista-pranzo-k-c",
+          title: "C · Entrare, antipasto, pizza e bevanda",
+          fixed: "— Buongiorno, avete un tavolo libero?",
+          initialOrder: [
+            "— Una birra.",
+            "— Vuole cominciare con un antipasto?",
+            "— Sì, abbiamo il forno a legna.",
+            "— Certamente. Questo va bene?",
+            "— Allora una napoletana, per favore.",
+            "— Sì, va bene.",
+            "— E da bere?",
+            "— Sì, un antipasto misto. Fate anche la pizza?"
+          ],
+          correctOrder: [
+            "— Certamente. Questo va bene?",
+            "— Sì, va bene.",
+            "— Vuole cominciare con un antipasto?",
+            "— Sì, un antipasto misto. Fate anche la pizza?",
+            "— Sì, abbiamo il forno a legna.",
+            "— Allora una napoletana, per favore.",
+            "— E da bere?",
+            "— Una birra."
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

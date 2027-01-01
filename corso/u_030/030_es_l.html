@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/access-guard.js?v=3"></script>
+  <meta name="description" content="Completa due dialoghi al ristorante con il Lei di cortesia, Unità 30, Esercizio L.">
+  <title>Unità 30 — Il pranzo del turista tedesco · Esercizio L</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=2">
+  <link rel="stylesheet" href="fondo.css?v=7">
+  <style>
+    .container { width: min(100% - 24px, 900px); margin: 0 auto; padding: 20px 0 36px; }
+    .hero { margin: 8px 0 18px; padding: 22px 18px; text-align: center; border: 1px solid var(--border); border-radius: 22px; background: rgba(255,255,255,.92); box-shadow: 0 12px 32px rgba(43,69,46,.08); }
+    .eyebrow { display: inline-block; margin-bottom: 7px; padding: 6px 12px; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark); font-size: .8rem; font-weight: 800; }
+    h1 { margin: 3px 0; color: var(--primary-dark); font-size: clamp(1.8rem, 5vw, 2.5rem); }
+    .hero-subtitle { margin: 6px 0 0; color: var(--text-muted); }
+    .instruction-box { margin-bottom: 18px; padding: 14px 18px; border: 1px solid #d8e5d8; border-left: 5px solid var(--accent); border-radius: 15px; background: #fff; line-height: 1.5; }
+    .instruction-box p { margin: 5px 0; }
+    .card { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--border); border-radius: 24px; background: var(--card-bg); box-shadow: 0 18px 48px rgba(43,69,46,.1); }
+    .connection-banner { margin-bottom: 14px; padding: 10px 13px; border-radius: 10px; background: #fde8e7; color: #991b1b; font-weight: 700; }
+    .connection-banner[hidden], .next-exercise-link[hidden] { display: none; }
+    .overall-progress { display: flex; gap: 7px; overflow-x: auto; margin: 0 0 16px; padding: 2px 1px 8px; }
+    .progress-step { flex: 0 0 40px; min-height: 40px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 800; cursor: pointer; }
+    .progress-step[aria-current="step"] { border-color: var(--primary-dark); background: var(--primary-dark); color: #fff; }
+    .progress-step.done { border-color: #6ab082; background: #e5f5ea; color: #17623c; }
+    .section-box { padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 1px solid #eef2ee; }
+    .section-title { display: flex; align-items: center; gap: 10px; color: var(--primary-dark); font-size: 1.08rem; font-weight: 800; }
+    .number { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--primary); color: #fff; }
+    .turn-pill { margin-left: auto; color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+    .turn-pill.is-me { color: var(--accent); }
+    .turn-assignment-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .turn-assignment-bar label { color: var(--primary-dark); font-weight: 700; }
+    .turn-assignment-bar select { min-height: 38px; padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .worksheet-card { padding: 14px; border: 1px solid #dce8dc; border-radius: 14px; background: #f8faf6; }
+    .worksheet-card.active-turn { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(189,105,77,.13); }
+    .worksheet-header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .worksheet-label { color: var(--primary-dark); font-weight: 800; }
+    .turn-hint-tag { color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+    .accent-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .accent-toolbar button { min-width: 34px; min-height: 32px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+    .dialogue-turns-list { display: grid; gap: 11px; }
+    .dialogue-turn { display: flex; }
+    .dialogue-turn.speaker-agent { justify-content: flex-start; }
+    .dialogue-turn.speaker-caller { justify-content: flex-end; }
+    .dialogue-line-bubble { width: min(88%, 620px); padding: 10px 12px; border: 1px solid #dce5dc; border-radius: 13px; background: #fff; line-height: 1.5; overflow-wrap: anywhere; }
+    .speaker-caller .dialogue-line-bubble { border-color: #cfe3cf; background: #eaf5e8; }
+    .student-reply { display: inline-block; width: min(100%, 480px); min-height: 50px; margin: 5px 0 0; padding: 9px 11px; border: 1.5px solid #cbd9cb; border-radius: 9px; background: #fff; color: var(--text); font: inherit; line-height: 1.45; resize: vertical; vertical-align: middle; }
+    .student-reply:disabled { background: #f1f4f0; color: #475569; }
+    .dialogue-question-mark { padding-left: 3px; font-weight: 800; }
+    .actions-row { min-height: 1.3em; margin-top: 9px; text-align: right; }
+    .sync-feedback { color: var(--text-muted); font-size: .84rem; font-weight: 700; }
+    .sync-feedback.saved { color: #17623c; }
+    .sync-feedback.error { color: #991b1b; }
+    .slide-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .slide-navigation button, .next-exercise-link { min-height: 42px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .next-exercise-link { display: inline-flex; align-items: center; margin-top: 12px; }
+    .slide-navigation button:disabled { opacity: .45; cursor: not-allowed; }
+    .slide-progress { color: var(--primary-dark); font-weight: 800; text-align: center; }
+    .teacher-answer-key { margin-bottom: 18px; padding: 14px 18px; border: 1px solid #e4d9a6; border-radius: 14px; background: #fffdf2; line-height: 1.55; }
+    .teacher-answer-key summary { color: var(--primary-dark); font-weight: 800; cursor: pointer; }
+    .teacher-answer-key li { margin: 7px 0; }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 16px, 900px); padding-top: 12px; }
+      .section-box { padding: 13px; }
+      .section-header { align-items: flex-start; flex-wrap: wrap; }
+      .turn-pill { width: 100%; margin-left: 44px; }
+      .dialogue-line-bubble { width: 96%; }
+      .slide-navigation { flex-wrap: wrap; }
+      .slide-navigation button { flex: 1; }
+      .slide-progress { order: -1; width: 100%; }
+    }
+  </style>
+</head>
+<body data-page-key="030_es_l">
+  <main class="container">
+    <div id="unit-navigation"></div>
+    <header class="hero">
+      <span class="eyebrow">Unità 30 · Lessico e grammatica · A2</span>
+      <h1>Il pranzo del turista tedesco</h1>
+      <p class="hero-subtitle">Esercizio L · Completa i dialoghi al ristorante</p>
+    </header>
+
+    <section class="instruction-box" aria-labelledby="exercise-instructions-title">
+      <h2 id="exercise-instructions-title">💬 Completate i dialoghi</h2>
+      <p>Inserite le battute mancanti con il <em>Lei</em> di cortesia, in modo coerente con le risposte del cameriere. Usate gli indizi tra parentesi; poi provate a recitare i due dialoghi in coppia.</p>
+    </section>
+
+    <details id="teacher-answer-key" class="teacher-answer-key" hidden>
+      <summary>🔑 Chiavi orientative (modelli)</summary>
+      <ol>
+        <li><strong>A · Menù di mare:</strong> Cameriere! · Che antipasti avete? · E come primi cosa mi consiglia? · Prendo il risotto di mare, grazie. · Che secondi ci sono? · E per contorno? · Faccia pure un’insalata mista. · Vorrei del vino della casa, per favore. · Un litro, grazie — e poi, quando può, ci porti il conto.</li>
+        <li><strong>B · Carne alla griglia e vino:</strong> Buonasera, qual è la vostra specialità? · Scusi, fate anche la pizza? · Che cosa mi consiglia come primo? · Che vino mi consiglia con la carne? · Sono vini rossi? · Perfetto, allora prendo le tagliatelle ai funghi, la carne alla griglia e un calice di Sassicaia.</li>
+      </ol>
+      <p>Sono possibili battute equivalenti, purché siano coerenti con il dialogo e rispettino il registro di cortesia.</p>
+    </details>
+
+    <section class="card" aria-label="Dialoghi da completare">
+      <div id="connection-banner" class="connection-banner" role="alert" aria-live="assertive" hidden></div>
+      <nav id="exercise-progress" class="overall-progress" aria-label="Seleziona un dialogo"></nav>
+      <div id="questions-container"></div>
+      <nav class="slide-navigation" aria-label="Navigazione dei dialoghi">
+        <a class="next-exercise-link" href="030_es_k.html">← Esercizio K</a>
+        <button id="previous-question" type="button">← Precedente</button>
+        <span id="question-progress" class="slide-progress" aria-live="polite"></span>
+        <button id="next-question" type="button">Successiva →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="../shared/group-scope.js?v=4"></script>
+  <script src="../shared/exercise-core.js?v=8"></script>
+  <script src="../shared/exercise-modes.js?v=4"></script>
+  <script src="../shared/dialogue-completion-exercise.js?v=1"></script>
+  <script src="030_unit-nav.js?v=1"></script>
+  <script>
+    const session = window.ParloSession || {};
+    document.getElementById("teacher-answer-key").hidden = !session.isTeacher;
+
+    const blank = (label, placeholder, questionMark = false) => ({
+      q: label,
+      placeholder,
+      questionMark
+    });
+
+    ParloDialogueCompletionExercise.init({
+      unitNumber: 30,
+      exercisePath: "030_es_l",
+      dialogues: [
+        {
+          id: "turista-pranzo-l-a",
+          title: "A · Menù di mare",
+          questions: [
+            blank("Chiamate il cameriere", "(chiamate il cameriere)"),
+            blank("Chiedete quali antipasti ci sono", "(chiedete gli antipasti)", true),
+            blank("Chiedete quali primi ci sono", "(chiedete i primi)", true),
+            blank("Scegliete un primo", "(scegliete un primo)"),
+            blank("Chiedete quali secondi ci sono", "(chiedete i secondi)", true),
+            blank("Chiedete i contorni", "(chiedete i contorni)", true),
+            blank("Scegliete il contorno", "(scegliete il contorno)"),
+            blank("Ordinate il vino della casa", "(ordinate l’acqua o il vino della casa)"),
+            blank("Indicate la quantità e chiudete l’ordine", "(indicate la quantità e chiudete l’ordine)")
+          ],
+          script: [
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "Sì, mi dica! Vuole ordinare?" },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "Abbiamo frutti di mare, insalata di mare, carpaccio..." },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Abbiamo tagliolini al granchio, risotto di mare, zuppa di pesce..." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Vuole anche un secondo?" },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Pesce e carne alla griglia, pollo fritto, coniglio fritto..." },
+            { speaker: "caller", question: 5 },
+            { speaker: "agent", text: "Per contorno possiamo fare patate fritte, o un’insalata mista." },
+            { speaker: "caller", question: 6 },
+            { speaker: "agent", text: "Bene. E da bere?" },
+            { speaker: "caller", question: 7 },
+            { speaker: "agent", text: "Mezzo litro o un litro?" },
+            { speaker: "caller", question: 8 }
+          ]
+        },
+        {
+          id: "turista-pranzo-l-b",
+          title: "B · Carne alla griglia e vino",
+          questions: [
+            blank("Chiedete la specialità del locale", "(chiedete la specialità del locale)", true),
+            blank("Chiedete se fanno anche la pizza", "(chiedete se fanno anche la pizza)", true),
+            blank("Chiedete un consiglio sul primo", "(chiedete che primi ci sono)", true),
+            blank("Chiedete quale vino consiglia per la carne", "(chiedete un consiglio sul vino per la carne)", true),
+            blank("Chiedete se sono vini rossi", "(chiedete se sono vini rossi)", true),
+            blank("Accettate e completate l’ordinazione", "(accettate e completate l’ordinazione)")
+          ],
+          script: [
+            { speaker: "caller", question: 0 },
+            { speaker: "agent", text: "La nostra specialità è la carne alla griglia." },
+            { speaker: "caller", question: 1 },
+            { speaker: "agent", text: "No, non facciamo pizze. Vuole cominciare con un primo?" },
+            { speaker: "caller", question: 2 },
+            { speaker: "agent", text: "Abbiamo lasagne, tagliatelle ai funghi porcini, abbiamo anche il tartufo se vuole." },
+            { speaker: "caller", question: 3 },
+            { speaker: "agent", text: "Posso consigliare un Sassicaia o un Tignanello. Con la carne vanno benissimo." },
+            { speaker: "caller", question: 4 },
+            { speaker: "agent", text: "Certo, sono rossi." },
+            { speaker: "caller", question: 5 }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
