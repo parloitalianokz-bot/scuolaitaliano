@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 30, Sessione 3: stare + gerundio, dialoghi al ristorante e pronomi.">
+  <title>Unità 30 · Sessione 3</title>
+  <link rel="stylesheet" href="../../u_030/fondo.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .u030-sessione-3 .session-cloze-input:not(select) { width: min(220px, 100%); min-height: 46px; margin: 5px 6px; padding: 10px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; box-shadow: 0 2px 5px rgba(43,69,46,.06); transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+    .u030-sessione-3 .session-cloze-input:not(select):focus-visible { border-color: var(--green); box-shadow: 0 0 0 4px rgba(47,87,57,.13); outline: none; }
+    .u030-sessione-3 .session-cloze-input:not(select).is-correct { border-color: #267346; background: #e7f4e9; }
+    .u030-sessione-3 .session-cloze-input:not(select).is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body class="u030-sessione-3">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u030_s3",
+    "title": "Unità 30 · Sessione 3 · Stare + gerundio e al ristorante",
+    "eyebrow": "🏠 Compiti a casa · Unità 30 · Sessione 3",
+    "instructions": "Azioni in corso nel passato, dialoghi al ristorante e uso dei pronomi atoni e riflessivi.",
+    "sections": [
+      {
+        "id": "stare_gerundio",
+        "type": "cloze",
+        "autoCorrection": "exact",
+        "title": "1. Azioni in corso al passato · Stare + gerundio",
+        "instructions": "Completate le frasi con stare all’imperfetto e il gerundio. Fate attenzione ai verbi irregolari e alla posizione del pronome.",
+        "items": [
+          {"id":"dormire_sera","prompt":"Alle 21:00 non ho risposto perché ___ ___ (dormire).","gaps":[{"answer":"stavo","placeholder":"stare","maxLength":20},{"answer":"dormendo","placeholder":"dormire","maxLength":24}]},
+          {"id":"bere_caffe","prompt":"Ieri alle 10 Marco ___ ancora ___ (bere) il caffè al bar.","gaps":[{"answer":"stava","placeholder":"stare","maxLength":20},{"answer":"bevendo","placeholder":"bere","maxLength":24}]},
+          {"id":"studiare_bambini","prompt":"Quando siamo entrati, i bambini ___ ___ (studiare) insieme.","gaps":[{"answer":"stavano","placeholder":"stare","maxLength":20},{"answer":"studiando","placeholder":"studiare","maxLength":24}]},
+          {"id":"farsi_doccia","prompt":"Stamattina ho fatto tardi: alle 8:30 ___ (farsi) la doccia.","gaps":[{"answer":"mi stavo facendo","answers":["mi stavo facendo","stavo facendomi"],"placeholder":"farsi","maxLength":36}]},
+          {"id":"guardare_tv","prompt":"Mentre il turista aspettava, il cameriere in cucina ___ ___ (guardare) la televisione.","gaps":[{"answer":"stava","placeholder":"stare","maxLength":20},{"answer":"guardando","placeholder":"guardare","maxLength":24}]},
+          {"id":"chiacchierare_terrazza","prompt":"Non abbiamo sentito il campanello perché ___ ___ (chiacchierare) in terrazza.","gaps":[{"answer":"stavamo","placeholder":"stare","maxLength":20},{"answer":"chiacchierando","placeholder":"chiacchierare","maxLength":30}]},
+          {"id":"passeggiare_mare","prompt":"Alle 13:00 Elena e Luca ___ ___ (passeggiare) lungo il mare.","gaps":[{"answer":"stavano","placeholder":"stare","maxLength":20},{"answer":"passeggiando","placeholder":"passeggiare","maxLength":30}]},
+          {"id":"preparare_valigia","prompt":"Quando sei arrivato, io ___ ancora ___ (preparare) la valigia.","gaps":[{"answer":"stavo","placeholder":"stare","maxLength":20},{"answer":"preparando","placeholder":"preparare","maxLength":24}]}
+        ]
+      },
+      {
+        "id": "dialoghi_ristorante",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "2. Battute di servizio al ristorante",
+        "instructions": "Scegliete la replica più naturale per completare i due micro-dialoghi.",
+        "items": [
+          {"id":"dialogo_a_prenotazione","prompt":"Micro-dialogo A\nCameriere: «Buonasera, ha prenotato?»\nCliente: ___","selects":[{"options":[{"value":"Due espressi, per favore.","label":"Due espressi, per favore."},{"value":"Sì, un tavolo per due a nome Rossi.","label":"Sì, un tavolo per due a nome Rossi."},{"value":"Il pesce era fresco.","label":"Il pesce era fresco."}],"answer":"Sì, un tavolo per due a nome Rossi."}]},
+          {"id":"dialogo_a_menu","prompt":"Cameriere: «Perfetto. Vuole ordinare subito o preferisce guardare il menù?»\nCliente: ___","selects":[{"options":[{"value":"Siamo arrivati a piedi.","label":"Siamo arrivati a piedi."},{"value":"Un attimo, leggiamo prima il menù.","label":"Un attimo, leggiamo prima il menù."},{"value":"Ho dormito bene.","label":"Ho dormito bene."}],"answer":"Un attimo, leggiamo prima il menù."}]},
+          {"id":"dialogo_b_consiglio","prompt":"Micro-dialogo B\nCliente: «Scusi, che cosa mi consiglia come secondo?»\nCameriere: ___","selects":[{"options":[{"value":"La porta è chiusa.","label":"La porta è chiusa."},{"value":"Il branzino al forno è freschissimo.","label":"Il branzino al forno è freschissimo."},{"value":"Abbiamo finito i giornali.","label":"Abbiamo finito i giornali."}],"answer":"Il branzino al forno è freschissimo."}]},
+          {"id":"dialogo_b_ordine","prompt":"Cliente: ___","selects":[{"options":[{"value":"Non c’è nessuno in cucina.","label":"Non c’è nessuno in cucina."},{"value":"Va bene, prendo quello. E poi il conto, per favore.","label":"Va bene, prendo quello. E poi il conto, per favore."},{"value":"Dormivo da due ore.","label":"Dormivo da due ore."}],"answer":"Va bene, prendo quello. E poi il conto, per favore."}]}
+        ]
+      },
+      {
+        "id": "pronomi_contesto",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "3. Pronomi atoni e riflessivi in contesto",
+        "instructions": "Completate le frasi scegliendo l’opzione corretta.",
+        "items": [
+          {"id":"vestirsi","prompt":"Mentre ___, il telefono ha squillato due volte.","selects":[{"options":[{"value":"mi vestivo","label":"mi vestivo"},{"value":"mi vesto","label":"mi vesto"},{"value":"vestivo me","label":"vestivo me"}],"answer":"mi vestivo"}]},
+          {"id":"riposarsi","prompt":"Il cameriere ___ su una sedia invece di servire.","selects":[{"options":[{"value":"riposava si","label":"riposava si"},{"value":"si riposava","label":"si riposava"},{"value":"si riposavo","label":"si riposavo"}],"answer":"si riposava"}]},
+          {"id":"chiedere_cameriere","prompt":"Quando ho visto il menù, ___ ho chiesto subito se il pesce era fresco.","selects":[{"options":[{"value":"ci","label":"ci"},{"value":"gli","label":"gli"},{"value":"le","label":"le"}],"answer":"gli"}]},
+          {"id":"prepararsi_ragazzi","prompt":"I ragazzi ___ per uscire a cena.","selects":[{"options":[{"value":"si stanno preparato","label":"si stanno preparato"},{"value":"stavano si preparando","label":"stavano si preparando"},{"value":"si stavano preparando","label":"si stavano preparando"}],"answer":"si stavano preparando"}]},
+          {"id":"portare_conto","prompt":"«Signore, ___ porto subito il conto?»","selects":[{"options":[{"value":"lo","label":"lo"},{"value":"le","label":"le"},{"value":"la","label":"la"}],"answer":"le"}]},
+          {"id":"sedersi_attesa","prompt":"Mentre aspettavamo il tavolo, ___ in fondo alla sala.","selects":[{"options":[{"value":"siamo seduti ci","label":"siamo seduti ci"},{"value":"ci abbiamo seduto","label":"ci abbiamo seduto"},{"value":"ci siamo seduti","label":"ci siamo seduti"}],"answer":"ci siamo seduti"}]}
+        ]
+      },
+      {
+        "id": "dialogo_produzione",
+        "title": "4. Produzione breve · Mini-dialogo per ordinare",
+        "instructions": "Scrivete un dialogo di 6 battute, alternando Cliente e Cameriere e usando il Lei di cortesia. Chiedete la specialità, verificate se il piatto è fresco, ordinate un primo o un secondo e chiedete il conto.",
+        "hintTitle": "Apri per leggere il modello",
+        "hint": "Cliente: «Buongiorno, qual è la specialità del giorno?»\nCameriere: «La pasta con le vongole, è freschissima.»\nCliente: «Perfetto, prendo quella e un’acqua naturale.»\nCameriere: «Subito. Desidera anche un dolce o un caffè?»\nCliente: «No, grazie, solo un espresso.»\nCameriere: «Va bene, le porto subito tutto e poi il conto.»",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi un dialogo di 6 battute al ristorante, alternando Cliente e Cameriere e usando il Lei di cortesia. Chiedi la specialità, verifica se il piatto è fresco, ordina un primo o un secondo e chiedi il conto.",
+        "aiInstructions": "Correggi questa Sessione 3 (Unità 30, livello A2) per uno studente russofono. Rivolgiti allo studente in russo con tono informale e incoraggiante, usando un’emoticon 😊. Valuta su 100%: aderenza alla consegna e comunicazione (30%: dialogo di 6 battute, alternanza Cliente/Cameriere e richieste previste); uso corretto e naturale del Lei di cortesia (20%); stare all’imperfetto + gerundio, compresa la posizione dei pronomi riflessivi (20%); pronomi atoni e riflessivi (20%); lessico e correttezza generale (10%). Accetta varianti corrette e non penalizzare la punteggiatura se non ostacola la comprensione. Se un elemento è corretto, scrivi solo una breve conferma senza ripetere la forma corretta. Includi il risultato percentuale, punti di forza, aspetti da migliorare, gli errori reali nel formato originale → forma corretta → breve spiegazione in russo e un consiglio pratico finale. Non inventare errori e non riscrivere tutto il testo.",
+        "textareaRows": 7,
+        "items": [
+          {"id":"dialogo_cliente_cameriere","prompt":"Scrivi qui il tuo dialogo di 6 battute.","placeholder":"Cliente: «Buongiorno, qual è la specialità?»\nCameriere: «…»"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

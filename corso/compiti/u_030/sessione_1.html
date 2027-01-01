@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 30, Sessione 1: comprensione, lessico del ristorante e mentre + imperfetto.">
+  <title>Unità 30 · Sessione 1</title>
+  <link rel="stylesheet" href="../../u_030/fondo.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body class="u030-sessione-1">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u030_s1",
+    "title": "Unità 30 · Sessione 1 · Il pranzo del turista tedesco",
+    "eyebrow": "🏠 Compiti a casa · Unità 30 · Sessione 1",
+    "instructions": "Comprensione del racconto, lessico del ristorante e uso di mentre + imperfetto.",
+    "sections": [
+      {
+        "id": "comprensione_racconto",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1. Comprensione del racconto",
+        "instructions": "Scegliete l’opzione corretta da ciascun menu a tendina, basandovi su «Il pranzo del turista tedesco».",
+        "items": [
+          {"id":"destinazione","prompt":"Il turista tedesco è andato in viaggio a ___.","hintIt":"È una città famosa per una pizza molto amata.","selects":[{"options":[{"value":"milano","label":"Milano"},{"value":"napoli","label":"Napoli"},{"value":"roma","label":"Roma"}],"answer":"napoli"}]},
+          {"id":"ristorante","prompt":"Quando è entrato nel ristorante «Vecchia Napoli», il locale era ___.","hintIt":"Nel racconto non c’erano clienti e c’era poca luce.","selects":[{"options":[{"value":"moderno","label":"moderno e luminoso"},{"value":"deserto","label":"deserto e buio"},{"value":"pieno","label":"pieno di gente"}],"answer":"deserto"}]},
+          {"id":"lettura","prompt":"Mentre aspettava il cameriere, il turista ha letto ___.","hintIt":"Era scritto nella lingua del suo Paese.","selects":[{"options":[{"value":"storia","label":"un libro di storia"},{"value":"dolci","label":"il menù dei dolci"},{"value":"giornale","label":"un giornale tedesco"}],"answer":"giornale"}]},
+          {"id":"richiamare","prompt":"Per chiamare qualcuno, alla fine ha provato anche a ___.","hintIt":"Ha usato un oggetto che si trova vicino al piatto per fare rumore.","selects":[{"options":[{"value":"polizia","label":"telefonare alla polizia"},{"value":"strada","label":"uscire in strada"},{"value":"coltello","label":"battere il coltello"}],"answer":"coltello"}]},
+          {"id":"cameriere","prompt":"Quando è arrivato il cameriere, sembrava ___.","hintIt":"Aveva molti anni e il viso aveva un particolare colore bianco.","selects":[{"options":[{"value":"ragazzo","label":"un ragazzo molto giovane"},{"value":"vecchietto","label":"un vecchietto con la barba bianca"},{"value":"cuoco","label":"il cuoco del locale"}],"answer":"vecchietto"}]},
+          {"id":"cucina","prompt":"Il cameriere non veniva subito perché era in cucina a ___.","hintIt":"In cucina non preparava da mangiare: guardava uno schermo.","selects":[{"options":[{"value":"pasta","label":"preparare la pasta"},{"value":"dormire","label":"dormire sulla sedia"},{"value":"televisione","label":"guardare la televisione"}],"answer":"televisione"}]},
+          {"id":"attesa","prompt":"Mentre il turista leggeva il menù, il cameriere ___.","hintIt":"In quel momento non serviva i clienti: era su una sedia.","selects":[{"options":[{"value":"puliva","label":"puliva i tavoli"},{"value":"seduto","label":"aspettava seduto su una sedia"},{"value":"cantava","label":"cantava una canzone"}],"answer":"seduto"}]},
+          {"id":"ordine","prompt":"Alla fine il turista ha deciso di ordinare ___.","hintIt":"È un animale che vive nell’acqua e si può pescare.","selects":[{"options":[{"value":"pizza","label":"una pizza margherita"},{"value":"bistecca","label":"una bistecca"},{"value":"pesce","label":"il pesce"}],"answer":"pesce"}]}
+        ]
+      },
+      {
+        "id": "lessico_ristorante",
+        "type": "select_match",
+        "hideItemNumbers": true,
+        "title": "2. Lessico del ristorante e dell’attesa",
+        "instructions": "Abbinate ogni parola o espressione alla definizione corretta senza usare etichette numeriche o lettere.",
+        "options": [
+          {"value":"ordinare","label":"Scegliere e chiedere al cameriere che cosa si vuole mangiare o bere."},
+          {"value":"deserto","label":"Vuoto, senza persone."},
+          {"value":"fame","label":"Sentire il bisogno di mangiare qualcosa."},
+          {"value":"fresco","label":"Appena pescato o preparato da poco tempo."},
+          {"value":"menu","label":"La lista dei piatti e delle bevande di un ristorante."},
+          {"value":"barba","label":"I peli che crescono sul viso di un uomo."}
+        ],
+        "items": [
+          {"id":"menu","prompt":"il menù","answer":"menu","hintIt":"Lo leggi prima di scegliere che cosa mangiare."},
+          {"id":"ordinare","prompt":"ordinare","answer":"ordinare","hintIt":"Dopo aver scelto, dici al cameriere che cosa vuoi."},
+          {"id":"deserto","prompt":"deserto","answer":"deserto","hintIt":"È il contrario di un locale pieno di gente."},
+          {"id":"barba","prompt":"la barba","answer":"barba","hintIt":"Cresce sul viso di alcuni uomini."},
+          {"id":"fresco","prompt":"fresco","answer":"fresco","hintIt":"Si dice di un pesce pescato da poco tempo."},
+          {"id":"avere_fame","prompt":"avere fame","answer":"fame","hintIt":"La senti quando hai bisogno di mangiare."}
+        ]
+      },
+      {
+        "id": "mentre_imperfetto",
+        "title": "3. Primi passi con mentre + imperfetto",
+        "instructions": "Trasformate le frasi dal presente al passato usando l’imperfetto per entrambe le azioni simultanee.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Trasforma le sei frasi dal presente al passato usando l’imperfetto per entrambe le azioni simultanee introdotte da mentre.",
+        "aiInstructions": "Sei un insegnante di italiano L2 per studenti russofoni di livello A2. Controlla le sei trasformazioni: entrambe le azioni simultanee devono essere all’imperfetto e il significato originale deve restare invariato. Accetta varianti grammaticalmente corrette. Chiavi: 1) Mentre aspettavo il cameriere, leggevo il giornale. 2) Mentre camminavamo per il centro, guardavamo le vetrine. 3) Mentre il turista leggeva il menù, il cameriere si riposava. 4) Mentre Marco guidava, ascoltava la radio. 5) Mentre i clienti mangiavano, i camerieri parlavano in cucina. 6) Mentre tu preparavi il caffè, io mettevo in ordine il tavolo. Rivolgiti allo studente in russo con tono incoraggiante. Per ogni risposta corretta, scrivi solo una conferma breve e non ripetere la frase corretta. Per ogni errore, indica originale → forma corretta → breve spiegazione in russo. Concludi con un breve consiglio pratico. Non essere rigido sulla punteggiatura.",
+        "textareaRows": 2,
+        "items": [
+          {"id":"trasformazione_1","prompt":"Mentre aspetto il cameriere, leggo il giornale.","placeholder":"Scrivi la frase al passato…"},
+          {"id":"trasformazione_2","prompt":"Mentre camminiamo per il centro, guardiamo le vetrine.","placeholder":"Scrivi la frase al passato…"},
+          {"id":"trasformazione_3","prompt":"Mentre il turista legge il menù, il cameriere si riposa.","placeholder":"Scrivi la frase al passato…"},
+          {"id":"trasformazione_4","prompt":"Mentre Marco guida, ascolta la radio.","placeholder":"Scrivi la frase al passato…"},
+          {"id":"trasformazione_5","prompt":"Mentre i clienti mangiano, i camerieri parlano in cucina.","placeholder":"Scrivi la frase al passato…"},
+          {"id":"trasformazione_6","prompt":"Mentre tu prepari il caffè, io metto in ordine il tavolo.","placeholder":"Scrivi la frase al passato…"}
+        ]
+      },
+      {
+        "id": "produzione_breve",
+        "title": "4. Produzione breve · 3–4 frasi",
+        "instructions": "Scrivete 3–4 frasi su una volta in cui avete aspettato a lungo in un ristorante, in un bar o in un negozio. Raccontate dove eravate e com’era il locale; che cosa facevate mentre aspettavate (usate mentre + imperfetto).",
+        "hintTitle": "Apri per leggere il modello",
+        "hint": "Un sabato sera ero in una pizzeria del centro molto piccola ma piena di gente. Mentre aspettavo il mio tavolo, guardavo il telefono e ascoltavo la musica del locale…",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi 3–4 frasi su una volta in cui hai aspettato a lungo in un ristorante, in un bar o in un negozio. Indica dove eri e com’era il locale, poi racconta che cosa facevi mentre aspettavi usando mentre + imperfetto.",
+        "aiInstructions": "Correggi questa Sessione 1 (Unità 30, A2) per uno studente russofono. Dai del tu (o del Lei se indicato), usa un tono informale e un’emoticon 😊. Valuta il testo su 100% considerando: efficacia comunicativa e aderenza alla consegna (40%: 3–4 frasi, luogo e descrizione del locale, attività durante l’attesa); uso funzionale di mentre + imperfetto (40%: imperfetto per descrizioni e azioni in corso/simultanee); lessico e correttezza generale (20%). Non irrigidirti sulla punteggiatura. Se un elemento è già corretto, non scrivere la variante corretta: metti solo una conferma breve. Includi il risultato percentuale, punti di forza e debolezza, elenco degli errori nel formato originale → corretto → spiegazione breve in russo e un consiglio finale. Non inventare errori e non riscrivere tutto il testo.",
+        "textareaRows": 6,
+        "items": [
+          {"id":"esperienza_attesa","prompt":"Scrivete qui il vostro testo (3–4 frasi).","placeholder":"Una volta ero… Mentre aspettavo…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

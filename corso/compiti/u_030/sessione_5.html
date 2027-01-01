@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 30, Sessione 5: consolidamento con produzioni scritte al passato.">
+  <title>Unità 30 · Sessione 5 · Consolidamento finale</title>
+  <link rel="stylesheet" href="../../u_030/fondo.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 150px; padding: 12px 14px; border: 1px solid #cbdacb; border-radius: 12px; background: white; color: inherit; font: inherit; line-height: 1.6; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit, .next-step { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-instructions { margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #e6d8c6; border-left: 5px solid #bf7958; border-radius: 12px; background: #fffaf2; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-ai-result[hidden] { display: none; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    .next-step { text-align: center; }
+    .next-step p { margin: 0 0 14px; }
+    .next-step a { display: inline-block; padding: 11px 18px; border-radius: 11px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
+    .next-step a:hover { background: #23452c; }
+    .session-navigation { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; padding: 10px; border: 1px solid var(--line); border-radius: 16px; background: #eaf0e7; }
+    .session-nav-tab { display: flex; min-height: 64px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; border: 1px solid #cbdacb; border-radius: 12px; background: #fffefa; color: var(--green); box-shadow: 0 2px 5px rgba(43,69,46,.06); transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .session-nav-tab::after { content: "Esercizio"; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .session-nav-tab:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--green); box-shadow: 0 5px 12px rgba(43,69,46,.12); }
+    .session-nav-tab.is-active { border-color: var(--green); background: var(--green); color: #fff; box-shadow: 0 4px 10px rgba(43,69,46,.2); }
+    .session-nav-tab:disabled { opacity: .65; cursor: wait; }
+    .session-nav-tab:focus-visible { outline: 3px solid rgba(189,105,77,.6); outline-offset: 3px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit, .next-step { border-radius: 14px; } .session-item { padding: 12px; } .session-navigation { gap: 6px; padding: 7px; } .session-nav-tab { min-height: 54px; padding: 6px 3px; border-radius: 10px; } .session-nav-tab::after { font-size: .58rem; } }
+  </style>
+</head>
+<body class="u030-sessione-5">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+    <section class="next-step" aria-label="Prossimo passo">
+      <p>Hai terminato i compiti dell’Unità 30? Completa il tuo bilancio personale.</p>
+      <a href="../../u_030/030_autovalutazione.html">Vai all’autovalutazione dell’Unità 30</a>
+    </section>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u030_s5",
+    "title": "Unità 30 · Sessione 5 · Consolidamento finale",
+    "eyebrow": "🏠 Compiti a casa · Unità 30 · Sessione 5",
+    "instructions": "Tre produzioni scritte per raccontare esperienze, descrivere un’attesa e scrivere una recensione ironica.",
+    "sections": [
+      {
+        "id": "pranzo_indimenticabile",
+        "title": "1. Un pranzo o una cena indimenticabile",
+        "instructions": "Scrivete 6–8 frasi su un’esperienza personale, positiva o negativa, in un ristorante, in una pizzeria o in un caffè. Raccontate dove eravate e con chi; descrivete il locale e l’atmosfera con l’imperfetto; dite che cosa avete ordinato e se vi è piaciuto; aggiungete un dettaglio strano o divertente successo mentre eravate lì.",
+        "hintTitle": "Apri per leggere il modello",
+        "hint": "L’estate scorsa sono andato con la mia famiglia in una piccola trattoria vicino al mare. Il locale era semplice, ma aveva un profumo fantastico di pesce fresco. Mentre aspettavamo il nostro tavolo, guardavamo il tramonto dalla terrazza. Alla fine abbiamo ordinato gli spaghetti alle vongole ed erano buonissimi!",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi 6–8 frasi su un’esperienza personale indimenticabile in un ristorante, una pizzeria o un caffè. Descrivi il luogo e l’atmosfera, racconta che cosa hai ordinato e aggiungi un dettaglio divertente o strano.",
+        "aiInstructions": "Correggi questa produzione della Sessione 5 di consolidamento dell’Unità 30, livello A2, per uno studente russofono. Rivolgiti allo studente in russo, usando il tu e un tono incoraggiante con un’emoticon 😊. Valuta su 100%: aderenza alla consegna e comunicazione (30%), naturalezza e coerenza del racconto (25%), uso funzionale di passato prossimo e imperfetto (25%), lessico e correttezza generale (20%). Accetta esperienze e formulazioni personali diverse; non esigere dettagli non richiesti. Indica il risultato percentuale, punti di forza e aspetti da migliorare. Segnala solo errori reali nel formato originale → forma corretta → breve spiegazione in russo. Se una forma è corretta, confermala brevemente senza ripeterla. Concludi con un consiglio pratico. Non inventare errori e non riscrivere tutto il testo.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"racconto_pranzo","prompt":"Racconta la tua esperienza in 6–8 frasi.","placeholder":"L’anno scorso sono andato/a… Il locale era… Mentre… Alla fine…","textareaRows":8}
+        ]
+      },
+      {
+        "id": "attesa_interminabile",
+        "title": "2. Quell’attesa interminabile…",
+        "instructions": "Scrivete 6–8 frasi su una volta in cui avete aspettato a lungo, per esempio in un ristorante, dal medico, in aeroporto, alla fermata dell’autobus o in coda. Dite dove eravate e perché; raccontate che cosa facevate o stavate facendo per passare il tempo; spiegate che cosa è successo quando è arrivato il vostro turno.",
+        "hintTitle": "Apri per leggere il modello",
+        "hint": "Qualche mese fa dovevo prendere un volo e l’aereo era in ritardo di tre ore. Mentre aspettavo al gate, stavo leggendo un libro e bevevo un caffè freddo. Le persone intorno a me si lamentavano e guardavano l’orologio. Quando finalmente hanno annunciato l’imbarco, erano tutti stanchi ma felici.",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi 6–8 frasi su una volta in cui hai aspettato a lungo. Spiega dove e perché aspettavi, che cosa facevi per passare il tempo e che cosa è successo quando è arrivato il tuo turno.",
+        "aiInstructions": "Correggi questa produzione della Sessione 5 di consolidamento dell’Unità 30, livello A2, per uno studente russofono. Rivolgiti allo studente in russo, usando il tu e un tono incoraggiante con un’emoticon 😊. Valuta su 100%: aderenza alla consegna e chiarezza (30%), sequenza e coerenza narrativa (20%), uso funzionale di imperfetto e passato prossimo (25%), uso di stare + gerundio se presente (10%), lessico e correttezza generale (15%). Non richiedere stare + gerundio se lo studente usa correttamente un’altra forma. Indica il risultato percentuale, punti di forza e aspetti da migliorare. Segnala solo errori reali nel formato originale → forma corretta → breve spiegazione in russo. Se una forma è corretta, confermala brevemente senza ripeterla. Concludi con un consiglio pratico. Non inventare errori e non riscrivere tutto il testo.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"racconto_attesa","prompt":"Racconta la tua attesa in 6–8 frasi.","placeholder":"Una volta dovevo… Mentre aspettavo… Quando finalmente…","textareaRows":8}
+        ]
+      },
+      {
+        "id": "recensione_ironica",
+        "title": "3. Una piccola recensione ironica",
+        "instructions": "Scrivete 5–7 frasi come in una breve recensione online. Scegliete un posto che conoscete oppure inventate un ristorante molto bizzarro. Descrivete l’atmosfera e il servizio con un tono ironico o divertito; raccontate che cosa stavano facendo i camerieri quando siete entrati; dite che cosa consigliate o sconsigliate agli altri clienti.",
+        "hintTitle": "Apri per leggere il modello",
+        "hint": "Sono entrato in questo bar perché avevo molta fame. Il locale era così silenzioso che sembrava un museo! Quando sono arrivato al bancone, i due camerieri stavano guardando una partita sul telefono e mi hanno salutato dopo cinque minuti. Il caffè era buono, ma se avete fretta vi consiglio di portare un cuscino e un buon libro!",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi una recensione ironica di 5–7 frasi su un posto che conosci o su un ristorante inventato. Descrivi l’atmosfera e il servizio, racconta che cosa facevano i camerieri quando sei entrato e dai un consiglio ai clienti.",
+        "aiInstructions": "Correggi questa produzione della Sessione 5 di consolidamento dell’Unità 30, livello A2, per uno studente russofono. Rivolgiti allo studente in russo, usando il tu e un tono incoraggiante con un’emoticon 😊. Valuta su 100%: efficacia comunicativa e rispetto della consegna (30%), tono ironico/divertito e naturalezza (20%), uso funzionale dei tempi passati e di stare + gerundio per descrivere che cosa facevano i camerieri (25%), lessico e correttezza generale (25%). Accetta recensioni inventate e varianti personali coerenti. Indica il risultato percentuale, punti di forza e aspetti da migliorare. Segnala solo errori reali nel formato originale → forma corretta → breve spiegazione in russo. Se una forma è corretta, confermala brevemente senza ripeterla. Concludi con un consiglio pratico che inviti a completare l’autovalutazione dell’Unità 30. Non inventare errori e non riscrivere tutto il testo.",
+        "textareaRows": 8,
+        "items": [
+          {"id":"recensione_locale","prompt":"Scrivi la tua recensione in 5–7 frasi.","placeholder":"Sono entrato/a… Il locale… Quando… Consiglio…","textareaRows":8}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>

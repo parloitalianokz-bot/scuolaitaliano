@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compiti a casa, Unità 30, Sessione 2: connettivi temporali, passato prossimo e imperfetto.">
+  <title>Unità 30 · Sessione 2</title>
+  <link rel="stylesheet" href="../../u_030/fondo.css">
+  <link rel="stylesheet" href="../motori/select-match.css">
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 16.5px; color: #28342c; background: #f5f2e9; --green: #2f5739; --line: #d8e3d5; --accent: #ad6048; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px 52px; line-height: 1.6; }
+    main { width: min(100%, 900px); margin: auto; }
+    button { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 11px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    textarea { display: block; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid #cbdacb; border-radius: 10px; background: white; color: inherit; font: inherit; resize: vertical; }
+    :focus-visible { outline: 3px solid rgba(189,105,77,.5); outline-offset: 3px; }
+    .session-heading, .session-section, .session-submit { margin-bottom: 18px; padding: clamp(20px,4vw,30px); border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.97); box-shadow: 0 8px 24px rgba(43,69,46,.08); }
+    .session-heading { border-top: 5px solid var(--green); background: linear-gradient(135deg,#fffefa 45%,#f1f6ed); }
+    .session-section { border-top: 3px solid #c7dbc8; }
+    h1, h2 { margin-top: 0; color: var(--green); line-height: 1.3; }
+    h1 { margin-bottom: 10px; font-size: clamp(1.8rem,5vw,2.5rem); }
+    h2 { margin-bottom: 10px; font-size: 1.28rem; }
+    .session-navigation { display: flex; gap: 9px; margin: 0 0 18px; padding: 5px 3px 11px; overflow-x: auto; }
+    .session-navigation .session-nav-tab { flex: 0 0 auto; min-height: 42px; padding: 9px 15px; border: 1px solid #cbdacb; background: #fffefa; color: var(--green); white-space: nowrap; }
+    .session-navigation .session-nav-tab:hover, .session-navigation .session-nav-tab.is-active { background: var(--green); color: white; }
+    .session-section[hidden], .session-auto-feedback[hidden], .session-ai-result[hidden], #session-message[hidden] { display: none; }
+    .session-eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .session-intro, .session-instructions { color: #3f4c41; line-height: 1.75; white-space: pre-line; }
+    .session-item { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faf5; }
+    .session-prompt { margin: 0 0 11px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .session-match-select { max-width: 100%; min-height: 46px; padding: 9px 42px 9px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; }
+    .session-match-select.is-correct { border-color: #267346; background: #e7f4e9; }
+    .session-match-select.is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    .u030-sessione-2 .session-cloze-input:not(select) { width: min(220px, 100%); min-height: 46px; margin: 5px 6px; padding: 10px 14px; border: 1px solid #b9cbb9; border-radius: 12px; background: #fff; color: #2f4734; font: inherit; font-weight: 600; box-shadow: 0 2px 5px rgba(43,69,46,.06); transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+    .u030-sessione-2 .session-cloze-input:not(select):focus-visible { border-color: var(--green); box-shadow: 0 0 0 4px rgba(47,87,57,.13); outline: none; }
+    .u030-sessione-2 .session-cloze-input:not(select).is-correct { border-color: #267346; background: #e7f4e9; }
+    .u030-sessione-2 .session-cloze-input:not(select).is-incorrect { border-color: #b3443d; background: #fff0ed; }
+    #session-message { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+    #session-message[data-kind="error"] { background: #fde8e7; color: #a51d1d; }
+    #session-message[data-kind="success"] { background: #e1f1e5; color: #17623c; }
+    .session-submit { display: grid; gap: 12px; }
+    @media (max-width: 520px) { body { padding: 16px 10px 32px; } .session-heading, .session-section, .session-submit { border-radius: 14px; } .session-item { padding: 12px; } .session-match-select { width: 100%; } }
+  </style>
+</head>
+<body class="u030-sessione-2">
+  <main>
+    <p id="session-message" role="status" aria-live="polite" hidden></p>
+    <div id="session-app"></div>
+  </main>
+  <script id="session-data" type="application/json">
+  {
+    "id": "u030_s2",
+    "title": "Unità 30 · Sessione 2 · Mentre, quando e durante",
+    "eyebrow": "🏠 Compiti a casa · Unità 30 · Sessione 2",
+    "instructions": "Connettivi temporali, passato prossimo e imperfetto; attenzione all’accordo del participio con essere.",
+    "sections": [
+      {
+        "id": "connettivi_temporali",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "1. Mentre, quando o durante?",
+        "instructions": "Scegliete il connettivo corretto da ciascun menu a tendina.",
+        "items": [
+          {"id":"camminare_centro","prompt":"___ camminava per il centro, il turista ha visto il ristorante.","selects":[{"options":[{"value":"quando","label":"Quando"},{"value":"durante","label":"Durante"},{"value":"mentre","label":"Mentre"}],"answer":"mentre"}]},
+          {"id":"lunga_attesa","prompt":"___ la lunga attesa, ha letto tutto il giornale.","selects":[{"options":[{"value":"mentre","label":"Mentre"},{"value":"quando","label":"Quando"},{"value":"durante","label":"Durante"}],"answer":"durante"}]},
+          {"id":"cameriere_uscito","prompt":"___ il cameriere è uscito dalla cucina, camminava molto lentamente.","selects":[{"options":[{"value":"durante","label":"Durante"},{"value":"mentre","label":"Mentre"},{"value":"quando","label":"Quando"}],"answer":"quando"}]},
+          {"id":"doccia_telefono","prompt":"Non ho sentito il telefono ___ la doccia.","selects":[{"options":[{"value":"quando","label":"quando"},{"value":"mentre","label":"mentre"},{"value":"durante","label":"durante"}],"answer":"durante"}]},
+          {"id":"menu_amico","prompt":"___ io guardavo il menù, il mio amico ha ordinato l’acqua.","selects":[{"options":[{"value":"durante","label":"Durante"},{"value":"quando","label":"Quando"},{"value":"mentre","label":"Mentre"}],"answer":"mentre"}]},
+          {"id":"arrivo_napoli","prompt":"___ siamo arrivati a Napoli, pioveva forte.","selects":[{"options":[{"value":"mentre","label":"Mentre"},{"value":"durante","label":"Durante"},{"value":"quando","label":"Quando"}],"answer":"quando"}]},
+          {"id":"cena_viaggio","prompt":"___ la cena abbiamo parlato molto del nostro viaggio.","selects":[{"options":[{"value":"quando","label":"Quando"},{"value":"durante","label":"Durante"},{"value":"mentre","label":"Mentre"}],"answer":"durante"}]},
+          {"id":"tornare_bar","prompt":"___ tornavamo a casa, ci siamo fermati in un bar.","selects":[{"options":[{"value":"durante","label":"Durante"},{"value":"mentre","label":"Mentre"},{"value":"quando","label":"Quando"}],"answer":"mentre"}]}
+        ]
+      },
+      {
+        "id": "passato_prossimo_imperfetto",
+        "type": "cloze",
+        "autoCorrection": "exact",
+        "title": "2. Passato prossimo o imperfetto?",
+        "instructions": "Coniugate i verbi tra parentesi al passato prossimo (azione puntuale o interruzione) oppure all’imperfetto (azione in corso o sfondo).",
+        "items": [
+          {"id":"colazione_telefono","prompt":"Mentre io ___ (fare) colazione, ___ (suonare) il telefono.","gaps":[{"answer":"facevo","placeholder":"fare","maxLength":24},{"answer":"ha suonato","placeholder":"suonare","maxLength":24}]},
+          {"id":"marco_cucina","prompt":"Ieri sera, quando Marco ___ (entrare) in cucina, sua sorella ___ (preparare) la cena.","gaps":[{"answer":"è entrato","placeholder":"entrare","maxLength":24},{"answer":"preparava","placeholder":"preparare","maxLength":24}]},
+          {"id":"attesa_pioggia","prompt":"Mentre noi ___ (aspettare) l’autobus, ___ (cominciare) a piovere.","gaps":[{"answer":"aspettavamo","placeholder":"aspettare","maxLength":24},{"answer":"è cominciato","answers":["è cominciato","ha cominciato"],"placeholder":"cominciare","maxLength":30}]},
+          {"id":"amici_tavola","prompt":"Quando ___ (arrivare) i nostri amici, noi ___ (essere) ancora a tavola.","gaps":[{"answer":"sono arrivati","placeholder":"arrivare","maxLength":30},{"answer":"eravamo","placeholder":"essere","maxLength":24}]},
+          {"id":"giulia_libro","prompt":"Mentre Giulia ___ (leggere) un libro sul divano, ___ (addormentarsi).","gaps":[{"answer":"leggeva","placeholder":"leggere","maxLength":24},{"answer":"si è addormentata","placeholder":"addormentarsi","maxLength":30}]},
+          {"id":"turista_cameriere","prompt":"Mentre il turista ___ (chiamare) il cameriere, il vecchietto ___ (guardare) la TV in cucina.","gaps":[{"answer":"chiamava","placeholder":"chiamare","maxLength":24},{"answer":"guardava","placeholder":"guardare","maxLength":24}]},
+          {"id":"uscire_freddo","prompt":"Quando ___ (uscire) di casa stamattina, ___ (fare) molto freddo.","gaps":[{"answer":"sono uscito","answers":["sono uscito","sono uscita"],"placeholder":"uscire","maxLength":24},{"answer":"faceva","placeholder":"fare","maxLength":24}]},
+          {"id":"parco_professore","prompt":"Ieri pomeriggio, mentre ___ (camminare) nel parco, ___ (incontrare) il mio professore di italiano.","gaps":[{"answer":"camminavo","placeholder":"camminare","maxLength":24},{"answer":"ho incontrato","placeholder":"incontrare","maxLength":30}]}
+        ]
+      },
+      {
+        "id": "accordo_essere",
+        "type": "select_match",
+        "inlineSelects": true,
+        "title": "3. Occhio all’accordo con essere!",
+        "instructions": "Scegliete la forma corretta del participio passato nel secondo verbo.",
+        "items": [
+          {"id":"temporale_cominciare","prompt":"Mentre i bambini giocavano in giardino, il temporale è ___.","selects":[{"options":[{"value":"cominciati","label":"cominciati"},{"value":"cominciato","label":"cominciato"},{"value":"cominciata","label":"cominciata"}],"answer":"cominciato"}]},
+          {"id":"sete_venire","prompt":"Mentre facevo sport al parco, mi è ___ una gran sete.","selects":[{"options":[{"value":"venuto","label":"venuto"},{"value":"venuti","label":"venuti"},{"value":"venuta","label":"venuta"}],"answer":"venuta"}]},
+          {"id":"ospiti_arrivare","prompt":"Mentre guardavamo la TV, gli ospiti sono ___ in ritardo.","selects":[{"options":[{"value":"arrivato","label":"arrivato"},{"value":"arrivate","label":"arrivate"},{"value":"arrivati","label":"arrivati"}],"answer":"arrivati"}]},
+          {"id":"amiche_uscire","prompt":"Mentre Laura si preparava, le sue amiche sono ___ prima.","selects":[{"options":[{"value":"uscita","label":"uscita"},{"value":"uscite","label":"uscite"},{"value":"usciti","label":"usciti"}],"answer":"uscite"}]},
+          {"id":"cameriere_tornare","prompt":"Mentre aspettavo il conto, il cameriere è ___ con il caffè.","selects":[{"options":[{"value":"tornati","label":"tornati"},{"value":"tornata","label":"tornata"},{"value":"tornato","label":"tornato"}],"answer":"tornato"}]},
+          {"id":"luce_andare","prompt":"Mentre dormivamo, è ___ via la luce in tutto il palazzo.","selects":[{"options":[{"value":"andate","label":"andate"},{"value":"andata","label":"andata"},{"value":"andato","label":"andato"}],"answer":"andata"}]}
+        ]
+      },
+      {
+        "id": "micro_scena",
+        "title": "4. Produzione breve · Una micro-scena con interruzione",
+        "instructions": "Scrivete una piccola scena al passato (4–5 frasi): stavate facendo qualcosa di tranquillo e all’improvviso è successo qualcosa che vi ha interrotto. Usate almeno una volta mentre, una volta quando e un verbo al passato prossimo.",
+        "hintTitle": "Apri per leggere il modello",
+        "hint": "Ieri sera ero in cucina. Mentre preparavo una zuppa calda e ascoltavo la musica, ho sentito un rumore strano dalla strada. Quando sono andato alla finestra, ho visto il gatto del vicino…",
+        "aiCorrectionMode": "section",
+        "aiLevel": "A2",
+        "aiConsegna": "Scrivi una micro-scena di 4–5 frasi al passato. Racconta che cosa stavi facendo in un momento tranquillo, che cosa ti ha interrotto e come è continuata la scena. Usa almeno una volta mentre, una volta quando e un verbo al passato prossimo.",
+        "aiInstructions": "Correggi questa Sessione 2 (Unità 30, livello A2) per uno studente russofono. Rivolgiti allo studente in russo, usa un tono incoraggiante e un’emoticon 😊. Valuta il testo su 100% considerando: efficacia comunicativa e aderenza alla consegna (30%: micro-scena di 4–5 frasi, situazione tranquilla e interruzione); uso dei tempi (30%: imperfetto per lo sfondo e l’azione in corso, passato prossimo per l’evento che interrompe e gli eventi conclusi); scelta di mentre, quando e durante (20%: mentre + verbo, quando + frase con verbo, durante + nome); accordo del participio con essere (10%); lessico e correttezza generale (10%). Accetta varianti grammaticalmente corrette e non essere rigido sulla punteggiatura. Se un elemento è corretto, scrivi solo una breve conferma senza ripetere la frase corretta. Includi il risultato percentuale, punti di forza e aspetti da migliorare, gli errori reali nel formato originale → forma corretta → breve spiegazione in russo e un consiglio pratico finale. Non inventare errori e non riscrivere tutto il testo.",
+        "textareaRows": 6,
+        "items": [
+          {"id":"scena_interrotta","prompt":"Scrivi qui la tua micro-scena (4–5 frasi).","placeholder":"Ieri… Mentre… All’improvviso… Quando…"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).has("assignment")) {
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>');
+      document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>');
+    }
+  </script>
+  <script src="../motori/select-match.js"></script>
+  <script src="../motori/cloze.js"></script>
+  <script src="../motori/session-runtime.js"></script>
+</body>
+</html>
