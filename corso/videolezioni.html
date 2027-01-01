@@ -177,8 +177,9 @@
       24: "L'investigatore privato",
              25: "Tutto in comune",
                26: "La mia famiglia",
-        29: "La settimana bianca",
-        46: "Il funerale dello zio Augusto",
+                 29: "La settimana bianca",
+         30: "Il pranzo del turista tedesco",
+         46: "Il funerale dello zio Augusto",
              50: "La seduta spiritica",
                51: "L’aumento",
         52: "Un’occasione mancata",
@@ -219,6 +220,11 @@
       if (className) element.className = className;
       if (text != null) element.textContent = text;
       return element;
+    }
+    function formatInsertionDate(timestamp) {
+      const date = new Date(Number(timestamp));
+      if (!Number.isFinite(date.getTime())) return "Data non disponibile";
+      return new Intl.DateTimeFormat("it-IT", { dateStyle: "long" }).format(date);
     }
     function groupName(id) { return groups[id]?.nome || id; }
     function getStudentLimit(group) {
@@ -316,6 +322,7 @@
         unitLessons.forEach(({ key, video }) => {
           const lesson = makeElement("article", "lesson");
           lesson.appendChild(makeElement("h3", "", video.title || "Videolezione"));
+          lesson.appendChild(makeElement("p", "note", `Inserita il ${formatInsertionDate(video.updatedAt)}`));
           if (video.id) {
             const frame = makeElement("div", "video-frame");
             const iframe = document.createElement("iframe");
