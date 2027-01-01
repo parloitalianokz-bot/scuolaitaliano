@@ -69,9 +69,9 @@
       .toLowerCase();
   }
 
-    function isFieldCorrect(rawValue, expected) {
+      function isFieldCorrect(rawValue, expected, allowEmpty = false) {
     const actual = normalizeAnswer(rawValue);
-    if (!actual) return false;
+    if (!actual) return Boolean(allowEmpty);
     const allowed = Array.isArray(expected) ? expected : [expected];
     return allowed.some(ans => normalizeAnswer(ans) === actual);
   }
@@ -245,8 +245,9 @@
         if (typeof part === "string") {
           return part.replace(/<[^>]*>/g, "");
         }
-                if (isFieldPart(part)) {
+                        if (isFieldPart(part)) {
           const val = String(values?.[part.id] || "").trim();
+          if (part.allowEmpty && !val) return "";
           return `[${val || "___"}]`;
         }
         return "";
@@ -535,7 +536,7 @@
         let correctionMessage = "";
         if (selfCorrection) {
           const fields = sentences[cardIndex].parts.filter(isFieldPart);
-          const incomplete = fields.some(part => !String(submittedValues[part.id] || "").trim());
+          const incomplete = fields.some(part => !part.allowEmpty && !String(submittedValues[part.id] || "").trim());
           if (incomplete) {
             setCardFeedback(cardIndex, "error", "Completa tutti gli spazi prima di chiedere la verifica.");
             return;
@@ -543,7 +544,7 @@
           let correctCount = 0;
           fields.forEach(part => {
             const entry = cardUI[cardIndex].inputsById[part.id];
-            const isCorrect = isFieldCorrect(submittedValues[part.id], part.correct);
+            const isCorrect = isFieldCorrect(submittedValues[part.id], part.correct, part.allowEmpty);
             if (isCorrect) correctCount += 1;
             entry.input.classList.toggle("is-correct", isCorrect);
             entry.input.classList.toggle("is-incorrect", !isCorrect);
@@ -692,10 +693,11 @@
             body.appendChild(span);
                     } else if (isFieldPart(part)) {
              const val = item.inputs?.[part.id] || "";
-            const ok = isFieldCorrect(val, part.correct);
+                        const ok = isFieldCorrect(val, part.correct, part.allowEmpty);
             const chip = document.createElement("span");
-            chip.className = `history-blank ${val ? (ok ? "ok" : "err") : ""}`.trim();
-            chip.textContent = val || "___";
+            const hasValue = String(val).trim().length > 0;
+            chip.className = `history-blank ${hasValue || part.allowEmpty ? (ok ? "ok" : "err") : ""}`.trim();
+            chip.textContent = val || (part.allowEmpty ? "—" : "___");
             body.appendChild(chip);
           }
         });
@@ -719,9 +721,11 @@
 
       if (exerciseProgress) {
         exerciseProgress.querySelectorAll(".progress-step").forEach((button, index) => {
-          const values = getFieldValues(index);
-          const keys = Object.keys(values);
-          const allFilled = keys.length > 0 && keys.every(k => String(values[k] || "").trim().length > 0);
+                    const values = getFieldValues(index);
+          const fields = sentences[index].parts.filter(isFieldPart);
+          const allFilled = fields.length > 0 && fields.every(part =>
+            part.allowEmpty || String(values[part.id] || "").trim().length > 0
+          );
           const historyItems = getHistoryList(safeRead("history", slots[index].id));
           button.classList.toggle("done", allFilled || historyItems.length > 0);
           button.setAttribute("aria-current", index === activeCard ? "step" : "false");
